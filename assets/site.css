@@ -118,21 +118,16 @@
   .hero .lede { font-size: 19px; color: var(--muted); margin: 1.2rem 0 1.8rem; max-width: 34em; }
   .cta { display: flex; flex-wrap: wrap; gap: 1rem; }
   .meta { margin-top: 1.2rem; font-size: 14px; color: var(--faint); }
-  /* the hero's pictures, one after the other (index.html) */
-  .rotator { position: relative; aspect-ratio: 16 / 11.5; }
-  .rotator .slide { position: absolute; inset: 0 0 34px 0; margin: 0; display: flex; flex-direction: column;
-                    align-items: center; justify-content: center; opacity: 0; transition: opacity .8s ease;
-                    pointer-events: none; }
-  .rotator .slide.on { opacity: 1; pointer-events: auto; }
-  .rotator .slide img { max-width: 100%; max-height: calc(100% - 28px); object-fit: contain; border-radius: 6px;
-                        box-shadow: var(--shadow); border: 1px solid var(--line); background: #fff; }
-  .rotator figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
-  .rotator .dots { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center;
-                   gap: 10px; }
-  .rotator .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 0; cursor: pointer;
-                          background: var(--line); }
-  .rotator .dots button.on { background: var(--act); }
-  @media (prefers-reduced-motion: reduce) { .rotator .slide { transition: none; } }
+  .collage { position: relative; aspect-ratio: 16 / 12; }
+  .collage img { position: absolute; border-radius: 6px; box-shadow: var(--shadow);
+                 border: 1px solid var(--line); background: #fff; }
+  .collage .c-main { left: 17%; top: 12%; width: 66%; z-index: 1; }
+  .collage .c-tl { left: 0; top: 0; width: 31%; z-index: 2; }
+  .collage .c-tr { right: 0; top: 0; width: 26%; z-index: 2; }
+  .collage .c-ml { left: 0; top: 41%; width: 27%; z-index: 3; }
+  .collage .c-mr { right: 0; top: 36%; width: 30%; z-index: 3; }
+  .collage .c-bl { left: 2%; bottom: 0; width: 37%; z-index: 4; }
+  .collage .c-br { right: 3%; bottom: 0; width: 30%; z-index: 4; }
   @media (max-width: 900px) {
     .hero { padding-top: 36px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
