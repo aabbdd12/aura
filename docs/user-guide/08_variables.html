@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Variables — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2 on" href="08_variables.html">8. Variables</a>
+<a class="l3" href="#creating-a-variable-generate">Creating a variable — generate</a>
+<a class="l3" href="#changing-values-replace">Changing values — replace</a>
+<a class="l3" href="#group-statistics-and-row-functions-egen">Group statistics and row functions — egen</a>
+<a class="l3" href="#recoding-recode">Recoding — recode</a>
+<a class="l3" href="#text-and-numbers">Text and numbers</a>
+<a class="l3" href="#dates">Dates</a>
+<a class="l3" href="#labels">Labels</a>
+<a class="l3" href="#notes">Notes</a>
+<a class="l3" href="#names-and-order">Names and order</a>
+<a class="l3" href="#display-formats-and-storage-types">Display formats and storage types</a>
+<a class="l3" href="#dropping-and-keeping-variables">Dropping and keeping variables</a>
+<a class="l3" href="#the-variables-manager">The Variables Manager</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="8-variables">8. Variables</h2>
+<p>A dataset is a table: each row an observation, each column a variable. Most of the work on data
+is work on variables — creating them from others, correcting values, grouping codes, turning text
+into numbers, reading dates, and giving each variable a clear name and label so that tables and
+graphs speak for themselves. This chapter shows how to create and change variables, compute group
+statistics, recode, convert text and numbers, work with dates, label variables and their values,
+attach notes, and manage names, display formats and storage types.</p>
+<p>The examples use the survey of Burkina Faso (<code>sysuse bkf98I, clear</code>), and a small file of four
+households, <code>households.csv</code>, whose amounts are written <code>1,100</code> and whose dates are <code>05/03/2024</code>.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch08</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="creating-a-variable-generate">Creating a variable — generate</h3>
+<p><code>generate</code> creates a variable from an expression (chapter 5).</p>
+<pre><code>generate lexp = ln(exppc)
+generate large = size &gt; 8
+generate urbsize = size if zone == 2
+</code></pre>
+<ul>
+<li><strong>A comparison gives 0 or 1</strong>: <code>large</code> is 1 for the households of more than 8 persons.</li>
+<li><strong>With <code>if</code> or <code>in</code></strong>, the other rows are missing, and AURA counts them:
+  <code>(5885 missing values generated)</code>.</li>
+<li><strong>A name already taken is refused</strong>, r(110). <code>generate …, replace</code> writes over it.</li>
+<li><strong>A type</strong> can be given before the name: <code>generate float share = …</code>. Without it, AURA chooses
+  (chapter 5, <em>Precision</em>).</li>
+<li><code>_n</code>, <code>_N</code> and <code>x[_n-1]</code> give the row number, the number of rows and the row above.
+  <code>sum()</code> gives a running sum; <code>bysort</code> makes them count within each group (chapter 5).</li>
+</ul>
+<pre><code>generate n = _n
+generate prev = exppc[_n-1]
+bysort zone: generate rank_in_zone = _n
+</code></pre>
+<h3 id="changing-values-replace">Changing values — replace</h3>
+<p><code>replace</code> changes the values of a variable that exists, for all rows or for some.</p>
+<pre><code>replace large = 0 if size == 9
+replace exppc = . if exppc &lt; 0
+</code></pre>
+<ul>
+<li>AURA says how many values really changed: <code>(507 real changes made)</code>. A value written again
+  as it was is not counted.</li>
+<li><strong>A type that is too small widens</strong>, and AURA says so: <code>(k was byte, now int)</code>.</li>
+<li><strong>Text and numbers do not mix</strong>: <code>replace large = "yes"</code> is refused, r(109), and the variable
+  stays as it was.</li>
+<li>When the expression reads the variable at another row (<code>price[_n-1]</code>), <code>replace</code> goes down the
+  rows, so that a row sees the rows above already replaced:
+  <code>replace price = price[_n-1] if missing(price)</code> fills a whole run of missing prices.</li>
+</ul>
+<h3 id="group-statistics-and-row-functions-egen">Group statistics and row functions — egen</h3>
+<p><code>egen</code> (short for <code>egenerate</code>) creates a variable from a function: a statistic of each group, a
+rank, a function of several variables.</p>
+<pre><code>egen mz = mean(exppc), by(zone)              the mean of the household's zone
+egen mzw = mean(exppc) [aw=weight], by(zone) the same, weighted
+egen rk = rank(exppc)                        rank of each household
+egen g = group(zone sex)                     a number for each combination
+egen nhh = count(exppc), by(strata)          households in each stratum
+egen tot = rowtotal(exppc expeqi)            the sum across variables, row by row
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>statistics of a variable</td>
+<td><code>mean</code>, <code>total</code> (<code>sum</code>), <code>sd</code>, <code>min</code>, <code>max</code>, <code>median</code>, <code>count</code>, <code>pctile</code> (with <code>p()</code>), <code>iqr</code></td>
+</tr>
+<tr>
+<td>groups and order</td>
+<td><code>rank</code>, <code>group</code>, <code>tag</code> (1 on the first row of each group), <code>seq</code></td>
+</tr>
+<tr>
+<td>across variables, row by row</td>
+<td><code>rowtotal</code>, <code>rowmean</code>, <code>rowmax</code>, <code>rowmin</code>, <code>rowsd</code>, <code>rownonmiss</code>, <code>rowmiss</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>by()</code></strong> computes the statistic within each group; every row receives that of its group.</li>
+<li><strong>A weight</strong> applies to <code>count</code>, <code>mean</code>, <code>median</code>, <code>pctile</code>, <code>sd</code>, <code>sum</code> and <code>total</code>. A weight
+  given to another function (<code>min</code>, a rank) is refused, r(101): it would not change the result.</li>
+</ul>
+<h3 id="recoding-recode">Recoding — recode</h3>
+<p><code>recode</code> turns values, or ranges of values, into others.</p>
+<pre><code>recode size (1/3 = 1 &quot;Small&quot;) (4/6 = 2 &quot;Medium&quot;) (7/max = 3 &quot;Large&quot;), generate(sizeg)
+</code></pre>
+<ul>
+<li><strong>A rule</strong> is <code>(old = new)</code>; <code>1/3</code> is a range, <code>min</code> and <code>max</code> the smallest and largest
+  values, <code>else</code> all the others.</li>
+<li><strong>A text after the new value</strong> becomes its label: <code>sizeg</code> shows <em>Small</em>, <em>Medium</em>, <em>Large</em>.</li>
+<li><strong><code>generate(name)</code></strong> writes the result in a new variable, labelled <code>RECODE of size</code>; without
+  it, the variable itself is changed. <code>copyrest</code> gives the rows left out by <code>if</code> their old value.</li>
+<li><strong><code>test</code></strong> says when a value is matched by two rules (the first wins) and when a rule is never
+  used.</li>
+</ul>
+<p>A survey often writes "no answer" as a number — 9, 99, -1 — which <code>summarize</code> would count as a
+value. <code>mvdecode</code> makes such codes missing in several variables at once; <code>mvencode</code> does the
+reverse:</p>
+<pre><code>mvdecode q1-q5, mv(8 9)
+mvencode size, mv(99)
+</code></pre>
+<h3 id="text-and-numbers">Text and numbers</h3>
+<p>A column can arrive as text when it should be a number, or as a code when its words are wanted.
+Four commands convert between them.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>destring</code></td>
+<td>text that holds numbers: <code>"1,100"</code></td>
+<td>numbers</td>
+</tr>
+<tr>
+<td><code>tostring</code></td>
+<td>numbers</td>
+<td>text: <code>7</code> → <code>"007"</code></td>
+</tr>
+<tr>
+<td><code>encode</code></td>
+<td>text categories: <code>"Rural"</code>, <code>"Urban"</code></td>
+<td>numbered categories, the words as labels</td>
+</tr>
+<tr>
+<td><code>decode</code></td>
+<td>labelled codes</td>
+<td>the labels as text</td>
+</tr>
+</tbody>
+</table>
+<pre><code>destring paid, replace ignore(&quot;,&quot;)
+tostring hid, generate(code) format(%03.0f)
+replace area = proper(area)
+encode area, generate(zone)
+</code></pre>
+<ul>
+<li><strong><code>destring</code> stops on a value that is not a number</strong>, names it with its row, and changes
+  nothing; its message says which option reads it:</li>
+</ul>
+<pre><code>. destring paid, replace
+r(459);  paid: 1,100 is not a number (row 1), and 1 more; nothing changed
+         Hint: ignore(&quot;,&quot;) removes the commas between the thousands; force makes the values missing
+</code></pre>
+<ul>
+<li><code>ignore(",")</code> removes the commas, <code>dpcomma</code> reads a decimal comma, <code>percent</code> reads <code>12%</code>, and
+  <code>force</code> makes missing what is not a number.</li>
+<li><strong>Before <code>encode</code>, write each category one way.</strong> <code>encode</code> gives one code to each spelling:
+  <em>Rural</em>, <em>rural</em> and <em>RURAL</em> would make three categories. <code>proper()</code>, <code>lower()</code> and <code>upper()</code>
+  make them one.</li>
+<li><code>generate(name)</code> writes a new variable; <code>replace</code> changes the variable itself.</li>
+</ul>
+<h3 id="dates">Dates</h3>
+<p>A date is a value of its own: AURA shows it as <code>2024-03-05</code>, and computes with it in days.</p>
+<pre><code>generate visit = date(when, &quot;DMY&quot;)      05/03/2024 → 2024-03-05
+generate next = visit + 30              30 days later
+generate wait = visit - visit[1]        days since the first visit
+count if visit &gt;= mdy(4, 1, 2024)       the visits from the 1st of April
+generate month = month(visit)
+</code></pre>
+<ul>
+<li><strong><code>date(text, "DMY")</code></strong> reads a date written as text. The mask gives the order: <code>"DMY"</code>,
+  <code>"MDY"</code>, <code>"YMD"</code>; <code>"20YMD"</code> for a year written with two digits. A month may be written in
+  English or French words.</li>
+<li><strong><code>mdy(m, d, y)</code></strong> makes a date from its parts; <code>ym(y, m)</code> a month.</li>
+<li><strong><code>year()</code>, <code>month()</code>, <code>day()</code>, <code>quarter()</code>, <code>dow()</code></strong> take the parts of a date.</li>
+<li><strong>A date plus a number</strong> is a date that many days later; <strong>a date minus a date</strong> is a number
+  of days.</li>
+<li><strong>A text file</strong> written <code>2024-03-05</code> is read as dates by <code>import</code> (chapter 6).</li>
+</ul>
+<h3 id="labels">Labels</h3>
+<p>A label is the text AURA writes in place of a name or a code, in tables and graphs.</p>
+<p><strong>Variable labels</strong> say what a variable is:</p>
+<pre><code>label variable paid &quot;Amount paid (CFA francs)&quot;
+</code></pre>
+<p><strong>Value labels</strong> give a word to each code, in three steps: define a set, attach it, see it.</p>
+<pre><code>label define yesno 0 &quot;No&quot; 1 &quot;Yes&quot;
+label values big yesno
+list hid paid big
+</code></pre>
+<ul>
+<li><strong>A set that exists is changed on purpose</strong>: <code>label define yesno 2 "Maybe"</code> is refused, r(110);
+  <code>add</code> adds codes, <code>modify</code> changes a text (an empty text takes the code away), <code>replace</code> begins
+  again.</li>
+<li><code>label values a b c yesno</code> gives the set to several variables; <code>label values big .</code> takes it
+  off.</li>
+<li><code>list</code>, <code>tabulate</code> and the graphs show the labels; the option <code>nolabel</code> shows the codes.</li>
+<li><strong>A condition takes the code</strong>: <code>if big == 1</code>, not <code>if big == "Yes"</code>.</li>
+</ul>
+<p>To see and check the labels:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>label list yesno</code></td>
+<td>the codes and texts of a set, and the variables that use it</td>
+</tr>
+<tr>
+<td><code>label dir</code></td>
+<td>the names of the sets</td>
+</tr>
+<tr>
+<td><code>labelbook yesno</code></td>
+<td>each code with its count; the codes never used, and those without a label</td>
+</tr>
+<tr>
+<td><code>numlabel yesno, add</code></td>
+<td>writes the code before each text: <code>1. Yes</code> (<code>remove</code> takes it away)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="notes">Notes</h3>
+<p>A note is a sentence kept with the dataset: where the data come from, what was changed.</p>
+<pre><code>note: Survey of four households, March and April 2024
+notes
+note drop 1
+</code></pre>
+<ul>
+<li><code>notes</code> lists the notes, numbered; <code>note drop 2</code> removes the second, <code>note drop _all</code> all.</li>
+<li>A <code>.aura</code> file keeps the notes; the other formats do not (chapter 6).</li>
+<li><strong>Data &gt; Data Notes...</strong> shows and edits them in a window.</li>
+</ul>
+<h3 id="names-and-order">Names and order</h3>
+<p>A name starts with a letter or <code>_</code>, then letters, digits or <code>_</code>, at most 32 characters.</p>
+<pre><code>rename paid amount
+rename (hid zone) (id area_code)        several at once
+rename x* y*                            a pattern: x1, x2 become y1, y2
+rename *, lower                         every name in small letters
+order id area_code                      these variables first
+</code></pre>
+<ul>
+<li>The label, the value labels, the format, the notes and the survey design follow the new name.</li>
+<li><code>rename (a b) (b a)</code> swaps two names; <code>dryrun</code> shows the changes without making them.</li>
+<li><code>order</code> also takes <code>first</code>, <code>last</code>, <code>before(var)</code>, <code>after(var)</code> and <code>alphabetic</code>.</li>
+</ul>
+<h3 id="display-formats-and-storage-types">Display formats and storage types</h3>
+<p>A <strong>display format</strong> says how a value is written; the value itself does not change, and every
+calculation uses it whole.</p>
+<pre><code>format amount %9.2f          two decimals
+format amount %12.0fc        commas between the thousands: 1,100
+format head %-10s            a text to the left
+format amount                shows the format
+</code></pre>
+<p>A format is read in three parts: <code>%9.2f</code> is a width of 9 characters, 2 decimals, and the type
+<code>f</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>In <code>%9.2f</code></th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>width</td>
+<td><code>9</code></td>
+<td>the characters the value takes; <code>-</code> before it puts the value to the left (<code>%-10s</code>), <code>0</code> fills with zeros (<code>%09.2f</code> writes <code>000003.14</code>)</td>
+</tr>
+<tr>
+<td>decimals</td>
+<td><code>.2</code></td>
+<td>the digits after the point</td>
+</tr>
+<tr>
+<td>type</td>
+<td><code>f</code></td>
+<td>how the value is written (below)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Numbers</th>
+<th>Writes</th>
+<th>1234.5678 is written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%9.2f</code></td>
+<td>a fixed number of decimals</td>
+<td><code>1234.57</code></td>
+</tr>
+<tr>
+<td><code>%9.0g</code></td>
+<td>as many digits as the width allows</td>
+<td><code>1234.568</code></td>
+</tr>
+<tr>
+<td><code>%10.3e</code></td>
+<td>scientific notation</td>
+<td><code>1.235e+03</code></td>
+</tr>
+<tr>
+<td><code>%12.2fc</code>, <code>%9.0gc</code></td>
+<td>the same, with commas between the thousands</td>
+<td><code>1,234.57</code></td>
+</tr>
+<tr>
+<td><code>%09.2f</code></td>
+<td>zeros in front, to fill the width</td>
+<td><code>001234.57</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Text and dates</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%10s</code>, <code>%-10s</code></td>
+<td>a text, to the right or to the left</td>
+</tr>
+<tr>
+<td><code>%td</code></td>
+<td>a date: <code>2024-03-05</code></td>
+</tr>
+<tr>
+<td><code>%tm</code>, <code>%tq</code>, <code>%ty</code></td>
+<td>its month <code>2024-03</code>, its quarter <code>2024-Q1</code>, its year <code>2024</code></td>
+</tr>
+<tr>
+<td><code>%tc</code></td>
+<td>a date and a time: <code>2024-03-05 14:30</code></td>
+</tr>
+<tr>
+<td><code>%d/%m/%Y</code></td>
+<td>a date written your way: <code>05/03/2024</code> (<code>%d</code> day, <code>%m</code> month, <code>%Y</code> year, <code>%b</code> month name)</td>
+</tr>
+</tbody>
+</table>
+<p><code>format exppc d</code> shows the formats of these variables; <code>format</code> alone, of all of them. The decimal
+is always a point: a format with a decimal comma (<code>%9,2f</code>) is refused.</p>
+<p>A number takes a number format, a text a <code>%…s</code> format, a date <code>%td</code>; anything else is refused,
+r(120). The comma of <code>%12.0fc</code> exists only on the screen: in a command, a number has no separator
+(chapter 5).</p>
+<p>The <strong>storage type</strong> says how a value is kept:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>byte</code>, <code>int</code>, <code>long</code></td>
+<td>whole numbers, on 1, 2 or 4 bytes</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>numbers with about 7 significant digits</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>numbers with about 16 significant digits</td>
+</tr>
+<tr>
+<td><code>str#</code></td>
+<td>text; # is the length of its longest value</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td>dates</td>
+</tr>
+</tbody>
+</table>
+<pre><code>compress                     the smallest type that keeps every value; names each change
+recast byte amount           refused when a value would change, r(459)
+recast int share, force      decimals cut toward zero
+</code></pre>
+<ul>
+<li><code>describe</code>, the Variables panel and the Properties panel show the type and the format of each
+  variable.</li>
+<li><code>compress</code> makes the dataset smaller without changing a value, and says what it changed.</li>
+</ul>
+<h3 id="dropping-and-keeping-variables">Dropping and keeping variables</h3>
+<p><code>drop</code> removes variables; <code>keep</code> removes all the others.</p>
+<pre><code>drop zonename
+keep id amount area_code visit
+</code></pre>
+<ul>
+<li>A variable that does not exist is refused, r(111), and nothing is removed.</li>
+<li>Removing observations (<code>drop if</code>, <code>keep in</code>) is in chapter 9.</li>
+</ul>
+<h3 id="the-variables-manager">The Variables Manager</h3>
+<p><strong>Data &gt; Variables Manager...</strong>, or the <strong>Variables</strong> button of the toolbar, shows every variable
+with its label, type, format, value label and notes.</p>
+<p><img alt="The Variables Manager" src="../images/guide/variables_manager.png" /></p>
+<ul>
+<li><strong>Filter</strong> keeps the variables whose name or label holds a word.</li>
+<li>A click on a variable shows its properties on the right; change them and click <strong>Apply</strong>.</li>
+<li>The window writes the commands (<code>rename</code>, <code>label variable</code>, <code>format</code>…): they go to Review, as
+  if typed.</li>
+</ul>
+<p>The menu <strong>Data &gt; Variables</strong> opens the dialog boxes of <code>generate</code>, <code>egen</code>, <code>rename</code>, <code>compress</code>
+and the labels.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

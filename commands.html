@@ -15,9 +15,9 @@
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.7</b> — demand systems with DESYCO, quantile groups of equal weight, new panel estimators, LaTeX tables that compile.</span>
-    <span class="short"><b>AURA 1.7</b> is out.</span>
-    <a href="release-notes.html#v1.7">See what's new &rarr;</a>
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="release-notes.html#v1.8">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
@@ -46,6 +46,7 @@
           </div></li>
         <li><a class="top-link on" href="learn.html">Learn</a>
           <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="commands.html">Command reference<small>Every command, searchable</small></a>
             <a href="learn.html#guides">User and Developer guides<small>Read them online</small></a>
             <a href="learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
@@ -72,14 +73,14 @@
   <div class="wrap">
     <p class="eyebrow">Reference</p>
     <h1>Command reference</h1>
-    <p>Every command of AURA and of its packages, and what it does, taken from the help pages of AURA 1.7. In AURA, type <span class="k">help</span> followed by a command for its syntax, options and examples.</p>
+    <p>Every command of AURA and of its packages, and what it does, taken from the help pages of AURA 1.8. In AURA, type <span class="k">help</span> followed by a command for its syntax, options and examples.</p>
   </div>
 </section>
 
 <div class="wrap">
   <div class="controls">
     <input id="q" class="search" type="search" placeholder="Search the commands and what they do (regress, poverty, merge…)" aria-label="Search the commands">
-    <div class="filters" id="filters"><button class="fbtn on" data-f="all">All <b>254</b></button><button class="fbtn" data-f="Data &amp; variables">Data &amp; variables <b>46</b></button><button class="fbtn" data-f="Explore &amp; summarize">Explore &amp; summarize <b>14</b></button><button class="fbtn" data-f="Estimation &amp; tests">Estimation &amp; tests <b>23</b></button><button class="fbtn" data-f="Survey">Survey <b>3</b></button><button class="fbtn" data-f="Graphics">Graphics <b>24</b></button><button class="fbtn" data-f="Programming &amp; results">Programming &amp; results <b>29</b></button><button class="fbtn" data-f="System &amp; help">System &amp; help <b>28</b></button><button class="fbtn" data-f="Distributive analysis (DAAP)">Distributive analysis (DAAP) <b>69</b></button><button class="fbtn" data-f="Price reforms (SUBSIM)">Price reforms (SUBSIM) <b>8</b></button><button class="fbtn" data-f="Demand systems (DESYCO)">Demand systems (DESYCO) <b>10</b></button></div>
+    <div class="filters" id="filters"><button class="fbtn on" data-f="all">All <b>269</b></button><button class="fbtn" data-f="Data &amp; variables">Data &amp; variables <b>50</b></button><button class="fbtn" data-f="Explore &amp; summarize">Explore &amp; summarize <b>15</b></button><button class="fbtn" data-f="Estimation &amp; tests">Estimation &amp; tests <b>27</b></button><button class="fbtn" data-f="Survey">Survey <b>3</b></button><button class="fbtn" data-f="Graphics">Graphics <b>27</b></button><button class="fbtn" data-f="Programming &amp; results">Programming &amp; results <b>31</b></button><button class="fbtn" data-f="System &amp; help">System &amp; help <b>29</b></button><button class="fbtn" data-f="Distributive analysis (DAAP)">Distributive analysis (DAAP) <b>69</b></button><button class="fbtn" data-f="Price reforms (SUBSIM)">Price reforms (SUBSIM) <b>8</b></button><button class="fbtn" data-f="Demand systems (DESYCO)">Demand systems (DESYCO) <b>10</b></button></div>
   </div>
   <p class="count" id="count"></p>
   <table class="cmds">
@@ -88,12 +89,12 @@
 <tr data-cat="Data &amp; variables" data-name="append" data-desc="add the rows of a file, or stack datasets of the workspace"><td class="cmd">append</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Add the rows of a file, or stack datasets of the Workspace</td></tr>
 <tr data-cat="Data &amp; variables" data-name="cf" data-desc="compare the active dataset with another workspace alias"><td class="cmd">cf</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Compare the active dataset with another workspace alias</td></tr>
 <tr data-cat="Data &amp; variables" data-name="collapse" data-desc="aggregate the active dataset into summary statistics"><td class="cmd">collapse</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Aggregate the active dataset into summary statistics</td></tr>
-<tr data-cat="Data &amp; variables" data-name="compare" data-desc="compare two numeric variables observation by observation"><td class="cmd">compare</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Compare two numeric variables observation by observation</td></tr>
-<tr data-cat="Data &amp; variables" data-name="compress" data-desc="reduce variable storage types where safely possible"><td class="cmd">compress</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Reduce variable storage types where safely possible</td></tr>
+<tr data-cat="Data &amp; variables" data-name="compare" data-desc="compare two variables observation by observation"><td class="cmd">compare</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Compare two variables observation by observation</td></tr>
+<tr data-cat="Data &amp; variables" data-name="compress" data-desc="store variables in the smallest types that keep every value"><td class="cmd">compress</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Store variables in the smallest types that keep every value</td></tr>
 <tr data-cat="Data &amp; variables" data-name="contract" data-desc="replace the data by the frequency of each combination"><td class="cmd">contract</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Replace the data by the frequency of each combination</td></tr>
 <tr data-cat="Data &amp; variables" data-name="datasrc" data-desc="register and manage data sources for multi-dataset analyses"><td class="cmd">datasrc</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Register and manage data sources for multi-dataset analyses</td></tr>
 <tr data-cat="Data &amp; variables" data-name="decode" data-desc="string variable from a labelled numeric variable"><td class="cmd">decode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>String variable from a labelled numeric variable</td></tr>
-<tr data-cat="Data &amp; variables" data-name="destring" data-desc="convert string variables to numeric"><td class="cmd">destring</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Convert string variables to numeric</td></tr>
+<tr data-cat="Data &amp; variables" data-name="destring" data-desc="read numbers written as text"><td class="cmd">destring</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Read numbers written as text</td></tr>
 <tr data-cat="Data &amp; variables" data-name="distset" data-desc="declare a pair of distributions"><td class="cmd">distset</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Declare a pair of distributions</td></tr>
 <tr data-cat="Data &amp; variables" data-name="drop" data-desc="drop variables or observations"><td class="cmd">drop</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Drop variables or observations</td></tr>
 <tr data-cat="Data &amp; variables" data-name="ds" data-desc="list variables by name, type or label"><td class="cmd">ds</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>List variables by name, type or label</td></tr>
@@ -102,36 +103,40 @@
 <tr data-cat="Data &amp; variables" data-name="encode" data-desc="numeric variable from a string variable, with value labels"><td class="cmd">encode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Numeric variable from a string variable, with value labels</td></tr>
 <tr data-cat="Data &amp; variables" data-name="expand" data-desc="duplicate observations"><td class="cmd">expand</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Duplicate observations</td></tr>
 <tr data-cat="Data &amp; variables" data-name="export" data-desc="write the active dataset to a foreign format"><td class="cmd">export</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Write the active dataset to a foreign format</td></tr>
-<tr data-cat="Data &amp; variables" data-name="format" data-desc="set the display format of one or more variables"><td class="cmd">format</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Set the display format of one or more variables</td></tr>
+<tr data-cat="Data &amp; variables" data-name="format" data-desc="the display format of variables"><td class="cmd">format</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>The display format of variables</td></tr>
 <tr data-cat="Data &amp; variables" data-name="frename" data-desc="rename (or move) a file on disk"><td class="cmd">frename</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Rename (or move) a file on disk</td></tr>
 <tr data-cat="Data &amp; variables" data-name="generate" data-desc="create a new variable"><td class="cmd">generate</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Create a new variable</td></tr>
 <tr data-cat="Data &amp; variables" data-name="gsort" data-desc="generalised sort with mixed ascending / descending keys"><td class="cmd">gsort</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Generalised sort with mixed ascending / descending keys</td></tr>
 <tr data-cat="Data &amp; variables" data-name="import" data-desc="import foreign-format data"><td class="cmd">import</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Import foreign-format data</td></tr>
-<tr data-cat="Data &amp; variables" data-name="input" data-desc="inline data entry with optional type declarations"><td class="cmd">input</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Inline data entry with optional type declarations</td></tr>
+<tr data-cat="Data &amp; variables" data-name="input" data-desc="type data in, one line for each observation"><td class="cmd">input</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Type data in, one line for each observation</td></tr>
 <tr data-cat="Data &amp; variables" data-name="isid" data-desc="check that varlist uniquely identifies the observations"><td class="cmd">isid</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Check that varlist uniquely identifies the observations</td></tr>
 <tr data-cat="Data &amp; variables" data-name="keep" data-desc="keep variables or observations; drop the rest"><td class="cmd">keep</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Keep variables or observations; drop the rest</td></tr>
 <tr data-cat="Data &amp; variables" data-name="label" data-desc="variable and value labels"><td class="cmd">label</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Variable and value labels</td></tr>
 <tr data-cat="Data &amp; variables" data-name="labelbook" data-desc="detailed report of every value-label set"><td class="cmd">labelbook</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Detailed report of every value-label set</td></tr>
 <tr data-cat="Data &amp; variables" data-name="lookfor" data-desc="find variables by a word in their name or label"><td class="cmd">lookfor</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Find variables by a word in their name or label</td></tr>
-<tr data-cat="Data &amp; variables" data-name="merge" data-desc="combine workspace datasets with an outer join on shared keys"><td class="cmd">merge</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Combine workspace datasets with an outer join on shared keys</td></tr>
+<tr data-cat="Data &amp; variables" data-name="merge" data-desc="add the variables of other datasets to the active one, by a key"><td class="cmd">merge</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Add the variables of other datasets to the active one, by a key</td></tr>
 <tr data-cat="Data &amp; variables" data-name="mkmat" data-desc="build a matrix from variables"><td class="cmd">mkmat</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Build a matrix from variables</td></tr>
+<tr data-cat="Data &amp; variables" data-name="mvdecode" data-desc="make missing the codes that stand for a missing answer"><td class="cmd">mvdecode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Make missing the codes that stand for a missing answer</td></tr>
+<tr data-cat="Data &amp; variables" data-name="mvencode" data-desc="write a number in place of the missing values"><td class="cmd">mvencode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Write a number in place of the missing values</td></tr>
 <tr data-cat="Data &amp; variables" data-name="note" data-desc="dataset and per-variable annotations"><td class="cmd">note</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Dataset and per-variable annotations</td></tr>
-<tr data-cat="Data &amp; variables" data-name="numlabel" data-desc="show numeric codes alongside value labels"><td class="cmd">numlabel</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Show numeric codes alongside value labels</td></tr>
+<tr data-cat="Data &amp; variables" data-name="numlabel" data-desc="the code written before each label"><td class="cmd">numlabel</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>The code written before each label</td></tr>
 <tr data-cat="Data &amp; variables" data-name="order" data-desc="reorder variables in the dataset"><td class="cmd">order</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Reorder variables in the dataset</td></tr>
 <tr data-cat="Data &amp; variables" data-name="range" data-desc="range / dispersion report for numeric variables"><td class="cmd">range</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Range / dispersion report for numeric variables</td></tr>
-<tr data-cat="Data &amp; variables" data-name="recast" data-desc="change the storage type of one or more variables"><td class="cmd">recast</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Change the storage type of one or more variables</td></tr>
+<tr data-cat="Data &amp; variables" data-name="recast" data-desc="change the storage type of variables"><td class="cmd">recast</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Change the storage type of variables</td></tr>
 <tr data-cat="Data &amp; variables" data-name="recode" data-desc="transform numeric values according to a list of rules"><td class="cmd">recode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Transform numeric values according to a list of rules</td></tr>
 <tr data-cat="Data &amp; variables" data-name="rename" data-desc="rename variables"><td class="cmd">rename</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Rename variables</td></tr>
 <tr data-cat="Data &amp; variables" data-name="replace" data-desc="overwrite values of an existing variable"><td class="cmd">replace</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Overwrite values of an existing variable</td></tr>
-<tr data-cat="Data &amp; variables" data-name="reshape" data-desc="convert between wide and long formats"><td class="cmd">reshape</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Convert between wide and long formats</td></tr>
+<tr data-cat="Data &amp; variables" data-name="reshape" data-desc="convert between wide and long layouts"><td class="cmd">reshape</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Convert between wide and long layouts</td></tr>
+<tr data-cat="Data &amp; variables" data-name="sample" data-desc="draw a random sample of the observations"><td class="cmd">sample</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Draw a random sample of the observations</td></tr>
 <tr data-cat="Data &amp; variables" data-name="save" data-desc="save the active dataset as a .aura archive"><td class="cmd">save</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Save the active dataset as a .aura archive</td></tr>
 <tr data-cat="Data &amp; variables" data-name="sort" data-desc="sort observations in ascending order"><td class="cmd">sort</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Sort observations in ascending order</td></tr>
 <tr data-cat="Data &amp; variables" data-name="svmat" data-desc="save a matrix&#x27;s columns as variables"><td class="cmd">svmat</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Save a matrix&#x27;s columns as variables</td></tr>
+<tr data-cat="Data &amp; variables" data-name="sysuse" data-desc="open a dataset that comes with aura"><td class="cmd">sysuse</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Open a dataset that comes with AURA</td></tr>
 <tr data-cat="Data &amp; variables" data-name="tostring" data-desc="convert numeric variables to string"><td class="cmd">tostring</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Convert numeric variables to string</td></tr>
 <tr data-cat="Data &amp; variables" data-name="unicode" data-desc="encodings in a do-file"><td class="cmd">unicode</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Encodings in a do-file</td></tr>
 <tr data-cat="Data &amp; variables" data-name="use" data-desc="load a dataset"><td class="cmd">use</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Load a dataset</td></tr>
 <tr data-cat="Data &amp; variables" data-name="workspace" data-desc="manage the multi-dataset workspace"><td class="cmd">workspace</td><td class="cat"><span class="pill">Data &amp; variables</span></td><td>Manage the multi-dataset workspace</td></tr>
-<tr data-cat="Explore &amp; summarize" data-name="ci" data-desc="confidence intervals for means"><td class="cmd">ci</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Confidence intervals for means</td></tr>
+<tr data-cat="Explore &amp; summarize" data-name="ci" data-desc="confidence intervals for means and proportions"><td class="cmd">ci</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Confidence intervals for means and proportions</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="codebook" data-desc="detailed per-variable summary"><td class="cmd">codebook</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Detailed per-variable summary</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="correlate" data-desc="pairwise correlations (or covariances) of numeric variables"><td class="cmd">correlate</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Pairwise correlations (or covariances) of numeric variables</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="count" data-desc="number of observations"><td class="cmd">count</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Number of observations</td></tr>
@@ -141,12 +146,14 @@
 <tr data-cat="Explore &amp; summarize" data-name="mean" data-desc="means of variables"><td class="cmd">mean</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Means of variables</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="pctile" data-desc="percentiles and quantile groups (pctile, xtile, _pctile)"><td class="cmd">pctile</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Percentiles and quantile groups (pctile, xtile, _pctile)</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="pwcorr" data-desc="pairwise correlations"><td class="cmd">pwcorr</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Pairwise correlations</td></tr>
+<tr data-cat="Explore &amp; summarize" data-name="spearman" data-desc="spearman&#x27;s rank correlation"><td class="cmd">spearman</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Spearman&#x27;s rank correlation</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="summarize" data-desc="summary statistics"><td class="cmd">summarize</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Summary statistics</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="tabstat" data-desc="table of summary statistics"><td class="cmd">tabstat</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Table of summary statistics</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="tabulate" data-desc="one-way and two-way frequency tables"><td class="cmd">tabulate</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>One-way and two-way frequency tables</td></tr>
 <tr data-cat="Explore &amp; summarize" data-name="total" data-desc="totals and their standard errors"><td class="cmd">total</td><td class="cat"><span class="pill">Explore &amp; summarize</span></td><td>Totals and their standard errors</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="bootstrap" data-desc="bootstrap a command&#x27;s coefficients"><td class="cmd">bootstrap</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Bootstrap a command&#x27;s coefficients</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="bsample" data-desc="draw a bootstrap sample (sampling with replacement)"><td class="cmd">bsample</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Draw a bootstrap sample (sampling with replacement)</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="contrast" data-desc="contrasts of the levels of a factor"><td class="cmd">contrast</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Contrasts of the levels of a factor</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="estadd" data-desc="add results to estimates"><td class="cmd">estadd</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Add results to estimates</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="estat" data-desc="statistics after an estimation"><td class="cmd">estat</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Statistics after an estimation</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="estimates" data-desc="store models and build comparison tables"><td class="cmd">estimates</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Store models and build comparison tables</td></tr>
@@ -154,18 +161,21 @@
 <tr data-cat="Estimation &amp; tests" data-name="eststo" data-desc="store estimates for a table"><td class="cmd">eststo</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Store estimates for a table</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="esttab" data-desc="table of estimation results"><td class="cmd">esttab</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Table of estimation results</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="hausman" data-desc="hausman specification test (fixed against random effects)"><td class="cmd">hausman</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Hausman specification test (fixed against random effects)</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="hettest" data-desc="tests of a linear regression: heteroskedasticity, functional form, collinearity"><td class="cmd">hettest</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Tests of a linear regression: heteroskedasticity, functional form, collinearity</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="ivregress" data-desc="instrumental-variables regression (2sls / gmm / liml)"><td class="cmd">ivregress</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Instrumental-variables regression (2SLS / GMM / LIML)</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="lincom" data-desc="linear combination of coefficients"><td class="cmd">lincom</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Linear combination of coefficients</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="logit" data-desc="logistic (logit) regression"><td class="cmd">logit</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Logistic (logit) regression</td></tr>
-<tr data-cat="Estimation &amp; tests" data-name="margins" data-desc="average marginal effects"><td class="cmd">margins</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Average marginal effects</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="margins" data-desc="predictive margins and marginal effects"><td class="cmd">margins</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Predictive margins and marginal effects</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="nlcom" data-desc="nonlinear combinations of estimates (delta method)"><td class="cmd">nlcom</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Nonlinear combinations of estimates (delta method)</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="nlexp" data-desc="nonlinear expression of survey means (one line)"><td class="cmd">nlexp</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Nonlinear expression of survey means (one line)</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="poisson" data-desc="poisson regression (count data)"><td class="cmd">poisson</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Poisson regression (count data)</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="predict" data-desc="post-estimation predictions"><td class="cmd">predict</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Post-estimation predictions</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="probit" data-desc="probit regression"><td class="cmd">probit</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Probit regression</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="regress" data-desc="linear regression (ols)"><td class="cmd">regress</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Linear regression (OLS)</td></tr>
-<tr data-cat="Estimation &amp; tests" data-name="test" data-desc="wald test that coefficients are zero"><td class="cmd">test</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Wald test that coefficients are zero</td></tr>
-<tr data-cat="Estimation &amp; tests" data-name="ttest" data-desc="one-sample and two-sample t-tests"><td class="cmd">ttest</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>One-sample and two-sample t-tests</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="rvfplot" data-desc="diagnostic plots after a linear regression"><td class="cmd">rvfplot</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Diagnostic plots after a linear regression</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="simulate" data-desc="monte-carlo simulations"><td class="cmd">simulate</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Monte-Carlo simulations</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="test" data-desc="wald test of linear hypotheses on coefficients"><td class="cmd">test</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Wald test of linear hypotheses on coefficients</td></tr>
+<tr data-cat="Estimation &amp; tests" data-name="ttest" data-desc="one-sample, two-sample and paired t-tests"><td class="cmd">ttest</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>One-sample, two-sample and paired t-tests</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="xtreg" data-desc="panel-data regression (random, fixed and between effects)"><td class="cmd">xtreg</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Panel-data regression (random, fixed and between effects)</td></tr>
 <tr data-cat="Estimation &amp; tests" data-name="xtset" data-desc="declare panel (longitudinal) data"><td class="cmd">xtset</td><td class="cat"><span class="pill">Estimation &amp; tests</span></td><td>Declare panel (longitudinal) data</td></tr>
 <tr data-cat="Survey" data-name="svy" data-desc="survey-weighted estimation"><td class="cmd">svy</td><td class="cat"><span class="pill">Survey</span></td><td>Survey-weighted estimation</td></tr>
@@ -174,6 +184,7 @@
 <tr data-cat="Graphics" data-name="area" data-desc="twoway layer"><td class="cmd">area</td><td class="cat"><span class="pill">Graphics</span></td><td>Twoway layer</td></tr>
 <tr data-cat="Graphics" data-name="bar" data-desc="bar charts (graph bar / hbar) and twoway bar layer"><td class="cmd">bar</td><td class="cat"><span class="pill">Graphics</span></td><td>Bar charts (graph bar / hbar) and twoway bar layer</td></tr>
 <tr data-cat="Graphics" data-name="barofpie" data-desc="pie chart with one slice expanded into a detail bar"><td class="cmd">barofpie</td><td class="cat"><span class="pill">Graphics</span></td><td>Pie chart with one slice expanded into a detail bar</td></tr>
+<tr data-cat="Graphics" data-name="box" data-desc="box plot: medians, quartiles and the values far from them"><td class="cmd">box</td><td class="cat"><span class="pill">Graphics</span></td><td>Box plot: medians, quartiles and the values far from them</td></tr>
 <tr data-cat="Graphics" data-name="cdfplot" data-desc="empirical cumulative distribution curve (1-d)"><td class="cmd">cdfplot</td><td class="cat"><span class="pill">Graphics</span></td><td>Empirical cumulative distribution curve (1-D)</td></tr>
 <tr data-cat="Graphics" data-name="graph" data-desc="save, reopen and edit aura graphs (.aurg)"><td class="cmd">graph</td><td class="cat"><span class="pill">Graphics</span></td><td>Save, reopen and edit AURA graphs (.aurg)</td></tr>
 <tr data-cat="Graphics" data-name="graphmerge" data-desc="one figure of several graphs"><td class="cmd">graphmerge</td><td class="cat"><span class="pill">Graphics</span></td><td>One figure of several graphs</td></tr>
@@ -184,8 +195,10 @@
 <tr data-cat="Graphics" data-name="kdensity" data-desc="kernel density curve (1-d)"><td class="cmd">kdensity</td><td class="cat"><span class="pill">Graphics</span></td><td>Kernel density curve (1-D)</td></tr>
 <tr data-cat="Graphics" data-name="kdensity2d" data-desc="joint (bivariate) gaussian kernel density, 3-d"><td class="cmd">kdensity2d</td><td class="cat"><span class="pill">Graphics</span></td><td>Joint (bivariate) Gaussian kernel density, 3-D</td></tr>
 <tr data-cat="Graphics" data-name="lfit" data-desc="linear-fit line overlay (twoway)"><td class="cmd">lfit</td><td class="cat"><span class="pill">Graphics</span></td><td>Linear-fit line overlay (twoway)</td></tr>
+<tr data-cat="Graphics" data-name="lfitci" data-desc="a straight fit and the band of its confidence interval (twoway)"><td class="cmd">lfitci</td><td class="cat"><span class="pill">Graphics</span></td><td>A straight fit and the band of its confidence interval (twoway)</td></tr>
 <tr data-cat="Graphics" data-name="line" data-desc="line plot of y against x"><td class="cmd">line</td><td class="cat"><span class="pill">Graphics</span></td><td>Line plot of y against x</td></tr>
 <tr data-cat="Graphics" data-name="linfit" data-desc="linear fit with confidence band"><td class="cmd">linfit</td><td class="cat"><span class="pill">Graphics</span></td><td>Linear fit with confidence band</td></tr>
+<tr data-cat="Graphics" data-name="lowess" data-desc="a curve that follows the points (twoway)"><td class="cmd">lowess</td><td class="cat"><span class="pill">Graphics</span></td><td>A curve that follows the points (twoway)</td></tr>
 <tr data-cat="Graphics" data-name="pie" data-desc="pie chart of category shares"><td class="cmd">pie</td><td class="cat"><span class="pill">Graphics</span></td><td>Pie chart of category shares</td></tr>
 <tr data-cat="Graphics" data-name="qfit" data-desc="quadratic-fit line overlay (twoway)"><td class="cmd">qfit</td><td class="cat"><span class="pill">Graphics</span></td><td>Quadratic-fit line overlay (twoway)</td></tr>
 <tr data-cat="Graphics" data-name="rarea" data-desc="twoway layer"><td class="cmd">rarea</td><td class="cat"><span class="pill">Graphics</span></td><td>Twoway layer</td></tr>
@@ -198,7 +211,9 @@
 <tr data-cat="Programming &amp; results" data-name="assert" data-desc="check that a condition holds for every observation"><td class="cmd">assert</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Check that a condition holds for every observation</td></tr>
 <tr data-cat="Programming &amp; results" data-name="by" data-desc="repeat a command for each group"><td class="cmd">by</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Repeat a command for each group</td></tr>
 <tr data-cat="Programming &amp; results" data-name="capture" data-desc="run a command without stopping on its error"><td class="cmd">capture</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Run a command without stopping on its error</td></tr>
+<tr data-cat="Programming &amp; results" data-name="comments" data-desc="writing for the reader, in a script"><td class="cmd">comments</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Writing for the reader, in a script</td></tr>
 <tr data-cat="Programming &amp; results" data-name="confirm" data-desc="check that something exists or has the right form"><td class="cmd">confirm</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Check that something exists or has the right form</td></tr>
+<tr data-cat="Programming &amp; results" data-name="do" data-desc="run a script"><td class="cmd">do</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Run a script</td></tr>
 <tr data-cat="Programming &amp; results" data-name="ereturn" data-desc="post and list estimation (e-class) results"><td class="cmd">ereturn</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Post and list estimation (e-class) results</td></tr>
 <tr data-cat="Programming &amp; results" data-name="error" data-desc="stop with a chosen return code"><td class="cmd">error</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Stop with a chosen return code</td></tr>
 <tr data-cat="Programming &amp; results" data-name="foreach" data-desc="repeat commands for each item of a list"><td class="cmd">foreach</td><td class="cat"><span class="pill">Programming &amp; results</span></td><td>Repeat commands for each item of a list</td></tr>
@@ -231,21 +246,22 @@
 <tr data-cat="System &amp; help" data-name="db" data-desc="open a command&#x27;s dialog box"><td class="cmd">db</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Open a command&#x27;s dialog box</td></tr>
 <tr data-cat="System &amp; help" data-name="demo" data-desc="guided demonstrations"><td class="cmd">demo</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Guided demonstrations</td></tr>
 <tr data-cat="System &amp; help" data-name="dir" data-desc="list files in a directory"><td class="cmd">dir</td><td class="cat"><span class="pill">System &amp; help</span></td><td>List files in a directory</td></tr>
-<tr data-cat="System &amp; help" data-name="discard" data-desc="drop all developer module overrides"><td class="cmd">discard</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Drop all developer module overrides</td></tr>
+<tr data-cat="System &amp; help" data-name="discard" data-desc="forget the commands tried in this session"><td class="cmd">discard</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Forget the commands tried in this session</td></tr>
 <tr data-cat="System &amp; help" data-name="display" data-desc="show texts and values"><td class="cmd">display</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Show texts and values</td></tr>
 <tr data-cat="System &amp; help" data-name="edit" data-desc="open the data editor in edit mode"><td class="cmd">edit</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Open the data editor in edit mode</td></tr>
 <tr data-cat="System &amp; help" data-name="erase" data-desc="delete a file from disk"><td class="cmd">erase</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Delete a file from disk</td></tr>
+<tr data-cat="System &amp; help" data-name="errors" data-desc="the error codes of aura"><td class="cmd">errors</td><td class="cat"><span class="pill">System &amp; help</span></td><td>The error codes of AURA</td></tr>
 <tr data-cat="System &amp; help" data-name="fedit" data-desc="open a file in the appropriate aura editor"><td class="cmd">fedit</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Open a file in the appropriate AURA editor</td></tr>
 <tr data-cat="System &amp; help" data-name="find" data-desc="locate a file or list a package on the aura adopath"><td class="cmd">find</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Locate a file or list a package on the AURA adopath</td></tr>
 <tr data-cat="System &amp; help" data-name="help" data-desc="open a help page or list installed modules"><td class="cmd">help</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Open a help page or list installed modules</td></tr>
-<tr data-cat="System &amp; help" data-name="log" data-desc="capture session output to a text file"><td class="cmd">log</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Capture session output to a text file</td></tr>
+<tr data-cat="System &amp; help" data-name="log" data-desc="keep what the results window shows in a file"><td class="cmd">log</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Keep what the Results window shows in a file</td></tr>
 <tr data-cat="System &amp; help" data-name="mkdir" data-desc="create a directory"><td class="cmd">mkdir</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Create a directory</td></tr>
 <tr data-cat="System &amp; help" data-name="mount" data-desc="register a developer folder aura searches"><td class="cmd">mount</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Register a developer folder AURA searches</td></tr>
-<tr data-cat="System &amp; help" data-name="pkg" data-desc="manage aura module packages"><td class="cmd">pkg</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Manage AURA module packages</td></tr>
-<tr data-cat="System &amp; help" data-name="preserve" data-desc="snapshot the current dataset state"><td class="cmd">preserve</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Snapshot the current dataset state</td></tr>
-<tr data-cat="System &amp; help" data-name="restore" data-desc="roll the active dataset back to the last preserve snapshot"><td class="cmd">restore</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Roll the active dataset back to the last preserve snapshot</td></tr>
+<tr data-cat="System &amp; help" data-name="pkg" data-desc="find, install, update and remove packages"><td class="cmd">pkg</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Find, install, update and remove packages</td></tr>
+<tr data-cat="System &amp; help" data-name="preserve" data-desc="keep a copy of the dataset, to come back to it"><td class="cmd">preserve</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Keep a copy of the dataset, to come back to it</td></tr>
+<tr data-cat="System &amp; help" data-name="restore" data-desc="bring back the dataset kept by preserve"><td class="cmd">restore</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Bring back the dataset kept by preserve</td></tr>
 <tr data-cat="System &amp; help" data-name="rmdir" data-desc="remove a directory"><td class="cmd">rmdir</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Remove a directory</td></tr>
-<tr data-cat="System &amp; help" data-name="set" data-desc="configure session-level settings"><td class="cmd">set</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Configure session-level settings</td></tr>
+<tr data-cat="System &amp; help" data-name="set" data-desc="settings of the session"><td class="cmd">set</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Settings of the session</td></tr>
 <tr data-cat="System &amp; help" data-name="shell" data-desc="run an operating-system command"><td class="cmd">shell</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Run an operating-system command</td></tr>
 <tr data-cat="System &amp; help" data-name="sysdir" data-desc="show aura&#x27;s system directories"><td class="cmd">sysdir</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Show AURA&#x27;s system directories</td></tr>
 <tr data-cat="System &amp; help" data-name="type" data-desc="display the contents of a text file"><td class="cmd">type</td><td class="cat"><span class="pill">System &amp; help</span></td><td>Display the contents of a text file</td></tr>
@@ -359,7 +375,7 @@
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.7 · <a href="release-notes.html">release notes</a></span>
+      <span>AURA 1.8 · <a href="release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -367,10 +383,10 @@
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.7"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.7") {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

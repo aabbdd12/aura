@@ -1,0 +1,890 @@
+<!-- title: 18. Quick Reference — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/18_quick_reference.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2 on" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l3" href="#the-shape-of-a-command">The shape of a command</a>
+<a class="l3" href="#data-opening-saving-the-workspace">Data: opening, saving, the Workspace</a>
+<a class="l3" href="#variables">Variables</a>
+<a class="l3" href="#datasets">Datasets</a>
+<a class="l3" href="#describing-data">Describing data</a>
+<a class="l3" href="#estimates-and-tests">Estimates and tests</a>
+<a class="l3" href="#estimation">Estimation</a>
+<a class="l3" href="#survey-data">Survey data</a>
+<a class="l3" href="#graphics">Graphics</a>
+<a class="l3" href="#matrices">Matrices</a>
+<a class="l3" href="#scripts-and-programming">Scripts and programming</a>
+<a class="l3" href="#help-packages-and-the-rest">Help, packages and the rest</a>
+<a class="l3" href="#expressions">Expressions</a>
+<a class="l3" href="#results-and-special-names">Results and special names</a>
+<a class="l3" href="#keys">Keys</a>
+<a class="l3" href="#the-files-of-aura">The files of AURA</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="18-quick-reference">18. Quick Reference</h2>
+<p>This chapter gathers on a few pages what the guide explains at length: the shape of a command, the
+commands most used, grouped by task, with the chapter that explains each, the writing of
+expressions and results, the keys of the windows, and the files of AURA. Each command has its help
+page, with its options and examples: <code>help</code> and the name of the command. Appendix A lists every
+command of AURA.</p>
+<h3 id="the-shape-of-a-command">The shape of a command</h3>
+<pre><code>[prefix:] command [varlist] [= exp] [if exp] [in range] [weight] [, options]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefix</td>
+<td><code>quietly</code>, <code>capture</code>, <code>noisily</code>, <code>by zone:</code>, <code>bysort zone:</code>, <code>svy:</code>, <code>bootstrap …:</code>, <code>simulate …:</code>, <code>eststo:</code></td>
+<td>5, 11, 13, 14</td>
+</tr>
+<tr>
+<td>command</td>
+<td><code>summarize</code>, shortened to its first letters, three at least: <code>sum</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>varlist</td>
+<td><code>exppc size</code>, <code>exp*</code>, <code>q1-q5</code>, <code>_all</code>, <code>i.zone</code>, <code>c.size#i.zone</code></td>
+<td>5, 14</td>
+</tr>
+<tr>
+<td>if</td>
+<td><code>if zone == 2 &amp; size &gt; 4</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>in</td>
+<td><code>in 1/10</code>, <code>in -5/l</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>weight</td>
+<td><code>[aw=weight]</code>, <code>[fw=n]</code>, <code>[pw=w]</code>, <code>[iw=w]</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>options</td>
+<td>after a comma: <code>, detail</code>, <code>, by(zone) robust</code></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>A few commands have a one-letter or short name of their own: <code>d</code> (describe), <code>l</code> (list), <code>tab</code>
+(tabulate), <code>di</code> (display).</p>
+<h3 id="data-opening-saving-the-workspace">Data: opening, saving, the Workspace</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>use survey</code>, <code>use survey, clear</code></td>
+<td>opens a dataset (.aura, .dta, .csv, .xlsx…)</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>sysuse bkf98I</code>, <code>sysuse list</code></td>
+<td>opens a dataset delivered with AURA; lists them</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>import delimited prices.csv</code></td>
+<td>reads a text file, with the import window from the menu</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>input … end</code></td>
+<td>data typed in the Command window</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>save survey</code>, <code>export survey.dta</code></td>
+<td>saves as .aura; writes another format</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>cd</code>, <code>dir</code>, <code>copy</code>, <code>erase</code>, <code>mkdir</code></td>
+<td>the working folder and its files</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>workspace</code>, <code>workspace use name</code></td>
+<td>the datasets in memory; the active one</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>clear</code>, <code>clear all</code></td>
+<td>empties the data; everything</td>
+<td>6, 7</td>
+</tr>
+</tbody>
+</table>
+<h3 id="variables">Variables</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate</code>, <code>replace</code></td>
+<td>makes a variable; changes its values</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>egen m = mean(x), by(zone)</code></td>
+<td>statistics of groups, functions of rows</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>recode</code>, <code>mvdecode</code>, <code>mvencode</code></td>
+<td>changes codes; codes to missing and back</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>label variable</code>, <code>label define</code>, <code>label values</code></td>
+<td>labels of variables and of values</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>destring</code>, <code>tostring</code>, <code>encode</code>, <code>decode</code></td>
+<td>text to numbers and back</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>rename</code>, <code>order</code>, <code>format</code>, <code>recast</code>, <code>compress</code></td>
+<td>names, order, display format, storage type</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>drop x</code>, <code>keep x y</code></td>
+<td>drops variables; keeps some</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>notes</code>, <code>note: text</code></td>
+<td>notes of the dataset and of its variables</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="datasets">Datasets</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>edit</code>, <code>browse</code></td>
+<td>the Data Editor: to change the data; to read them</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>sort</code>, <code>gsort -exppc</code></td>
+<td>sorts the observations</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>drop if …</code>, <code>keep if …</code></td>
+<td>drops or keeps observations</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>duplicates report</code>, <code>duplicates drop</code></td>
+<td>copies of observations</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>preserve</code>, <code>restore</code></td>
+<td>a copy of the data, and back to it</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>append using f</code>, <code>merge 1:1 id using f</code></td>
+<td>stacks datasets; matches them by a key</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>collapse (mean) x, by(zone)</code></td>
+<td>one observation per group</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>contract zone</code>, <code>expand n</code></td>
+<td>frequencies as data; copies of observations</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>reshape long inc, i(id) j(year)</code></td>
+<td>between long and wide</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>sample 10</code>, <code>bsample</code></td>
+<td>draws a sample; draws with replacement</td>
+<td>9, 11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="describing-data">Describing data</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>describe</code>, <code>codebook</code>, <code>inspect</code>, <code>lookfor</code></td>
+<td>the variables, their values, a word in their names</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>list</code>, <code>count</code></td>
+<td>shows observations; counts them</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>summarize x, detail</code></td>
+<td>statistics; with percentiles; <code>over()</code> by groups</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>tabulate zone sex</code></td>
+<td>frequencies; a cross table</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>tabstat x, by(zone) stats(mean sd)</code></td>
+<td>a table of statistics</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>correlate</code>, <code>pwcorr</code>, <code>spearman</code></td>
+<td>correlations</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>pctile</code>, <code>xtile</code>, <code>_pctile</code></td>
+<td>percentiles; quantile groups</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>isid</code>, <code>assert</code></td>
+<td>checks the data, and stops a script when they do not satisfy it</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h3 id="estimates-and-tests">Estimates and tests</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ci means x</code>, <code>ci proportions p</code></td>
+<td>a mean, a share, and their intervals</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>total x</code></td>
+<td>a total and its interval</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>ttest x, by(sex)</code></td>
+<td>compares two means</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>set seed 1234</code></td>
+<td>the same random numbers at each run</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>bootstrap m=r(mean), reps(200): summarize x</code></td>
+<td>standard errors by resampling</td>
+<td>11</td>
+</tr>
+<tr>
+<td><code>simulate m=r(mean), reps(500): …</code></td>
+<td>a statistic over many samples</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<h3 id="estimation">Estimation</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regress y x i.zone, robust</code></td>
+<td>linear regression</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>logit</code>, <code>probit</code>, <code>poisson</code></td>
+<td>binary and count outcomes</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>xtset id year</code>, <code>xtreg y x, fe</code></td>
+<td>panel data</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>ivregress 2sls y w (x = z)</code></td>
+<td>instrumental variables</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>predict</code>, <code>test</code>, <code>testparm</code>, <code>lincom</code>, <code>nlcom</code></td>
+<td>after the estimation</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>margins</code>, <code>marginsplot</code>, <code>contrast</code></td>
+<td>margins and contrasts</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>estat hettest</code>, <code>estat ovtest</code>, <code>estat vif</code>, <code>rvfplot</code></td>
+<td>checking the model</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>eststo</code>, <code>esttab</code>, <code>estimates table</code></td>
+<td>tables of models, also as files</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<h3 id="survey-data">Survey data</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>svyset psu [pw=weight], strata(strata)</code></td>
+<td>declares the design</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>svydes</code></td>
+<td>describes it</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>svy: mean</code>, <code>svy: total</code>, <code>svy: ratio</code>, <code>svy: proportion</code></td>
+<td>estimates of the population</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>svy: regress</code>, <code>svy: tabstat</code></td>
+<td>a regression; a table, with the design</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>, over(zone)</code>, <code>svy, subpop(…):</code></td>
+<td>groups; a subpopulation</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>, units(size)</code>, <code>, nquantiles(5)</code></td>
+<td>persons, not households; quantile groups</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>estat effects</code>, <code>nlcom</code>, <code>nlexp</code></td>
+<td>the design effect; functions of the estimates</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<h3 id="graphics">Graphics</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>histogram</code>, <code>kdensity</code>, <code>cdfplot</code>, <code>graph box</code></td>
+<td>distributions</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>scatter</code>, <code>line</code>, <code>lfit</code>, <code>lowess</code></td>
+<td>relations</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>graph bar (mean) x, over(zone)</code>, <code>pie</code></td>
+<td>bars and pies</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>twoway (scatter y x) (lfit y x)</code></td>
+<td>several plots in one graph</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>graph export f.png</code>, <code>graph save f.aurg</code></td>
+<td>an image; the graph, to edit again</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>graphmerge 1 2 3</code></td>
+<td>the graphs of the session, in one figure</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>surface</code>, <code>threeway</code>, <code>kdensity2d</code></td>
+<td>graphs in three dimensions</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<h3 id="matrices">Matrices</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matrix A = (1, 2 \ 3, 4)</code>, <code>matrix list A</code></td>
+<td>writes and shows a matrix</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>matrix X = data(size exppc)</code>, <code>matrix b = e(b)</code></td>
+<td>from the data; from results</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>matrix edit A</code>, <code>matrix browse e(V)</code></td>
+<td>the Matrix Editor</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>matrix accum</code>, <code>matrix symeigen</code>, <code>matrix svd</code>, <code>matrix score</code></td>
+<td>commands of matrices</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>mkmat</code>, <code>svmat</code></td>
+<td>variables to a matrix, and back</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>matrix:</code> … <code>end matrix</code></td>
+<td>a block of matrix lines</td>
+<td>15</td>
+</tr>
+<tr>
+<td><code>omatrix T = data(name x)</code>, <code>omatrix edit T</code></td>
+<td>text and numbers together</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<h3 id="scripts-and-programming">Scripts and programming</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>do clean</code>, <code>fedit clean</code></td>
+<td>runs <code>clean.aur</code>; opens it in the Script Editor</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>log using results</code>, <code>log close</code></td>
+<td>keeps what the Results window shows</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>local n = 5</code>, <code>global pl = 80000</code>, <code>scalar z = 1.96</code></td>
+<td>macros and scalars</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>foreach v of varlist …</code>, <code>forvalues i = 1/5</code>, <code>while</code>, <code>if</code>/<code>else</code></td>
+<td>loops and conditions</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>display "mean: " %9.2f r(mean)</code></td>
+<td>writes texts and values</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>return list</code>, <code>ereturn list</code></td>
+<td>the results of the last command, of the last estimation</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>confirm</code>, <code>levelsof</code>, <code>tokenize</code>, <code>gettoken</code>, <code>unab</code></td>
+<td>tools for scripts</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>set trace on</code></td>
+<td>shows each command as it runs</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>set more on, permanently</code>, <code>db set</code></td>
+<td>a setting kept for the next sessions; the box of <code>set</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>py:</code> … <code>end py</code></td>
+<td>Python inside a script</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="help-packages-and-the-rest">Help, packages and the rest</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help summarize</code>, <code>help functions</code>, <code>help errors</code></td>
+<td>the help pages</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>db regress</code></td>
+<td>the dialog box of a command</td>
+<td>4, 17</td>
+</tr>
+<tr>
+<td><code>fedit above.auradb</code></td>
+<td>the Dialog Studio, on the dialog box of <code>above</code></td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>view help</code>, <code>view results.log</code></td>
+<td>the guides; a log</td>
+<td>4, 16</td>
+</tr>
+<tr>
+<td><code>demo</code></td>
+<td>the guided tours and the demos of commands</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>pkg dir</code>, <code>pkg install name</code>, <code>pkg update _all</code></td>
+<td>packages</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>which name</code>, <code>mount folder</code></td>
+<td>where a command comes from; a folder of modules</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>set showcmd off</code>, <code>set graphsize 6 4</code></td>
+<td>settings of the session</td>
+<td>12, 16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="expressions">Expressions</h3>
+<table>
+<thead>
+<tr>
+<th>Writing</th>
+<th>Means</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+ - * / ^</code></td>
+<td>arithmetic; <code>^</code> a power</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>== != &lt; &gt; &lt;= &gt;=</code></td>
+<td>comparisons, true (1) or false (0)</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>a missing value; <code>missing(x)</code> tests it</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>"text"</code></td>
+<td>a text; <code>+</code> joins two texts</td>
+<td>5, 8</td>
+</tr>
+<tr>
+<td><code>_n</code>, <code>_N</code>, <code>x[_n-1]</code></td>
+<td>the number of the row, the number of rows, the value one row above</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>ln() exp() sqrt() round() abs()</code></td>
+<td>functions of numbers; <code>help functions</code> lists them all</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>substr() strpos() upper() trim()</code></td>
+<td>functions of texts</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>mdy() date() year() month()</code></td>
+<td>dates</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>runiform() rnormal()</code></td>
+<td>random numbers</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>The logical operators are <code>&amp;</code> (and), <code>|</code> (or) and <code>!</code> (not): <code>if zone == 2 &amp; !missing(size)</code> (chapter 5).</p>
+<h3 id="results-and-special-names">Results and special names</h3>
+<table>
+<thead>
+<tr>
+<th>Writing</th>
+<th>Means</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r(mean)</code>, <code>r(N)</code></td>
+<td>a result of the last command</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>e(N)</code>, <code>e(b)</code>, <code>e(V)</code></td>
+<td>a result of the last estimation</td>
+<td>14, 15</td>
+</tr>
+<tr>
+<td><code>_b[size]</code>, <code>_se[size]</code></td>
+<td>a coefficient, its standard error</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>_rc</code>, <code>_rcmsg</code></td>
+<td>the code and the message of the error kept by <code>capture</code></td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>`name'</code>, <code>$name</code></td>
+<td>a local macro, a global macro</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>c(N)</code>, <code>c(pwd)</code>, <code>c(scriptdir)</code>, <code>$S_DATE</code></td>
+<td>the state of the session, the folder of the script that runs, today's date</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<h3 id="keys">Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command</td>
+<td>Enter; ↑ ↓</td>
+<td>runs the command; the commands typed before</td>
+</tr>
+<tr>
+<td>Command</td>
+<td>Tab; Ctrl+Space; Esc</td>
+<td>takes the suggestion; lists what fits; refuses it</td>
+</tr>
+<tr>
+<td>Results, Review</td>
+<td>Ctrl+A, Ctrl+C</td>
+<td>selects all; copies</td>
+</tr>
+<tr>
+<td>Results, Command, Review</td>
+<td>Ctrl+F; F3, Shift+F3; Esc</td>
+<td>finds in Results; the next, the one before; closes the find bar</td>
+</tr>
+<tr>
+<td>Script Editor</td>
+<td>F5; F8; F7</td>
+<td>runs the script; the lines chosen; checks the script, changing nothing</td>
+</tr>
+<tr>
+<td>Script Editor</td>
+<td>Ctrl+S; Ctrl+/; Ctrl+M</td>
+<td>saves; a comment on the lines; the partner of a bracket</td>
+</tr>
+<tr>
+<td>Script Editor</td>
+<td>Ctrl+D; Ctrl+R; Ctrl+B</td>
+<td>the panel below the code on PROBLEMS, on RESULTS; the Folder panel</td>
+</tr>
+<tr>
+<td>Module Editor</td>
+<td>F5; Ctrl+Space</td>
+<td>makes the module the command, then runs its test block; lists the names that fit</td>
+</tr>
+<tr>
+<td>Help, Guide</td>
+<td>Ctrl+F; F3; Ctrl+P</td>
+<td>finds; the next match; prints</td>
+</tr>
+<tr>
+<td>Help, Guide, editors</td>
+<td>Ctrl+plus, Ctrl+minus, Ctrl+0</td>
+<td>the size of the text</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>the Stop button of the toolbar</td>
+<td>stops a command or a loop that runs</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-files-of-aura">The files of AURA</h3>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Is</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.aura</code></td>
+<td>a dataset of AURA: data, labels, notes, survey design, formats</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>.aur</code></td>
+<td>a script</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>.auru</code></td>
+<td>a module: a command written in Python</td>
+<td>16, 17</td>
+</tr>
+<tr>
+<td><code>.aurh</code></td>
+<td>a help page</td>
+<td>4, 16</td>
+</tr>
+<tr>
+<td><code>.auradb</code></td>
+<td>a dialog box, written in the Dialog Studio</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>.aurg</code></td>
+<td>a graph, to open in the Graph Editor</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>.log</code>, <code>.hlog</code></td>
+<td>a log: text; text and graphs</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>.lst</code></td>
+<td>the manifest of a package</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p><code>~/AURA</code> is AURA's folder: <code>modules/personal</code> holds your commands and <code>start.aur</code>, <code>modules/plus</code>
+the packages installed, <code>config</code> the settings kept between sessions (chapter 2).</p>
+</article>
+</div>

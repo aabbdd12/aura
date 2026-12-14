@@ -1,0 +1,537 @@
+<!-- title: 5. The Command Language — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/05_the_command_language.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2 on" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l3" href="#the-shape-of-a-command">The shape of a command</a>
+<a class="l3" href="#command-names">Command names</a>
+<a class="l3" href="#options">Options</a>
+<a class="l3" href="#lists-of-variables">Lists of variables</a>
+<a class="l3" href="#conditions-if">Conditions — if</a>
+<a class="l3" href="#ranges-in">Ranges — in</a>
+<a class="l3" href="#weights">Weights</a>
+<a class="l3" href="#prefixes">Prefixes</a>
+<a class="l3" href="#expressions">Expressions</a>
+<a class="l3" href="#missing-values">Missing values</a>
+<a class="l3" href="#numbers">Numbers</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="5-the-command-language">5. The Command Language</h2>
+<p>Every command of AURA is written the same way: its name, the variables it works on, which
+observations it takes, how much each one counts, and, after a comma, its options. Learn this
+shape once and you can read any command — in this guide, in a help page, in a colleague's
+script. This chapter goes through each part of a command: its name and its abbreviations, the
+options, the lists of variables, the conditions (<code>if</code>), the ranges of observations (<code>in</code>), the
+weights and the prefixes. It ends with what a command computes with — expressions, missing values
+and numbers.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch05</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-shape-of-a-command">The shape of a command</h3>
+<p>Every command follows one pattern:</p>
+<pre><code>[prefix:] command [varlist] [if exp] [in range] [weight] [, options]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>prefix</td>
+<td><code>bysort zone:</code></td>
+<td>changes how the command runs: here, once for each zone</td>
+</tr>
+<tr>
+<td>command</td>
+<td><code>summarize</code></td>
+<td>what to do</td>
+</tr>
+<tr>
+<td>varlist</td>
+<td><code>exppc size</code></td>
+<td>the variables it works on</td>
+</tr>
+<tr>
+<td><code>if</code></td>
+<td><code>if size &gt; 2</code></td>
+<td>the observations for which a condition is true</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td><code>in 1/100</code></td>
+<td>the observations by their row numbers</td>
+</tr>
+<tr>
+<td>weight</td>
+<td><code>[aw=weight]</code></td>
+<td>how much each observation counts</td>
+</tr>
+<tr>
+<td>options</td>
+<td><code>, detail</code></td>
+<td>change what the command does or shows</td>
+</tr>
+</tbody>
+</table>
+<p>All the parts together:</p>
+<pre><code>bysort zone: summarize exppc if size &gt; 2 [aw=weight], detail
+</code></pre>
+<ul>
+<li>Only the command is required. The help page of a command shows which parts it takes.</li>
+<li><code>if</code>, <code>in</code> and the weight come <strong>before</strong> the comma; the options <strong>after</strong> it. Written after
+  the comma, <code>if</code> is refused, r(198).</li>
+<li>One command per line: Enter runs it. In a script, <code>///</code> at the end of a line continues the
+  command on the next line (chapter 16).</li>
+</ul>
+<h3 id="command-names">Command names</h3>
+<p>A command can be shortened, as long as it stays clear which one you mean.</p>
+<ul>
+<li>The help page writes the shortest form in capitals: <code>SUMmarize</code> can be written <code>sum</code>, <code>summ</code>, …
+  up to <code>summarize</code>.</li>
+<li>A short form has at least three letters. A form that is too short is refused, and the message
+  says which commands it starts:</li>
+</ul>
+<pre><code>. des
+r(199);  Command 'des' unknown.
+         Hint: des is too short: desc[ribe], dest[ring] or desy[comanual]
+</code></pre>
+<ul>
+<li>The full name always wins: <code>log</code> is the command <code>log</code>, even though <code>logit</code> starts with <code>log</code>.</li>
+<li>A misspelt name gets a suggestion: <code>sumarize</code> → <em>Did you mean summarize?</em></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Shortest form</th>
+<th>Also</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate</code></td>
+<td><code>gen</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td><code>rep</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>summarize</code></td>
+<td><code>sum</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>tabulate</code></td>
+<td><code>tabu</code></td>
+<td><code>tab</code></td>
+</tr>
+<tr>
+<td><code>regress</code></td>
+<td><code>reg</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>describe</code></td>
+<td><code>desc</code></td>
+<td><code>d</code></td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>lis</code></td>
+<td><code>l</code></td>
+</tr>
+<tr>
+<td><code>display</code></td>
+<td><code>disp</code></td>
+<td><code>di</code></td>
+</tr>
+<tr>
+<td><code>correlate</code></td>
+<td><code>cor</code></td>
+<td><code>corr</code></td>
+</tr>
+<tr>
+<td><code>histogram</code></td>
+<td><code>histog</code></td>
+<td><code>hist</code></td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td><code>ren</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>workspace</code></td>
+<td></td>
+<td><code>ws</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="options">Options</h3>
+<p>Options come after the comma and change what the command does or shows.</p>
+<ul>
+<li><strong>A word alone</strong> switches something on: <code>detail</code>, <code>robust</code>, <code>noconstant</code>.</li>
+<li><strong>A word with a value</strong> in parentheses: <code>level(90)</code>, <code>over(zone)</code>, <code>by(zone sex)</code>.</li>
+<li>Several options are separated by spaces: <code>regress exppc size, robust level(90)</code>.</li>
+<li>Some options have <strong>sub-options</strong>, after a comma inside their parentheses:
+  <code>summarize exppc, over(zone, descending)</code>.</li>
+<li>The most frequent options have a short form: <code>sum exppc, d</code> (detail), <code>tab zone, m</code>
+  (missing), <code>reg exppc size, r</code> (robust).</li>
+</ul>
+<p>An option the command does not have is refused, with the nearest one:</p>
+<pre><code>. summarize exppc, detal
+r(121);  Option 'detal' not allowed with 'summarize'.
+         Hint: Did you mean 'detail'?
+</code></pre>
+<p>A forgotten comma is caught too: in <code>summarize exppc detail</code>, AURA answers that <code>detail</code> is an
+option of <code>summarize</code> and asks for a comma before it. In the Command window, an option that stays
+black warns you before you press Enter (chapter 3).</p>
+<h3 id="lists-of-variables">Lists of variables</h3>
+<p>Where a command takes several variables, a pattern can name them for you.</p>
+<pre><code>summarize exp*            the variables that start with exp
+summarize *pc             those that end with pc
+summarize exppc?          exppcz, exppci: one character in place of the ?
+summarize psu-sex         from psu to sex, in the order of the dataset
+summarize exp* !expeqz    the list so far, without expeqz
+summarize _num            every numeric variable (_str: every text variable)
+</code></pre>
+<ul>
+<li><code>q1..q20</code> takes the variables q1 to q20 by their numbers, wherever they stand in the dataset.</li>
+<li><code>inc~me</code> stands for one variable, and is an error if several fit.</li>
+<li>A pattern that fits no variable is an error, r(111).</li>
+<li><code>help varlist</code> gives all the rules.</li>
+</ul>
+<h3 id="conditions-if">Conditions — if</h3>
+<p><code>if</code> keeps the observations for which a condition is true.</p>
+<pre><code>summarize exppc if zone == 2
+count if size &gt;= 5 &amp; zone == 1
+list exppc size if size &gt; 37
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code> <code>!=</code></td>
+<td>equal, not equal</td>
+</tr>
+<tr>
+<td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
+<td>less than, at most, more than, at least</td>
+</tr>
+<tr>
+<td><code>&amp;</code> <code>|</code> <code>!</code></td>
+<td>and, or, not</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>==</code> compares</strong>, a single <code>=</code> gives a value: <code>if size = 2</code> is refused, r(198).</li>
+<li><strong>A condition is written in full</strong> on each side of <code>|</code>: <code>size == 2 | size == 5</code>.
+  <code>size == 2 | 5</code> is refused, since 5 alone is true for every observation.</li>
+<li><strong><code>&amp;</code> is read before <code>|</code></strong>: <code>a | b &amp; c</code> is <code>a | (b &amp; c)</code>. Parentheses say it better.</li>
+<li><strong>A coded variable is compared with its code</strong>, not its label: <code>zone == 2</code>. Written
+  <code>zone == "Urban"</code>, the condition is refused, and the message gives the code.</li>
+<li><strong>A text is written in quotes</strong>: <code>if name == "Amina"</code>.</li>
+<li><strong>A numeric variable alone</strong> is true where it is not 0: <code>if rich</code>.</li>
+<li><strong>Functions and scalars</strong> can appear: <code>if substr(name, 1, 1) == "A"</code>, <code>if exppc &gt; m</code> after
+  <code>scalar m = 100000</code>.</li>
+<li><strong>A missing value never passes</strong> (below, <em>Missing values</em>).</li>
+</ul>
+<h3 id="ranges-in">Ranges — in</h3>
+<p><code>in</code> takes observations by their row numbers.</p>
+<pre><code>list exppc size in 1/5          the first five observations
+list exppc size in -2/l         the last two
+summarize exppc in 101/200      observations 101 to 200
+</code></pre>
+<ul>
+<li>Rows are counted from 1, over the whole dataset.</li>
+<li><code>f</code> stands for the first row, <code>l</code> for the last; a negative number counts from the end (-1 is
+  the last row).</li>
+<li>The range must lie in the dataset: <code>in 0/5</code>, or a row beyond the last, is refused, r(198).</li>
+<li>With <code>if</code> and <code>in</code> together, <code>in</code> takes the rows first and <code>if</code> chooses among them:
+  <code>list exppc size in 1/20 if size &gt; 10</code> lists the large households among the first 20 rows.</li>
+</ul>
+<p>Two rules hold for every command:</p>
+<ul>
+<li><code>if</code> and <code>in</code> are read once, on the whole dataset, before the command runs: a mistake in the
+  condition stops every command the same way.</li>
+<li>A command for which they mean nothing refuses them: <code>describe in 1/5</code> is refused, r(101).</li>
+</ul>
+<h3 id="weights">Weights</h3>
+<p>A weight says how much each observation counts. It is written in square brackets, before the
+comma.</p>
+<table>
+<thead>
+<tr>
+<th>Weight</th>
+<th>Short</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fweight</code></td>
+<td><code>fw</code></td>
+<td>frequency weights: each row stands for that many identical observations; whole numbers only</td>
+</tr>
+<tr>
+<td><code>aweight</code></td>
+<td><code>aw</code></td>
+<td>analytic weights: a row counts in proportion to its weight, for example a mean over groups of different sizes</td>
+</tr>
+<tr>
+<td><code>pweight</code></td>
+<td><code>pw</code></td>
+<td>sampling weights: the inverse of the probability that the observation was drawn</td>
+</tr>
+<tr>
+<td><code>iweight</code></td>
+<td><code>iw</code></td>
+<td>importance weights: used as given</td>
+</tr>
+</tbody>
+</table>
+<pre><code>summarize exppc [aw=weight]
+summarize exppc [aw=size*weight]       each household counted with its members
+</code></pre>
+<ul>
+<li>Each command accepts the weights that make sense for it; its help page says which.</li>
+<li>A weight can be an expression, computed for the command: <code>[aw=size*weight]</code>. A single name must
+  be a variable, r(111) otherwise.</li>
+<li>An observation whose weight is missing or zero is left out.</li>
+<li>A command that reads no weight refuses one: <code>count [fw=size]</code> is refused, r(101), rather than
+  giving the count without weights.</li>
+<li>A frequency weight counts observations: it must be a whole number, r(401) otherwise; a weight
+  that is not a count is an <code>aweight</code>. A negative weight is refused, r(402).</li>
+</ul>
+<p>For survey data, declare the design once with <code>svyset</code>, rather than writing a weight in every
+command (chapter 13).</p>
+<h3 id="prefixes">Prefixes</h3>
+<p>A prefix, written before the command, changes how it runs.</p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>by varlist:</code> and <code>bysort varlist:</code></td>
+<td>run the command once for each group</td>
+</tr>
+<tr>
+<td><code>quietly</code></td>
+<td>runs the command without showing its output; its results are kept</td>
+</tr>
+<tr>
+<td><code>noisily</code></td>
+<td>shows what <code>quietly</code> would hide</td>
+</tr>
+<tr>
+<td><code>capture</code></td>
+<td>goes on after an error; <code>_rc</code> holds the error's code (0 when all went well)</td>
+</tr>
+<tr>
+<td><code>svy:</code></td>
+<td>takes the survey design into account (chapter 13)</td>
+</tr>
+<tr>
+<td><code>bootstrap:</code></td>
+<td>standard errors from resampling (<code>help bootstrap</code>)</td>
+</tr>
+<tr>
+<td><code>simulate:</code></td>
+<td>repeats the command and collects its results (<code>help simulate</code>)</td>
+</tr>
+<tr>
+<td><code>eststo:</code></td>
+<td>keeps the estimation for a table of models (<code>help eststo</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>by and bysort.</strong> Each group gets its block of results, under a heading such as
+<code>-&gt; zone = Rural</code>.</p>
+<pre><code>bysort zone: count if size &gt; 5
+by zone: count
+bysort zone: generate n = _N        the number of households of the zone
+</code></pre>
+<ul>
+<li><code>bysort</code> takes the groups in the order of their values, <code>by</code> in the order they first appear.</li>
+<li>The dataset is not sorted again.</li>
+<li>Within a group, <code>_n</code> and <code>_N</code> count the group's observations.</li>
+<li>The graphs refuse the prefix: they have <code>over()</code> or <code>by()</code> instead.</li>
+</ul>
+<p><strong>quietly and capture.</strong> The results of a command run quietly can still be used:</p>
+<pre><code>quietly summarize exppc
+display r(mean)
+capture summarize nothere
+display _rc                         111: the variable was not found
+</code></pre>
+<h3 id="expressions">Expressions</h3>
+<p>An expression computes a value — in <code>generate</code>, <code>replace</code>, <code>display</code> or a condition.</p>
+<table>
+<thead>
+<tr>
+<th>Operators</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code> <code>-</code> <code>*</code> <code>/</code> <code>^</code></td>
+<td>add, subtract, multiply, divide, raise to a power</td>
+</tr>
+<tr>
+<td><code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td>
+<td>compare: 1 if true, 0 if false</td>
+</tr>
+<tr>
+<td><code>&amp;</code> <code>|</code> <code>!</code></td>
+<td>and, or, not</td>
+</tr>
+<tr>
+<td><code>+</code> between texts</td>
+<td>joins them: <code>"Ouaga" + "dougou"</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Powers come first, then <code>*</code> and <code>/</code>, then <code>+</code> and <code>-</code>, then the comparisons, then <code>&amp;</code>, then
+  <code>|</code>: <code>2 + 3 * 2 ^ 2</code> is 14. Parentheses change the order.</li>
+<li><code>help functions</code> lists the functions by kind: mathematical, statistical, random numbers, text
+  and dates.</li>
+</ul>
+<pre><code>display round(3.14159, 0.01)          3.14
+display substr(&quot;Burkina Faso&quot;, 1, 7)  Burkina
+display inlist(2, 1, 2, 3)            1
+display mod(7, 2)                     1
+display &quot;Ouaga&quot; + &quot;dougou&quot;            Ouagadougou
+</code></pre>
+<ul>
+<li><strong>A name followed by <code>(</code> is the function</strong>, even when a variable has that name: a variable may
+  be called <code>log</code>, and <code>log(100)</code> is still the logarithm.</li>
+<li><strong>A few names are reserved</strong> and cannot name a variable: <code>_n</code>, <code>_N</code>, <code>pi</code>, <code>_pi</code>, <code>_rc</code>.
+  <code>generate _n = 1</code> is refused, r(198).</li>
+<li><strong>Row numbers.</strong> <code>_n</code> is the number of the row, <code>_N</code> the number of rows, <code>exppc[3]</code> the value
+  of <code>exppc</code> on row 3, <code>exppc[_n-1]</code> the value on the row above (chapter 8).</li>
+<li><strong>A text</strong> is written between double quotes. A backslash is an ordinary character:
+  <code>"C:\data\survey.dta"</code>.</li>
+<li><strong>Precision.</strong> An expression computes in double precision, whatever the storage type of its
+  variables.</li>
+</ul>
+<h3 id="missing-values">Missing values</h3>
+<p>A missing value means <em>unknown</em>, and AURA keeps it unknown: it is never read as a very large
+number.</p>
+<ul>
+<li>A missing number is written <code>.</code>; an empty text <code>""</code> is missing too.</li>
+<li><strong>Calculations</strong>: missing in, missing out. <code>generate y = x * 2</code> is missing where <code>x</code> is missing.</li>
+<li><strong>Comparisons</strong>: the answer is missing. <code>5 &lt; .</code> is missing, not true and not false.</li>
+<li><strong>Conditions</strong>: a row whose condition is missing is left out. <code>count if exppc &gt; 1000</code> does not
+  count the rows where <code>exppc</code> is missing.</li>
+<li><strong>A value that does not exist is missing</strong>, never infinite: <code>1/0</code>, <code>ln(0)</code>, <code>sqrt(-1)</code>.</li>
+<li><strong>Summaries</strong> leave the missing values out, and report how many observations they used.</li>
+</ul>
+<p>With <em>and</em>, <em>or</em> and <em>not</em>, the known part decides when it is enough:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Value</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 | .</code></td>
+<td>1</td>
+<td>one side is true: the <em>or</em> is true</td>
+</tr>
+<tr>
+<td><code>0 &amp; .</code></td>
+<td>0</td>
+<td>one side is false: the <em>and</em> is false</td>
+</tr>
+<tr>
+<td><code>0 | .</code>, <code>1 &amp; .</code></td>
+<td><code>.</code></td>
+<td>the unknown side decides: unknown</td>
+</tr>
+<tr>
+<td><code>!.</code></td>
+<td><code>.</code></td>
+<td>not unknown is unknown</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>if exppc &gt; 100000 | size &gt; 5</code> keeps a row where <code>exppc</code> is 180000 and <code>size</code> is unknown.</p>
+<p>Test for a missing value with <code>missing()</code>:</p>
+<pre><code>count if missing(exppc)
+count if !missing(exppc)
+generate rich = exppc &gt; 200000 if !missing(exppc)
+</code></pre>
+<ul>
+<li><code>x == .</code> is read as <code>missing(x)</code>, and <code>x != .</code> as <code>!missing(x)</code>.</li>
+<li><code>x &lt; .</code> is refused: a missing value is not infinity. Write <code>!missing(x)</code>.</li>
+<li>A survey often codes "no answer" as 9 or 99; <code>mvdecode</code> turns such codes into missing values
+  (chapter 8).</li>
+</ul>
+<h3 id="numbers">Numbers</h3>
+<p>Numbers are written with a decimal point and nothing else.</p>
+<ul>
+<li><strong>A decimal point, never a comma</strong>: <code>1.5</code>. In a command, the comma starts the options, so
+  <code>display 1,5</code> is refused, with a hint.</li>
+<li><strong>No thousands separator</strong>: <code>50000</code>, not <code>50,000</code>.</li>
+<li><strong>Scientific notation</strong> is accepted: <code>1e6</code> is 1000000.</li>
+</ul>
+<pre><code>. count if exppc &gt; 50,000
+r(198);  50,000: in a command, a number has no comma; the comma starts the options
+         Hint: write 50000 (thousands have no separator) or 50.000; the decimal is a point
+</code></pre>
+<p>How AURA writes numbers:</p>
+<ul>
+<li><strong>In a table</strong>, a number takes at most 10 characters, in the format of its column. A longer one
+  keeps fewer decimals, then turns to scientific notation with three significant digits
+  (<code>5.99e+15</code>), so that the columns never move.</li>
+<li><strong><code>display</code></strong> writes up to 8 significant digits, and an exponent only for a number too small or
+  too large to read otherwise (below 0.00001, or from 1e16).</li>
+<li><strong>A format</strong> chooses the writing: <code>display %9.2f 1/3</code> gives <code>0.33</code>. Chapter 8 explains how a
+  format is read, and how a variable keeps one (<code>format</code>).</li>
+</ul>
+<pre><code>display 1/3                       0.33333333
+display %9.2f 1/3                 0.33
+display 2*ttail(8476, 18.88)      6.515e-78
+</code></pre>
+</article>
+</div>

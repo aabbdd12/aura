@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. An Estimation Module — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2 on" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l3" href="#gamreg-estimates-spending">gamreg estimates spending</a>
+<a class="l3" href="#what-the-user-does-after-it">What the user does after it</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#the-file-part-by-part">The file, part by part</a>
+<a class="l3" href="#factor-variables-varlistfactorstrue">Factor variables — varlist(factors=True)</a>
+<a class="l3" href="#the-columns-build_design">The columns — build_design()</a>
+<a class="l3" href="#the-variance">The variance</a>
+<a class="l3" href="#the-table-and-the-header">The table and the header</a>
+<a class="l3" href="#what-the-post-estimation-commands-read">What the post-estimation commands read</a>
+<a class="l3" href="#what-goes-wrong-and-what-gamreg-answers">What goes wrong, and what gamreg answers</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="8-an-estimation-module">8. An Estimation Module</h2>
+<p>An estimation fits a model: coefficients, their variance, a table. The user then asks more of it:
+<code>predict</code>, <code>test</code>, <code>lincom</code>, <code>margins</code>, <code>contrast</code>, <code>estimates store</code>, <code>esttab</code>. All of these read
+what the estimation leaves: <code>e(b)</code>, <code>e(V)</code>, <code>e(names)</code>, and the model AURA keeps with
+<code>set_estimation_model()</code>.</p>
+<p>This chapter writes a third module, <code>gamreg</code>: a <strong>gamma regression with a log link</strong>, for a
+variable that is positive and skewed, as spending. The mean of the variable is exp(xb), so a
+coefficient is a change in the log of the mean, and exp(b) a ratio of means. statsmodels fits the
+model; AURA reads the command, writes the table, and gives the estimation to every
+post-estimation command.</p>
+<h3 id="gamreg-estimates-spending">gamreg estimates spending</h3>
+<p>This chapter writes <code>gamreg</code>, a gamma regression with a log link, and shows its output first.</p>
+<pre><code>. gamreg exppc size i.zone
+Gamma regression, log link                             Number of obs =   8,478
+                                                       Wald chi2(2)  = 1674.86
+                                                       Prob &gt; chi2   =  0.0000
+
+──────────────────┬────────────────────────────────────────────────────────────────────
+                  │ Coefficient   Std. err.      z      P&gt;|z|     [95% lo     95% hi]
+──────────────────┼────────────────────────────────────────────────────────────────────
+ Household size   │   -0.054105    0.002470   -21.907   0.0000   -0.058945   -0.049264
+ Residential area │
+    Urban         │    0.942911    0.034476    27.349   0.0000    0.875338    1.010483
+                  │
+ Constant         │   12.085296    0.028159   429.185   0.0000   12.030106   12.140486
+──────────────────┴────────────────────────────────────────────────────────────────────
+
+. display exp(_b[2.zone])
+2.5674436
+</code></pre>
+<ul>
+<li><strong>An urban household spends 2.57 times as much per person</strong> as a rural household of the same
+  size: exp(0.9429).</li>
+<li><strong>Each member more lowers spending per person by 5.3%</strong>: exp(−0.0541) = 0.947.</li>
+<li><strong>The rows are named as the data name them</strong>: <code>Household size</code>, <code>Residential area</code>, <code>Urban</code>,
+  the labels of the variables and of their values, as <code>regress</code> writes them.</li>
+</ul>
+<p>The same model in StataNow, <code>glm exppc size i.zone, family(gamma) link(log)</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coefficients</th>
+<th>Std. err., <code>vce(robust)</code></th>
+<th>Std. err., <code>vce(cluster psu)</code></th>
+<th>Std. err., default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gamreg and Stata</td>
+<td>the same, to 10⁻⁶</td>
+<td>the same</td>
+<td>the same</td>
+<td>0.0024697 and 0.0024701: 0.02% apart</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The default variance</strong> is the observed information. statsmodels and Stata compute it with the
+  scale of the gamma in slightly different ways; the robust and clustered variances do not
+  depend on it, and are the same.</li>
+</ul>
+<h3 id="what-the-user-does-after-it">What the user does after it</h3>
+<p>The estimation is read as one of AURA's own:</p>
+<pre><code>. predict mu
+(option mu assumed; predicted mean of exppc)
+
+. summarize exppc mu
+───────┬────────────────────────────────────────────────
+       │ Obs     Mean    Std. dev.     Min       Max
+───────┼────────────────────────────────────────────────
+ exppc │ 8478   190847      412612   1608.43   17238568
+ mu    │ 8478   186352      112306   21487.1     431103
+───────┴────────────────────────────────────────────────
+
+. test 2.zone
+ ( 1)  2.zone = 0
+
+           chi2(  1) =  747.99
+         Prob &gt; chi2 =    0.0000
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Typed after <code>gamreg</code></th>
+<th>What it reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predict mu</code>, <code>predict mu, mu</code></td>
+<td>exp(xb), the predicted mean: the prediction the module gave</td>
+</tr>
+<tr>
+<td><code>predict xb, xb</code>, <code>predict s, stdp</code></td>
+<td>xb, and its standard error from <code>e(V)</code></td>
+</tr>
+<tr>
+<td><code>predict r, residuals</code></td>
+<td>the spending minus its predicted mean</td>
+</tr>
+<tr>
+<td><code>test 2.zone</code>, <code>testparm i.zone</code>, <code>lincom size + 2.zone</code></td>
+<td><code>e(b)</code> and <code>e(V)</code>, in z</td>
+</tr>
+<tr>
+<td><code>nlcom exp(_b[2.zone])</code>, <code>display _b[size]</code></td>
+<td>the coefficients by name</td>
+</tr>
+<tr>
+<td><code>margins zone</code>, <code>margins, dydx(size)</code></td>
+<td>the linear prediction xb, on the estimation sample</td>
+</tr>
+<tr>
+<td><code>contrast r.zone</code>, <code>contrast gw.zone</code></td>
+<td>the contrasts of the coefficients</td>
+</tr>
+<tr>
+<td><code>estimates store</code>, <code>esttab</code>, <code>bootstrap: gamreg …</code></td>
+<td><code>e(b)</code>, <code>e(V)</code>, <code>e(N)</code>, <code>e(depvar)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>margins</code> after a module gives the margins of xb</strong>, the linear prediction, and says so
+  (<code>Expression: Linear prediction, predict(xb)</code>): it does not know the module's model. Stata's
+  <code>margins</code> after <code>glm</code> gives those of the mean.</li>
+</ul>
+<p>A clustered variance, as the survey's primary units are clusters:</p>
+<pre><code>. gamreg exppc size i.zone, vce(cluster psu)
+Gamma regression, log link                              Number of obs =  8,478
+                                                        Wald chi2(2)  = 405.01
+                                                        Prob &gt; chi2   = 0.0000
+
+                                  (Std. err. adjusted for 425 clusters in psu)
+──────────────────┬───────────────────────────────────────────────────────────────────────────
+                  │ Coefficient   Robust std. err.      z      P&gt;|z|     [95% lo     95% hi]
+──────────────────┼───────────────────────────────────────────────────────────────────────────
+ Household size   │   -0.054105           0.004461   -12.128   0.0000   -0.062849   -0.045361
+ Residential area │
+    Urban         │    0.942911           0.069857    13.498   0.0000    0.805993    1.079828
+                  │
+ Constant         │   12.085296           0.046778   258.356   0.0000   11.993613   12.176978
+──────────────────┴───────────────────────────────────────────────────────────────────────────
+
+. estimates store clustered
+
+. quietly gamreg exppc size i.zone
+
+. estimates store oim
+
+. esttab oim clustered, se
+────────┬─────────────────────────────
+        │       (1)            (2)
+        │     exppc          exppc
+────────┼─────────────────────────────
+ size   │   -0.0541***     -0.0541***
+        │ (0.00247)      (0.00446)
+        │
+ 2.zone │     0.943***       0.943***
+        │  (0.0345)       (0.0699)
+        │
+ _cons  │     12.09***       12.09***
+        │  (0.0282)       (0.0468)
+────────┼─────────────────────────────
+ N      │      8478           8478
+────────┴─────────────────────────────
+  Standard errors in parentheses
+  * p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001
+</code></pre>
+<h3 id="the-file">The file</h3>
+<p>The whole command is <code>examples/dev_guide/ch08/gamreg.auru</code>:</p>
+<pre><code>&quot;&quot;&quot;gamreg -- gamma regression: a positive variable, its mean exp(xb)&quot;&quot;&quot;
+# NumPy for the arrays, statsmodels for the estimation
+import numpy as np
+import statsmodels.api as sm
+# the chi2 distribution, for the test of the whole model
+from scipy import stats
+# AURA's columns for the terms typed: size, i.zone, c.size#c.size
+from core.factor_vars import build_design
+# AURA's rule for a column that the other columns make
+from core.estimation import collinear_columns, omitted_note
+
+
+# the values a gamma regression can be fitted on, or an error
+def _check(y, yv):
+    if len(yv) == 0:                       # nothing left to fit on
+        error(f&quot;no observations of {y}&quot;, code=2000,
+              hint=&quot;the if, the in or the missing values left none&quot;)
+    if (yv &lt;= 0).any():                    # the mean of a gamma is &gt; 0
+        n = int((yv &lt;= 0).sum())           # how many are 0 or below
+        error(f&quot;{y} has {n:,} values at 0 or below: a gamma &quot;
+              &quot;regression needs a positive variable&quot;, code=459)
+
+
+# vce(): what statsmodels is asked for, and the name of the variance
+def _vce(text, df):
+    words = text.split()                   # vce(cluster psu): 2 words
+    kind = words[0].lower() if words else &quot;oim&quot;
+    if kind == &quot;oim&quot; and len(words) == 1:  # the default
+        return &quot;oim&quot;, None
+    if &quot;robust&quot;.startswith(kind) and len(words) == 1:   # r, rob…
+        return &quot;robust&quot;, None
+    cluster = len(kind) &gt;= 2 and &quot;cluster&quot;.startswith(kind)  # cl…
+    if cluster and len(words) == 2:
+        if words[1] not in df.columns:     # the variable must exist
+            error(f&quot;variable {words[1]} not found&quot;, code=111)
+        return &quot;cluster&quot;, words[1]         # clustered on this variable
+    error(f&quot;vce({text}): oim, robust, or cluster varname&quot;, code=198)
+
+
+# the command gamreg, an estimation: as Stata's program define
+# gamreg, eclass, its results go to e()
+@command(&quot;gamreg&quot;, &quot;eclass&quot;)
+def run(session, parsed):
+    # a dependent variable, then terms that may be factor variables
+    a = args(parsed, session,
+             varlist=varlist(min=2, numeric=True, factors=True),
+             options={&quot;vce&quot;: string(default=&quot;oim&quot;),
+                      &quot;level&quot;: real(default=95, min=10, max=99.99)})
+    y = a.depvar                           # the variable explained
+    kind, cvar = _vce(a.opt.vce, a.df)     # oim, robust or cluster
+    # the columns of the terms, on the rows where they are all known;
+    # with keep_base, a column of zeros for each base level (1.zone)
+    X = build_design(a.df, a.indepvars, keep_base=True)
+    base = X.attrs[&quot;base&quot;]                 # their names: zone:1
+    X = X.drop(columns=base)               # they are not fitted
+    known = a.df.loc[X.index, y].notna()   # y known too
+    if cvar:                               # and the cluster variable
+        known &amp;= a.df.loc[X.index, cvar].notna()
+    X = X[known]                           # the estimation sample
+    yv = a.df.loc[X.index, y]              # y on its rows
+    _check(y, yv)                          # an error stops it here
+    # a column that the columns before it make is left out, and said
+    out = collinear_columns(X.to_numpy(float), left_to_right=True)
+    gone = [X.columns[j] for j in out]     # their names
+    if gone:
+        note(omitted_note(gone))           # note: x omitted because…
+        X = X.drop(columns=gone)           # not in the fit
+    names = list(X.columns) + [&quot;_cons&quot;]    # the coefficients, in order
+    # the design matrix: the columns, then the constant
+    Xc = np.column_stack([X.to_numpy(float), np.ones(len(X))])
+    # the model: a gamma variable, the log of its mean linear in Xc
+    model = sm.GLM(yv.to_numpy(float), Xc,
+                   family=sm.families.Gamma(sm.families.links.Log()))
+    n = len(yv)                            # the observations used
+    if kind == &quot;oim&quot;:                      # the observed information
+        res = model.fit(method=&quot;newton&quot;)
+        V = np.asarray(res.cov_params())
+    elif kind == &quot;robust&quot;:                 # sandwich, times n/(n-1)
+        res = model.fit(method=&quot;newton&quot;, cov_type=&quot;HC0&quot;)
+        V = np.asarray(res.cov_params()) * n / (n - 1)
+    else:                                  # clusters, times G/(G-1)
+        groups = a.df.loc[X.index, cvar].to_numpy()
+        res = model.fit(method=&quot;newton&quot;, cov_type=&quot;cluster&quot;,
+                        cov_kwds={&quot;groups&quot;: groups,
+                                  &quot;use_correction&quot;: False})
+        G = len(np.unique(groups))         # how many clusters
+        V = np.asarray(res.cov_params()) * G / (G - 1)
+    b = np.asarray(res.params)             # the coefficients
+    # the Wald test that all coefficients but the constant are 0
+    k = len(b) - 1                         # how many: all but _cons
+    chi2 = float(b[:k] @ np.linalg.solve(V[:k, :k], b[:k]))
+    p = float(stats.chi2.sf(chi2, k))      # its p-value
+    # the header, as logit's: its lines, N on the right, then the test
+    clusters = (f&quot;(Std. err. adjusted for {G:,} clusters in {cvar})&quot;
+                if kind == &quot;cluster&quot; else None)
+    header = ml_header(title=&quot;Gamma regression, log link&quot;, n=n,
+                       test=&quot;Wald&quot;, df_m=k, chi2=chi2, prob=p,
+                       r2_p=None, ll=None, pseudo=False,
+                       cluster_note=clusters)
+    # the coefficient table: each row (name, b, se); AURA computes
+    # z, P&gt;|z| and the interval, and writes the labels of the data
+    rows = [(nm, b[j], np.sqrt(V[j, j])) for j, nm in enumerate(names)]
+    table = build_coefficient_table(
+        rows, depvar=y, stat_label=&quot;z&quot;, ci_level=a.opt.level,
+        se_label=&quot;Robust std. err.&quot; if kind != &quot;oim&quot; else &quot;Std. err.&quot;,
+        session=session)
+    # for predict, margins, test, lincom: the model and its sample;
+    # predict gives exp(xb), the predicted mean, by default
+    session.set_estimation_model(
+        result=None, cmd=&quot;gamreg&quot;, depvar=y, names=names, base=base,
+        b=b.tolist(), V=V.tolist(), index=X.index,
+        predict=(&quot;mu&quot;, np.exp, f&quot;Predicted mean of {y}&quot;))
+    # shown: the header's lines, the table; kept: e(b), e(V), e(N)…
+    return result(text=header + [table], b=b, V=V, names=names, N=n,
+                  depvar=y, cmd=&quot;gamreg&quot;, chi2=chi2, p=p, df_m=k,
+                  phi=float(res.scale), vce=kind,
+                  vcetype=&quot;Robust&quot; if kind != &quot;oim&quot; else &quot;OIM&quot;)
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    gamreg exppc size i.zone          // spending, household size, zone
+    predict mu                        // the predicted mean of spending
+    test 2.zone                       // urban = rural?
+    gamreg exppc size i.zone, vce(cluster psu)
+end test
+</code></pre>
+<h3 id="the-file-part-by-part">The file, part by part</h3>
+<p>The table takes the module in the order of its lines.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@command("gamreg", "eclass")</code></td>
+<td>the command, and the class of its results: <code>e()</code></td>
+</tr>
+<tr>
+<td><code>varlist(min=2, numeric=True, factors=True)</code></td>
+<td>a dependent variable, then terms that may be factor variables</td>
+</tr>
+<tr>
+<td><code>build_design(a.df, a.indepvars, keep_base=True)</code></td>
+<td>the columns of the terms, on the rows where they are known</td>
+</tr>
+<tr>
+<td><code>X.attrs["base"]</code></td>
+<td>the base levels (<code>zone:1</code>), dropped from the fit, given to <code>set_estimation_model</code></td>
+</tr>
+<tr>
+<td><code>collinear_columns(…, left_to_right=True)</code></td>
+<td>the columns that the columns before them make</td>
+</tr>
+<tr>
+<td><code>sm.GLM(…).fit(method="newton", …)</code></td>
+<td>the estimation, by statsmodels</td>
+</tr>
+<tr>
+<td><code>ml_header(…)</code></td>
+<td>the header, as <code>logit</code> writes it</td>
+</tr>
+<tr>
+<td><code>build_coefficient_table(rows, …, session=session)</code></td>
+<td>the table, z, P&gt;|z| and the interval computed by AURA, the rows labelled</td>
+</tr>
+<tr>
+<td><code>set_estimation_model(…)</code></td>
+<td>the model, for <code>predict</code>, <code>margins</code>, <code>test</code>, <code>lincom</code>, <code>contrast</code></td>
+</tr>
+<tr>
+<td><code>result(text=…, b=b, V=V, names=names, …)</code></td>
+<td>what is shown, and <code>e(b)</code>, <code>e(V)</code>, <code>e(names)</code>, <code>e(N)</code>…</td>
+</tr>
+</tbody>
+</table>
+<h3 id="factor-variables-varlistfactorstrue">Factor variables — varlist(factors=True)</h3>
+<p><code>varlist(factors=True)</code> reads the command as an estimation reads it: the first variable is the
+dependent variable; the others are terms, written as in <code>regress</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Columns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>size</code></td>
+<td>the variable</td>
+</tr>
+<tr>
+<td><code>i.zone</code></td>
+<td>an indicator for each level but the first (the base)</td>
+</tr>
+<tr>
+<td><code>ib2.zone</code>, <code>ib(last).zone</code></td>
+<td>the same, another base</td>
+</tr>
+<tr>
+<td><code>2.zone</code></td>
+<td>the indicator of level 2 alone</td>
+</tr>
+<tr>
+<td><code>c.size#c.size</code></td>
+<td>size squared</td>
+</tr>
+<tr>
+<td><code>c.size##i.zone</code></td>
+<td>size, the zone indicators, and size times each indicator</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>a.depvar</code></strong> is the dependent variable, <strong><code>a.indepvars</code></strong> the terms, as written.</li>
+<li><strong>A factor variable as the dependent variable</strong> is refused, <code>r(198)</code>: <em>i.zone: the dependent
+  variable cannot be a factor variable</em>. A variable a term names that is not in the data:
+  <code>r(111)</code>.</li>
+<li><strong>Without <code>factors=True</code></strong>, a term such as <code>i.zone</code> is refused, <code>r(101)</code>, as in chapter 3.</li>
+</ul>
+<h3 id="the-columns-build_design">The columns — build_design()</h3>
+<p><code>core.factor_vars.build_design(df, terms)</code> turns the terms into the columns of the model, a
+DataFrame: one column per coefficient, named <code>size</code>, <code>zone:2</code>, <code>size#zone:2</code>.</p>
+<ul>
+<li><strong>The rows</strong> are those of <code>df</code> where every term is known; the module keeps those where the
+  dependent variable is known too.</li>
+<li><strong><code>keep_base=True</code></strong> adds a column of zeros for each base level and names them in
+  <code>X.attrs["base"]</code> (<code>zone:1</code>). The module drops these columns before the fit, and gives their
+  names to <code>set_estimation_model(base=…)</code>: <code>margins zone</code> and <code>contrast r.zone</code> then know the
+  base, Rural.</li>
+<li><strong><code>collinear_columns(X, left_to_right=True)</code></strong> gives the columns that the columns before them
+  make; <code>omitted_note(names)</code> writes the note of AURA's estimators: <em>note: s2 omitted because of
+  collinearity.</em></li>
+</ul>
+<h3 id="the-variance">The variance</h3>
+<p>Each choice of <code>vce()</code> asks statsmodels for a variance; the robust and clustered ones are then
+corrected as Stata corrects them.</p>
+<table>
+<thead>
+<tr>
+<th><code>vce()</code></th>
+<th>statsmodels</th>
+<th>then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oim</code>, the default</td>
+<td><code>fit(method="newton")</code>: the observed information</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>robust</code></td>
+<td><code>fit(method="newton", cov_type="HC0")</code></td>
+<td>×<i>n</i>/(<i>n</i> − 1), as Stata</td>
+</tr>
+<tr>
+<td><code>cluster psu</code></td>
+<td><code>cov_type="cluster"</code>, without its own correction</td>
+<td>×<i>G</i>/(<i>G</i> − 1), <i>G</i> the clusters, as Stata</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The small-sample factors</strong> <i>n</i>/(<i>n</i> − 1) and <i>G</i>/(<i>G</i> − 1) are those of Stata's <code>glm</code>; with them the
+  standard errors are Stata's to the last digit.</li>
+</ul>
+<h3 id="the-table-and-the-header">The table and the header</h3>
+<p>The output of <code>gamreg</code> is a header and a table of coefficients, both made by AURA.</p>
+<ul>
+<li><strong><code>build_coefficient_table(rows, …)</code></strong> takes <code>(name, b, se)</code> for each coefficient and computes
+  z (or t with <code>df=</code>), P&gt;|z| and the interval at <code>ci_level</code>. With <strong><code>session=session</code></strong>, the rows
+  are named as AURA's estimators name them: the labels of the variables and of their values,
+  the levels of a factor under its variable, the constant last.</li>
+<li><strong><code>ml_header(title=, n=, test=, df_m=, chi2=, prob=, r2_p=, ll=, pseudo=, cluster_note=)</code></strong>
+  gives the lines of the header of <code>logit</code>: the title on the left, the number of observations
+  and the test on the right. <code>ll=None</code> leaves out the line of the log likelihood, <code>r2_p=None</code>
+  the pseudo R².</li>
+<li><strong><code>result(text=header + [table], …)</code></strong>: the header's lines, then the table.</li>
+</ul>
+<h3 id="what-the-post-estimation-commands-read">What the post-estimation commands read</h3>
+<p>The commands that follow an estimation read what the module kept.</p>
+<table>
+<thead>
+<tr>
+<th>Kept</th>
+<th>By</th>
+<th>Read by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e(b)</code>, <code>e(V)</code>, <code>e(names)</code></td>
+<td><code>result(b=b, V=V, names=names)</code></td>
+<td><code>test</code>, <code>lincom</code>, <code>nlcom</code>, <code>_b[]</code>, <code>estimates</code>, <code>esttab</code>, <code>bootstrap</code></td>
+</tr>
+<tr>
+<td><code>e(N)</code>, <code>e(depvar)</code>, <code>e(cmd)</code></td>
+<td><code>result(N=n, depvar=y, cmd="gamreg")</code></td>
+<td><code>esttab</code>, <code>estimates table</code></td>
+</tr>
+<tr>
+<td><code>e(vcetype)</code></td>
+<td><code>result(vcetype="Robust")</code></td>
+<td>the header of <code>margins</code></td>
+</tr>
+<tr>
+<td>the model</td>
+<td><code>session.set_estimation_model(…)</code></td>
+<td><code>predict</code>, <code>margins</code>, <code>contrast</code>, <code>test</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>set_estimation_model()</code> takes:</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd</code>, <code>depvar</code></td>
+<td>the command's name, the dependent variable</td>
+</tr>
+<tr>
+<td><code>names</code>, <code>b</code>, <code>V</code></td>
+<td>the coefficients' names, the coefficients, their variance</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>the rows of the estimation sample: <code>predict</code> and <code>margins</code> work on them</td>
+</tr>
+<tr>
+<td><code>base</code></td>
+<td>the base levels of the factors: <code>margins</code> and <code>contrast</code> show them</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td>a fitted statsmodels object, or <code>None</code>: <code>predict</code> then uses <code>b</code> and <code>V</code></td>
+</tr>
+<tr>
+<td><code>predict</code></td>
+<td><code>(option, function, label)</code>: the module's prediction from xb</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>e(names)</code> is a list</strong>: <code>["size", "zone:2", "_cons"]</code>, in the order of <code>e(b)</code>. <code>return list</code>
+  shows it as one text.</li>
+<li><strong><code>predict=("mu", np.exp, "Predicted mean of exppc")</code></strong> makes <code>predict mu</code> give exp(xb), and
+  <code>predict mu, mu</code> too; the residuals are the variable minus it. Without <code>predict=</code>, <code>predict</code>
+  gives xb, and says so: <em>(option xb assumed; linear prediction)</em>.</li>
+</ul>
+<h3 id="what-goes-wrong-and-what-gamreg-answers">What goes wrong, and what gamreg answers</h3>
+<p>These are the lines a user may type wrong, and what <code>gamreg</code> answers.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gamreg exppc</code></td>
+<td><code>r(101); at least 2 variables are required; 1 given</code></td>
+</tr>
+<tr>
+<td><code>gamreg i.zone size</code></td>
+<td><code>r(198); i.zone: the dependent variable cannot be a factor variable</code></td>
+</tr>
+<tr>
+<td><code>gamreg exppc i.zz</code></td>
+<td><code>r(111); variable zz not found</code></td>
+</tr>
+<tr>
+<td><code>gamreg gap size</code>, with <code>gap = exppc - 100000</code></td>
+<td><code>r(459); gap has 4,269 values at 0 or below: a gamma regression needs a positive variable</code></td>
+</tr>
+<tr>
+<td><code>gamreg exppc size, vce(cl zz)</code></td>
+<td><code>r(111); variable zz not found</code></td>
+</tr>
+<tr>
+<td><code>gamreg exppc size, vce(hc3)</code></td>
+<td><code>r(198); vce(hc3): oim, robust, or cluster varname</code></td>
+</tr>
+<tr>
+<td><code>gamreg exppc size s2</code>, with <code>s2 = 2*size</code></td>
+<td>the estimation without <code>s2</code>, and <em>note: s2 omitted because of collinearity.</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 9 takes the survey design into a module: the weights, the strata and the primary units
+of <code>svyset</code>, and the variance they give.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

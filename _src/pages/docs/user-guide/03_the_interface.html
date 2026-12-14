@@ -1,0 +1,411 @@
+<!-- title: 3. The Interface — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/03_the_interface.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2 on" href="03_the_interface.html">3. The Interface</a>
+<a class="l3" href="#the-menus">The menus</a>
+<a class="l3" href="#the-toolbar">The toolbar</a>
+<a class="l3" href="#the-panels-on-the-left">The panels on the left</a>
+<a class="l3" href="#the-results-window">The Results window</a>
+<a class="l3" href="#the-command-window">The Command window</a>
+<a class="l3" href="#the-status-bar">The status bar</a>
+<a class="l3" href="#preferences-and-settings">Preferences and settings</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="3-the-interface">3. The Interface</h2>
+<p>AURA's window has one place for each thing you need while you work. On the left is what you
+have: the commands already run (Review), the datasets in memory (Workspace), the variables of the
+active dataset, and the details of one of them (Properties). On the right is the exchange with
+AURA: you write a command at the bottom, in the Command window, and its answer appears above it,
+in the Results window. The menus and the toolbar at the top reach every action; the status bar at
+the bottom tells which dataset is active and in which folder you work. This chapter goes through
+these parts one by one, then shows how to change their look.</p>
+<p><img alt="The window of AURA, its parts numbered" src="../images/guide/interface.png" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Menus</td>
+<td>every action of AURA, through dialog boxes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Toolbar</td>
+<td>the most frequent actions, one click each</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Stop</td>
+<td>stops the command or the loop that is running</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Review</td>
+<td>the commands run in this session</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Workspace Data</td>
+<td>the datasets in memory; ★ marks the active one</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Variables</td>
+<td>the variables of the active dataset</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Properties</td>
+<td>the details of the variable chosen in Variables</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Results</td>
+<td>what each command answers</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Command window</td>
+<td>where you type a command</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Status bar</td>
+<td>the active dataset, the working folder, the log</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-menus">The menus</h3>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td>open, import, save and export data; open a graph; view a log or a file; start and close a log</td>
+</tr>
+<tr>
+<td><strong>Edit</strong></td>
+<td>copy, paste and select in the window that has the focus; clear Results; find in Results; the Preferences: general, graphs, the settings of the session, AI</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>the Workspace, the data and matrix editors, variables and labels, sort, merge, append, collapse, reshape, the survey design</td>
+</tr>
+<tr>
+<td><strong>Statistics</strong></td>
+<td>summaries, tables and tests; linear, panel, instrumental-variable and limited dependent variable models; survey data analysis; resampling; the packages DAAP, SUBSIM and DESYCO</td>
+</tr>
+<tr>
+<td><strong>Graphics</strong></td>
+<td>the Graph Builder, the usual graphs, 3-D surfaces, merging graphs, the graphs in memory</td>
+</tr>
+<tr>
+<td><strong>Tools</strong></td>
+<td>the Script and Module Editors, the Dialog Studio, the AURA Viewer, module projects, packages, the startup script, the commands of the session as a script</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>the User and Developer Guides and their examples, the AURADB Reference, Getting Started, command help, the modules installed, Check for Updates, About</td>
+</tr>
+</tbody>
+</table>
+<p>A menu item opens a dialog box. The box writes the command, runs it and shows it in Results and
+Review, as if you had typed it.</p>
+<h3 id="the-toolbar">The toolbar</h3>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open, Save</td>
+<td>open a dataset; save the active one (<code>.aura</code>)</td>
+</tr>
+<tr>
+<td>Edit, Browse</td>
+<td>the data in a sheet, to change them or only to read them</td>
+</tr>
+<tr>
+<td>Variables</td>
+<td>the Variables Manager (names, labels, formats)</td>
+</tr>
+<tr>
+<td>Script, Module</td>
+<td>the Script Editor (<code>.aur</code>); the Module Editor (<code>.auru</code>)</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>the Graph Builder</td>
+</tr>
+<tr>
+<td>Dialog</td>
+<td>the Dialog Studio (dialog boxes, <code>.auradb</code>)</td>
+</tr>
+<tr>
+<td>Log</td>
+<td>start a log of the session</td>
+</tr>
+<tr>
+<td>Viewer</td>
+<td>the AURA Viewer (HTML logs, tables, 3-D graphs)</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>print what the Results window holds, with a preview</td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>empty the Results window (the data stay)</td>
+</tr>
+</tbody>
+</table>
+<p>Rest the mouse on a button to see its name. <strong>Stop</strong>, on the right, interrupts a long command
+or a loop.</p>
+<h3 id="the-panels-on-the-left">The panels on the left</h3>
+<p><strong>Review</strong> — the commands of the session, one per line.</p>
+<ul>
+<li>A click puts the command back in the Command window, to change it.</li>
+<li>A double click runs it again.</li>
+<li>Ctrl + click or Shift + click selects several lines. A right click copies them or saves them
+  in a file.</li>
+</ul>
+<p><strong>Workspace Data</strong> — the datasets in memory: name, observations, variables.</p>
+<ul>
+<li>The ★ marks the active dataset, the one the commands work on.</li>
+<li>A double click on another dataset makes it active. AURA writes the command it runs
+  (<code>workspace use</code>), so the change is kept in Review.</li>
+</ul>
+<p><strong>Variables</strong> — the variables of the active dataset: name, storage type, label.</p>
+<ul>
+<li>A click writes the name of the variable in the Command window.</li>
+</ul>
+<p><strong>Properties</strong> — the details of the variable chosen in Variables: its name, label, type, display
+format and value labels.</p>
+<p>Drag the line between two panels to change their sizes.</p>
+<h3 id="the-results-window">The Results window</h3>
+<p>It shows each command, then its answer: tables, notes, messages.</p>
+<ul>
+<li>Select text with the mouse; Ctrl+A selects all, Ctrl+C copies.</li>
+<li>A <strong>path in blue</strong> is the file a command has just written: click it to open the file (a Word or
+  Excel file in its program, an HTML log in the AURA Viewer, a graph in AURA).</li>
+<li>A long table does not move when its numbers grow: a number takes at most 10 characters, then
+  fewer decimals, then scientific notation (<code>5.99e+15</code>).</li>
+</ul>
+<p>A right click opens its menu:</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copy Selection, Copy All</td>
+<td>copy as text</td>
+</tr>
+<tr>
+<td>Copy As Rich Text</td>
+<td>copy the tables as real tables, for Word or LibreOffice</td>
+</tr>
+<tr>
+<td>Open As Rich Text</td>
+<td>show them in the AURA Viewer</td>
+</tr>
+<tr>
+<td>Save As Rich Text...</td>
+<td>save them as Word (<code>.rtf</code>), Excel (<code>.xlsx</code>), LaTeX, HTML, CSV or Markdown</td>
+</tr>
+<tr>
+<td>Save Output...</td>
+<td>save the window as text (<code>.txt</code>, <code>.log</code>)</td>
+</tr>
+<tr>
+<td>Print..., Export to PDF...</td>
+<td>print with a preview; write a PDF</td>
+</tr>
+<tr>
+<td>Clear Console</td>
+<td>empty the window (the data stay)</td>
+</tr>
+<tr>
+<td>Background, Color the Commands</td>
+<td>the look of the window (below)</td>
+</tr>
+</tbody>
+</table>
+<p>The three <strong>Rich Text</strong> items take the selection; with nothing selected, the table under the
+mouse; with no table there, the whole window. The menu says which.</p>
+<p>The <strong>Edit</strong> menu does the same for the window that has the focus: Copy, Copy As Rich Text (the
+selection, else the whole window), Select All, Clear Results Window. Its <strong>Paste</strong> goes to the
+Command window, the only one where you write.</p>
+<p><strong>Ctrl+F</strong>, or <strong>Edit &gt; Find in Results...</strong>, opens a find bar under the Results window.</p>
+<p><img alt="Find in Results: every match in yellow, the current one in orange, and their count" src="../images/guide/find_results.png" /></p>
+<ul>
+<li>every match is marked in yellow, the current one in orange, and the bar counts them: <code>2/3</code>;</li>
+<li><strong>Enter</strong> or <strong>F3</strong> goes to the next one, <strong>Shift+Enter</strong> or <strong>Shift+F3</strong> to the one before;</li>
+<li>the search ignores case; text written after the search is counted at the next move;</li>
+<li><strong>Esc</strong> closes the bar and takes the marks away.</li>
+</ul>
+<p>Ctrl+F and F3 work from the Command window and Review too.</p>
+<h3 id="the-command-window">The Command window</h3>
+<p>Type a command and press <strong>Enter</strong>. A long command wraps onto the next line; it stays one
+command.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Enter</td>
+<td>runs the command</td>
+</tr>
+<tr>
+<td>↑ / ↓</td>
+<td>the commands typed before (from the first or the last line of the box)</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>takes the gray suggestion, or completes the name of a command or a variable</td>
+</tr>
+<tr>
+<td>Ctrl+Space</td>
+<td>lists what fits here: commands, variables, options, functions</td>
+</tr>
+<tr>
+<td>Esc</td>
+<td>refuses the suggestion</td>
+</tr>
+<tr>
+<td>Ctrl+V</td>
+<td>pastes; with several lines, each complete line runs in order</td>
+</tr>
+</tbody>
+</table>
+<p>While you type:</p>
+<ul>
+<li>the parts of the command take colors: the command in blue, the options in green, <code>if</code>, <code>in</code>,
+  <code>by</code> and the weights in purple, the texts in red, the macros in orange;</li>
+<li>the rest of the word is <strong>suggested in gray</strong> — a command, a variable, an option, a function.
+  Tab takes it; anything else goes on as if nothing had been suggested.</li>
+</ul>
+<p>The colors warn you as you type:</p>
+<ul>
+<li>a command name that stays black is not known — a typing error;</li>
+<li>an option that stays black is not an option of this command, or the comma before the options
+  is missing: in <code>summarize income detail</code>, <code>detail</code> stays black.</li>
+</ul>
+<p>To make the box taller, drag the line above it.</p>
+<h3 id="the-status-bar">The status bar</h3>
+<ul>
+<li><strong>Active</strong> — the name of the active dataset.</li>
+<li><strong>Path</strong> — the working folder, where AURA reads and writes files given without a folder; the
+  Script Editor's Folder panel shows it, and <strong>File &gt; Open Working Folder...</strong> changes it (chapter
+  16).</li>
+<li><strong>Log</strong> — the file of the log, while a log is open.</li>
+<li><strong>Data</strong> and <strong>Mem</strong> — the memory used by the data and by AURA, in MB.</li>
+<li><strong>Vars</strong> and <strong>Obs</strong> — the number of variables and observations of the active dataset.</li>
+</ul>
+<h3 id="preferences-and-settings">Preferences and settings</h3>
+<p><strong>Edit &gt; Preferences</strong> gathers what changes how AURA looks and works, in four entries:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General Preferences...</strong></td>
+<td>the look of AURA's windows and its folders</td>
+</tr>
+<tr>
+<td><strong>Graph Preferences...</strong></td>
+<td>the box of <code>set</code>, on its tab Graphs</td>
+</tr>
+<tr>
+<td><strong>Session Settings (set)...</strong></td>
+<td>the box of <code>set</code>, on all its tabs</td>
+</tr>
+<tr>
+<td><strong>AI Settings...</strong></td>
+<td>the model that writes modules (chapter 17)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>General Preferences...</strong> has three tabs.</p>
+<p><img alt="General Preferences: the windows of AURA at the left, the skin, font and layout of the one chosen" src="../images/guide/preferences.png" /></p>
+<ul>
+<li><strong>Windows</strong> — a list of AURA's windows at the left (the AURA window, the Script Editor, the
+  Module Editor, the Dialog Studio, the Help window, the Viewer and Guide); for the one chosen,
+  its <strong>Skin</strong> (the theme, the background of a window, the colours of the commands, the
+  suggestions in gray), its <strong>Font</strong> (the Results window, the Command window, the code of an
+  editor, the zoom of the help) and its <strong>Layout</strong> (Reset Panels, the panels of an editor, long
+  lines wrapped).</li>
+<li><strong>Data</strong> — the working folder (<strong>Change...</strong> runs <code>cd</code>), the folder AURA opens in (that of the
+  last session, a folder chosen, or AURA's folder), the list of the files opened lately.</li>
+<li><strong>Developer</strong> — the folders mounted for commands in development (<strong>Add...</strong> and <strong>Remove</strong>
+  run <code>mount</code>), where a new module project goes, the personal folder, <code>start.aur</code>, AURA's folder,
+  AI Settings.</li>
+</ul>
+<p>Every choice here is kept for the next sessions: there is nothing to switch. <strong>Apply</strong> or <strong>OK</strong>
+gives the windows what you changed. <strong>Defaults of This Window</strong> (or <strong>of This Tab</strong>) and <strong>Reset
+All</strong> put AURA's own values back at once, Reset All after a question. The theme Dark, chosen in
+the tab Windows:</p>
+<p><img alt="The window in the dark theme" src="../images/guide/dark.png" /></p>
+<p><strong>Session Settings (set)...</strong>, or <code>db set</code>, shows the settings of <code>set</code> in the tabs <strong>Graphs</strong>,
+<strong>Trace</strong>, <strong>Output</strong>, <strong>Data</strong> and <strong>Start-up</strong>. OK runs the <code>set</code> commands that change
+something, shown in Results and kept in Review. The switch at the right of a row adds
+<code>, permanently</code>: the setting is kept for the next sessions too; off, it holds for this session
+(chapter 16; <code>help set</code>). <strong>Defaults of This Tab</strong> and <strong>Reset All</strong> run their commands at once.</p>
+<p><img alt="Session Settings: the switch at the right keeps strictmacros for the next sessions; the commands of OK below" src="../images/guide/session_settings.png" /></p>
+<ul>
+<li><strong>The right-click menus</strong> of the Command window, the Results window and the Script Editor
+  change their background, the colours and the suggestions at once: <strong>Background &gt; As the Window
+  / Light / Dark</strong>, <strong>Color the Commands</strong>, <strong>Suggestions</strong>.</li>
+<li><strong>The editors</strong> keep their own menus too: <strong>View &gt; Dark Theme / Light Theme</strong> in the Module
+  Editor, <strong>View &gt; Font and Size...</strong> and <strong>View &gt; Wrap Long Lines</strong> in both editors (chapter 16).</li>
+</ul>
+<p>AURA keeps these choices, the size and place of its window and the sizes of its panels from one
+session to the next (chapter 2).</p>
+</article>
+</div>

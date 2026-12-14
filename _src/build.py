@@ -22,10 +22,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 
 CONFIG = {
-    "version": "1.7",
-    "size": "252 MB",
-    "announce": "demand systems with DESYCO, quantile groups of equal weight, new panel estimators, "
-                "LaTeX tables that compile.",
+    "version": "1.8",
+    "size": "260 MB",
+    "announce": "a free course to learn AURA, the guides rewritten, the checks of a regression, "
+                "the Matrix Editor, tables for an article.",
 }
 CONFIG["installer"] = f"AURA-{CONFIG['version']}-Setup.exe"
 CONFIG["installer_url"] = ("https://github.com/aabbdd12/aura/releases/latest/download/"
@@ -51,9 +51,11 @@ def fill(text, values):
 
 def build():
     layout = open(os.path.join(HERE, "layout.html"), encoding="utf-8").read()
-    pages = sorted(f for f in os.listdir(os.path.join(HERE, "pages")) if f.endswith(".html"))
+    top = os.path.join(HERE, "pages")                # its sub-folders too (the guides' chapters)
+    pages = sorted(os.path.relpath(os.path.join(d, f), top) for d, _s, fs in os.walk(top)
+                   for f in fs if f.endswith(".html"))
     for name in pages:
-        raw = open(os.path.join(HERE, "pages", name), encoding="utf-8").read()
+        raw = open(os.path.join(top, name), encoding="utf-8").read()
         meta, body = settings(raw)
         out = meta.get("out", name)
         depth = out.count("/")

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. A First Module — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2 on" href="02_a_first_module.html">2. A First Module</a>
+<a class="l3" href="#the-command">The command</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#the-file-part-by-part">The file, part by part</a>
+<a class="l3" href="#writing-and-trying-it-in-the-module-editor">Writing and trying it in the Module Editor</a>
+<a class="l3" href="#using-it">Using it</a>
+<a class="l3" href="#what-goes-wrong-and-what-aura-answers">What goes wrong, and what AURA answers</a>
+<a class="l3" href="#several-commands-in-one-file">Several commands in one file</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="2-a-first-module">2. A First Module</h2>
+<p>This chapter writes a first command, from its first line to its use: <code>topshare</code>, the share of a
+total held by the top 10 percent of the observations — the measure of concentration reports quote
+when they say that "the richest 10 % account for 46 % of spending". The first version is short on
+purpose: one variable, which AURA checks, the user's <code>if</code> and <code>in</code>, a computation in NumPy, and one
+line of text. The chapter gives the file, reads it part by part, tests it in the Module Editor,
+uses it, and shows what AURA answers when it is typed wrong. The chapters after it make the same
+command grow: options and weights, a new variable, a table, stored results, a help page, a dialog
+box.</p>
+<h3 id="the-command">The command</h3>
+<p><code>topshare</code> takes one numeric variable and says which share of its total the top 10 percent of
+the observations hold.</p>
+<pre><code>topshare varname [if] [in]
+</code></pre>
+<pre><code>. topshare exppc
+The top 10% of exppc hold 46.10% of its total.
+</code></pre>
+<ul>
+<li><strong>The top is 10 percent of the observations</strong>, the largest values of the variable.</li>
+<li><strong>The observation at the edge counts for its part inside the top</strong>: with 8,478 observations,
+  the top 10 percent is 847.8 observations, so the 848th counts for 0.8 of its value. The share
+  then moves smoothly when the size of the top changes, without a jump at each observation.</li>
+</ul>
+<p>The module is shipped with AURA as <code>examples/dev_guide/ch02/topshare.auru</code>. Each chapter has its
+folder, <code>examples/dev_guide/ch03</code>, <code>ch04</code>…, with the examples as that chapter leaves them.
+<strong>Help &gt; Examples of the Developer Guide</strong> copies them into your AURA folder
+(<code>AURA/examples/dev_guide</code>), makes that copy the working folder and shows it in the Script
+Editor; a double-click on a module opens it in the Module Editor.</p>
+<h3 id="the-file">The file</h3>
+<p>The whole command is this file, <code>topshare.auru</code>. Each line says what it does in its comment;
+a comment too long for its line is on the line above.</p>
+<pre><code>&quot;&quot;&quot;topshare -- the share of a total held by the top 10 percent&quot;&quot;&quot;
+# NumPy does the computing
+import numpy as np
+
+
+# the method alone: an array in, a number out, no AURA in it
+def _top_share(x, top):
+    &quot;&quot;&quot;The share of sum(x) held by the top `top` percent of the
+    observations; the observation at the edge counts for its part.&quot;&quot;&quot;
+    x = np.sort(x)[::-1]                   # the largest first
+    mass = np.full(len(x), 1 / len(x))     # the part of each, 1/n
+    above = np.cumsum(mass) - mass         # the part above each
+    # how much of each is inside the top: 1, a fraction, or 0
+    part = np.clip((top / 100 - above) / mass, 0, 1)
+    # the values inside, each for its part, over the whole total
+    return float((part * x).sum() / x.sum())
+
+
+# the command topshare, as Stata's program define topshare: the
+# function AURA calls, with the session and the line typed
+@command(&quot;topshare&quot;)
+def run(session, parsed):
+    # one variable, which exists and holds numbers
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True))
+    v = a.varlist[0]                       # the name of the variable
+    # its values in the observations of if and in, missing left out
+    x = a.df[v].dropna().to_numpy(float)
+    share = _top_share(x, 10)              # the share of the top 10%
+    # the sentence the Results window shows
+    line = f&quot;The top 10% of {v} hold {100 * share:.2f}% of its total.&quot;
+    return result(text=line)               # what the command shows
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    topshare exppc                    // the share of the top 10%
+end test
+</code></pre>
+<h3 id="the-file-part-by-part">The file, part by part</h3>
+<p>Each part does one thing.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the first line, <code>"""topshare -- …"""</code></td>
+<td>says what the command does; <code>help topshare</code> shows it while the command has no help page</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>import numpy as np</code></td>
+<td>any library at hand</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>_top_share(x, top)</code></td>
+<td>the method itself, in plain Python and NumPy, with no AURA in it</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>@command("topshare")</code></td>
+<td>declares the command the function below makes, as Stata's <code>program define topshare</code></td>
+<td>2, 8</td>
+</tr>
+<tr>
+<td><code>run(session, parsed)</code></td>
+<td>the function AURA calls: <code>session</code> holds the data and the results, <code>parsed</code> the line the user typed</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td><code>args(...)</code></td>
+<td>declares what the command accepts, and refuses the rest with a code</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>a.varlist</code>, <code>a.df</code></td>
+<td>the variable typed, and the data with the user's <code>if</code> and <code>in</code> applied</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>.dropna()</code></td>
+<td>leaves out the observations where the variable is missing</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>line</code>, <code>result(text=line)</code></td>
+<td>the sentence, and what the command shows</td>
+<td>6, 7</td>
+</tr>
+<tr>
+<td><code>test:</code> … <code>end test</code></td>
+<td>the test block: AURA lines that try the command; Python never sees them</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The declaration.</strong> <code>@command("topshare")</code>, the line above <code>run</code>, names the command the function
+makes. AURA finds a command by its file's name, so the declared name is the file's:
+<code>topshare.auru</code> declares <code>topshare</code>, and the panel PROBLEMS says when they differ. An estimation
+adds its class, as in Stata: <code>@command("mylogit", "eclass")</code> (chapter 8).</p>
+<p><strong>What <code>args()</code> declares here:</strong> <code>varlist=varlist(min=1, max=1, numeric=True)</code> — one variable,
+which exists and holds numbers. <code>a.varlist</code> is the list of the names typed, here one; <code>a.df</code> holds
+the observations the user's <code>if</code> and <code>in</code> choose.</p>
+<p><strong>What <code>args()</code> refuses:</strong> everything the module does not declare. The command takes no option and
+no weight yet, so <code>args()</code> refuses them; chapter 3 adds both.</p>
+<p><strong>The method apart.</strong> <code>_top_share</code> receives an array and returns a number: it can be checked alone,
+by hand or with pytest, against a known answer (chapter 16). Keeping AURA out of the method is what
+makes it testable.</p>
+<p><strong>How <code>_top_share</code> computes.</strong> The values are sorted from the largest; <code>above</code> is the part of the
+observations above each one, and <code>part</code> how much of each falls inside the top — 1 for those well
+inside, a fraction for the one at the edge, 0 for the others. The share is the sum of the values
+inside, each counted for its part, over the sum of all.</p>
+<h3 id="writing-and-trying-it-in-the-module-editor">Writing and trying it in the Module Editor</h3>
+<p>The Module Editor writes, tests and runs a module without leaving AURA.</p>
+<ol>
+<li><strong>Tools &gt; Module Editor.</strong> <strong>File &gt; New</strong> opens a model of a module, which already runs:
+   replace it with the file above.</li>
+<li><strong>File &gt; Save As</strong> opens your personal folder (<code>~/AURA/modules/personal</code>): name the file
+   <code>topshare.auru</code>. The status line says whether AURA finds the command where it was saved.</li>
+<li><strong>Execute</strong> (F5) saves the file, makes it the command <code>topshare</code> for the rest of the session,
+   then runs its test block in the Results window: the lines between <code>test:</code> and <code>end test</code>.</li>
+<li>Type <code>topshare exppc if zone == 2</code> in the Command window, as any command.</li>
+</ol>
+<p><img alt="The Module Editor: topshare and its test" src="../images/dev_guide/topshare_editor.png" /></p>
+<ul>
+<li><strong>The test block</strong> is a script: <code>use</code>, a loop, <code>display</code>… <code>test:</code> and <code>end test</code> stand alone on
+  their lines, at the left edge; the lines between are indented or not.</li>
+<li><strong>Execute writes one line in Review</strong>, <code>do "…/topshare.auru"</code>: typed in the Command window, it
+  does the same, as <code>do</code> on an ado-file in Stata.</li>
+<li><strong>Execute takes a copy of the file</strong>: an edit counts after Execute again. <code>clear all</code>, <code>discard</code>
+  and the end of the session forget it.</li>
+<li><strong>Saved in your personal folder, the module is a command at once</strong>, in this session and the
+  next ones; <strong>Module &gt; Mount Folder</strong> does the same for the folder of a project.</li>
+<li><strong>The names of AURA's commands are reserved.</strong> A command built into AURA (<code>tabulate</code>, <code>xtreg</code>,
+  <code>ineq</code>…) keeps its name: Execute refuses a module of that name, r(110). A command of AURA
+  written as a module (<code>regress</code>, <code>generate</code>, <code>range</code>…) can be replaced by yours for the session
+  only, by Execute, until <code>clear all</code>; saved in your personal folder or in a mounted folder, a
+  module of that name is not used. PROBLEMS says it for both.</li>
+<li><strong>Problems</strong>, the panel under the code, lists what is wrong while you type: a name used but
+  never defined, a mistake of Python syntax, an import never used, a command of an <code>aura:</code> block
+  that cannot be read. The line is marked in the code; a click on a problem goes to it.</li>
+<li><strong>Execute stops at an error.</strong> A mistake in the module's code — of Python syntax, or a command
+  of an <code>aura:</code> block that cannot be read — and nothing runs. An error in the test block stops it
+  at its line. <strong>OUTPUT AURA</strong>, a panel under the code, shows a copy of what Results showed
+  during Execute, the error in red; a click on <code>line 12</code> goes to it (chapter 16).</li>
+<li><strong>OUTPUT PY</strong>, beside it, shows what the module prints with <code>print()</code> while it is open in the
+  editor (chapter 6).</li>
+<li><strong>Other files open in the editor too</strong> — a help page (<code>.aurh</code>), a text — without Execute, the
+  panel PROBLEMS or the colours of Python: those are for a module.</li>
+<li><strong>Names are offered as you type</strong>: after a dot (<code>np.</code>, <code>a.df.</code>), after three letters, or on
+  Ctrl+Space. Tab writes the name chosen; after <code>(</code>, the parameters of the function show above
+  the line.</li>
+<li><strong>View &gt; Light Theme</strong> gives the editor a white background; <strong>View &gt; Dark Theme</strong> brings the
+  dark one back. The choice is kept for the next sessions.</li>
+<li><strong>View &gt; Wrap Long Lines</strong>, or the button after Aa, cuts a long line at the width of the
+  window; its number stands on its first row, an arrow marks the others. The file does not
+  change: the examples of this guide keep their lines to 72 characters.</li>
+<li><strong>Brackets</strong>: when the cursor touches a bracket — <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code>, <code>}</code> — it and its
+  partner are shaded, one without a partner shows in red; <strong>Ctrl+click</strong> on it, or <strong>Ctrl+M</strong>
+  (<strong>Edit &gt; Go to Matching Bracket</strong>), puts the cursor on its partner. A bracket in a text or a
+  comment does not count.</li>
+<li><strong>The AI Assistant panel</strong>, on the right, can write or change a module (chapter 15); the
+  <strong>Project</strong> panel, on the left, lists the files of a module project: a right-click makes a
+  module, a help page, a file or a folder there, cuts, copies, renames or deletes one (to the
+  Recycle Bin); a file dragged onto a folder moves there.</li>
+</ul>
+<p><strong>Checking a value while you write — <code>print()</code>.</strong> A line <code>print()</code> shows a value in <strong>OUTPUT PY</strong>,
+under the code, while the file is open in the editor. Added above <code>share = …</code>:</p>
+<pre><code>    # while writing: what the module received, shown in OUTPUT PY
+    print(f&quot;{v}: {len(x):,} values, a mean of {x.mean():,.0f}&quot;)
+</code></pre>
+<p>With <code>topshare exppc if zone == 2</code> added to the test block, Execute writes in OUTPUT PY:</p>
+<pre><code>. topshare exppc
+exppc: 8,478 values, a mean of 190,847
+. topshare exppc if zone == 2
+exppc: 2,593 values, a mean of 356,804
+</code></pre>
+<ul>
+<li><strong>Each run of the command</strong> writes its line, <code>. topshare …</code>, then what it printed: here, the
+  <code>if</code> left 2,593 households to the module.</li>
+<li><strong>With the file closed in the editor</strong>, the same lines go to the Results window, above the
+  result.</li>
+<li><strong>Remove the line once the value is checked</strong>: the file shipped has none. Chapter 6 says more.</li>
+</ul>
+<h3 id="using-it">Using it</h3>
+<p>The command now works as AURA's own: <code>if</code>, <code>in</code>, abbreviations, <code>help</code>.</p>
+<pre><code>. topshare exppc if zone == 2
+The top 10% of exppc hold 43.52% of its total.
+</code></pre>
+<ul>
+<li><strong><code>if zone == 2</code></strong> keeps the urban households: the module computed on <code>a.df</code>, which holds only
+  them.</li>
+<li><strong><code>topsh exppc</code></strong> works too: a command is shortened like AURA's own, as soon as its file is
+  saved in a folder where AURA looks for commands.</li>
+<li><strong><code>help topshare</code></strong> shows the first line of the file, until the command has its help page
+  (chapter 12).</li>
+<li><strong><code>which topshare</code></strong> gives the file that runs:</li>
+</ul>
+<pre><code>. which topshare
+which topshare:
+  source:  module on the search path
+  file:    C:\Users\me\AURA\modules\personal\topshare.auru
+</code></pre>
+<h3 id="what-goes-wrong-and-what-aura-answers">What goes wrong, and what AURA answers</h3>
+<p>What the user types wrong stops the command with a code and a sentence; <code>capture</code> keeps the code
+in <code>_rc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topshare</code></td>
+<td><code>r(101); a variable is required</code></td>
+</tr>
+<tr>
+<td><code>topshare exppc size</code></td>
+<td><code>r(101); only one variable is allowed; 2 given</code></td>
+</tr>
+<tr>
+<td><code>topshare exppcc</code></td>
+<td><code>r(111); variable exppcc not found</code> / <code>Did you mean exppc, exppcz, exppci?</code></td>
+</tr>
+<tr>
+<td><code>topshare exppc, top(5)</code></td>
+<td><code>r(121); Option 'top' not allowed with 'topshare'.</code></td>
+</tr>
+<tr>
+<td><code>topshare exppc [aw=weight]</code></td>
+<td><code>r(101); weights not allowed with topshare</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code>. capture topshare exppc, top(5)
+
+. display _rc
+121
+</code></pre>
+<ul>
+<li><strong>Each answer comes from <code>args()</code></strong>, with the code and the words of AURA's own commands: the
+  module wrote none of them.</li>
+<li><strong>What <code>args()</code> cannot know, the module does not check yet.</strong> A variable with values below 0
+  gives a share that means nothing (<code>topshare gap</code>, with <code>gap = exppc - 100000</code>, answers 85.83%);
+  chapter 6 makes the command refuse it with its own error.</li>
+</ul>
+<h3 id="several-commands-in-one-file">Several commands in one file</h3>
+<p>While you develop, one file may declare several commands: each function declared with
+<code>@command</code> is one, as several <code>program define</code> in a do-file of Stata.</p>
+<pre><code>. do &quot;examples/dev_guide/ch02/shares.auru&quot;
+The top 10% of exppc hold 46.10% of its total.
+The bottom 40% of exppc hold 11.85% of its total.
+
+. botshare exppc if zone == 2
+The bottom 40% of exppc hold 11.08% of its total.
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch02/shares.auru</code>. It begins with the method of <code>topshare</code>,
+<code>_top_share</code>, unchanged; then a function both commands use, the two commands, and the test block
+that tries them:</p>
+<pre><code># the values of the one numeric variable typed, missing left out
+def _values(session, parsed):
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True))
+    v = a.varlist[0]                       # the name of the variable
+    return v, a.df[v].dropna().to_numpy(float)
+
+
+# the first command: the share of the top 10 percent
+@command(&quot;topshare&quot;)
+def top(session, parsed):
+    v, x = _values(session, parsed)        # the variable, its values
+    share = _top_share(x, 10)              # the share of the top 10%
+    return result(text=f&quot;The top 10% of {v} hold &quot;
+                       f&quot;{100 * share:.2f}% of its total.&quot;)
+
+
+# the second command: the share of the bottom 40 percent, what
+# the top 60 percent leave
+@command(&quot;botshare&quot;)
+def bottom(session, parsed):
+    v, x = _values(session, parsed)        # the variable, its values
+    share = 1 - _top_share(x, 60)          # the share of the bottom 40%
+    return result(text=f&quot;The bottom 40% of {v} hold &quot;
+                       f&quot;{100 * share:.2f}% of its total.&quot;)
+
+# the test block tries both commands: Execute makes both of them
+# commands of the session first
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    topshare exppc                    // the share of the top 10%
+    botshare exppc                    // the share of the bottom 40%
+end test
+</code></pre>
+<ul>
+<li><strong>Execute, or <code>do</code> on the file, makes each declared command a command of the session</strong>:
+  <code>topshare</code> and <code>botshare</code> here. The functions are named as you wish (<code>top</code>, <code>bottom</code>); the
+  name in <code>@command</code> is the command's.</li>
+<li><strong>The functions without <code>@command</code></strong> (<code>_top_share</code>, <code>_values</code>) are the file's own: both
+  commands call them.</li>
+<li><strong>In AURA's folders, AURA finds a command by its file's name</strong>, without reading every file.
+  The panel PROBLEMS says so: <code>Execute makes topshare, botshare commands of this session; in
+  AURA's folders a module is found by its file's name, here shares</code>. Before a command is
+  shared, give it its own file: <code>topshare.auru</code>, <code>botshare.auru</code> (chapter 17).</li>
+<li><strong>A file without <code>@command</code></strong>, as older modules, still works: its <code>run(session, parsed)</code> is the
+  command of the file's name.</li>
+</ul>
+<h3 id="what-comes-next">What comes next</h3>
+<p>The same command, with more of what AURA offers, in the chapters that follow.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>What <code>topshare</code> gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>the size of the top as an option, <code>top(#)</code>; weights; several variables; one row per group, <code>hgroup()</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>a new variable that marks the observations of the top, <code>generate()</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>AURA's rules for missing values, and an expression in place of a variable</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a table in place of the line of text, a note, its own errors</td>
+</tr>
+<tr>
+<td>7</td>
+<td>stored results, <code>r(share)</code>, then a matrix of the shares by group</td>
+</tr>
+<tr>
+<td>10</td>
+<td>the graph of the shares as the top grows</td>
+</tr>
+<tr>
+<td>12 to 14</td>
+<td>a help page, demos, a dialog box</td>
+</tr>
+<tr>
+<td>16</td>
+<td>its tests</td>
+</tr>
+<tr>
+<td>17</td>
+<td>a package</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Scripts and Programming — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2 on" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l3" href="#a-script">A script</a>
+<a class="l3" href="#the-script-editor">The Script Editor</a>
+<a class="l3" href="#running-a-script-do">Running a script — do</a>
+<a class="l3" href="#comments-and-long-commands">Comments and long commands</a>
+<a class="l3" href="#what-the-results-window-shows">What the Results window shows</a>
+<a class="l3" href="#when-a-script-stops-errors-check-script-and-the-problems-panel">When a script stops — errors, Check Script and the Problems panel</a>
+<a class="l3" href="#keeping-the-results-log">Keeping the results — log</a>
+<a class="l3" href="#macros-and-scalars">Macros and scalars</a>
+<a class="l3" href="#loops-and-conditions">Loops and conditions</a>
+<a class="l3" href="#writing-results-display">Writing results — display</a>
+<a class="l3" href="#texts-and-quotes">Texts and quotes</a>
+<a class="l3" href="#the-results-of-commands-r-and-e">The results of commands — r() and e()</a>
+<a class="l3" href="#tools-for-scripts">Tools for scripts</a>
+<a class="l3" href="#following-what-runs-set-trace">Following what runs — set trace</a>
+<a class="l3" href="#python-in-a-script-py">Python in a script — py:</a>
+<a class="l3" href="#a-command-of-your-own-a-module">A command of your own — a module</a>
+<a class="l3" href="#the-commands-of-a-session-kept-as-a-script">The commands of a session, kept as a script</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="16-scripts-and-programming">16. Scripts and Programming</h2>
+<p>A script is the commands of an analysis kept in a file, in the order they run: opened again a year
+later, it gives the same tables and the same graphs. AURA's scripts are plain text files ending in
+<code>.aur</code>; the Script Editor writes, checks and runs them, and <code>do</code> runs them from the Command window.
+This chapter shows how to write, check and run a script, what the Results window shows, what
+happens at an error, how to keep the results in a log, and the tools of a program: macros, loops,
+conditions, <code>display</code>, the results of commands, tracing, Python blocks, and a command of your own.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch16</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="a-script">A script</h3>
+<p>A script is a text file with one command per line, run from the first line to the last.</p>
+<pre><code>* prices.aur — spending per person, by area
+sysuse bkf98I, clear
+generate lexp = ln(exppc)        // the log of spending
+foreach z of levels zone {
+    quietly summarize lexp if zone == `z'
+    display &quot;zone `z': &quot; %6.3f r(mean)
+}
+regress lexp size i.zone
+</code></pre>
+<ul>
+<li><strong>Start from the data on the disk</strong>: <code>use file, clear</code> (or <code>sysuse</code>) at the top, so that the
+  script gives the same results whatever was in memory before.</li>
+<li><strong>Name the files by their place in the project folder</strong>: <code>cd</code> to the folder once, then
+  <code>use survey</code>, not <code>use C:\Users\me\project\survey.aura</code>.</li>
+<li><strong>The menus write commands too</strong>: what a dialog box ran is in Review, and can be copied into
+  the script (chapter 3).</li>
+</ul>
+<h3 id="the-script-editor">The Script Editor</h3>
+<p>The Script Editor opens scripts in tabs, colors their commands, checks them and runs them.</p>
+<p><img alt="The Script Editor: Check Script has stopped at the first error, with its hint" src="../images/guide/script_editor.png" /></p>
+<ul>
+<li><strong>Tools &gt; Script Editor</strong> or the Script button of the toolbar opens it; <code>fedit prices</code> opens
+  <code>prices.aur</code> of the working folder, or a new script of that name.</li>
+<li><strong>Run All</strong> (F5) runs the whole script; <strong>Run Selection</strong> (F8) runs the lines chosen.</li>
+<li><strong>Check Script</strong> (F7) finds, before the real run and changing nothing, the errors that depend on
+  the data: a variable not found, a text where a number is needed, a file missing (see <em>When a
+  script stops</em> below).</li>
+<li><strong>The panel below the code</strong> has two tabs: <strong>PROBLEMS</strong> lists what is wrong in the script,
+  <strong>RESULTS</strong> shows what the last run showed (see <em>The panel below the code</em> below).</li>
+<li><strong>As you type</strong>, the colors and the gray suggestions of the Command window work here too
+  (chapter 3).</li>
+<li><strong>Closing</strong> the editor, or AURA, asks about the scripts not saved.</li>
+</ul>
+<p>The toolbar, from the left: the Folder panel · New, Open, Save · Undo, Redo · Find, Comment ·
+smaller text, larger text, font, long lines; on the right, Run All, Run Selection, and the two tabs
+of the panel below the code, RESULTS (the console) and PROBLEMS (the triangle).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+T, Ctrl+O</td>
+<td>a new tab; open a script</td>
+</tr>
+<tr>
+<td>Ctrl+S</td>
+<td>save the script</td>
+</tr>
+<tr>
+<td>Ctrl+W</td>
+<td>close the tab</td>
+</tr>
+<tr>
+<td>Ctrl+Z, Ctrl+Y</td>
+<td>undo, redo (a Replace All is undone in one step)</td>
+</tr>
+<tr>
+<td>Ctrl+F, F3, Ctrl+H</td>
+<td>find, find the next, replace</td>
+</tr>
+<tr>
+<td>Ctrl+/</td>
+<td>put a <code>*</code> before the lines chosen, or take it away</td>
+</tr>
+<tr>
+<td>F5, F8</td>
+<td>run all, run the selection</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>check the script</td>
+</tr>
+<tr>
+<td>Ctrl+D, Ctrl+R</td>
+<td>the panel below the code on PROBLEMS, on RESULTS (again: hides it)</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>show or hide the Folder panel</td>
+</tr>
+<tr>
+<td>Ctrl+M, Ctrl+click</td>
+<td>the cursor on the partner of the bracket it touches</td>
+</tr>
+<tr>
+<td>Ctrl++, Ctrl+−, Ctrl+0</td>
+<td>larger text, smaller text, the default size (Ctrl + wheel too)</td>
+</tr>
+<tr>
+<td>Ctrl+Tab, Ctrl+Shift+Tab</td>
+<td>the next tab, the tab before</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The font and size of the code</strong>: <strong>View &gt; Font and Size...</strong> (or the Aa button) chooses them,
+  and they are kept for the next sessions.</li>
+<li><strong>Long lines</strong>: <strong>View &gt; Wrap Long Lines</strong> (or the button after Aa) cuts them at the width of the
+  window, as Stata's Do-file Editor does: a wider window or a smaller font gives longer rows. The
+  number of a line stands on its first row, and an arrow marks the rows that follow. Only the
+  screen changes, not the file; the choice is kept for the next sessions (the Module Editor has
+  its own).</li>
+<li><strong>View</strong> also gives the background (as the window, light or dark), the colors of the commands
+  and the suggestions.</li>
+<li><strong>File &gt; Recent Files</strong> lists the last scripts opened; a script already open is shown in its tab,
+  not opened twice.</li>
+</ul>
+<p><strong>The Folder panel</strong>, on the left of the editor, shows the files of a folder:</p>
+<ul>
+<li><strong>Which folder</strong>: AURA's working folder, the one of <code>cd</code>, where <code>do</code>, <code>use</code> and <code>save</code> look.
+  <strong>File &gt; Open Working Folder...</strong> chooses another: it types <code>cd "…"</code> (shown in Results, kept in
+  Review), and the panel shows it; a <code>cd</code> typed anywhere moves the panel too. Opening a file
+  never changes the working folder. The name of the folder heads the panel; the status bar, at
+  the bottom of the window, gives its whole path.</li>
+<li><strong>Show or hide it</strong>: the first button of the toolbar, <strong>View &gt; Folder Panel</strong> or Ctrl+B.</li>
+<li><strong>Double-click</strong>: a script or a text opens in a tab; a help page or a log opens in AURA's viewer;
+  a data file (<code>.dta</code>, <code>.aura</code>, <code>.xlsx</code>…) is opened in AURA (<code>use</code>); a module goes to the Module
+  Editor. A folder opens or closes; its files are read only then, so a large folder costs nothing.</li>
+<li><strong>Right-click</strong>: <strong>Make It the Working Folder</strong> on a folder of the panel, which types <code>cd "…"</code>;
+  <strong>Open</strong>, <strong>Run (do)</strong> for a script, <strong>Use (Open the Data)</strong> for a data file;
+  <strong>New Script (.aur)...</strong>, <strong>New File...</strong>, <strong>New Folder...</strong> in the folder clicked; <strong>Cut</strong>,
+  <strong>Copy</strong>, <strong>Paste</strong> (Ctrl+X, Ctrl+C, Ctrl+V; a copy keeps the name with « copy »: <code>main copy.aur</code>);
+  <strong>Copy Path</strong>, <strong>Copy Relative Path</strong> (from the panel's folder, with <code>/</code>, as a script writes
+  it); <strong>Rename...</strong> (F2); <strong>Delete</strong> (Del: to the Recycle Bin, after a question); <strong>Reveal in
+  File Explorer</strong>; <strong>Refresh</strong>.</li>
+<li><strong>Move</strong>: drag a file or a folder onto a folder of the panel. A script open in a tab keeps its
+  tab when it is moved or renamed; a name already in the folder is refused.</li>
+<li><strong>Run (do)</strong> saves the script's tab first when it has changes; the command shows in Results and
+  in Review, as typed.</li>
+</ul>
+<p>The Module Editor's Project panel (chapter 17) has the same menu and the same drag; it shows its
+project, and does not change the working folder.</p>
+<p><strong>A project of several folders</strong>: fix the working folder once, on the project's folder, and let
+each script name its files from there — <code>use "ch06/survey.dta"</code>, <code>do ch16/makepop</code> — with no <code>cd</code>
+in the scripts. A script then runs as it is, and nothing changes when it stops on an error. A
+script run by another by its name alone (<code>do makepop</code>, written in a script) is looked for in the
+working folder, then in the folder of the script that runs it.</p>
+<p><strong>The examples of this guide</strong> follow that rule. They are shipped with AURA, one folder per
+chapter, each with the commands of its chapter in a script, in the order of the guide, and the
+files the chapter reads. <strong>Help &gt; Examples of the User Guide</strong> copies them into
+your AURA folder, <code>AURA/examples/user_guide</code>, makes that copy the working folder and shows it in
+the Script Editor (<code>sysdir</code> gives it, EXAMPLES); the copy is yours: a new version of AURA adds its
+new files without replacing yours; the scripts name their files <code>ch06/survey.dta</code>. The scripts of this chapter are in
+<code>ch16</code>: <code>prices.aur</code>, <code>wave.aur</code>, <code>broken.aur</code>, <code>main.aur</code> and <code>makepop.aur</code>, the module
+<code>above.auru</code>, and <code>ch16_scripts.aur</code>, which runs them all.</p>
+<p><strong>The panel below the code</strong> has two tabs, <strong>PROBLEMS</strong> and <strong>RESULTS</strong>:</p>
+<p><img alt="RESULTS: what the last run of prices.aur showed" src="../images/guide/script_results.png" /></p>
+<ul>
+<li><strong>RESULTS</strong> shows what the Results window showed for the last run of a script (Run All, Run
+  Selection): the commands, the tables, the notes, in their colours. There is no need to go to
+  AURA's window after each run. A command typed in the Command window goes to Results, not here;
+  Results keeps everything, as before, with Review and the log.</li>
+<li><strong>PROBLEMS</strong> lists the problems of the script, with <strong>Check Script</strong> and <strong>Show warnings</strong>.</li>
+<li><strong>The two buttons</strong> on the right of the toolbar open the panel on their tab: the console for
+  RESULTS (Ctrl+R, <strong>View &gt; Results Panel</strong>), the triangle for PROBLEMS (Ctrl+D). The button of the
+  tab shown hides the panel. Whether the panel is open is kept for the next sessions; its border
+  with the code can be dragged.</li>
+<li><strong>After a run</strong>, the panel shows PROBLEMS when the run met an error (the line that says where
+  the script stopped is in red in RESULTS), and RESULTS otherwise. A run while RESULTS is not in
+  sight is signalled by « new » on its tab.</li>
+<li><strong>A narrow window</strong> cuts the icons on the left of the toolbar, never Run All and Run Selection
+  (nor Execute in the Module Editor).</li>
+</ul>
+<p><strong>Brackets.</strong> When the cursor touches a bracket — <code>(</code>, <code>)</code>, <code>[</code>, <code>]</code>, <code>{</code>, <code>}</code> — it and its partner
+are shaded: the <code>}</code> that closes a <code>foreach … {</code> is seen at once. A bracket without a partner shows
+in red. <strong>Ctrl+click</strong> on a bracket, or <strong>Ctrl+M</strong> (<strong>Edit &gt; Go to Matching Bracket</strong>), puts the
+cursor on its partner. A bracket in a text between quotes or in a comment does not count. The
+Module Editor does the same.</p>
+<h3 id="running-a-script-do">Running a script — do</h3>
+<p><code>do</code> runs a script from the Command window, from another script, or from <code>start.aur</code>.</p>
+<pre><code>do prices
+do wave 2026 North
+quietly do prices
+</code></pre>
+<ul>
+<li><strong><code>do prices</code></strong> runs <code>prices.aur</code> of the working folder; the extension may be left out.</li>
+<li><strong>Words after the name</strong> are given to the script as <code>`1'</code>, <code>`2'</code>…: in <code>wave.aur</code>,
+  <code>display "the wave of `1', area `2'"</code> writes <em>the wave of 2026, area North</em>.</li>
+<li><strong><code>quietly do</code></strong> shows nothing but an error.</li>
+<li><strong>A script may run others</strong> with <code>do</code>: a main script that runs the cleaning, then the tables.</li>
+<li><strong><code>do above.auru</code></strong>, on a module, makes it the command <code>above</code> for the session, then runs its
+  test block (below, <em>A command of your own</em>).</li>
+</ul>
+<h3 id="comments-and-long-commands">Comments and long commands</h3>
+<p>A comment is a note for the reader; AURA does not run it.</p>
+<pre><code>* a line that starts with a star is a comment
+generate lexp = ln(exppc)        // a comment after two slashes
+/* a comment that can run
+   over several lines */
+regress lexp size ///
+    i.zone, robust               // three slashes: the command goes on below
+</code></pre>
+<ul>
+<li><strong><code>//</code></strong> starts a comment at the beginning of a line or after a blank; <code>/* … */</code> may hold other
+  comments, so a piece of a script is put aside with its comments; a <code>/*</code> never closed is an error.</li>
+<li><strong>Inside quotes everything is text</strong>: the <code>//</code> of a web address and the <code>/*</code> of <code>dir *.csv</code> are
+  not comments.</li>
+<li><strong><code>#delimit ;</code></strong> makes the semicolon end a command, so a command runs over as many lines as it
+  needs; <code>#delimit cr</code> comes back to one command per line.</li>
+</ul>
+<pre><code>#delimit ;
+regress exppc size
+    i.zone,
+    robust ;
+#delimit cr
+</code></pre>
+<h3 id="what-the-results-window-shows">What the Results window shows</h3>
+<p>Each statement of a script is shown before its result, as it is written, comments included.</p>
+<pre><code>. foreach z of levels zone {
+  2.     quietly summarize lexp if zone == `z'
+  3.     display &quot;zone `z': &quot; %6.3f r(mean)
+  4. }
+zone 1: 11.375
+zone 2: 12.279
+
+. regress lexp size ///
+&gt;     i.zone
+</code></pre>
+<ul>
+<li><strong>A block is shown once</strong>, its lines numbered, then the results of all its rounds.</li>
+<li><strong><code>&gt;</code></strong> marks the lines of a command cut with <code>///</code>.</li>
+<li><strong>Review</strong> keeps each command, one per line, ready to be run again.</li>
+</ul>
+<p>Two settings change what is shown, for the rest of the session (put them in <code>start.aur</code> to have
+them at each launch):</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set showcmd off</code></td>
+<td>only the results; Review and the log keep the commands</td>
+</tr>
+<tr>
+<td><code>set showline on</code></td>
+<td>in a script, the first result of each command starts with its line number: <code>2:   5,885</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="when-a-script-stops-errors-check-script-and-the-problems-panel">When a script stops — errors, Check Script and the Problems panel</h3>
+<p>A script stops at its first error, and says where.</p>
+<pre><code>. summarize nothere
+r(111);  variable nothere not found
+r(111);  broken.aur stopped at line 2
+</code></pre>
+<ul>
+<li><strong>The lines after the error do not run</strong>, so a result is never computed from a step that
+  failed.</li>
+<li><strong><code>capture</code></strong> before a command lets the script go on after an error of that command; <code>_rc</code> then
+  holds the error's code (0 if all went well). With <code>capture noisily</code>, the error is shown, and
+  the script still goes on; the Problems panel does not count it, the script having no fault.</li>
+<li><strong>Lines pasted</strong> into the Command window go on after an error: they are typed lines, not a
+  script.</li>
+<li><strong>A line with macros</strong> is shown as it ran, its macros replaced, when the line written differs:
+  <code>loop.aur stopped at line 2, as it ran: generate l_code = ln(code)</code>.</li>
+<li><strong>In a script run by <code>do</code></strong>, each script says where it stopped, the inner one first.</li>
+</ul>
+<pre><code>r(111);  variable pcexp not found
+         Hint: Did you mean exppc?
+r(111);  makepop.aur stopped at line 3
+r(111);  main.aur stopped at line 1
+</code></pre>
+<p><strong>Check Script</strong> (F7, or the button of the Problems panel) finds the errors of a script before it
+runs for real.</p>
+<ul>
+<li><strong>What the Problems panel cannot see</strong>: the panel reads the text, so it sees a bracket not closed
+  or an unknown command; a variable that does not exist, a text where a number is needed, a file
+  that is missing depend on the data, and show only when the script runs.</li>
+<li><strong>Found by Run, such an error</strong> stops the script in the middle: the data already changed, files
+  already written, and perhaps minutes of computation lost.</li>
+<li><strong>Check Script runs the script in silence, on a copy of the session</strong>, up to its first error; the
+  Problems panel shows the error with its line and, when AURA has one, a hint, and the cursor goes
+  to that line.</li>
+<li><strong>When to use it</strong>: before a long run, or a script that saves or replaces files; after a change
+  of the data (a new wave, a variable renamed). F7 until <em>no error</em>, then F5.</li>
+</ul>
+<pre><code>check stopped at line 3: correct it, then Check Script again (F7)
+⛔  line 3   r(111);  variable pcexp not found
+      Hint: Did you mean exppc?
+</code></pre>
+<ul>
+<li><strong>Correct it and press F7 again</strong>: the check goes on to the next error, one at a time, until
+  <em>script checked by a silent run: no error</em>.</li>
+<li><strong>Nothing changes</strong>: neither the data, nor the results, nor the files on the disk. A file the
+  script writes goes to a folder of the check, deleted afterwards.</li>
+<li><strong>Some commands are not run</strong>, because they act on the computer, not on the data: <code>log</code>,
+  <code>erase</code>, <code>shell</code>, <code>pkg</code>… and the <code>py:</code> blocks. The panel names them (<em>not run: log</em>).</li>
+<li><strong><code>simulate</code> and <code>bootstrap</code></strong> (and the repetitions of the DAAP commands) run twice only: the
+  first repetition is enough to show an error.</li>
+<li><strong>An error in a script run by <code>do</code></strong> is shown on the line of the <code>do</code>, with the name of that
+  script and its line: <code>makepop.aur line 3: r(111);  variable pcexp not found</code>. A double click
+  opens <code>makepop.aur</code> at line 3.</li>
+<li><strong>F7 during a check</strong> stops it.</li>
+<li><strong>A check is a trial, not a promise</strong>: the data or the files may change before the real run.</li>
+</ul>
+<p>The <strong>Problems panel</strong> also lists, as you type, what can be seen without running the script; a
+double click goes to the line.</p>
+<table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⛔ error</td>
+<td>a <code>(</code>, <code>[</code> or <code>"</code> not closed in a command; a <code>{</code> of a block without its <code>}</code>; an abbreviation that names two commands</td>
+</tr>
+<tr>
+<td>⚠ warning</td>
+<td>an unknown command; an option the command does not have, with the one meant (<em>Did you mean 'robust'?</em>); a macro defined nowhere in the script</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A line is checked once the cursor leaves it</strong>, so a command half written is not reported.</li>
+<li><strong>The warnings</strong> are listed when <strong>Show warnings</strong> is checked (in the panel, or <strong>View &gt; Show
+  Warnings</strong>); otherwise the panel says how many are hidden. After Check Script, everything is
+  listed until the text changes.</li>
+<li><strong>The lines with a problem</strong> are marked in the code, and so is their number in the margin; the
+  status bar gives the problem of the cursor's line.</li>
+</ul>
+<p>After <strong>Run</strong> in the editor, the panel also lists the errors that depend on the data — a variable
+not found, no data in memory — with their line; the Results window keeps the results, and one line
+says where the script stopped: <code>r(111) line 2: variable nothere not found — script stopped
+(see Problems)</code>.</p>
+<h3 id="keeping-the-results-log">Keeping the results — log</h3>
+<p>A log is a file that receives everything the Results window shows.</p>
+<pre><code>capture log close
+log using results                // results.log, in the working folder
+summarize exppc
+regress lexp size i.zone
+log close
+</code></pre>
+<ul>
+<li><strong><code>log using results</code></strong> writes <code>results.log</code>, a text file; <code>log using results.hlog</code> keeps the
+  graphs too, each under the command that drew it (chapter 12).</li>
+<li><strong>A file that exists is refused</strong>, r(602): <code>, replace</code> puts the new one in its place, <code>, append</code>
+  adds to its end.</li>
+<li><strong><code>log off</code></strong> and <strong><code>log on</code></strong> suspend and resume; <strong><code>log</code></strong> alone says which logs are open, as
+  does the status bar.</li>
+<li><strong><code>capture log close</code></strong> at the top of a script closes a log left open by a run that stopped.</li>
+<li><strong><code>view results.log</code></strong>, or a click on its name in the Results window, opens the log;
+  <strong>File &gt; Open Log...</strong> opens one, or closes the one open.</li>
+</ul>
+<h3 id="macros-and-scalars">Macros and scalars</h3>
+<p>A macro is a name that holds a text; a scalar is a name that holds a number.</p>
+<pre><code>local controls &quot;size i.zone&quot;
+regress lexp `controls'               the text of the macro, in the command
+local n = 2 + 2                       with =, the result: 4
+local t &quot;2 + 2&quot;                       without =, the text: 2 + 2
+local ++n                             n is now 5
+global pl = 80000
+generate poor = exppc &lt; $pl
+scalar z = 1.96
+display z * 2                         3.92
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Writing</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>`name'</code></td>
+<td>the text of the local macro <code>name</code></td>
+</tr>
+<tr>
+<td><code>$name</code>, <code>${name}</code></td>
+<td>the text of the global macro <code>name</code></td>
+</tr>
+<tr>
+<td><code>z</code> (a scalar)</td>
+<td>its value, in any expression</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A local</strong> belongs to the script that defines it (or to the Command window, where it stays from
+  one command to the next); <strong>a global</strong> lasts for the session.</li>
+<li><strong>With <code>=</code></strong>, the right side is computed with all of AURA's functions (<code>help functions</code>); an
+  expression that cannot be computed is an error, never an empty macro.</li>
+<li><strong>A macro never defined</strong> gives nothing, and the Problems panel warns about it;
+  <code>set strictmacros on</code> makes it an error, r(111).</li>
+<li><strong><code>c()</code></strong> gives the state of the session: <code>c(N)</code> observations, <code>c(k)</code> variables, <code>c(pwd)</code> the
+  working folder, <code>c(scriptdir)</code> the folder of the script that runs, <code>c(os)</code>; <code>$S_DATE</code> is
+  today's date.
+  <code>c(scriptdir)</code> is the folder of the script run by <code>do</code>, Run All or Run Selection; with no saved
+  script running (a command typed), it is the working folder.</li>
+</ul>
+<p><strong>Macro functions</strong> read the data and work on lists, after a colon:</p>
+<pre><code>local k : word count `controls'           2
+local lab : variable label exppc          Total expenditures per capita
+local first : word 1 of `controls'        size
+local u : list uniq mylist                each word once
+</code></pre>
+<p><code>help macro</code> lists them all: <code>word</code>, <code>list</code> (<code>uniq sort first last rest reverse join filter
+prefix suffix</code>…), <code>subinstr</code>, <code>length</code>, <code>piece</code>, <code>variable label</code>, <code>value label</code>, <code>type</code>,
+<code>format</code>.</p>
+<h3 id="loops-and-conditions">Loops and conditions</h3>
+<p>A loop repeats commands; a condition chooses whether they run.</p>
+<pre><code>forvalues i = 1/3 {                   1, 2, 3; also 2(2)10 and 10(-1)1
+    display `i'
+}
+foreach v of varlist exppc size {     the variables
+    quietly summarize `v'
+    display &quot;`v': &quot; r(mean)
+}
+foreach z of levels zone {            the values of a variable: 1, 2
+    count if zone == `z'
+}
+foreach w in rice &quot;pearl millet&quot; {    any words; quotes keep two words together
+    display &quot;`w'&quot;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>foreach …</th>
+<th>Goes through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>of varlist exppc size</code></td>
+<td>variables, written out (<code>exp*</code> and <code>a-b</code> allowed)</td>
+</tr>
+<tr>
+<td><code>of local controls</code>, <code>of global g</code></td>
+<td>the words of a macro</td>
+</tr>
+<tr>
+<td><code>of numlist 1/3 10</code></td>
+<td>numbers</td>
+</tr>
+<tr>
+<td><code>of levels zone</code></td>
+<td>the values of a variable, sorted</td>
+</tr>
+<tr>
+<td><code>of newlist z1 z2</code></td>
+<td>names that must not be variables yet</td>
+</tr>
+<tr>
+<td><code>in a b "c d"</code></td>
+<td>the words written</td>
+</tr>
+</tbody>
+</table>
+<pre><code>local i = 3
+while `i' &gt; 0 {
+    display &quot;`i' left&quot;
+    local i = `i' - 1
+}
+if c(N) &gt; 5000 {
+    display &quot;a large sample&quot;
+}
+else {
+    display &quot;a small sample&quot;
+}
+if c(N) &gt; 5000 display &quot;large&quot;        on one line
+</code></pre>
+<ul>
+<li><strong>The <code>{</code></strong> ends the line of the loop or condition; the <code>}</code> is on a line of its own.</li>
+<li><strong><code>else if</code></strong> adds a case; <strong><code>continue</code></strong> goes to the next round, <strong><code>continue, break</code></strong> leaves the
+  loop.</li>
+<li><strong>The condition of <code>if</code> and <code>while</code></strong> is a number, a macro or a result: a number other than 0 is
+  true. A variable is refused there: to test each observation, write <code>count if</code>, or
+  <code>summarize … if</code>.</li>
+<li><strong>The Stop button</strong> of the toolbar ends a loop that does not end by itself.</li>
+<li><strong>The <code>if</code> of a command</strong> (<code>summarize x if x &gt; 0</code>) is another thing: it chooses observations
+  (chapter 5).</li>
+</ul>
+<h3 id="writing-results-display">Writing results — display</h3>
+<p><code>display</code> writes texts and the values of expressions, one after another.</p>
+<pre><code>display &quot;mean: &quot; %9.2f 1234.5678          mean:   1234.57
+display &quot;name&quot; _col(12) &quot;value&quot;           name       value
+display _dup(20) &quot;-&quot;                      --------------------
+display &quot;first&quot; _n &quot;second&quot;               two lines
+display as error &quot;something is wrong&quot;     in red
+</code></pre>
+<ul>
+<li><strong>A format</strong> (<code>%9.2f</code>, <code>%td</code>…) applies to the item that follows it.</li>
+<li><strong><code>_col(#)</code></strong> goes to a column, <strong><code>_skip(#)</code></strong> adds spaces, <strong><code>_dup(#)</code></strong> repeats, <strong><code>_n</code></strong> starts
+  a new line, <strong><code>_continue</code></strong> keeps the next output on the same line.</li>
+<li><strong><code>as text</code>, <code>as result</code>, <code>as error</code></strong> choose the color; tags such as <code>{hline 20}</code> draw a line.</li>
+<li><strong>Without a format</strong>, a number is written with 8 significant digits: <code>display r(mean)</code> writes
+  190847.18.</li>
+</ul>
+<h3 id="texts-and-quotes">Texts and quotes</h3>
+<p>A text is written between quotes; three kinds of quotes say what happens to what is inside.</p>
+<pre><code>display &quot;plain text, macros replaced: `n'&quot;
+display `&quot;it may hold &quot;double quotes&quot;: `n'&quot;'
+display ¨exact: &quot;quotes&quot;, `n' and $x stay as they are¨
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Quotes</th>
+<th>Inside</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"…"</code></td>
+<td>macros are replaced; no double quote inside</td>
+</tr>
+<tr>
+<td><code>`"…"'</code></td>
+<td>macros are replaced; double quotes allowed</td>
+</tr>
+<tr>
+<td><code>¨…¨</code></td>
+<td>nothing is replaced; it may run over several lines</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>On a French keyboard</strong>, <code>¨</code> is the ¨ key, then the space bar.</li>
+<li><strong>Inside quotes, <code>///</code> is text</strong>: a long text on two lines is two texts, <code>"first part " ///</code>
+  then <code>"second part"</code> (joined with <code>+</code> in an expression).</li>
+<li><strong>A macro that holds double quotes</strong> can be shown inside a text: its quotes are characters of
+  the text and close nothing. After <code>local v = ¨say "hi"¨</code>, <code>display "`v'"</code> shows <code>say "hi"</code>.</li>
+<li><strong>Reading words</strong>: <code>tokenize</code>, <code>gettoken</code> keep a quoted part as one word; in <code>¨…¨</code> the quotes
+  are characters (<code>tokenize ¨a "b c" d¨</code> gives <code>a</code>, <code>"b</code>, <code>c"</code>, <code>d</code>), and the option <code>noquotes</code>
+  makes every quote a character. <code>tokenize …, omatrix(W)</code> puts the words in an omatrix too.</li>
+<li><strong>A double quote never closed</strong> is an error, r(198). <code>help quotes</code> gives the rest.</li>
+</ul>
+<h3 id="the-results-of-commands-r-and-e">The results of commands — r() and e()</h3>
+<p>Every command leaves results that a script reads: <code>r()</code> for most commands, <code>e()</code> for estimations.</p>
+<pre><code>summarize exppc
+return list
+display r(mean)                           190847.18
+local m = r(mean)                         every digit, kept in a macro
+regress lexp size i.zone
+ereturn list
+display _b[size]
+</code></pre>
+<ul>
+<li><strong><code>return list</code></strong> shows the results of the last command; <strong><code>ereturn list</code></strong> those of the last
+  estimation; <code>help summarize</code>, <code>help regress</code>… list them under <em>Stored results</em>.</li>
+<li><strong>A result may be used anywhere</strong>: in an expression, in a condition, in a command
+  (<code>count if exppc &gt; r(mean)</code>).</li>
+<li><strong>Earlier results are kept too</strong>: <code>return dir</code> lists the last commands, and
+  <code>display r(summarize1, mean)</code> reads the mean of the first <code>summarize</code> even after a second one.</li>
+<li><strong><code>e(b)</code> and <code>e(V)</code></strong> are matrices: <code>matrix b = e(b)</code> (chapter 15).</li>
+</ul>
+<h3 id="tools-for-scripts">Tools for scripts</h3>
+<p>A few commands help a script test, read and build what it needs.</p>
+<pre><code>capture confirm variable income
+if _rc != 0 {
+    display &quot;no variable income&quot;
+}
+capture summarize nothere
+display _rc                               111
+display _rcmsg                            variable nothere not found
+tokenize &quot;2021,,Dakar&quot;, parse(&quot;,&quot;) clean  `1' 2021, `2' empty, `3' Dakar
+gettoken first rest : controls            the first word, and the rest
+levelsof zone, local(zs)                  1 2
+unab v : exp* s*                          the variables these names cover
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>capture</code></td>
+<td>goes on after an error; <code>_rc</code> holds its code, <code>_rcmsg</code> its message</td>
+</tr>
+<tr>
+<td><code>confirm</code></td>
+<td>checks a variable, a new name, a number, a file, a matrix or a scalar</td>
+</tr>
+<tr>
+<td><code>error 198</code></td>
+<td>stops the script with that code</td>
+</tr>
+<tr>
+<td><code>tokenize</code>, <code>gettoken</code></td>
+<td>cut a text into words: <code>`1'</code>, <code>`2'</code>…, or the first word and the rest</td>
+</tr>
+<tr>
+<td><code>levelsof</code></td>
+<td>the values of a variable, in a macro</td>
+</tr>
+<tr>
+<td><code>unab</code>, <code>numlist</code></td>
+<td>a list of variables, or of numbers, written out</td>
+</tr>
+<tr>
+<td><code>ds</code></td>
+<td>the variables of a type, a format or a label</td>
+</tr>
+<tr>
+<td><code>tempvar</code>, <code>tempname</code>, <code>tempfile</code></td>
+<td>names that are dropped when the script ends</td>
+</tr>
+</tbody>
+</table>
+<p><code>help errors</code> lists every code and what it means (111: not found, 198: invalid syntax…).</p>
+<h3 id="following-what-runs-set-trace">Following what runs — set trace</h3>
+<p>An error stops a script at its line and says that line as it ran, its macros replaced:
+<code>loop.aur stopped at line 2, as it ran: generate l_code = ln(code)</code>; PROBLEMS of the Script
+Editor says the same. A script that gives a wrong result without an error says nothing: <code>set trace
+on</code> writes each command as it runs, with its macros replaced.</p>
+<pre><code>. set trace on
+. forvalues i = 1/2 {
+  2.     count if zone == `i'
+  3. }
+- forvalues i = 1/2 {
+  - count if zone == 1
+  5,885
+  - count if zone == 2
+  2,593
+- }
+</code></pre>
+<ul>
+<li><strong>A <code>-</code></strong> marks a traced line, so it is not taken for a command you typed; the lines of a loop
+  are shown at each round, with the value of <code>`i'</code>.</li>
+<li><strong><code>set tracedepth 1</code></strong> traces only the commands of the script, not those run inside a command
+  of its own.</li>
+<li><strong><code>set tracedeep on</code></strong> adds the full Python traceback in Results when a module (below) stops on
+  an error; a module open in the Module Editor has it in OUTPUT AURA.</li>
+<li><strong><code>set trace off</code></strong> ends it.</li>
+</ul>
+<h3 id="python-in-a-script-py">Python in a script — py:</h3>
+<p>Between <code>py:</code> and <code>end py</code>, each on a line of its own, a script runs Python, with every variable of
+the active dataset under its own name.</p>
+<pre><code>py:
+    import numpy as np
+    aura.set_var(&quot;lexp&quot;, np.log(exppc), label=&quot;Log of spending&quot;, format=&quot;%9.3f&quot;)
+    print(&quot;mean of lexp:&quot;, round(float(np.mean(np.log(exppc))), 4))
+end py
+</code></pre>
+<ul>
+<li><strong>Inside</strong>: each variable as an array (<code>exppc</code>), the dataset <code>df</code>, <code>np</code> and <code>pd</code>, and <code>aura</code>, the
+  way back to AURA.</li>
+<li><strong>A value is kept only if it is put back</strong>: <code>aura.set_var(name, values, label=, format=)</code> makes
+  a variable with its label and format; <code>df["z"] = …</code> a bare column.</li>
+<li><strong><code>aura.run("generate z = exppc * 2")</code></strong> runs an AURA command, written in Review;
+  <code>aura.scalar(name, value)</code> makes a scalar; <code>aura.getvar(name)</code> gives a variable.</li>
+<li><strong><code>print</code></strong> writes in the Results window; a Python error is reported with its line in the
+  block. <code>help py</code> gives the rest.</li>
+</ul>
+<h3 id="a-command-of-your-own-a-module">A command of your own — a module</h3>
+<p>A module is a command written in a file <code>name.auru</code>, in Python, with AURA commands inside it.</p>
+<pre><code>&quot;&quot;&quot;above -- observations above the mean&quot;&quot;&quot;
+
+
+@command(&quot;above&quot;)
+def run(session, parsed):
+    one = varlist(min=1, max=1, numeric=True)
+    a = args(parsed, session, varlist=one)
+    v = a.varlist[0]
+    aura:
+        quietly summarize {v}
+        quietly count if {v} &gt; r(mean)
+    end aura
+    n = session.r[&quot;N&quot;]
+    text = f&quot;Above the mean of {v}: {n}&quot;
+    return result(text=text, above=n)
+
+
+test:
+    sysuse bkf98I, clear
+    above exppc
+    above exppc if zone == 2
+end test
+</code></pre>
+<pre><code>. above exppc
+Above the mean of exppc: 1982
+. above exppc if zone == 2
+Above the mean of exppc: 698
+</code></pre>
+<ul>
+<li><strong>AURA finds the command</strong> in your personal folder (<code>~/AURA/modules/personal</code>, chapter 2), the
+  packages installed, and last the working folder (chapter 17 gives the order); <code>which above</code> says
+  which file runs.</li>
+<li><strong><code>@command("above")</code></strong> names the command the function makes, as Stata's
+  <code>program define above</code>.</li>
+<li><strong><code>args()</code></strong> reads the command line: here one numeric variable; a wrong one is refused with a
+  clear message (<em>a variable is required</em>). The <code>if</code>, <code>in</code> and <code>by</code> of the user apply to the
+  commands of the block.</li>
+<li><strong>Between <code>aura:</code> and <code>end aura</code></strong>, AURA commands run, <code>{v}</code> being replaced by the variable;
+  <code>r(mean)</code> reads the result of the line above.</li>
+<li><strong><code>result()</code></strong> gives the text shown and the results kept: <code>return list</code> shows <code>r(above)</code>.</li>
+<li><strong>A help page</strong>, <code>above.aurh</code> beside the module, makes <code>help above</code> work (chapter 4).</li>
+<li><strong>The test block</strong>, at the end of the file, is not Python: AURA lines that try the command.
+  <code>test:</code> and <code>end test</code> stand alone on their lines, at the left edge.</li>
+</ul>
+<p><img alt="The Module Editor: the module, and its test" src="../images/guide/module_editor.png" /></p>
+<ul>
+<li><strong>Tools &gt; Module Editor</strong> writes and tries a module: <strong>Execute</strong> (F5) saves it, makes it the
+  command of its name for the session, then runs its test block in the Results window. Review
+  keeps one line, <code>do "…/above.auru"</code>, which does the same when typed.</li>
+<li><strong>As you type</strong>, the <strong>Problems</strong> panel lists what can be seen without running the module: an
+  <code>aura:</code> block not closed, a Python syntax error, a name used but never defined, an import never
+  used, an unknown command in a block (<em>did you mean summarize?</em>); the lines are marked in the code.</li>
+<li><strong>Completion</strong>: after a dot, after three letters of a name, or with Ctrl+Space, a list of names
+  opens, and Tab writes the one chosen; after <code>(</code>, the parameters of the function show above the
+  line.</li>
+<li><strong>Execute stops at an error</strong>: one in the module's code, and nothing runs; one in the test block,
+  at its line. The <strong>OUTPUT AURA</strong> panel, under the code, shows a copy of what Results showed
+  during Execute; a click on the line of an error goes to it.</li>
+<li><strong>OUTPUT PY</strong>, beside it, shows what the module prints with <code>print()</code> while it is open in the
+  editor, instead of the Results window.</li>
+<li><strong>The command lasts until</strong> <code>clear all</code>, <code>discard</code> or the end of the session, and Execute takes
+  a copy: an edit counts after Execute again. <strong>Module &gt; Mount Folder</strong> keeps the commands of a
+  folder for the next sessions too (chapter 17).</li>
+<li><strong>View</strong> gives the font and size, a dark or a light theme; Ctrl+B and Ctrl+J show or hide the
+  project panel and the AI panel (chapter 17).</li>
+<li><strong>The Developer Guide</strong> gives the whole of it: the reading of the command line, the results,
+  tables, help pages and dialog boxes. Chapter 17 shows how to share a module as a package, and
+  how an AI model can help write one.</li>
+</ul>
+<h3 id="the-commands-of-a-session-kept-as-a-script">The commands of a session, kept as a script</h3>
+<p>The commands typed in a session become a script in a few clicks.</p>
+<ul>
+<li><strong>Tools &gt; Export History as Script...</strong> writes every command of Review into a <code>.aur</code> file.</li>
+<li><strong>Review</strong>, right click: <em>Copy</em> or <em>Save Selection...</em> keeps the commands chosen.</li>
+<li><strong>The commands of the menus</strong> are there too, as they were written by the dialog boxes.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

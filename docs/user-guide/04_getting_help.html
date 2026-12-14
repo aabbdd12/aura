@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Getting Help — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2 on" href="04_getting_help.html">4. Getting Help</a>
+<a class="l3" href="#the-help-menu">The Help menu</a>
+<a class="l3" href="#the-help-command">The help command</a>
+<a class="l3" href="#reading-a-help-page">Reading a help page</a>
+<a class="l3" href="#the-help-window">The help window</a>
+<a class="l3" href="#running-the-examples">Running the examples</a>
+<a class="l3" href="#the-guides-and-the-manuals">The guides and the manuals</a>
+<a class="l3" href="#error-messages">Error messages</a>
+<a class="l3" href="#demos">Demos</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="4-getting-help">4. Getting Help</h2>
+<p>AURA explains itself in three places. Every command has a help page: what it does, how it is
+written, its options, and examples that run with a click. The guides — this one, the Developer
+Guide — and the manuals of the packages open in a window of their own, the AURA Guide. And when a
+command cannot run, AURA's message says why, and often how to put it right. This chapter shows how
+to open a help page and read it, how to use the help window, how to run an example, where the
+guides and the manuals are, how to read an error message, and how the demos show AURA at work.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch04</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-help-menu">The Help menu</h3>
+<p>The Help menu gathers the ways in.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>What it opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>User Guide</strong></td>
+<td>this guide, in the AURA Guide window</td>
+</tr>
+<tr>
+<td><strong>Developer Guide</strong></td>
+<td>the guide for writing commands and packages</td>
+</tr>
+<tr>
+<td><strong>AURADB Reference (Dialog Boxes)</strong></td>
+<td>the language of the dialog boxes and its examples (chapter 17)</td>
+</tr>
+<tr>
+<td><strong>Examples of the User Guide</strong></td>
+<td>its examples, one folder per chapter, copied into your AURA folder: the working folder, in the Script Editor</td>
+</tr>
+<tr>
+<td><strong>Examples of the Developer Guide</strong></td>
+<td>the same for the Developer Guide</td>
+</tr>
+<tr>
+<td><strong>Getting Started</strong></td>
+<td>a first guided tour of AURA (<code>demo start intro</code>)</td>
+</tr>
+<tr>
+<td><strong>Command Help (Console)</strong></td>
+<td>the list of the commands by subject, in the Results window (<code>help</code>)</td>
+</tr>
+<tr>
+<td><strong>List Installed Modules</strong></td>
+<td>the commands installed, and which have a help page (<code>help modules</code>)</td>
+</tr>
+<tr>
+<td><strong>Check for Updates…</strong></td>
+<td>asks whether a newer AURA exists (chapter 2)</td>
+</tr>
+<tr>
+<td><strong>About AURA…</strong></td>
+<td>the version, its release date and the license</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-help-command">The help command</h3>
+<p>The quickest way to a help page is to type <code>help</code> and the name of the command.</p>
+<pre><code>help summarize
+</code></pre>
+<ul>
+<li><strong>An abbreviation works.</strong> <code>help sum</code> and <code>help summarize</code> open the same page.</li>
+<li><strong>A function has its entry.</strong> <code>help round</code> opens the page of the functions, at <code>round()</code>.</li>
+<li><strong>A subject has its page.</strong> <code>help varlist</code> (lists of variables), <code>help functions</code>,
+  <code>help quotes</code>, <code>help comments</code>, <code>help errors</code>.</li>
+<li><strong><code>help</code> alone</strong> lists the commands by subject in the Results window.</li>
+<li><strong><code>help modules</code></strong> lists the commands installed; <code>[aurh]</code> marks those that have a help page.</li>
+<li><strong>In a dialog box</strong>, the <strong>?</strong> button opens the help page of its command.</li>
+</ul>
+<p>A name AURA does not know is answered in the Results window:</p>
+<pre><code>. help xyzzy
+No help entry for 'xyzzy'.
+</code></pre>
+<p>The message then suggests <code>help</code> and <code>help modules</code>, to find the right name.</p>
+<h3 id="reading-a-help-page">Reading a help page</h3>
+<p>Every help page has the same parts, in the same order, so you soon know where to look.</p>
+<p><img alt="The help window on the page of summarize" src="../images/guide/help_window.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Description</strong></td>
+<td>what the command does</td>
+</tr>
+<tr>
+<td><strong>Syntax</strong></td>
+<td>how it is written</td>
+</tr>
+<tr>
+<td><strong>Options</strong></td>
+<td>each option, one per line</td>
+</tr>
+<tr>
+<td><strong>Weights</strong>, <strong>Stored results</strong></td>
+<td>when the command has them: the weights it accepts, the results it keeps for later (<code>r()</code>, <code>e()</code>)</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>commands to try, each with its links to run it</td>
+</tr>
+<tr>
+<td><strong>Remarks</strong></td>
+<td>the rules, the details, the cases to know</td>
+</tr>
+</tbody>
+</table>
+<p>The syntax line has its own conventions:</p>
+<ul>
+<li><strong>Capitals</strong> mark the shortest abbreviation: <code>SUMmarize</code> can be written <code>sum</code>, <code>summ</code>, … up to
+  <code>summarize</code>.</li>
+<li><strong>Square brackets</strong> mark what is optional: <code>[if exp]</code>, <code>[, detail]</code>.</li>
+<li><strong>Italics</strong> mark what you write in its place: <em>varlist</em> is a list of variables, <em>exp</em> a
+  condition, <em>range</em> a range of observations.</li>
+<li><strong>The comma</strong> separates the options from the rest.</li>
+</ul>
+<h3 id="the-help-window">The help window</h3>
+<p>The help window stays open beside AURA: you can go on typing commands, and each new page opens in
+its own tab.</p>
+<ul>
+<li>Each <code>help</code> opens a new tab. A page already open is not opened twice: its tab is renewed.</li>
+<li>A tab closes with its <strong>×</strong>, or <strong>Ctrl+W</strong>; <strong>Ctrl+Tab</strong> goes to the next tab.</li>
+<li>A command name in blue, in a page, is a link: a click opens its help page.</li>
+</ul>
+<p>The toolbar, from left to right:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>◂ ▸</td>
+<td>back to the pages seen before in this tab, and forward again (Alt+Left, Alt+Right)</td>
+</tr>
+<tr>
+<td>Reload</td>
+<td>reads the page again (Ctrl+R)</td>
+</tr>
+<tr>
+<td>+</td>
+<td>a new tab (Ctrl+T)</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>prints the page, with a preview (Ctrl+P)</td>
+</tr>
+<tr>
+<td>History ▾</td>
+<td>the pages opened recently</td>
+</tr>
+<tr>
+<td>☰</td>
+<td>shows or hides the contents of the page (F9)</td>
+</tr>
+<tr>
+<td>Jump to ▾</td>
+<td>goes to a section of the page</td>
+</tr>
+<tr>
+<td>A− 100 % A+</td>
+<td>the size of the text (Ctrl+minus, Ctrl+0, Ctrl+plus, or Ctrl and the mouse wheel)</td>
+</tr>
+<tr>
+<td>Command:</td>
+<td>type the name of a command and press Enter: its page opens in a new tab</td>
+</tr>
+<tr>
+<td>Find: ▴ ▾ ✕</td>
+<td>finds a word in the page (below)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Find.</strong> Type a word: every match is highlighted, and the counter says where you are (<code>2/7</code>).</p>
+<ul>
+<li><strong>Enter</strong> or <strong>F3</strong> goes to the next match; <strong>Shift+Enter</strong> or <strong>Shift+F3</strong> to the previous one.</li>
+<li><strong>Ctrl+F</strong> puts the cursor in the field; <strong>Esc</strong> clears the search, the window stays open.</li>
+</ul>
+<p><strong>Contents.</strong> A long page opens with its contents on the left: its sections and the groups of its
+examples. A click goes there; <strong>☰</strong> hides or shows the panel.</p>
+<p>The size of the text is kept from one session to the next.</p>
+<h3 id="running-the-examples">Running the examples</h3>
+<p>The examples of a help page run with a click, on data made for them, without changing yours.</p>
+<p><img alt="The examples of the page of summarize, with their links" src="../images/guide/help_examples.png" /></p>
+<p>Under each example, two links:</p>
+<ul>
+<li><strong>run in command window</strong> — runs the example as if you had typed it: the command appears in the
+  Results window, above its result, and in Review.</li>
+<li><strong>run in dialog box</strong> — opens the dialog box of the command, filled in as the example. Change a
+  field and click OK to see what changes. Only commands whose box can be filled in have this link.</li>
+</ul>
+<p>A click puts AURA in <strong>demo mode</strong>:</p>
+<ul>
+<li>AURA puts your datasets and results aside, then prepares the data of the page;</li>
+<li>a banner names the command and the example's number: <em>Command: summarize || Demo example 05</em>;</li>
+<li><strong>End demo</strong>, in the banner, or the command <code>demo end</code>, gives back your datasets and results as
+  they were.</li>
+</ul>
+<p><img alt="AURA in demo mode, after a click on example 5 of summarize" src="../images/guide/demo.png" /></p>
+<p>Two rules make the examples work as written:</p>
+<ul>
+<li><strong>An example builds on the ones above it.</strong> The examples of a page come in groups; a group ends
+  at a blank line or a line of text. A click first runs, without showing them, the examples above
+  it in its group: a <code>predict</code> example finds the <code>regress</code> it follows.</li>
+<li><strong>Nothing is done behind your back.</strong> An example that writes or deletes a file, opens a window
+  or runs Python code is never run that way: it runs only when you click it.</li>
+</ul>
+<h3 id="the-guides-and-the-manuals">The guides and the manuals</h3>
+<p>The guides and the manuals of the packages open in a window of their own, the <strong>AURA Guide</strong>.</p>
+<p><img alt="The AURA Guide window: on the left, the contents of the whole guide" src="../images/guide/guide_window.png" /></p>
+<table>
+<thead>
+<tr>
+<th>To open</th>
+<th>Do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>this guide</td>
+<td><strong>Help &gt; User Guide</strong>, or <code>view help</code></td>
+</tr>
+<tr>
+<td>the Developer Guide</td>
+<td><strong>Help &gt; Developer Guide</strong>, or <code>view help developer</code></td>
+</tr>
+<tr>
+<td>the manual of DAAP</td>
+<td><code>daapmanual</code>, or <strong>Statistics &gt; DAAP &gt; User Manual</strong></td>
+</tr>
+<tr>
+<td>the manual of SUBSIM</td>
+<td><code>subsimmanual</code>, or <strong>Statistics &gt; SUBSIM &gt; User Manual</strong></td>
+</tr>
+<tr>
+<td>the manual of DESYCO</td>
+<td><code>desycomanual</code>, or <strong>Statistics &gt; DESYCO &gt; User Manual</strong></td>
+</tr>
+<tr>
+<td>the language of the dialog boxes</td>
+<td><strong>Help &gt; AURADB Reference (Dialog Boxes)</strong>; in the Dialog Studio, <strong>Help &gt; Dialog Studio and AURADB Reference</strong> (chapter 17)</td>
+</tr>
+</tbody>
+</table>
+<p>This guide and the Developer Guide have one page per chapter.</p>
+<ul>
+<li>Their first page lists the chapters; a click opens one.</li>
+<li>The <strong>Contents</strong> panel, on the left, lists the whole guide: the chapter you read is open on its
+  sections. <strong>Guide Contents</strong>, at its top, goes back to the first page.</li>
+<li><strong>Display All</strong> shows the whole guide in one page, at the place you read; <strong>Display a Chapter</strong>
+  comes back to the chapter. AURA opens the guide in the form chosen last. In the whole guide,
+  <strong>Find</strong> searches every chapter, and <strong>Print</strong> prints them all.</li>
+<li><strong>Print</strong> lays the pages out as a book's, whatever the zoom: each chapter on a new page, the
+  name of the guide and the page number at the foot. <strong>File &gt; Export as PDF...</strong> writes the same
+  pages straight to a PDF file, fonts included; to make a PDF, it is surer than a PDF printer,
+  whose driver may refuse a font.</li>
+<li>A command name in the text is a link to its help page.</li>
+<li><strong>◂ ▸</strong> go back and forward among the pages read.</li>
+</ul>
+<p>The AURA Guide has the toolbar of the help window, with <strong>Zoom in</strong>, <strong>Zoom out</strong> and <strong>100%</strong> for
+the size of the text, and <strong>Font &amp; Size</strong> for its font. AURA keeps them for the next sessions.</p>
+<p>A help page of a DAAP, SUBSIM or DESYCO command has a link, <strong>Technical note</strong>, that opens the
+package's manual at the section of that command.</p>
+<h3 id="error-messages">Error messages</h3>
+<p>When a command cannot run, AURA says why in red, with a code, and often suggests what you meant.</p>
+<pre><code>. summarize exppcc
+r(111);  variable exppcc not found
+         Hint: Did you mean exppc?
+
+. summarize exppc, detal
+r(121);  Option 'detal' not allowed with 'summarize'.
+         Hint: Did you mean 'detail'?
+
+. sumarize exppc
+r(199);  Command 'sumarize' unknown.
+         Hint: Did you mean summarize?
+</code></pre>
+<p>A message starts with its kind and its code:</p>
+<ul>
+<li><strong>r(#)</strong> — an error: the command has not run.</li>
+<li><strong>w(#)</strong> — a warning: the command has run, but something deserves your attention.</li>
+<li><strong>n(#)</strong> — a note, for your information.</li>
+</ul>
+<p>The code tells the kind of problem: 111, a name not found; 121, an option the command does not
+have; 199, an unknown command.</p>
+<ul>
+<li><strong><code>help errors</code></strong> lists every code, grouped by kind, with what it means.</li>
+<li><strong><code>error 111</code></strong> shows the message of code 111.</li>
+<li>In a script, the first error stops the script; chapter 16 shows how to go on after an error
+  (<code>capture</code>).</li>
+</ul>
+<h3 id="demos">Demos</h3>
+<p>The demos show AURA at work on real data, step by step. There are two kinds.</p>
+<p><strong>Guided tours.</strong> A tour opens its data and its script in the Script Editor; you run the commands
+yourself, one by one or all together.</p>
+<ul>
+<li><strong>Help &gt; Getting Started</strong> starts the first tour: <code>demo start intro</code>.</li>
+<li><code>demo list</code> lists the tours, with one line on each.</li>
+<li>A banner names the tour. <strong>End demo</strong>, or <code>demo end</code>, gives back your datasets and results.</li>
+</ul>
+<p><strong>Demos of a command.</strong> Some commands come with a few numbered demos, which run apart from your
+session: your data and your results do not change.</p>
+<pre><code>demo regress list
+demo regress, number(1)
+</code></pre>
+<ul>
+<li><code>demo regress list</code> lists the demos of <code>regress</code>.</li>
+<li><code>demo regress, number(1)</code> runs the first one: each command is shown, then its result.</li>
+<li>The option <code>interactive</code> opens the demo as a script, with the tour banner, to run it yourself;
+  <code>keep</code> keeps the data the demo made, in place of yours.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

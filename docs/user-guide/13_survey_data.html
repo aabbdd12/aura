@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Survey Data — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2 on" href="13_survey_data.html">13. Survey Data</a>
+<a class="l3" href="#the-design-svyset-and-svydes">The design — svyset and svydes</a>
+<a class="l3" href="#estimates-of-the-population-svy">Estimates of the population — svy:</a>
+<a class="l3" href="#groups-and-subpopulations-over-and-subpop">Groups and subpopulations — over() and subpop()</a>
+<a class="l3" href="#comparing-estimates-lincom-and-test">Comparing estimates — lincom and test</a>
+<a class="l3" href="#tables-svy-tabstat">Tables — svy: tabstat</a>
+<a class="l3" href="#persons-or-households-units">Persons or households — units()</a>
+<a class="l3" href="#quantile-groups-nquantiles-and-wover">Quantile groups — nquantiles() and wover()</a>
+<a class="l3" href="#regression-svy-regress">Regression — svy: regress</a>
+<a class="l3" href="#what-the-design-costs-estat-effects">What the design costs — estat effects</a>
+<a class="l3" href="#functions-of-the-estimates-nlcom-and-nlexp">Functions of the estimates — nlcom and nlexp</a>
+<a class="l3" href="#the-dialog-boxes">The dialog boxes</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="13-survey-data">13. Survey Data</h2>
+<p>A household survey is not a simple random sample. The country is cut into strata, clusters of
+households — the primary sampling units, or PSUs — are drawn in each stratum, then households in
+each cluster, and each household carries a weight: the number of households it stands for. The
+estimates must follow this design: the weights give the right means and totals, and the strata and
+clusters give the right standard errors. This chapter shows how to declare the design, estimate
+means, totals, ratios and shares with their standard errors, work on groups and subpopulations,
+count persons rather than households, make quantile groups, estimate a regression, measure what the
+design costs, and compute functions of the estimates.</p>
+<p>The examples use the survey of Burkina Faso, 1998 (<code>sysuse bkf98I, clear</code>): 8478 households in 425
+clusters (<code>psu</code>) and 10 strata (<code>strata</code>), with their weight (<code>weight</code>) and their size (<code>size</code>).</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch13</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-design-svyset-and-svydes">The design — svyset and svydes</h3>
+<p><code>svyset</code> declares the design once; every <code>svy:</code> command then follows it.</p>
+<pre><code>svyset psu [pw=weight], strata(strata)
+svyset                                show the design
+svydes                                describe the strata and the clusters
+svyset, clear                         forget it
+</code></pre>
+<ul>
+<li><strong>The PSU</strong> comes first, then the sampling weight <code>[pw=…]</code>, then <code>strata()</code>. <code>fpc()</code> gives a
+  finite population correction, when a large part of the population was drawn.</li>
+<li><strong>A file can bring its design</strong>: opening a Stata file that holds one prints "(survey design
+  imported from .dta…)", as bkf98I does. A <code>.aura</code> file keeps the design (chapter 6).</li>
+<li><strong>The design goes with the dataset</strong>: each dataset of the Workspace keeps its own.</li>
+<li><strong>Data &gt; Survey Design</strong> opens the dialog box of <code>svyset</code> (Set...) and runs <code>svydes</code> (Describe).</li>
+</ul>
+<pre><code>. svydes
+Survey: Describing stage 1 sampling units
+
+Sampling weights: weight
+             VCE: linearized
+     Single unit: certainty
+        Strata 1: strata
+ Sampling unit 1: psu
+           FPC 1: &lt;zero&gt;
+                                   Number of obs per unit
+   Stratum   # units       # obs     Min     Mean     Max
+    ───────────────────────────────────────────────────────
+         1        63       1,255      17     19.9      21
+         2        44         879      19     20.0      21
+       ...
+        10        31         621      19     20.0      21
+    ───────────────────────────────────────────────────────
+        10       425       8,478      15     19.9      21
+</code></pre>
+<p><code>svydes</code> gives, for each stratum, its clusters, its households and the households per cluster. A
+stratum with a single cluster adds nothing to the variance, and the estimates say so in a note.</p>
+<h3 id="estimates-of-the-population-svy">Estimates of the population — svy:</h3>
+<p>The prefix <code>svy:</code> estimates a mean, a total, a ratio or a share of the population, with the
+standard error of the design.</p>
+<pre><code>svy: mean exppc
+svy: mean exppc size, level(90)
+svy: total size
+svy: ratio exppc/size
+svy: proportion zone
+</code></pre>
+<pre><code>. svy: mean exppc
+Survey: Mean estimation
+
+Number of strata =  10             Number of obs   =     8,478
+Number of PSUs   = 425             Population size = 1,398,888
+                                   Design df       =       415
+───────┬──────────────────────────────────────────────
+       │                       Linearized
+       │   Mean    Std. err.   [95% conf.   interval]
+───────┼──────────────────────────────────────────────
+ exppc │ 173,791    7,089.46      159,856     187,727
+───────┴──────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>Population size</strong> is the sum of the weights: the households of Burkina Faso.</li>
+<li><strong>Design df</strong>, the degrees of freedom of the design, is the number of clusters minus the number
+  of strata: the t values and intervals use it.</li>
+<li><strong>Linearized</strong> says how the standard error is computed: from the contribution of each cluster,
+  stratum by stratum.</li>
+<li><strong>The mean is weighted</strong>: 173,791 francs per person on average over the households, against
+  190,847 for the unweighted mean of <code>summarize</code>.</li>
+<li><code>svy: total size</code> gives the number of persons in the households, 10.6 million;
+  <code>svy: ratio exppc/size</code> divides two totals; <code>svy: proportion zone</code> gives the share of each value.</li>
+<li><strong><code>level(90)</code></strong> changes the intervals, <strong><code>dec(2)</code></strong> the decimals of the table.</li>
+</ul>
+<h3 id="groups-and-subpopulations-over-and-subpop">Groups and subpopulations — over() and subpop()</h3>
+<p><code>over()</code> gives an estimate for each group; <code>subpop()</code> estimates on one part of the population.</p>
+<pre><code>svy: mean exppc, over(zone)
+svy: mean exppc, over(zone sex)
+svy, subpop(zone == 1): mean exppc
+svy: mean exppc if zone == 1
+</code></pre>
+<pre><code>. svy: mean exppc, over(zone)
+────────────┬──────────────────────────────────────────────
+            │                       Linearized
+            │   Mean    Std. err.   [95% conf.   interval]
+────────────┼──────────────────────────────────────────────
+ exppc@zone │
+   Rural    │ 119,829    3,956.73      112,051     127,607
+   Urban    │ 358,785   22,779.83      314,007     403,563
+────────────┴──────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>Each group is a subpopulation</strong>: the whole design is kept, and the covariance between the
+  groups is kept too, for comparing them.</li>
+<li><strong>Two variables</strong> in <code>over()</code> give their combinations: Rural, Male; Rural, Female…</li>
+<li><strong><code>subpop(zone == 1)</code></strong> estimates on the rural households, the whole design kept. With <code>svy:</code>,
+  <code>if zone == 1</code> does the same: the two last commands give the same result.</li>
+<li><strong>Do not keep only the rural households</strong> before <code>svy:</code>: the design would lose its other
+  clusters, and the standard error would take the number of rural households as fixed in advance.</li>
+</ul>
+<h3 id="comparing-estimates-lincom-and-test">Comparing estimates — lincom and test</h3>
+<p>After <code>svy:</code>, <code>lincom</code> and <code>test</code> compare the estimates, with the standard error of the design.</p>
+<pre><code>svy: mean exppc, over(zone) coeflegend
+lincom _b[exppc@2.zone] - _b[exppc@1.zone]
+test _b[exppc@2.zone] = _b[exppc@1.zone]
+</code></pre>
+<ul>
+<li><strong><code>coeflegend</code></strong> shows the name of each estimate — <code>_b[exppc@1.zone]</code>, <code>_b[exppc@2.zone]</code> —
+  the names <code>lincom</code> and <code>test</code> read.</li>
+<li><strong><code>lincom</code></strong> gives the gap, 238,956 francs per person, with its standard error, 23,127, its t on
+  the degrees of freedom of the design and its interval.</li>
+<li><strong><code>test</code></strong> gives the adjusted Wald test of the design: F(1, 415) = 106.75.</li>
+</ul>
+<h3 id="tables-svy-tabstat">Tables — svy: tabstat</h3>
+<p><code>svy: tabstat</code> makes a table of statistics by group, with the standard errors of the design.</p>
+<pre><code>svy: tabstat exppc size, by(zone) stats(mean semean)
+</code></pre>
+<ul>
+<li><strong><code>semean</code></strong>, <strong><code>sesum</code></strong> and <strong><code>seprop</code></strong> are the standard errors of the mean, of the sum and of
+  the share of each group (<code>prop</code>).</li>
+<li><code>by()</code> takes one or two variables, as <code>tabstat</code> does (chapter 10); <code>export()</code> writes the table to
+  a file.</li>
+</ul>
+<h3 id="persons-or-households-units">Persons or households — units()</h3>
+<p>A survey draws households; a study of poverty often counts persons. <code>units()</code> says it in the
+command: each household counts for its members.</p>
+<pre><code>svy: mean exppc                   the mean over the households: 173,791
+svy: mean exppc, units(size)      the mean over the persons: 123,456
+</code></pre>
+<ul>
+<li><strong>The weight of the design is multiplied</strong> by <code>size</code> for this estimation alone, and a note says
+  it under the table: <em>Weights: weight × size</em>.</li>
+<li><strong>Large households spend less per person</strong>: counted by their members, they pull the mean down.</li>
+<li><code>units()</code> goes with <code>svy: mean</code>, <code>total</code>, <code>ratio</code>, <code>proportion</code>, <code>tabstat</code>, <code>regress</code> and
+  <code>nlexp</code>. It can be any count: adult equivalents, hectares.</li>
+<li><strong>Keep in <code>svyset</code> the weight of the unit drawn</strong>, the household. With the size in the weight of
+  the design, a statistic per person comes out the same, but every later estimate counts persons:
+  <code>svy: total totexp</code> would count the spending of each household as many times as it has members.</li>
+</ul>
+<h3 id="quantile-groups-nquantiles-and-wover">Quantile groups — nquantiles() and wover()</h3>
+<p>Quintiles and deciles group the population by its level of living: the poorest fifth, the next one.</p>
+<pre><code>svy: mean exppc, units(size) nquantiles(5)
+xtile q = exppc [aw=weight*size], nquantiles(5) proportions
+svy: mean exppc, units(size) wover(q)
+svy: mean size, units(size) wover(q)
+svy: mean exppc, units(size) over(zone) wover(q)
+</code></pre>
+<ul>
+<li><strong><code>nquantiles(5)</code></strong> makes the five groups of the variable itself, each exactly a fifth of the
+  population, and gives the mean of each.</li>
+<li><strong><code>xtile …, proportions</code></strong> makes a grouping, <code>q</code>, that other variables can be estimated over:
+  <code>wover(q)</code> gives the household size of each quintile of spending (chapter 10). The first two
+  estimations give the same numbers.</li>
+<li><strong>The weight of <code>xtile</code> chooses the population</strong>: <code>[aw=weight*size]</code> gives quintiles of persons.</li>
+<li><strong>The cut points between the quintiles are estimated</strong>: another sample would give other cut
+  points, hence other groups. <code>nquantiles()</code> and <code>wover()</code> take it into account in the standard
+  errors; <code>wover(q, fixed)</code> takes the cut points as given. For the spending per person of each
+  quintile of persons:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Quintile</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Std. err., cut points fixed</th>
+<th style="text-align: right;">Std. err., cut points estimated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">37,326</td>
+<td style="text-align: right;">428</td>
+<td style="text-align: right;">727</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">58,811</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">872</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">78,522</td>
+<td style="text-align: right;">194</td>
+<td style="text-align: right;">1,241</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">112,157</td>
+<td style="text-align: right;">392</td>
+<td style="text-align: right;">2,368</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">330,464</td>
+<td style="text-align: right;">13,062</td>
+<td style="text-align: right;">17,433</td>
+</tr>
+</tbody>
+</table>
+<p>The difference is large when the variable estimated is the one ranked: the mean of a narrow middle
+quintile moves with its bounds. It is small for a variable that follows the ranking loosely — for
+the household size of the first quintile, 0.347 against 0.344 — and nil for groups set by a known
+threshold: a poverty line given in advance, an area.</p>
+<h3 id="regression-svy-regress">Regression — svy: regress</h3>
+<p><code>svy: regress</code> estimates a linear regression with the weights and the standard errors of the design.</p>
+<pre><code>svy: regress exppc size i.zone
+svy: regress exppc size i.zone, units(size)
+</code></pre>
+<pre><code>. svy: regress exppc size i.zone
+Survey: Linear regression
+
+Number of strata =  10                             Number of obs   =     8,478
+Number of PSUs   = 425                             Population size = 1,398,888
+                                                   Design df       =       415
+                                                   F(2, 414)       =     92.30
+                                                   Prob &gt; F        =    0.0000
+                                                   R-squared       =    0.0892
+</code></pre>
+<ul>
+<li><strong>The table that follows is that of <code>regress</code></strong> (chapter 14): labels, categories, t on the
+  degrees of freedom of the design, the standard errors marked <em>Linearized</em>. The F test above it
+  is adjusted for the design.</li>
+<li><strong>Over the households</strong>, each additional member lowers the spending per person by 10,730 francs on
+  average (standard error 915); urban households spend 211,503 francs more.</li>
+<li><strong>Over the persons</strong>, with <code>units(size)</code>, the slope of the household size is −3,904 instead of
+  −10,730.</li>
+<li><strong>After <code>svy: regress</code></strong>, <code>test</code>, <code>testparm</code>, <code>lincom</code>, <code>contrast</code>, <code>predict</code> and <code>margins</code> read
+  its estimates (chapter 14).</li>
+</ul>
+<h3 id="what-the-design-costs-estat-effects">What the design costs — estat effects</h3>
+<p>After any <code>svy:</code> estimate, <code>estat effects</code> compares its variance with that of a simple random sample
+of the same size.</p>
+<pre><code>svy: regress exppc size i.zone
+estat effects
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DEFF</td>
+<td>the variance of the design, divided by that of a simple random sample</td>
+</tr>
+<tr>
+<td>DEFT</td>
+<td>the same ratio for the standard error: its square root</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>For the household size</strong>, DEFF is 1.79: the 8478 households of the survey are worth
+  8478 / 1.79 = 4735 households drawn at random.</li>
+<li><strong>The clusters raise DEFF</strong>: the households of one cluster resemble each other. The strata lower
+  it: each stratum is drawn apart.</li>
+<li>After a subpopulation, <code>srssubpop</code> draws the simple random sample from the subpopulation alone.</li>
+</ul>
+<h3 id="functions-of-the-estimates-nlcom-and-nlexp">Functions of the estimates — nlcom and nlexp</h3>
+<p><code>nlcom</code> computes a function of the estimates just made; <code>nlexp</code> writes a function of means in one
+command.</p>
+<pre><code>svy: mean exppc totexp
+nlcom (share: exppc/totexp)
+generate poor = exppc &lt; pline
+svy: nlexp mean(size*poor)/mean(size), expname(headcount)
+</code></pre>
+<ul>
+<li><strong><code>nlcom</code></strong> gives the value of the function and its standard error by the delta method: here
+  the spending per person as a share of the household's spending.</li>
+<li><strong><code>nlexp</code></strong> estimates the means written in <code>mean(…)</code>, then the function of them: here the share of
+  persons living in a poor household, 0.518 — the same as <code>svy: mean poor, units(size)</code>.</li>
+<li><strong><code>expname()</code></strong> names the result in the table.</li>
+</ul>
+<p>The bootstrap of a survey — <code>bootstrap, svy</code> — draws whole clusters in each stratum: chapter 11.</p>
+<h3 id="the-dialog-boxes">The dialog boxes</h3>
+<ul>
+<li><strong>Statistics &gt; Survey Data Analysis</strong>: Mean, Total, Ratio, Proportion; Summary Statistics
+  (svy: tabstat); Linear Regression; Nonlinear Combination; Nonlinear Expression.</li>
+<li><strong>The box of the estimates</strong> has a tab <strong>Over</strong> with the three kinds of groups — categorical
+  variables (<code>over()</code>), group weights (<code>wover()</code>), groups of the variable itself
+  (<code>nquantiles()</code>) — and a field <em>Units per observation</em> for <code>units()</code>.</li>
+<li><strong>Data &gt; Survey Design &gt; Set...</strong> writes <code>svyset</code>.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

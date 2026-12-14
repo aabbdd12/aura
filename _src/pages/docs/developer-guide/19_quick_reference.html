@@ -1,0 +1,869 @@
+<!-- title: 19. Quick Reference — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/19_quick_reference.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2 on" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l3" href="#the-files-of-a-command">The files of a command</a>
+<a class="l3" href="#the-shape-of-a-module">The shape of a module</a>
+<a class="l3" href="#the-names-a-module-receives">The names a module receives</a>
+<a class="l3" href="#args">args()</a>
+<a class="l3" href="#what-args-gives-back">What args() gives back</a>
+<a class="l3" href="#the-session">The session</a>
+<a class="l3" href="#results">Results</a>
+<a class="l3" href="#the-codes-of-errors">The codes of errors</a>
+<a class="l3" href="#help-pages">Help pages</a>
+<a class="l3" href="#demos-and-dialog-boxes">Demos and dialog boxes</a>
+<a class="l3" href="#commands-for-the-developer">Commands for the developer</a>
+<a class="l3" href="#keys-of-the-module-editor">Keys of the Module Editor</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="19-quick-reference">19. Quick Reference</h2>
+<p>This chapter gathers, in tables, what the chapters before it explain: the files of a command, the
+names a module receives, <code>args()</code>, the session, the results, the help pages, the commands and keys
+a developer uses. Each table names the chapter that explains it.</p>
+<h3 id="the-files-of-a-command">The files of a command</h3>
+<p>A command is a module and the files beside it, each named after the command. AURA finds them by
+their names, in the folders where it looks for commands (chapter 2): the session's folder, the
+personal folder, the packages, the folders mounted, AURA's own folders.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>Where AURA finds it</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name.auru</code></td>
+<td>the module: the command itself</td>
+<td>the folders of commands</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>name.aurh</code></td>
+<td>its help page</td>
+<td>beside the module, or in a folder of commands</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>name.demo</code></td>
+<td>its demos</td>
+<td>beside the module</td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>name.demos/</code></td>
+<td>the data of its demos</td>
+<td>beside the <code>.demo</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td><code>name.auradb</code></td>
+<td>its dialog box (<code>db name</code>)</td>
+<td>beside the module, or in a folder of commands</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>name.caudb</code></td>
+<td>a child dialog box, opened by a button</td>
+<td>beside the box, or in a folder of AURA</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>name.taudb</code></td>
+<td>a reference page, included by a box (<code>INCLUDE name</code>)</td>
+<td>beside the box, a folder of commands, or AURA's own</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>tests/test_name.py</code></td>
+<td>its tests (Run Tests)</td>
+<td>below the module</td>
+<td>16</td>
+</tr>
+<tr>
+<td><code>name.lst</code></td>
+<td>the manifest of a package</td>
+<td>in the package's folder</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>aurap.menu</code></td>
+<td>the menu entries of a package</td>
+<td>in the package's folder</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>aura.cnt</code></td>
+<td>the list of the packages of a repository</td>
+<td>at the top of the repository</td>
+<td>17</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-shape-of-a-module">The shape of a module</h3>
+<p>A module declares its command, reads its line with <code>args()</code>, and gives back what it shows and what
+it keeps. The test block at the end tries it. This one, <code>nabove</code>, gives the share of the
+observations above a value; it is in <code>examples/dev_guide/ch19</code>.</p>
+<pre><code class="language-python">&quot;&quot;&quot;nabove -- the share of the observations above a value&quot;&quot;&quot;
+
+
+# the command nabove; &quot;rclass&quot;: its results go to r()
+@command(&quot;nabove&quot;, &quot;rclass&quot;)
+def run(session, parsed):
+    # one numeric variable, if/in, two weights, a value required
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True),
+             weights=[&quot;aweight&quot;, &quot;fweight&quot;],
+             options={&quot;cut&quot;: real(required=True)})
+    v = a.varlist[0]                       # the variable
+    x = a.df[v]                            # its values, rows chosen
+    # the weight of each row: 1 without one
+    w = a.df[a.weight] if a.weight else x * 0 + 1
+    keep = x.notna() &amp; w.notna()           # the rows counted
+    if not keep.any():                     # nothing to count
+        error(f&quot;no observation with {v} known&quot;, code=2000)
+    above = (x[keep] &gt; a.opt.cut) * w[keep]    # weight above cut
+    share = 100 * above.sum() / w[keep].sum()  # in percent
+    # what it shows, and the results it keeps in r()
+    return result(text=f&quot;{share:.2f}% of {v} above {a.opt.cut:g}&quot;,
+                  N=int(keep.sum()), share=share, cut=a.opt.cut)
+
+# the test block: Execute runs these lines of AURA
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    nabove exppc, cut(100000)         // the share above 100,000
+    nabove exppc [aw=weight] if zone == 2, cut(100000)
+    assert r(N) == 2593               // the urban households
+end test
+</code></pre>
+<p>Execute (F5) runs the test block; the two commands show <code>49.65% of exppc above 100000</code> and
+<code>79.21% of exppc above 100000</code>.</p>
+<h3 id="the-names-a-module-receives">The names a module receives</h3>
+<p>AURA gives these names to every module when it runs it: a module uses them without importing them
+(chapter 1).</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Names</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>declare the command</td>
+<td><code>command(name, kind=None)</code>, used as <code>@command("name", "rclass")</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>read the line typed</td>
+<td><code>args()</code>; the arguments <code>varlist</code>, <code>namelist</code>, <code>name</code>, <code>anything</code>; the options <code>flag</code>, <code>integer</code>, <code>real</code>, <code>string</code>, <code>varname</code>, <code>varlist_opt</code>, <code>newvarname</code>, <code>expression</code>, <code>choice</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>show and keep</td>
+<td><code>result()</code>, <code>text()</code>, <code>note()</code>, <code>warning()</code>, <code>error()</code></td>
+<td>6, 7</td>
+</tr>
+<tr>
+<td>make tables</td>
+<td><code>TableSpec</code>, <code>StackedTable</code>, <code>render_text</code>, <code>build_coefficient_table</code>, <code>build_estimation_header</code></td>
+<td>6, 8</td>
+</tr>
+<tr>
+<td>an estimation's header</td>
+<td><code>ml_header</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>the variance of a survey design</td>
+<td><code>psu_cov</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td>graphs</td>
+<td><code>draw</code>, <code>show</code>, and <code>graph</code> (the options of AURA's graphs)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>commands of AURA</td>
+<td><code>run_cmd</code>, and <code>aura</code> (<code>aura.local()</code>, <code>aura.rc</code>); the <code>aura:</code> blocks</td>
+<td>11</td>
+</tr>
+</tbody>
+</table>
+<p>AURA also gives older names, kept for the modules written before AURA 1.8 and not taught in this
+guide: <code>Table</code> and the functions <code>table_from_*</code>, <code>render_markdown</code>, <code>render_html</code>,
+<code>render_latex</code>, <code>render_csv</code>, <code>active_df</code>, <code>sw_pair</code>, <code>sw_resolve</code>, <code>sw_load</code>, <code>inputs</code>, <code>outputs</code>
+and <code>tables</code>.</p>
+<h3 id="args">args()</h3>
+<p><code>args()</code> reads the line typed against what the module declares, and refuses the rest with AURA's
+messages and codes (chapter 3).</p>
+<pre><code class="language-python">a = args(parsed, session, varlist=None, options=None, if_in=True,
+         weights=None, namelist=None, anything=None)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>What it declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist=varlist(…)</code></td>
+<td>the variables written after the command</td>
+</tr>
+<tr>
+<td><code>options={"name": type, …}</code></td>
+<td>the options, each with its type</td>
+</tr>
+<tr>
+<td><code>if_in=True</code></td>
+<td>whether <code>if</code> and <code>in</code> are allowed; <code>False</code> refuses them, r(101)</td>
+</tr>
+<tr>
+<td><code>weights=["aweight", …]</code></td>
+<td>the types of weight allowed; none without it, r(101)</td>
+</tr>
+<tr>
+<td><code>namelist=namelist(…)</code></td>
+<td>names that need not exist, instead of variables</td>
+</tr>
+<tr>
+<td><code>anything=anything(…)</code></td>
+<td>the text written after the command, as it is</td>
+</tr>
+</tbody>
+</table>
+<p>The four kinds of arguments take these parameters.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist()</code></td>
+<td><code>min=0</code>, <code>max=None</code>, <code>numeric=False</code>, <code>string=False</code>, <code>factors=False</code></td>
+</tr>
+<tr>
+<td><code>namelist()</code></td>
+<td><code>min=1</code>, <code>max=None</code>, <code>name=None</code>, <code>id=None</code>, <code>local=False</code></td>
+</tr>
+<tr>
+<td><code>name()</code></td>
+<td><code>required=True</code>, <code>name=None</code>, <code>id=None</code>, <code>local=False</code></td>
+</tr>
+<tr>
+<td><code>anything()</code></td>
+<td><code>required=True</code>, <code>name=None</code>, <code>id=None</code>, <code>equalok=False</code>, <code>everything=False</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each option has a type. <code>required=True</code> makes an option needed: r(198) without it.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Parameters</th>
+<th><code>a.opt.name</code> holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flag()</code></td>
+<td><code>default=False</code></td>
+<td><code>True</code> when written</td>
+</tr>
+<tr>
+<td><code>integer()</code></td>
+<td><code>default=0</code>, <code>min</code>, <code>max</code>, <code>required</code></td>
+<td>an integer</td>
+</tr>
+<tr>
+<td><code>real()</code></td>
+<td><code>default=0.0</code>, <code>min</code>, <code>max</code>, <code>required</code></td>
+<td>a number</td>
+</tr>
+<tr>
+<td><code>string()</code></td>
+<td><code>default=""</code>, <code>required</code></td>
+<td>the text, without its quotes</td>
+</tr>
+<tr>
+<td><code>varname()</code></td>
+<td><code>default=None</code>, <code>required</code></td>
+<td>a variable's name, checked</td>
+</tr>
+<tr>
+<td><code>varlist_opt()</code></td>
+<td><code>default=None</code>, <code>required</code></td>
+<td>a list of variables, checked</td>
+</tr>
+<tr>
+<td><code>newvarname()</code></td>
+<td><code>default=None</code>, <code>required</code></td>
+<td>a name no variable has yet</td>
+</tr>
+<tr>
+<td><code>expression()</code></td>
+<td><code>default=None</code>, <code>required</code>, <code>numeric=True</code></td>
+<td>its values, for the rows of <code>a.df</code></td>
+</tr>
+<tr>
+<td><code>choice("a", "b", …)</code></td>
+<td><code>default=None</code>, <code>required</code></td>
+<td>one of the words given</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-args-gives-back">What args() gives back</h3>
+<p><code>args()</code> returns an object; its fields and methods are the line read (chapters 3 to 5 and 9).</p>
+<table>
+<thead>
+<tr>
+<th>Field or method</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a.varlist</code></td>
+<td>the variables written, lists like <code>x*</code> written out</td>
+</tr>
+<tr>
+<td><code>a.depvar</code>, <code>a.indepvars</code></td>
+<td>the first variable, and the others</td>
+</tr>
+<tr>
+<td><code>a.namelist</code>, <code>a.name</code>, <code>a.anything</code></td>
+<td>what <code>namelist()</code>, <code>name()</code>, <code>anything()</code> read</td>
+</tr>
+<tr>
+<td><code>a.df</code></td>
+<td>the data of the rows chosen by <code>if</code> and <code>in</code>, in the types of calculation</td>
+</tr>
+<tr>
+<td><code>a.opt.name</code></td>
+<td>the value of each option</td>
+</tr>
+<tr>
+<td><code>a.typed.name</code></td>
+<td>each option as it was typed, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>a.weight</code>, <code>a.weight_type</code></td>
+<td>the weight's variable and type, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>a.if_cond</code>, <code>a.obs_range</code></td>
+<td>the <code>if</code> and the <code>in</code> written</td>
+</tr>
+<tr>
+<td><code>a.design</code></td>
+<td>the survey design (<code>svyset</code>), or <code>None</code></td>
+</tr>
+<tr>
+<td><code>a.evaluate(text, numeric=False, what=None)</code></td>
+<td>an expression, by AURA's rules, for the rows of <code>a.df</code></td>
+</tr>
+<tr>
+<td><code>a.condition(text)</code></td>
+<td>a condition, by the rules of <code>if</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-session">The session</h3>
+<p><code>session</code> is AURA's session: the data, their labels, the datasets of the Workspace and the results
+(chapter 4 and after).</p>
+<table>
+<thead>
+<tr>
+<th>To</th>
+<th>Call</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>read the data</td>
+<td><code>session.get_dataframe()</code>, <code>session.variables</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>add a variable</td>
+<td><code>session.add_variable(name, values, label="")</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>replace one</td>
+<td><code>session.replace_variable(name, values, label=None)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>drop variables</td>
+<td><code>session.drop_variables(names)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>put them in an order</td>
+<td><code>session.reorder_variables(names)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>drop observations</td>
+<td><code>session.drop_observations(mask)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>a variable's label</td>
+<td><code>session.set_var_label(name, text)</code>, <code>session.get_var_label(name)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>a set of value labels</td>
+<td><code>session.define_value_labels(set, mapping, replace=False)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>attach a set to a variable</td>
+<td><code>session.assign_value_labels(name, set)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>the label of a value</td>
+<td><code>session.label_value(name, code)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>the datasets of the Workspace</td>
+<td><code>session.datasets()</code>, <code>session.dataset(name)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>make a dataset</td>
+<td><code>session.new_workspace_dataset(df, suffix="new", name=None, replace=False)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>put data in the active dataset</td>
+<td><code>session.set_active_data(df, labels=None)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>keep results</td>
+<td><code>session.results.scalar(name, value)</code>, <code>.string()</code>, <code>.matrix(name, value, rownames, colnames)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>read a result kept</td>
+<td><code>session.stored(name, kind="r")</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>an estimation for <code>predict</code>, <code>test</code>, <code>margins</code></td>
+<td><code>session.set_estimation_model(cmd=…, b=…, V=…, names=…, …)</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>a long loop</td>
+<td><code>session.progress_bar(done, total, label="")</code>, <code>session.tick()</code></td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="results">Results</h3>
+<p>A module shows and keeps through <code>result()</code> (chapters 6 and 7). Its class, given with
+<code>@command</code>, says where the values go: <code>"rclass"</code> to <code>r()</code>, <code>"eclass"</code> to <code>e()</code>, <code>"sclass"</code> to
+<code>s()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Given to <code>result()</code></th>
+<th>Kept as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a number</td>
+<td>a scalar: <code>r(N)</code></td>
+</tr>
+<tr>
+<td>a text</td>
+<td>a text: <code>r(pline)</code></td>
+</tr>
+<tr>
+<td>a list or an array of numbers, a DataFrame of numbers</td>
+<td>a matrix, named by the index and the columns</td>
+</tr>
+<tr>
+<td>a dictionary of numbers</td>
+<td>a matrix, one row per key</td>
+</tr>
+<tr>
+<td><code>None</code></td>
+<td>a missing value</td>
+</tr>
+<tr>
+<td><code>True</code>, <code>False</code></td>
+<td>1, 0</td>
+</tr>
+<tr>
+<td><code>text=</code> a text, a table, or a list of them</td>
+<td>what the command shows</td>
+</tr>
+</tbody>
+</table>
+<p>The user reads them back as with any command of AURA: <code>return list</code>, <code>display r(share)</code>,
+<code>r(q)[2,2]</code>, <code>r(q)["high","share"]</code>. A module reads them with <code>session.stored("share")</code>.</p>
+<h3 id="the-codes-of-errors">The codes of errors</h3>
+<p><code>error(message, code=198, hint=None)</code> stops the command with its code; these are the ones a
+module uses most (chapter 6). <code>help errors</code> lists them all.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>varlist required</td>
+<td>no variable given</td>
+</tr>
+<tr>
+<td>101</td>
+<td>not allowed</td>
+<td>an <code>if</code>, an <code>in</code> or a weight the command does not take</td>
+</tr>
+<tr>
+<td>103</td>
+<td>too many variables specified</td>
+<td>more variables than declared</td>
+</tr>
+<tr>
+<td>109</td>
+<td>type mismatch</td>
+<td>text where a number is needed, or the reverse</td>
+</tr>
+<tr>
+<td>110</td>
+<td>already defined</td>
+<td>a variable, a name that exists</td>
+</tr>
+<tr>
+<td>111</td>
+<td>not found</td>
+<td>a variable, a name that does not exist</td>
+</tr>
+<tr>
+<td>121</td>
+<td>invalid option</td>
+<td>an option the command does not declare</td>
+</tr>
+<tr>
+<td>198</td>
+<td>invalid syntax</td>
+<td>anything else written wrong; the code of <code>error()</code> without one</td>
+</tr>
+<tr>
+<td>459</td>
+<td>something that should be true of your data is not</td>
+<td>no data, or data the command cannot use</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>no observations</td>
+<td>no row left to compute on</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>insufficient observations</td>
+<td>too few rows to compute on</td>
+</tr>
+</tbody>
+</table>
+<p>Code 999 is an error of the code itself, of AURA or of a module: a module never raises it on
+purpose.</p>
+<h3 id="help-pages">Help pages</h3>
+<p>A help page is the title line <code># name — what it does</code>, then sections that start with <code>##</code>
+(chapter 12).</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>##description</code></td>
+<td>what the command does</td>
+</tr>
+<tr>
+<td><code>##syntax</code></td>
+<td>the syntax lines, each starting with <code>{cmd:…}</code></td>
+</tr>
+<tr>
+<td><code>##options</code></td>
+<td>one option per line, <code>{opt:name()}</code> then what it does</td>
+</tr>
+<tr>
+<td><code>##examples</code></td>
+<td>lines starting with <code>.</code>, run by a click</td>
+</tr>
+<tr>
+<td><code>##exampledata</code></td>
+<td>the lines that make the data of the examples</td>
+</tr>
+<tr>
+<td><code>##stored_results</code></td>
+<td>one result per line, <code>{res:r(N)}</code> then what it is</td>
+</tr>
+<tr>
+<td><code>##remarks</code></td>
+<td>what a user should know</td>
+</tr>
+<tr>
+<td><code>##references</code></td>
+<td>the works the command follows</td>
+</tr>
+<tr>
+<td><code>##technote</code></td>
+<td>the name of its technical note</td>
+</tr>
+<tr>
+<td><code>##author</code></td>
+<td>who wrote it</td>
+</tr>
+</tbody>
+</table>
+<p>The text of every section takes these tags.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{cmd:text}</code></td>
+<td>a command, in bold</td>
+</tr>
+<tr>
+<td><code>{opt:text}</code></td>
+<td>an option</td>
+</tr>
+<tr>
+<td><code>{it:text}</code></td>
+<td>in italic: what the user writes</td>
+</tr>
+<tr>
+<td><code>{bf:text}</code></td>
+<td>in bold</td>
+</tr>
+<tr>
+<td><code>{res:text}</code></td>
+<td>a stored result</td>
+</tr>
+<tr>
+<td><code>{err:text}</code></td>
+<td>in red</td>
+</tr>
+<tr>
+<td><code>{sub:text}</code>, <code>{sup:text}</code></td>
+<td>below, above the line</td>
+</tr>
+<tr>
+<td><code>{help:name}</code></td>
+<td>a link to another help page</td>
+</tr>
+<tr>
+<td><code>{url:address}</code></td>
+<td>a link to a web page; with a label, as said below</td>
+</tr>
+</tbody>
+</table>
+<p>A link with a label puts the label first, then a vertical bar, then the address, in the braces of
+<code>{url:…}</code> (chapter 12).</p>
+<h3 id="demos-and-dialog-boxes">Demos and dialog boxes</h3>
+<p>A <code>.demo</code> file holds the demos of a command (chapter 13).</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#demo 2</code>, a vertical bar, then its title</td>
+<td>the start of demo 2</td>
+</tr>
+<tr>
+<td><code>* text</code></td>
+<td>what the demo says before the next commands</td>
+</tr>
+<tr>
+<td>any other line</td>
+<td>a command of AURA, run as in a script</td>
+</tr>
+</tbody>
+</table>
+<p>A dialog box is a file <code>name.auradb</code>, written in the language of AURADB in the Dialog Studio
+(chapter 14). Help &gt; AURADB Reference (Dialog Boxes) describes the whole language.</p>
+<h3 id="commands-for-the-developer">Commands for the developer</h3>
+<p>These commands of AURA serve the developer of modules (chapters 2, 16 and 17).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>do module.auru</code></td>
+<td>makes the module the command of the session, then runs its test block (Execute)</td>
+</tr>
+<tr>
+<td><code>which name</code></td>
+<td>where the command <code>name</code> comes from: built into AURA, the session, a folder</td>
+</tr>
+<tr>
+<td><code>discard</code></td>
+<td>forgets the commands of the session; <code>clear all</code> does too</td>
+</tr>
+<tr>
+<td><code>mount folder</code>, <code>mount drop folder</code></td>
+<td>the folders of commands kept for the next sessions</td>
+</tr>
+<tr>
+<td><code>viewsource name.ext</code></td>
+<td>opens a file of AURA or of a module, read only</td>
+</tr>
+<tr>
+<td><code>fedit name</code></td>
+<td>opens a file in its editor</td>
+</tr>
+<tr>
+<td><code>db name</code></td>
+<td>opens the dialog box of a command</td>
+</tr>
+<tr>
+<td><code>set trace on</code>, <code>set tracedepth #</code></td>
+<td>shows each command as it runs, to a depth</td>
+</tr>
+<tr>
+<td><code>set tracedeep on</code></td>
+<td>shows the whole Python traceback of an error of a module</td>
+</tr>
+<tr>
+<td><code>assert condition</code></td>
+<td>stops a script when the condition is false, r(9)</td>
+</tr>
+<tr>
+<td><code>pkg new name</code></td>
+<td>makes a package from the template</td>
+</tr>
+<tr>
+<td><code>pkg index</code></td>
+<td>writes the list of packages of a repository, <code>aura.cnt</code></td>
+</tr>
+<tr>
+<td><code>pkg from place</code>, <code>pkg dir</code>, <code>pkg describe name</code></td>
+<td>a repository, its packages, one package</td>
+</tr>
+<tr>
+<td><code>pkg install name</code>, <code>pkg update name</code>, <code>pkg uninstall name</code></td>
+<td>install, update, remove a package</td>
+</tr>
+<tr>
+<td><code>pkg check</code>, <code>pkg check-deps name</code>, <code>pkg install-deps name</code></td>
+<td>the updates, the libraries a package needs</td>
+</tr>
+<tr>
+<td><code>help errors</code></td>
+<td>the codes of the errors</td>
+</tr>
+</tbody>
+</table>
+<h3 id="keys-of-the-module-editor">Keys of the Module Editor</h3>
+<p>The Module Editor (Tools &gt; Module Editor) uses these keys (chapter 2).</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F5</td>
+<td>Execute a module; View Help for a help page; Run Demo for a <code>.demo</code>; Run Tests for a file of tests</td>
+</tr>
+<tr>
+<td>Ctrl+T, Ctrl+O, Ctrl+S, Ctrl+W</td>
+<td>a new file, open, save, close the tab</td>
+</tr>
+<tr>
+<td>Ctrl+Z, Ctrl+Y</td>
+<td>undo, redo</td>
+</tr>
+<tr>
+<td>Ctrl+F, F3, Ctrl+H</td>
+<td>find, find next, replace</td>
+</tr>
+<tr>
+<td>Ctrl+/</td>
+<td>comment or uncomment the lines chosen</td>
+</tr>
+<tr>
+<td>Ctrl+M</td>
+<td>go to the matching bracket</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>show or hide the project panel</td>
+</tr>
+<tr>
+<td>Ctrl+J</td>
+<td>show or hide the AI panel</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+V</td>
+<td>show or hide the preview of a help page</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>

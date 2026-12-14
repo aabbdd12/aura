@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Dialog Boxes — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2 on" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l3" href="#povstatus-has-its-dialog-box">povstatus has its dialog box</a>
+<a class="l3" href="#a-first-box-from-args">A first box from args()</a>
+<a class="l3" href="#the-file-line-by-line">The file, line by line</a>
+<a class="l3" href="#what-the-box-writes">What the box writes</a>
+<a class="l3" href="#checks-before-ok">Checks before OK</a>
+<a class="l3" href="#rules-the-box-follows-the-values-and-the-data">Rules: the box follows the values and the data</a>
+<a class="l3" href="#trying-the-box">Trying the box</a>
+<a class="l3" href="#where-aura-finds-a-box">Where AURA finds a box</a>
+<a class="l3" href="#the-help-page-run-in-dialog-box">The help page: run in dialog box</a>
+<a class="l3" href="#going-further">Going further</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="14-dialog-boxes">14. Dialog Boxes</h2>
+<p>A command is typed; many users would rather fill in a box. A module gives its command a dialog
+box as a text file <strong><code>name.auradb</code></strong>, written in AURADB, beside the module and its help page.
+<code>db povstatus</code> opens it; <strong>OK</strong> runs the command the box writes, shown in the Results window and
+kept in Review, as a command typed.</p>
+<ul>
+<li>The box writes the command; it computes nothing. What the command does is the module's.</li>
+<li>This chapter gives <code>povstatus</code> its box. The language in full — events, tables, child dialogs,
+  pages of reference — is in the <strong>AURADB Reference</strong> (AURA's <strong>Help → AURADB Reference
+  (Dialog Boxes)</strong>), cited below by its parts.</li>
+</ul>
+<h3 id="povstatus-has-its-dialog-box">povstatus has its dialog box</h3>
+<p><code>db povstatus</code> opens the box below, here on data with a survey design. The command it writes is
+under it, and changes with each field:</p>
+<p><img alt="The dialog box of povstatus: the welfare variable, the poverty line, the new variable, the
+survey design checked, the profile; the command under it" src="../images/dev_guide/povstatus_dialog.png" /></p>
+<ul>
+<li><strong>OK</strong> runs the command and closes the box; <strong>Submit</strong> runs it and keeps the box open.</li>
+<li><strong>?</strong> opens <code>help povstatus</code>; <strong>⟳</strong> puts every field back to its start; <strong>⧉</strong> copies the
+  command.</li>
+<li>The tab <strong>if/in</strong> is AURA's own page: a condition (with <strong>Create…</strong>) and a range of
+  observations.</li>
+<li>The box keeps its values for the session: opened again, it shows them. <strong>⟳</strong> and <code>clear all</code>
+  forget them.</li>
+</ul>
+<p>The files are in <code>examples/dev_guide/ch14/</code>:</p>
+<ul>
+<li><code>povstatus.auru</code>, <code>povstatus.aurh</code>, <code>povstatus.demo</code> and <code>povstatus.demos/</code>: the module, its
+  help page and its demos (chapter 13);</li>
+<li><code>povstatus.auradb</code>: its dialog box.</li>
+</ul>
+<p>After <strong>Execute</strong> in the Module Editor, <code>db povstatus</code> finds the box, whatever the working
+folder: Execute copies it into the session's folder with the module (chapter 2).</p>
+<h3 id="a-first-box-from-args">A first box from args()</h3>
+<p>The box does not have to be written from nothing. The Module Editor writes a first box from the
+module's <code>args()</code>, which it reads without running the module: <strong>Module → Generate .auradb
+Dialog</strong>.</p>
+<ul>
+<li>The module must be saved first: the box is written beside it, as <code>name.auradb</code>.</li>
+<li>A box already there is replaced only after a question.</li>
+<li>The box opens in the <strong>Dialog Studio</strong>, to be tried and arranged.</li>
+<li>In the project tree, <strong>New Dialog (.auradb)…</strong> does the same for a module of the same name
+  beside it.</li>
+</ul>
+<p>For <code>povstatus</code>, the Module Editor writes:</p>
+<pre><code>AURADB 1.2
+TITLE povstatus – mark the poor: 1 below a poverty line, 0 above it
+COMMAND povstatus
+SIZE: 460|300
+
+TAB &quot;Main&quot;
+TEXT t_var 10 10 435 20 LABEL &quot;Variable:&quot;
+VARNAME var 10 34 435 25 NUMERIC REQUIRED &quot;Choose the variable.&quot;
+TEXT t_pline 10 70 435 20 LABEL &quot;Pline (pline):&quot;
+EXPR pline 10 91 435 25 OPTION pline REQUIRED &quot;Fill in pline().&quot;
+TEXT t_generate 10 125 435 20 LABEL &quot;Generate (generate):&quot;
+EDIT generate 10 148 435 25 OPTION generate REQUIRED &quot;Fill in generate().&quot;
+CHECK svy 10 185 435 25 LABEL &quot;Svy (svy)&quot; OPTION svy
+TEXT t_profile 10 220 435 20 LABEL &quot;Profile (profile):&quot;
+VARLIST profile 10 240 435 25 OPTION profile
+
+# the if and in parts: AURA's reference page, as it is
+INCLUDE ifin
+</code></pre>
+<p>The box already writes the commands of <code>povstatus</code>. Each declaration of <code>args()</code> gives one
+component:</p>
+<table>
+<thead>
+<tr>
+<th>In <code>args()</code></th>
+<th>In the box</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist(max=1)</code></td>
+<td>a <code>TEXT</code> and a <code>VARNAME</code>: the variable, after the command</td>
+</tr>
+<tr>
+<td><code>varlist()</code></td>
+<td>a <code>TEXT</code> and a <code>VARLIST</code>: the variables, after the command</td>
+</tr>
+<tr>
+<td><code>numeric=True</code>, <code>string=True</code>, <code>factors=True</code></td>
+<td><code>NUMERIC</code>, <code>STRING</code>, <code>FV</code> on that field</td>
+</tr>
+<tr>
+<td><code>min=1</code> (the variable is needed)</td>
+<td><code>REQUIRED "Choose the variable."</code></td>
+</tr>
+<tr>
+<td><code>flag()</code></td>
+<td>a <code>CHECK</code> that writes the word alone</td>
+</tr>
+<tr>
+<td><code>varname()</code>, <code>varlist_opt()</code></td>
+<td>a <code>VARNAME</code>, a <code>VARLIST</code> with <code>OPTION name</code></td>
+</tr>
+<tr>
+<td><code>choice([...])</code></td>
+<td>a <code>CHOICE</code> with the choices of <code>args()</code></td>
+</tr>
+<tr>
+<td><code>real()</code>, <code>integer()</code> with <code>min</code>, <code>max</code></td>
+<td>an <code>EDIT</code> with <code>NUMBER</code>, <code>MIN</code>, <code>MAX</code></td>
+</tr>
+<tr>
+<td><code>expression()</code></td>
+<td>an <code>EXPR</code>: a field and its button <strong>Create…</strong></td>
+</tr>
+<tr>
+<td><code>string()</code>, <code>newvarname()</code></td>
+<td>an <code>EDIT</code></td>
+</tr>
+<tr>
+<td><code>default=…</code></td>
+<td><code>DEFAULT "…" HIDEDEFAULT</code>: shown, and not written while it is the default</td>
+</tr>
+<tr>
+<td><code>required=True</code></td>
+<td><code>REQUIRED "Fill in name()."</code></td>
+</tr>
+<tr>
+<td><code>if_in</code> (the default)</td>
+<td><code>INCLUDE ifin</code>: AURA's page <em>if/in</em></td>
+</tr>
+<tr>
+<td><code>weights=["aw", "fw"]</code></td>
+<td>a page <strong>Weights</strong>: the types the module takes, and the weight variable</td>
+</tr>
+</tbody>
+</table>
+<p>The options of a graph (<code>**graph.standard_options()</code>, chapter 10) are not in the box: the user
+types them.</p>
+<p>What the Module Editor cannot know is left to write by hand: the labels (<code>Pline (pline):</code>
+becomes <code>Poverty line</code>), a shorter title, a value to start with (<code>poor</code> for the new variable),
+and the rules (below). The places are arranged in <strong>Design</strong>, with the mouse.</p>
+<h3 id="the-file-line-by-line">The file, line by line</h3>
+<p>This is the box of <code>povstatus</code>, as the chapter leaves it. Each line has its comment, above it:</p>
+<pre><code># povstatus.auradb — the dialog box of povstatus (Developer Guide, 14)
+# the version of the language this file is written in
+AURADB 1.2
+# the title of the window
+TITLE povstatus – Mark the poor
+# the command: the dialog writes it first, then what the fields write
+COMMAND povstatus
+# the page, in points: 560 wide, 290 high (the window adds the rest)
+SIZE: 560|290
+
+# a page, and its tab
+TAB &quot;Main&quot;
+# the label of the variable: a TEXT, then its place (x y width height)
+TEXT t_welfare 10 10 535 20 LABEL &quot;Welfare variable&quot;
+# no OPTION: the variable goes after the command; OK needs it
+VARNAME welfare 10 34 535 25 NUMERIC REQUIRED
+# the label of the poverty line
+TEXT t_pline 10 70 535 20 LABEL &quot;Poverty line&quot;
+# a number, a variable or an expression, written pline(…)
+EXPR pline 10 94 535 25 OPTION pline REQUIRED
+# the label of the new variable
+TEXT t_generate 10 130 535 20 LABEL &quot;New variable&quot;
+# written generate(…); &quot;poor&quot; until another name is typed
+EDIT generate 10 154 535 25 OPTION generate DEFAULT &quot;poor&quot; REQUIRED
+# checked: the word svy alone
+CHECK svy 10 190 535 25 LABEL &quot;Rate under the survey design&quot; OPTION svy
+# the label of the profile
+TEXT t_profile 10 230 535 20 LABEL &quot;Profile of the poor&quot;
+# the variables chosen, written profile(…)
+VARLIST profile 10 254 535 25 NUMERIC OPTION profile
+# a rule: svy can be checked only when the data are svyset
+ENABLE svy WHEN svyset
+
+# the if and in parts: AURA's reference page, as it is
+INCLUDE ifin
+</code></pre>
+<p>The file has four kinds of lines:</p>
+<table>
+<thead>
+<tr>
+<th>Lines</th>
+<th>What they say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURADB 1.2</code>, <code>TITLE</code>, <code>COMMAND</code>, <code>SIZE:</code></td>
+<td>the version, the title of the window, the command written first, the size of a page in points</td>
+</tr>
+<tr>
+<td><code>TAB "Main"</code></td>
+<td>a page and its tab; the components after it are on that page</td>
+</tr>
+<tr>
+<td><code>KIND name x y width height attributes</code></td>
+<td>a component: its kind, its name, its place from the top left corner of the page, then what it writes and checks</td>
+</tr>
+<tr>
+<td><code>ENABLE</code>, <code>INCLUDE</code></td>
+<td>a rule; a page of reference, read as it is</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A place is four numbers, in points: <code>x y width height</code>. A height <code>.</code> is the usual height of
+  that kind of component.</li>
+<li>A label is a component of its own, a <code>TEXT</code>. Named <code>t_</code> and the name of its field
+  (<code>t_welfare</code>), it also names the field in the messages of OK.</li>
+<li>A <code>#</code> begins a comment, to the end of the line.</li>
+</ul>
+<h3 id="what-the-box-writes">What the box writes</h3>
+<p>The box writes the command in this order: <code>[prefix:] command main [if] [in] [weight] [,
+options]</code>. <code>COMMAND</code> gives the command; each component puts what it writes in its part:</p>
+<table>
+<thead>
+<tr>
+<th>On a component</th>
+<th>It writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing (a <code>VARNAME</code>, a <code>VARLIST</code>)</td>
+<td>its variables after the command: the part <em>main</em></td>
+</tr>
+<tr>
+<td><code>OPTION word</code></td>
+<td><code>word(value)</code>; on a <code>CHECK</code>, the word alone when it is checked</td>
+</tr>
+<tr>
+<td><code>EMIT "…"</code></td>
+<td>the text, where <code>{}</code> is its value and <code>{x}</code> the value of the field <code>x</code></td>
+</tr>
+<tr>
+<td><code>PART if</code>, <code>in</code>, <code>weight</code>, <code>prefix</code></td>
+<td>its value in that part</td>
+</tr>
+<tr>
+<td><code>DEFAULT "…"</code></td>
+<td>the value the field shows at first</td>
+</tr>
+<tr>
+<td><code>HIDEDEFAULT</code></td>
+<td>nothing while the value is the default</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An empty field writes nothing, nor do its option's parentheses.</li>
+<li>A hidden or disabled component writes nothing (see the rules below).</li>
+<li>The options are written in the order of their lines in the file.</li>
+</ul>
+<p>The box of <code>povstatus</code>, as in the picture, writes:</p>
+<pre><code>povstatus exppc, pline(100000) generate(poor) svy profile(size sex)
+</code></pre>
+<p>With <code>zone == 2</code> in the page <em>if/in</em>, it writes <code>povstatus exppc if zone == 2, pline(100000)
+generate(poor) svy profile(size sex)</code>.</p>
+<h3 id="checks-before-ok">Checks before OK</h3>
+<p>OK runs the command only when the checks pass. Otherwise a message says what is missing, and the
+field takes the focus:</p>
+<table>
+<thead>
+<tr>
+<th>On a component</th>
+<th>OK needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REQUIRED</code></td>
+<td>a value; the message is <code>Fill in</code> and its label (<code>Fill in Welfare variable.</code>)</td>
+</tr>
+<tr>
+<td><code>REQUIRED "…"</code></td>
+<td>a value; the message is the one written</td>
+</tr>
+<tr>
+<td><code>NUMBER</code>, with <code>MIN</code> and <code>MAX</code></td>
+<td>a number, within its bounds</td>
+</tr>
+<tr>
+<td>a <code>VARLIST</code> (a line of variables)</td>
+<td>each name a variable of the data</td>
+</tr>
+<tr>
+<td><code>FV</code> on a <code>VARLIST</code></td>
+<td>also the factor variables: <code>i.x</code>, <code>c.x</code>, <code>ib2.x</code>, <code>a#b</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>NUMERIC</code> and <code>STRING</code>, on a <code>VARNAME</code> or a <code>VARLIST</code>, choose what its list offers: the
+  numeric variables, the text variables.</li>
+<li>A check over several fields is a line of its own: <code>REQUIRE &lt;condition&gt; "message"</code>.</li>
+<li>A hidden or disabled field is not checked.</li>
+</ul>
+<h3 id="rules-the-box-follows-the-values-and-the-data">Rules: the box follows the values and the data</h3>
+<p>A rule says when a component is shown, enabled, or how it looks. The box of <code>povstatus</code> has one:
+the survey design is offered only when the data have one.</p>
+<pre><code>ENABLE svy WHEN svyset
+</code></pre>
+<ul>
+<li>On data without a design, <em>Rate under the survey design</em> is greyed, and writes nothing.</li>
+<li>A rule holds at every moment: at the opening, after each gesture, after <strong>⟳</strong>.</li>
+<li>A rule reads the values of the fields (<code>stat == "ratio"</code>, <code>empty(x)</code>, <code>count(vars) &gt; 1</code>) and
+  the data (<code>data</code>, <code>svyset</code>, <code>xtset</code>, <code>_N</code>). Conditions join with <code>AND</code>, <code>OR</code>, <code>NOT</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SHOW x WHEN …</code></td>
+<td>shows <code>x</code>, else hides it</td>
+</tr>
+<tr>
+<td><code>ENABLE x WHEN …</code></td>
+<td>enables <code>x</code>, else greys it</td>
+</tr>
+<tr>
+<td><code>LABEL x "…" WHEN …</code></td>
+<td>the text of <code>x</code></td>
+</tr>
+<tr>
+<td><code>ITEMS x (…) WHEN …</code></td>
+<td>the choices a <code>CHOICE</code> offers, among its own</td>
+</tr>
+<tr>
+<td><code>PLACE x … WHEN …</code>, <code>SIZE: … WHEN …</code></td>
+<td>the place of <code>x</code>; the size of the page</td>
+</tr>
+</tbody>
+</table>
+<p>What a gesture does once — set a value, show a message — is an <strong>event</strong>, a line <code>ON …</code>
+(<code>ON CHECK svy: message "…"</code>). Events, conditions and their checks are in Part 3 of the AURADB
+Reference (<em>Rules</em>, <em>Events</em>).</p>
+<h3 id="trying-the-box">Trying the box</h3>
+<p>A box is tried where it is written, and where its users will open it:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Dialog Studio, <strong>Preview</strong></td>
+<td>the box, and under it the command it writes; the panel <strong>State</strong> shows each field: its value, shown, enabled</td>
+</tr>
+<tr>
+<td>The Dialog Studio, <strong>▶ Launch</strong> (F5)</td>
+<td>the box saved; the module beside it made the command for the session; the box put in the session's folder; <code>db povstatus</code> opens it in AURA</td>
+</tr>
+<tr>
+<td>The Module Editor, <strong>Execute</strong></td>
+<td>the module made the command for the session, with its help page, demos and box</td>
+</tr>
+<tr>
+<td><code>db povstatus</code></td>
+<td>the box, as its users see it</td>
+</tr>
+<tr>
+<td><code>fedit povstatus.auradb</code></td>
+<td>the box opened in the Dialog Studio</td>
+</tr>
+</tbody>
+</table>
+<p>Launch is offered when the code has no error. The box tried this way wins, for the session, over
+a box of the same name found elsewhere.</p>
+<h3 id="where-aura-finds-a-box">Where AURA finds a box</h3>
+<p><code>db name</code> looks in this order, and opens the first box found:</p>
+<ol>
+<li>the session's folder, where Launch and Execute put a box;</li>
+<li>AURA's own boxes, for AURA's commands (written in Python);</li>
+<li><code>name.auradb</code> in the personal folder, the installed packages (<code>plus</code>), the base folder, the
+   mounted folders, the working folder, then AURA's own folders — and in one level of
+   sub-folders of each.</li>
+</ol>
+<p>A module named as a command of AURA gets AURA's box, unless its own box is in the session's
+folder. The pages of reference (<code>.taudb</code>) and the child dialogs (<code>.caudb</code>) of a box are found
+beside it first, then in AURA's folders; Launch and Execute copy them with it.</p>
+<h3 id="the-help-page-run-in-dialog-box">The help page: run in dialog box</h3>
+<p>Under an example of the help page, AURA offers <strong>run in dialog box</strong> when the box can write that
+example's command again, and OK would take it. The click loads the data of the page, then opens
+the box filled with the example.</p>
+<ul>
+<li>The example must be a command the box writes: its options, in any order, with values its
+  fields take. <code>svy: mean poor if zone == 2</code> is not a command of the box of <code>povstatus</code>: it has
+  no link.</li>
+<li>The data of the page are not loaded when the links are made. The link is offered when the box
+  writes the command for one state of the data — loaded, with a survey design, declared a panel.
+  The example <code>povstatus … svy</code> keeps its link although <code>svy</code> is enabled only on <code>svyset</code> data.</li>
+<li>The box opened by the click sees the real data.</li>
+</ul>
+<p>The four examples of <code>povstatus</code> that run the command each have their link.</p>
+<h3 id="going-further">Going further</h3>
+<p>This chapter used a part of AURADB. The AURADB Reference has the rest, in six parts:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. A First Dialog</td>
+<td>a dialog for <code>summarize</code>, built one piece at a time: an event, a page, a child dialog, a field, a rule, the page <em>if/in</em>, a table</td>
+</tr>
+<tr>
+<td>2. The Dialog Studio</td>
+<td>the window: Preview, Design, the code, Problems, the Events window, Insert, Inject, Launch</td>
+</tr>
+<tr>
+<td>3. The Language</td>
+<td>each statement and attribute, writing more (<code>WRITE</code>, parts of one's own), lists <code>FROM</code> the session, checks, rules, events, loops, pages and groups, pages of reference, child dialogs, tables, debugging a dialog</td>
+</tr>
+<tr>
+<td>4. Versions</td>
+<td>the files written before 1.2</td>
+</tr>
+<tr>
+<td>5. More Examples</td>
+<td>fourteen dialogs shipped with AURA</td>
+</tr>
+<tr>
+<td>6. AURADB and the Dialog Files of Stata</td>
+<td>the same dialogs in both languages</td>
+</tr>
+</tbody>
+</table>
+<p>Each example of the Reference has a link that opens it in the Dialog Studio. A package lists its
+box among its files and gives it a menu entry (chapter 17).</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

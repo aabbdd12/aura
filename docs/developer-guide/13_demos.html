@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Demos — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2 on" href="13_demos.html">13. Demos</a>
+<a class="l3" href="#povstatus-has-its-demos">povstatus has its demos</a>
+<a class="l3" href="#the-demo-file">The .demo file</a>
+<a class="l3" href="#how-a-demo-runs">How a demo runs</a>
+<a class="l3" href="#the-data-of-a-demo">The data of a demo</a>
+<a class="l3" href="#the-demo-command">The demo command</a>
+<a class="l3" href="#the-help-page-shows-the-demos">The help page shows the demos</a>
+<a class="l3" href="#in-the-module-editor">In the Module Editor</a>
+<a class="l3" href="#guided-tours">Guided tours</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="13-demos">13. Demos</h2>
+<p>The examples of a help page show a command in a few lines (chapter 12). A <strong>demo</strong> shows it at
+work, step by step, with a short text: <code>demo povstatus, number(2)</code> runs demo 2 in the Results
+window, each command shown before its result, in a session of its own. The user's data, results
+and settings do not change.</p>
+<p>A module gives its demos as a file <strong><code>name.demo</code></strong>, beside the module and its help page.</p>
+<h3 id="povstatus-has-its-demos">povstatus has its demos</h3>
+<p>In this chapter <code>povstatus</code> gets its demos.</p>
+<pre><code>. demo povstatus list
+Demos for `povstatus`   (run with:  demo povstatus, number(#))
+────────────────────────────────────────────────────────────
+   1.  Who is poor in Burkina Faso, 1998
+        A line of 100,000 CFA francs a person a year: half of the
+   2.  The rate for three lines
+        The same households and three poverty lines: the rate follows
+   3.  A village of eight households
+        The data of this demo, village.csv, is in povstatus.demos/,
+   4.  The rate under the survey design
+        With svy, the rate and its standard error come from the design
+</code></pre>
+<pre><code>. demo povstatus, number(2)
+── demo povstatus #2: The rate for three lines ──
+  The same households and three poverty lines: the rate follows
+  the line.
+
+. sysuse bkf98I, clear
+Dataset loaded: C:\dev_aura\auru\data\bkf98I.dta
+(8478 observations, 15 variables)
+(survey design imported from .dta: weight=weight, psu=psu, strata=strata)
+. foreach z in 80000 100000 120000 {
+  2.     capture drop poor                 // made again for each line
+  3.     quietly povstatus exppc, pline(`z') generate(poor)
+  4.     display &quot;Line &quot; %7.0f `z' &quot;:  &quot; %5.2f r(rate) &quot;%&quot;
+  5. }
+Line   80000:  37.72%
+Line  100000:  50.35%
+Line  120000:  59.33%
+</code></pre>
+<p>The files are in <code>examples/dev_guide/ch13/</code>:</p>
+<ul>
+<li><code>povstatus.auru</code> and <code>povstatus.aurh</code>: the module and its help page of chapter 12;</li>
+<li><code>povstatus.demo</code>: its four demos;</li>
+<li><code>povstatus.demos/village.csv</code>: the data of demo 3.</li>
+</ul>
+<p>After <strong>Execute</strong>, <code>demo povstatus list</code> finds the demos, whatever the working folder.</p>
+<h3 id="the-demo-file">The .demo file</h3>
+<p>The demos of a command are lines of AURA in one file, divided by a line <code>#demo</code>.</p>
+<pre><code>*! povstatus.demo — the demos of povstatus (Developer Guide, ch. 13)
+*! demo povstatus list   |   demo povstatus, number(1)
+
+#demo 1 | Who is poor in Burkina Faso, 1998
+*  A line of 100,000 CFA francs a person a year: half of the
+*  households live below it.
+sysuse bkf98I, clear                  // the survey of the examples
+povstatus exppc, pline(100000) generate(poor)
+display &quot;Rate: &quot; %5.2f r(rate) &quot;%&quot;    // the rate, kept as r(rate)
+
+#demo 2 | The rate for three lines
+*  The same households and three poverty lines: the rate follows
+*  the line.
+sysuse bkf98I, clear
+foreach z in 80000 100000 120000 {
+    capture drop poor                 // made again for each line
+    quietly povstatus exppc, pline(`z') generate(poor)
+    display &quot;Line &quot; %7.0f `z' &quot;:  &quot; %5.2f r(rate) &quot;%&quot;
+}
+
+#demo 3 | A village of eight households
+*  The data of this demo, village.csv, is in povstatus.demos/,
+*  beside the demo file: AURA finds it there.
+use village.csv, clear
+list hid size exppc                   // eight households
+povstatus exppc, pline(100000) generate(poor) profile(size)
+
+#demo 4 | The rate under the survey design
+*  With svy, the rate and its standard error come from the design
+*  of the survey: its strata, its primary units, its weights.
+sysuse bkf98I, clear
+povstatus exppc, pline(100000) generate(poor) svy
+</code></pre>
+<p>Each line of the file is one of four kinds:</p>
+<ul>
+<li><strong><code>#demo N | title</code></strong> starts demo <em>N</em>: a number, a vertical bar, its title. The demos are listed
+  and run by their numbers, whatever their order in the file.</li>
+<li><strong>A line starting with <code>*</code></strong> is the text of the demo: shown above it when it runs, its first
+  line in <code>demo povstatus list</code>.</li>
+<li><strong>The other lines</strong> are its commands: AURA lines, as in a script.</li>
+<li><strong>The lines before the first <code>#demo</code></strong> (here the <code>*!</code> lines) are a header for the reader of the
+  file: never shown, never run.</li>
+</ul>
+<h3 id="how-a-demo-runs">How a demo runs</h3>
+<p>A demo runs as a script, in a session of its own.</p>
+<ul>
+<li><strong>As a script.</strong> A loop, an <code>if</code>, a command cut by <code>///</code>, a comment <code>/* */</code> are read whole.
+  Each statement is shown before its result, as written: a loop with its numbered lines, a
+  comment at the end of a line with its command.</li>
+<li><strong>In a session of its own.</strong> Each demo starts from nothing, so each one loads its data first
+  (<code>sysuse</code>, <code>use</code>, or <code>clear</code> and <code>set obs</code>). Nothing passes from one demo to the next, and
+  nothing reaches the user's session: data, results, macros, settings.</li>
+<li><strong>It stops at its first error</strong>, named by its line in the file:</li>
+</ul>
+<p><code>. summarize nothere
+  r(111);  variable nothere not found
+  r(111);  povstatus.demo: demo 2 stopped at line 15</code></p>
+<p>A command under <code>capture</code> does not stop it, as in a script.
+- <strong><code>c(scriptdir)</code></strong> is the folder of the <code>.demo</code> file.</p>
+<h3 id="the-data-of-a-demo">The data of a demo</h3>
+<p>A demo starts with no data, and loads or makes its own.</p>
+<table>
+<thead>
+<tr>
+<th>A demo can use</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the data shipped with AURA</td>
+<td><code>sysuse bkf98I, clear</code> — the simplest, as in the help examples</td>
+</tr>
+<tr>
+<td>data of its own</td>
+<td>a folder <strong><code>povstatus.demos/</code></strong> beside the <code>.demo</code> file: the demo runs in that folder, so <code>use village.csv</code> finds <code>povstatus.demos/village.csv</code></td>
+</tr>
+<tr>
+<td>data it makes</td>
+<td><code>clear</code>, <code>set obs 200</code>, <code>generate …</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Without a folder of its own</strong>, a <code>demo_data/</code> folder beside the <code>.demo</code> file serves instead:
+  the shared data of AURA's own demos.</li>
+<li><strong>Execute copies the module with its help page, its demos and their data folder</strong> into the
+  session's folder (chapter 2): the demos run from any working folder.</li>
+<li><strong>A package carries them together</strong> (chapter 17).</li>
+</ul>
+<h3 id="the-demo-command">The demo command</h3>
+<p>The command <code>demo</code> lists and runs the demos of a command.</p>
+<table>
+<thead>
+<tr>
+<th>The user types</th>
+<th>AURA does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo povstatus list</code></td>
+<td>lists the demos of <code>povstatus</code>, with the first line of each text</td>
+</tr>
+<tr>
+<td><code>demo povstatus, number(2)</code></td>
+<td>runs demo 2 in the Results window</td>
+</tr>
+<tr>
+<td><code>demo povstatus</code></td>
+<td>runs the only demo; with more than one, lists them</td>
+</tr>
+<tr>
+<td><code>demo povstatus, number(2) interactive</code></td>
+<td>opens demo 2 as a script in the Script Editor, with the banner of a tour (below): the user runs it whole or line by line, then <code>demo end</code></td>
+</tr>
+<tr>
+<td><code>demo povstatus, number(2) keep</code></td>
+<td>runs demo 2, then keeps the data it made in place of the user's</td>
+</tr>
+<tr>
+<td><code>demo</code></td>
+<td>lists the guided tours and the commands that have demos</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Errors</strong> have their codes: an option <code>demo</code> does not have, or a number the file does not
+  hold, r(198) (<code>povstatus.demo has no demo 7 (it has 1, 2, 3, 4)</code>); a command without demos,
+  r(111).</li>
+<li><strong>Help &gt; Demos…</strong> opens a small window: a command, one of its demos, its text, and Launch
+  (<code>interactive</code>).</li>
+</ul>
+<h3 id="the-help-page-shows-the-demos">The help page shows the demos</h3>
+<p>When a command has demos, its help page ends with a <strong>Demos</strong> section, before Author: each demo
+with its title and its link, <em>run demo N</em>, which runs <code>demo povstatus, number(N)</code>. Nothing is
+written in the <code>.aurh</code>: the help window adds the section when it finds <code>povstatus.demo</code> beside
+the page, or where AURA finds the command's demos.</p>
+<p><img alt="The Demos section of the help page of povstatus" src="../images/dev_guide/povstatus_help_demos.png" /></p>
+<h3 id="in-the-module-editor">In the Module Editor</h3>
+<p>A <code>.demo</code> file opened in the Module Editor has its own colours: each <code>#demo</code> line as a title, the
+text as a comment, the commands as in a script. <strong>Run Demo</strong> (F5) replaces Execute:</p>
+<p><img alt="povstatus.demo after Run Demo on demo 2" src="../images/dev_guide/povstatus_demo_editor.png" /></p>
+<ul>
+<li><strong>Run Demo</strong> saves the file and runs the demo where the cursor is (the last <code>#demo</code> line at or
+  above it): <code>demo povstatus, number(2)</code>, shown in Results and kept in Review. OUTPUT AURA shows
+  what Results showed; the status bar says <em>Demo 2 of povstatus ran</em>, or the line where it
+  stopped.</li>
+<li><strong>The module beside the demos becomes the command first</strong>, as Execute makes it, without its
+  test block: the demo runs with the module and the demos as they are written now. A module with
+  an error is said, and the demo does not run.</li>
+<li><strong>PROBLEMS</strong> checks the file as it is typed:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>error</td>
+<td>a line starting with <code>#demo</code> without its number, its bar and its title; a demo number given twice (number(N) runs the first only); a brace not closed; a command AURA does not know (the demo's own command is known)</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>lines before the first demo (never run); a demo without command; the warnings of a script</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>New Demo (.demo)</strong> in the tree of a project (right click) writes a first file from the test
+  block of the module beside: a demo for each comment alone on its line (its title), each
+  starting with the lines that load the data. The text of each demo is to be written; a line
+  that needs an earlier demo (a <code>drop</code> of a variable made before) is to be moved.</li>
+<li><strong>The preview of a help page</strong> (chapter 12) shows its Demos section; its links work the same
+  way, the module beside made the command first.</li>
+</ul>
+<h3 id="guided-tours">Guided tours</h3>
+<p>A <strong>guided tour</strong> is longer than a demo: a folder with its data and a script that opens in the
+Script Editor. The user runs the script, part by part, and learns by doing. A banner names the
+tour; its End button, or <code>demo end</code>, gives back everything as it was: the datasets of the
+Workspace, the active data, the results, the macros, the matrices, the working folder.
+<strong>Help &gt; Getting Started</strong> starts AURA's first tour, <code>demo start intro</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Where AURA finds tours</th>
+<th>Listed as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the <code>demo/</code> folder of AURA</td>
+<td>built-in</td>
+</tr>
+<tr>
+<td><code>~/AURA/demo/</code></td>
+<td>personal</td>
+</tr>
+<tr>
+<td><code>name.demos/&lt;tour&gt;/</code> beside a module in AURA's folders, <code>~/AURA/modules/personal</code> and the installed packages</td>
+<td>the module's name</td>
+</tr>
+</tbody>
+</table>
+<p>A tour is a folder written one of two ways:</p>
+<ul>
+<li><strong>A <code>manifest.json</code></strong>, with the files of the tour beside it:</li>
+</ul>
+<p><code>json
+  {
+    "title":       "Poverty lines — from one line to three",
+    "one_liner":   "Mark the poor, then compare the rates of three lines.",
+    "level":       "beginner",
+    "datasets":    ["village.csv"],
+    "scripts":     ["lines.aur"],
+    "auto_open_script": true
+  }</code></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>the name of the tour, in the list and the banner</td>
+</tr>
+<tr>
+<td><code>one_liner</code></td>
+<td>one sentence under it in the list</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>beginner, intermediate or advanced</td>
+</tr>
+<tr>
+<td><code>datasets</code></td>
+<td>the data files, loaded into the Workspace when the tour starts (the first becomes the active data)</td>
+</tr>
+<tr>
+<td><code>scripts</code></td>
+<td>the scripts, opened in the Script Editor</td>
+</tr>
+<tr>
+<td><code>auto_open_script</code></td>
+<td>false: the scripts are not opened (true by default)</td>
+</tr>
+<tr>
+<td><code>related_commands</code></td>
+<td>the commands the tour shows: <code>demo regress</code> lists the tours that show <code>regress</code> when the command has no <code>.demo</code>; read from the script when not given</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A single <code>.aur</code> script</strong> whose first comment lines declare it, with no <code>manifest.json</code>:</li>
+</ul>
+<p><code>* @demo
+  * @title:    Poverty lines — from one line to three
+  * @level:    beginner
+  * @data:     village.csv
+  * @oneliner: Mark the poor, then compare the rates of three lines.
+  * @related:  povstatus</code></p>
+<p>The script opens in the editor itself (<code>@scripts</code> names others).</p>
+<p>The commands of the tours:</p>
+<table>
+<thead>
+<tr>
+<th>The user types</th>
+<th>AURA does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>demo template lines</code></td>
+<td>makes a tour to fill in, in <code>~/AURA/demo/lines/</code>: a <code>manifest.json</code>, a script, a small data file, a README</td>
+</tr>
+<tr>
+<td><code>demo start lines</code></td>
+<td>starts the tour: its data in the Workspace, its script in the editor, the banner</td>
+</tr>
+<tr>
+<td><code>demo end</code></td>
+<td>ends it and gives everything back</td>
+</tr>
+<tr>
+<td><code>demo active</code></td>
+<td>the tour now running</td>
+</tr>
+</tbody>
+</table>
+<p>A module's folder <code>name.demos/</code> can hold both the data of its <code>.demo</code> (files) and tours (folders).
+For a module, the <code>.demo</code> file is usually enough: its demos run at once, from the help page and
+from the command window.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

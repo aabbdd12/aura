@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Writing a Module with AI — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2 on" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l3" href="#dstats-written-by-a-model">dstats, written by a model</a>
+<a class="l3" href="#choosing-the-model-ai-settings">Choosing the model — AI Settings</a>
+<a class="l3" href="#a-module-project-new-module-project">A module project — New Module Project</a>
+<a class="l3" href="#the-first-request">The first request</a>
+<a class="l3" href="#what-aura-sends-to-the-model">What AURA sends to the model</a>
+<a class="l3" href="#what-aura-checks-before-writing-the-files">What AURA checks before writing the files</a>
+<a class="l3" href="#what-it-wrote">What it wrote</a>
+<a class="l3" href="#reading-the-draft">Reading the draft</a>
+<a class="l3" href="#asking-for-a-change">Asking for a change</a>
+<a class="l3" href="#the-rules-the-model-reads">The rules the model reads</a>
+<a class="l3" href="#another-tool-in-the-project-folder">Another tool in the project folder</a>
+<a class="l3" href="#making-it-a-package">Making it a package</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="15-writing-a-module-with-ai">15. Writing a Module with AI</h2>
+<p>The Module Editor has an <strong>AI Assistant</strong>: a panel where you describe a command in a sentence or
+two, and a model writes it — the module, its help page, its dialog box, a demo and a test file.
+AURA gives the model its rules, checks what it writes, sends back what is wrong, and writes the
+files into the project once the checks pass.</p>
+<ul>
+<li><strong>What you get is a draft.</strong> It runs and passes AURA's checks; whether its numbers are the
+  right ones is for you to verify, as for any command (<em>Reading the draft</em>).</li>
+<li><strong>The model is yours</strong>: Claude, Gemini, OpenAI, a free service, or a model on your own
+  computer. Nothing is sent before you choose it and give its key.</li>
+<li><strong>What it writes follows this guide</strong>: <code>args()</code>, <code>result()</code>, AURA's statistics, the test
+  block, the help page and the dialog box in AURADB 1.2. The rules it reads are AURA's own
+  (<em>The rules the model reads</em>).</li>
+</ul>
+<h3 id="dstats-written-by-a-model">dstats, written by a model</h3>
+<p>This chapter follows one project from start to end. Two requests, typed in the AI Assistant
+panel with the survey <code>bkf98I</code> loaded, gave a command <code>dstats</code>: for each variable, the number of
+observations, the mean, the standard deviation, the minimum, the quartiles and the maximum, with
+or without weights.</p>
+<pre><code>. dstats exppc size [aw=weight]
+</code></pre>
+<p>The model used was <code>gemini-3.5-flash-lite</code>, the free model of Google. Its files are in
+<code>examples/dev_guide/ch15/dstats/</code>, as it wrote them, with the two requests in <code>requests.txt</code>:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dstats.auru</code></td>
+<td>the module</td>
+</tr>
+<tr>
+<td><code>dstats.aurh</code></td>
+<td>its help page</td>
+</tr>
+<tr>
+<td><code>dstats.auradb</code></td>
+<td>its dialog box</td>
+</tr>
+<tr>
+<td><code>dstats.demo</code></td>
+<td>two demos</td>
+</tr>
+<tr>
+<td><code>tests/test_dstats.py</code></td>
+<td>four tests</td>
+</tr>
+</tbody>
+</table>
+<p>The numbers of <code>dstats</code> are those of <code>summarize, detail</code>, without a weight, with <code>aweight</code>, with
+<code>fweight</code> and with <code>if</code>: the model used AURA's statistics, as the rules ask.</p>
+<h3 id="choosing-the-model-ai-settings">Choosing the model — AI Settings</h3>
+<p><strong>Edit &gt; Preferences &gt; AI Settings...</strong> (also in the <strong>Module</strong> menu of the Module Editor) chooses the model:</p>
+<p><img alt="AI Settings: Gemini (Google), its model and address; the key is entered in API
+key" src="../images/dev_guide/ai_settings.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enable AI module generation</strong></td>
+<td>checked: the AI Assistant can send requests</td>
+</tr>
+<tr>
+<td><strong>Provider</strong></td>
+<td>Claude, Gemini, Groq, Cerebras, OpenRouter, Mistral, OpenAI, a local model (Ollama), or another service that speaks as OpenAI does; choosing one fills in the two fields below</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>the name of the model, as the provider writes it; change it when the provider retires one</td>
+</tr>
+<tr>
+<td><strong>Base URL</strong></td>
+<td>the address of the service (empty for Claude)</td>
+</tr>
+<tr>
+<td><strong>API key</strong></td>
+<td>the key the provider gives on its site; empty for a local model</td>
+</tr>
+<tr>
+<td><strong>Mounted folder</strong></td>
+<td>the first folder <code>mount</code> lists: AURA finds its commands in every session; empty changes nothing</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The settings are kept</strong> in <code>~/AURA/config/ai.json</code>, the key with them, on your computer.</li>
+<li><strong>Free services</strong> (Gemini, Groq, Cerebras, OpenRouter, Mistral) limit the requests per minute;
+  a request refused for that is said in the panel (<em>What goes wrong</em>).</li>
+<li><strong>A local model</strong> (Ollama, LM Studio) sends nothing out of your computer.</li>
+</ul>
+<h3 id="a-module-project-new-module-project">A module project — New Module Project</h3>
+<p>The AI Assistant works inside a <strong>module project</strong>: a folder that holds the module, its rules
+and your material. <strong>Tools &gt; New Module Project...</strong> makes one:</p>
+<p><img alt="New Module Project: the name dstats, the place C:\tmp\aiguide" src="../images/dev_guide/ai_new_project.png" /></p>
+<p>AURA makes the folder <code>C:\tmp\aiguide\dstats\</code> and opens it in the Module Editor:</p>
+<table>
+<thead>
+<tr>
+<th>Folder or file</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>out/</code></td>
+<td>the module and its help page, from AURA's model (a command <code>dstats</code> with its test block); the model writes its files here, the test file in <code>out/tests/</code></td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>a copy of the rules the model reads, for another tool working in the folder</td>
+</tr>
+<tr>
+<td><code>refs/</code></td>
+<td>your references: a paper, a table of expected results, the code of another program</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>small datasets for the examples and the tests, read as <code>use "data/sample.dta"</code></td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>the instructions for another tool (<em>Another tool in the project folder</em>)</td>
+</tr>
+<tr>
+<td><code>project.json</code></td>
+<td>the name of the project and of its command</td>
+</tr>
+</tbody>
+</table>
+<p>The project panel, on the left of the editor, lists them; <strong>File &gt; Open Project...</strong> opens a
+project again, <strong>File &gt; Recent Projects</strong> one of the last ones.</p>
+<h3 id="the-first-request">The first request</h3>
+<p>Load the data the command will be tried on, then type the request in the panel on the right of
+the editor (<strong>Ctrl+J</strong>, or the ✦ button, shows or hides it). <strong>Enter</strong> sends it; <strong>Shift+Enter</strong>
+starts a new line.</p>
+<pre><code>. sysuse bkf98I, clear
+</code></pre>
+<p>The request of <code>dstats</code>:</p>
+<pre><code>Write the command dstats: @command, args() with a numeric varlist, aweight
+and fweight, if and in; for each variable a table of N, mean, sd, min, p25,
+median, p75 and max (weighted when a weight is given); the results of the
+last variable in r(); errors through error(). End the module with its test
+block on the loaded data. Also write the help page, the dialog box (AURADB
+1.2) and the test file.
+</code></pre>
+<p>Each part asks for something the model would otherwise choose by itself:</p>
+<table>
+<thead>
+<tr>
+<th>In the request</th>
+<th>What it fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>args() with a numeric varlist, aweight and fweight, if and in</code></td>
+<td>what the command takes: the weights it declares are those its help and its box offer</td>
+</tr>
+<tr>
+<td><code>a table of N, mean, sd, min, p25, median, p75 and max</code></td>
+<td>the statistics and their order</td>
+</tr>
+<tr>
+<td><code>(weighted when a weight is given)</code></td>
+<td>that the weights change every statistic, not only the mean</td>
+</tr>
+<tr>
+<td><code>the results of the last variable in r()</code></td>
+<td>what <code>return list</code> shows</td>
+</tr>
+<tr>
+<td><code>its test block on the loaded data</code></td>
+<td>the lines AURA runs to check the module, on <code>bkf98I</code></td>
+</tr>
+<tr>
+<td><code>the help page, the dialog box (AURADB 1.2) and the test file</code></td>
+<td>the files around the module</td>
+</tr>
+</tbody>
+</table>
+<p>The answer came after eleven seconds. The panel shows the model's own words first, under its
+name, then AURA's report:</p>
+<p><img alt="The Module Editor after the first request: dstats.auru in its tab, the AI Assistant panel on
+the right with the model's answer and AURA's report" src="../images/dev_guide/ai_first_request.png" /></p>
+<pre><code>Done — wrote 5 file(s) to out/: dstats.auradb, dstats.aurh, dstats.auru,
+dstats.demo, test_dstats.py.
+All sandbox checks pass. 'dstats' is runnable in THIS session now — try:
+dstats exppc size
+</code></pre>
+<ul>
+<li><strong>The files are in <code>out/</code></strong>, the module open in a tab.</li>
+<li><strong><code>dstats</code> is a command of the session</strong>, as after <strong>Execute</strong>: <code>dstats exppc</code>, <code>help
+  dstats</code>, <code>db dstats</code> and <code>demo dstats</code> work at once. <code>discard</code> takes it away; it is gone when
+  AURA closes, until the package is installed (chapter 17).</li>
+</ul>
+<h3 id="what-aura-sends-to-the-model">What AURA sends to the model</h3>
+<p>Each request sends the model two texts: the rules, and the task.</p>
+<table>
+<thead>
+<tr>
+<th>Sent</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AURA's rules: the conventions, the module, the help page, the tests, the demos</td>
+<td>always</td>
+</tr>
+<tr>
+<td>the rules of a dialog box (AURADB 1.2)</td>
+<td>always: a command of AURA has its box</td>
+</tr>
+<tr>
+<td>the rules of survey data (<code>a.design</code>, <code>psu_cov</code>)</td>
+<td>when the request, the module or the names of the data speak of a survey, a design, weights, clusters</td>
+</tr>
+<tr>
+<td>the rules for wrapping a validated computation</td>
+<td>when <code>refs/</code> holds a <code>.py</code> file</td>
+</tr>
+<tr>
+<td>the request</td>
+<td>always</td>
+</tr>
+<tr>
+<td>the code of the module and its other files (help page, box, demo, tests)</td>
+<td>when the project has a module: the request is a change to it</td>
+</tr>
+<tr>
+<td>the number of observations and the names of the variables in memory</td>
+<td>when data are loaded</td>
+</tr>
+<tr>
+<td>the names of the files in <code>refs/</code></td>
+<td>when there are some</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The values of the data are never sent</strong>: only the names of their variables.</li>
+<li><strong>The content of <code>refs/</code> is not sent</strong> by the AI Assistant, only the names of its files.
+  Another tool working in the folder reads them (<em>Another tool in the project folder</em>).</li>
+</ul>
+<h3 id="what-aura-checks-before-writing-the-files">What AURA checks before writing the files</h3>
+<p>The model cannot run what it writes. AURA does, before writing anything into <code>out/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the module, run in a session apart</td>
+<td>a line Python cannot read, a Python error: AURA runs each line of the test block that calls the command, on the data in memory, and puts the data back as they were</td>
+</tr>
+<tr>
+<td>the dialog box</td>
+<td>what AURADB does not read: a component without its place, a label on a field, a name used twice</td>
+</tr>
+<tr>
+<td>the help page</td>
+<td>a tag AURA does not know, a link to a page that does not exist, an example AURA cannot run</td>
+</tr>
+<tr>
+<td>the files against <code>args()</code></td>
+<td>a box that offers a weight or writes an option the command refuses; a help page that does not name an option, or names one the command does not take; a test block that never tries a weight type or an option</td>
+</tr>
+<tr>
+<td>the test file</td>
+<td>each <code>test_…</code> function, run in a fresh session: a test that fails</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>What is wrong goes back to the model</strong>, with the files, and it answers again — three times
+  at most.</li>
+<li><strong>With no data in memory</strong>, the module is tried in a session apart, on the data its test block
+  loads (<code>sysuse bkf98I, clear</code>).</li>
+<li><strong>What is still wrong after the third answer is listed in the panel</strong>, under <em>check(s) still
+  failing — please review</em>: the files are written all the same, for you to correct.</li>
+</ul>
+<h3 id="what-it-wrote">What it wrote</h3>
+<p>The module, <code>dstats.auru</code>, takes each statistic from AURA (<code>core.summary_stats</code>), weighted by
+AURA's rules — the numbers of <code>summarize, detail</code>:</p>
+<pre><code class="language-python">    for v in a.varlist:
+        x, wk = ss.sample(a.df[v], w, a.weight_type, a.weight or &quot;weight&quot;)
+        out = len(a.df) - len(x)
+        if out:
+            note(f&quot;({v}: {out:,} observations left out: missing value or weight)&quot;)
+        if len(x) == 0:
+            error(f&quot;no observations for {v}&quot;, code=2000)
+
+        s = ss.summary(x, wk, a.weight_type)
+        p25 = ss.percentile(x, wk, 25)
+        p50 = ss.percentile(x, wk, 50)
+        p75 = ss.percentile(x, wk, 75)
+</code></pre>
+<p>Its box offers the two weight types the command declares, on a page written for them rather than
+AURA's page of the four types:</p>
+<pre><code>TEXT t_wtype 10 70 400 20 LABEL &quot;Weight type:&quot;
+CHOICE wtype 10 94 200 25 EMIT &quot;&quot;
+{
+   &quot;(none)&quot;
+   &quot;aweight&quot;
+   &quot;fweight&quot;
+}
+TEXT t_wvar 10 130 400 20 LABEL &quot;Weight variable:&quot;
+VARNAME wvar 10 154 400 25 NUMERIC PART weight EMIT &quot;{wtype}={}&quot; REQUIRED &quot;Choose the weight variable.&quot;
+ENABLE wvar WHEN wtype != &quot;(none)&quot;
+</code></pre>
+<p>Its test block tries the command without a weight, with each weight type:</p>
+<pre><code>test:
+    sysuse bkf98I, clear
+    dstats exppc size
+    dstats exppc [aw=weight]
+    dstats exppc [fw=size]
+end test
+</code></pre>
+<h3 id="reading-the-draft">Reading the draft</h3>
+<p>A draft is read as code written by a colleague: line by line, and its numbers against a command
+whose results you know.</p>
+<ul>
+<li><strong>The numbers.</strong> <code>summarize exppc, detail</code> and <code>dstats exppc</code> must agree; with
+  <code>[aw=weight]</code>, <code>[fw=size]</code> and <code>if zone == 2</code> too. Here they do.</li>
+<li><strong>The help page.</strong> Its <code>##options</code> describes the weights as if they were options (below).
+  <code>dstats</code> has no option: the weights belong to a remark, or a section <code>##weights</code>
+  (chapter 12). Corrected by hand, or by a request (<em>Asking for a change</em>).</li>
+<li><strong>The tests.</strong> <code>test_dstats_fweight</code> checks only that <code>r(N)</code> is above 0: it would pass with a
+  wrong mean. A test checks a number against a known answer (chapter 16).</li>
+<li><strong>What it did not write.</strong> The rules ask for a comment on each line that is not obvious; the
+  model wrote few. They are worth adding before the module is shared.</li>
+</ul>
+<p>The <code>##options</code> of its help page:</p>
+<pre><code>##options
+{opt:aweight}, {opt:fweight}  Analytic and frequency weights.
+</code></pre>
+<h3 id="asking-for-a-change">Asking for a change</h3>
+<p>The next request in the panel changes the module of the project; the model is given every file
+of it, and returns every file, changed only where the request asks. The second request of
+<code>dstats</code> asked for the comparison with <code>summarize, detail</code>, in the tests:</p>
+<pre><code>In the test file, also compare dstats with summarize, detail on exppc: N,
+mean, sd, p25, median and p75, without a weight and with [aw=weight].
+</code></pre>
+<p>The model changed the test file alone — the module, the help page, the box and the demo are as
+they were — and kept its first tests. The new test runs both commands and compares their results:</p>
+<pre><code class="language-python">    e.execute_text(&quot;summarize exppc, detail&quot;)
+    assert r_n == s.stored(&quot;N&quot;)
+    assert abs(r_mean - s.stored(&quot;mean&quot;)) &lt; 1e-9
+    assert abs(r_sd - s.stored(&quot;sd&quot;)) &lt; 1e-9
+    assert abs(r_p25 - s.stored(&quot;p25&quot;)) &lt; 1e-9
+    assert abs(r_median - s.stored(&quot;p50&quot;)) &lt; 1e-9
+    assert abs(r_p75 - s.stored(&quot;p75&quot;)) &lt; 1e-9
+</code></pre>
+<ul>
+<li><strong><code>s.stored("mean")</code></strong> is the value <code>r(mean)</code> reads: here that of <code>summarize</code>, run just before
+  (chapter 7). <code>s.r["mean"]</code>, read before <code>summarize</code>, holds the result of <code>dstats</code>.</li>
+<li><strong>The four tests pass</strong>, and AURA says so in the panel.</li>
+</ul>
+<p><img alt="The second request: test_dstats.py in its tab, the model's answer and AURA's report in the
+panel" src="../images/dev_guide/ai_second_request.png" /></p>
+<ul>
+<li><strong>Start fresh</strong>, at the top of the panel, forgets the module: the next request writes a new
+  one, in place of the files of <code>out/</code>.</li>
+<li><strong>Each request stands alone</strong>: the model sees the files as they are saved, not the
+  conversation before. A change made by hand in a file, once saved, is seen by the next
+  request.</li>
+</ul>
+<h3 id="the-rules-the-model-reads">The rules the model reads</h3>
+<p>The rules are files of AURA, in <code>core/ai/authoring/</code>. Each one is a chapter of this guide put
+for a model, with examples copied from the examples of this guide — tests keep each copy equal to
+its file:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTHORING_conventions.md</code></td>
+<td>English, errors through <code>error()</code>, only the libraries shipped with AURA, what not to reprogram</td>
+</tr>
+<tr>
+<td><code>AUTHORING_auru.md</code></td>
+<td>the module: <code>@command</code>, <code>args()</code>, the data, expressions, tables, stored results, estimations, graphs, <code>aura:</code> blocks, the test block; three complete modules and one with weights</td>
+</tr>
+<tr>
+<td><code>AUTHORING_aurh.md</code></td>
+<td>the help page: sections, tags, the syntax line, examples that run</td>
+</tr>
+<tr>
+<td><code>AUTHORING_auradb.md</code></td>
+<td>the dialog box in AURADB 1.2: places, labels, attributes, what it writes, rules, the weights</td>
+</tr>
+<tr>
+<td><code>AUTHORING_tests.md</code></td>
+<td>the test block and the test file: what to check, against what</td>
+</tr>
+<tr>
+<td><code>AUTHORING_demo.md</code></td>
+<td>the demos, and a menu entry</td>
+</tr>
+<tr>
+<td><code>AUTHORING_survey.md</code></td>
+<td>survey data: <code>a.design</code>, <code>psu_cov</code>, the contributions of a statistic</td>
+</tr>
+<tr>
+<td><code>AUTHORING_recipe.md</code></td>
+<td>wrapping a validated computation (<code>master.py</code> in <code>refs/</code>) without changing its maths</td>
+</tr>
+</tbody>
+</table>
+<p>The AI Assistant always reads the rules of the AURA it runs in. The copy in the project's <code>docs/</code>
+is for another tool; a project made with an earlier AURA keeps its earlier copy there.</p>
+<h3 id="another-tool-in-the-project-folder">Another tool in the project folder</h3>
+<p>A project folder can be opened by another tool — an editor with its own AI assistant. The file
+<code>AGENTS.md</code> tells it where things are, and how to check what it writes with AURA's own Python,
+from any folder:</p>
+<pre><code>&quot;C:\dev_aura\aura-test.cmd&quot; out/dstats.auru
+</code></pre>
+<ul>
+<li><strong>Without <code>--command</code></strong>, the module's test block: its lines before the first call of the
+  command (<code>sysuse bkf98I, clear</code>), then that call. <code>--command "dstats exppc"</code> tries another
+  line, <code>--setup</code> loads data first.</li>
+<li><strong><code>--tests out/tests/test_dstats.py</code></strong> runs the test file too.</li>
+<li><strong>The answer is JSON</strong>: <code>ok</code> (it runs), <code>errors</code> (each with its line), <code>notes</code> (refusals of
+  AURA, as an error for a missing variable), <code>output</code> (what the command showed), <code>values</code>
+  (what it kept in <code>r()</code> and <code>e()</code>), <code>tests</code> (passed, failed, each case).</li>
+<li><strong>The launcher needs AURA's source code</strong>, as AURA's tests do (chapter 16).</li>
+</ul>
+<h3 id="making-it-a-package">Making it a package</h3>
+<p>When the module is right, <strong>File &gt; Produce Package...</strong> in the Module Editor makes a package of
+the project — the module, its help page, its box, its demos, its tests and data if asked — ready
+for <code>pkg install</code>, and can install it at once (chapter 17).</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the problems met when a model writes a module, and what the panel says.</p>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>What the panel says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a request before <strong>AI Settings</strong> is saved</td>
+<td><em>AI is not configured yet. Open Edit &gt; Preferences &gt; AI Settings, choose a backend and enter a key, then try again.</em></td>
+</tr>
+<tr>
+<td>a request with no project open</td>
+<td><em>Open or create a module project first (File → New Module Project…).</em></td>
+</tr>
+<tr>
+<td>a key refused, a limit of the free service reached</td>
+<td><em>⚠ HTTP 401: …</em>, <em>⚠ HTTP 429: …</em>: the provider's own message</td>
+</tr>
+<tr>
+<td>no network</td>
+<td><em>⚠ Connection error: …</em></td>
+</tr>
+<tr>
+<td>an answer without files</td>
+<td><em>The model returned no parseable files.</em>, and the start of its answer</td>
+</tr>
+<tr>
+<td>checks still failing after three answers</td>
+<td><em>1 check(s) still failing — please review:</em> and each problem; the files are written</td>
+</tr>
+<tr>
+<td>a test whose expected number the model guessed</td>
+<td>a failing test in that list: compare with another command of AURA (<code>s.stored()</code>) or a number worked out by hand</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 16 is about testing and debugging a module: its tests, the errors it shows, the Python
+debugger.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

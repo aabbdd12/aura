@@ -1,0 +1,342 @@
+<!-- title: 10. Describing Data — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/10_describing_data.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2 on" href="10_describing_data.html">10. Describing Data</a>
+<a class="l3" href="#the-structure-of-a-dataset">The structure of a dataset</a>
+<a class="l3" href="#listing-observations-list-and-count">Listing observations — list and count</a>
+<a class="l3" href="#summary-statistics-summarize">Summary statistics — summarize</a>
+<a class="l3" href="#percentiles-and-quantile-groups-pctile-xtile-_pctile">Percentiles and quantile groups — pctile, xtile, _pctile</a>
+<a class="l3" href="#frequency-tables-tabulate">Frequency tables — tabulate</a>
+<a class="l3" href="#tables-of-statistics-tabstat">Tables of statistics — tabstat</a>
+<a class="l3" href="#correlations-correlate-pwcorr-spearman">Correlations — correlate, pwcorr, spearman</a>
+<a class="l3" href="#checking-the-data-isid-and-assert">Checking the data — isid and assert</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="10-describing-data">10. Describing Data</h2>
+<p>Before any estimate, look at the data: what variables there are and of what kind, how many values
+are missing, how each variable is spread, how the groups compare, how the variables move together.
+AURA answers these questions with a handful of commands, each giving a table in the Results
+window. This chapter shows how to describe a dataset and its variables, list observations,
+compute summary statistics, percentiles and quantile groups, make frequency tables and tables of
+statistics by group, measure correlations, and check what the data should satisfy.</p>
+<p>The examples use the survey of Burkina Faso, 1998: <code>sysuse bkf98I, clear</code>.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch10</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-structure-of-a-dataset">The structure of a dataset</h3>
+<p>A few commands tell what a dataset holds, before you look at its numbers.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>describe</code></td>
+<td>each variable: its type, format, missing values, value label and label</td>
+</tr>
+<tr>
+<td><code>describe, short</code></td>
+<td>the number of observations and variables only</td>
+</tr>
+<tr>
+<td><code>codebook size</code></td>
+<td>one variable in detail: type, range, unique values, missing values, mean, percentiles</td>
+</tr>
+<tr>
+<td><code>codebook, compact</code></td>
+<td>one line per variable: observations, missing, unique values, mean, min, max</td>
+</tr>
+<tr>
+<td><code>inspect size</code></td>
+<td>counts of negative, zero, positive and whole values, and a small histogram</td>
+</tr>
+<tr>
+<td><code>lookfor expenditure</code></td>
+<td>the variables with a word in their name or label</td>
+</tr>
+<tr>
+<td><code>ds, has(type numeric)</code></td>
+<td>the names of the variables of a kind (<code>not(varlabel)</code>: without a label)</td>
+</tr>
+</tbody>
+</table>
+<pre><code>. ds, has(type numeric) not(varlabel)
+pline
+</code></pre>
+<p>The Variables panel and the Properties panel show the same information for one variable at a time
+(chapter 3).</p>
+<h3 id="listing-observations-list-and-count">Listing observations — list and count</h3>
+<p><code>list</code> writes observations as a table; <code>count</code> gives their number.</p>
+<pre><code>list exppc size zone in 1/3
+list exppc size zone if size &gt; 30, nolabel
+count if size &gt; 10
+</code></pre>
+<pre><code>. list exppc size zone in 1/3
+───┬──────────────────────────
+   │   exppc     size    zone
+───┼──────────────────────────
+ 1 │ 102534.01     16   Urban
+ 2 │  867665.8      3   Urban
+ 3 │ 337263.24      6   Urban
+───┴──────────────────────────
+</code></pre>
+<ul>
+<li><code>list</code> shows the value labels; <code>nolabel</code> shows the codes.</li>
+<li><code>clean</code> writes the table without its lines, <code>noobs</code> without the row numbers.</li>
+<li>Without <code>in</code> or <code>if</code>, <code>list</code> writes every observation: on a large dataset, choose the rows.</li>
+</ul>
+<h3 id="summary-statistics-summarize">Summary statistics — summarize</h3>
+<p><code>summarize</code> gives the number of observations, the mean, the standard deviation, the minimum and
+the maximum of each variable.</p>
+<pre><code>summarize exppc size
+summarize exppc [aw=weight]
+summarize exppc, detail
+summarize exppc, over(zone sex)
+</code></pre>
+<ul>
+<li><strong><code>detail</code></strong> adds the percentiles, the four smallest and largest values, the variance, the
+  skewness and the kurtosis.</li>
+<li><strong>A weight</strong> changes every statistic: <code>[aw=weight]</code> gives the mean of the households weighted
+  by their sampling weights.</li>
+<li><strong><code>over(zone sex)</code></strong> gives one table with a section for each group, here each zone and sex of
+  the head.</li>
+<li><strong>The results are kept</strong> for later: <code>display r(mean)</code> after <code>summarize exppc</code> gives the mean.</li>
+</ul>
+<pre><code>. summarize exppc, over(zone sex)
+───────────────┬────────────────────────────────────────────────
+               │ Obs     Mean    Std. dev.     Min       Max
+───────────────┼────────────────────────────────────────────────
+ Rural, Male   │
+ exppc         │ 5513   115144      152384   1608.43    3167482
+ Rural, Female │
+ exppc         │  372   155973      184261   19642.1    2238165
+ Urban, Male   │
+ exppc         │ 2220   354870      691678   16287.3   17238568
+ Urban, Female │
+ exppc         │  373   368312      607907   34152.7    7354354
+───────────────┴────────────────────────────────────────────────
+</code></pre>
+<h3 id="percentiles-and-quantile-groups-pctile-xtile-_pctile">Percentiles and quantile groups — pctile, xtile, _pctile</h3>
+<p>Three commands work with the percentiles of a variable: keep them, write them, or give each
+observation its group.</p>
+<pre><code>_pctile exppc [aw=weight], percentiles(10 50 90)
+pctile cut = exppc [aw=weight], nquantiles(5)
+xtile qh = exppc [aw=weight], nquantiles(5)
+xtile qi = exppc [aw=weight*size], nquantiles(5)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_pctile</code></td>
+<td>keeps the percentiles in <code>r(r1)</code>, <code>r(r2)</code>…: <code>display r(r1)</code></td>
+</tr>
+<tr>
+<td><code>pctile</code></td>
+<td>writes the cut points in the first rows of a new variable: here the four cut points of the quintiles</td>
+</tr>
+<tr>
+<td><code>xtile</code></td>
+<td>gives each observation the number of its group: 1 to 5 for quintiles</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The weight chooses the population.</strong> <code>[aw=weight]</code> gives quintiles of households;
+  <code>[aw=weight*size]</code> quintiles of persons, each household counted with its members.</li>
+<li><strong>An observation at a cut point</strong> goes to the lower group, so a group weighs about a fifth, not
+  exactly.</li>
+<li><strong>With <code>proportions</code></strong>, <code>xtile q = …, nquantiles(5) proportions</code> gives instead the share of each
+  observation in each group, in <code>q1</code> … <code>q5</code>: the groups then weigh exactly a fifth. Together they
+  form one grouping, <code>q</code>, kept with the data, that <code>tabulate</code>, <code>tabstat</code> and the survey estimates
+  (chapter 13) take as a categorical variable.</li>
+</ul>
+<h3 id="frequency-tables-tabulate">Frequency tables — tabulate</h3>
+<p><code>tabulate</code> counts the observations of each value of a variable, or of each combination of two.</p>
+<pre><code>tabulate zone
+tabulate gse, sort
+tabulate zone sex, row
+tabulate zone sex, chi2
+tabulate zone [aw=weight]
+</code></pre>
+<pre><code>. tabulate zone sex, chi2
+───────┬───────────────┬───────
+       │      sex      │
+ zone  │ Male   Female │ Total
+───────┼───────────────┼───────
+ Rural │ 5513      372 │  5885
+ Urban │ 2220      373 │  2593
+───────┼───────────────┼───────
+ Total │ 7733      745 │  8478
+───────┴───────────────┴───────
+  Pearson chi2(1) = 146.0191   Pr = 0.0000
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>row</code>, <code>col</code>, <code>cell</code></td>
+<td>the percentages of each row, of each column, of the whole table</td>
+</tr>
+<tr>
+<td><code>nofreq</code></td>
+<td>leaves the counts out, to keep only the percentages</td>
+</tr>
+<tr>
+<td><code>chi2</code></td>
+<td>the test of independence of the two variables</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>counts the missing values, as the last row or column</td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td>from the most to the least frequent value</td>
+</tr>
+<tr>
+<td><code>nolabel</code></td>
+<td>the codes in place of the labels</td>
+</tr>
+<tr>
+<td><code>generate(z)</code></td>
+<td>one variable per value: <code>z1</code>, <code>z2</code>…, 1 for that value and 0 otherwise</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A weight</strong> gives weighted frequencies: <code>[aw=weight]</code> the share of the population in each zone.</li>
+<li><strong>The first variable fills the rows</strong>: put first the one with the longest labels or the most
+  values.</li>
+<li><strong>A table has at most 3,000 values</strong> for one variable, 1,200 rows and 80 columns for two; a
+  variable with thousands of values is described by <code>summarize</code>.</li>
+<li><strong>A grouping made by <code>xtile …, proportions</code></strong> is tabulated like a categorical variable: an
+  observation counts in each group for its share.</li>
+</ul>
+<h3 id="tables-of-statistics-tabstat">Tables of statistics — tabstat</h3>
+<p><code>tabstat</code> makes a table of statistics for several variables, for the whole sample or for each
+group.</p>
+<pre><code>tabstat exppc size, stats(n mean sd p50)
+tabstat exppc size [aw=weight], by(zone) stats(mean sd)
+tabstat exppc [aw=weight*size], by(zone sex) stats(mean prop)
+</code></pre>
+<pre><code>. tabstat exppc [aw=weight*size], by(zone sex) stats(mean prop)
+──────────┬─────────────────────────────────┬─────────────────────────────────┬────────
+          │              Rural              │              Urban              │
+          │   Male      Female    Sub-total │   Male      Female    Sub-total │ Total
+──────────┼─────────────────────────────────┼─────────────────────────────────┼────────
+ Prop (%) │    80.88       2.44       83.32 │    14.84       1.83       16.68 │ 100.00
+ exppc    │ 94304.72   121673.5    95105.99 │ 263707.2   276315.9    265093.7 │ 123456
+──────────┴─────────────────────────────────┴─────────────────────────────────┴────────
+</code></pre>
+<ul>
+<li><strong><code>stats()</code></strong> names the statistics: <code>n</code>, <code>mean</code>, <code>sd</code>, <code>min</code>, <code>max</code>, <code>sum</code>, <code>p50</code> and the other
+  percentiles, <code>iqr</code>… <code>help tabstat</code> lists them.</li>
+<li><strong><code>by()</code></strong> takes one grouping variable, or two: the second gives a second level of columns,
+  with a Sub-total for each group of the first, and a Total.</li>
+<li><strong><code>prop</code></strong> is the share of each group, in percent — of the population, with a weight. It
+  belongs to the group, not to a variable, and is shown once, at the top.</li>
+<li><strong><code>columns(statistics)</code></strong> puts the statistics in the columns; <strong><code>ttype(separate)</code></strong> makes one
+  table per variable.</li>
+<li><strong><code>export("table.rtf", replace)</code></strong> also writes the table to a file — Word, Excel (<code>.xlsx</code>),
+  LaTeX, HTML, CSV or Markdown, chosen by the extension — so that the script makes the table of a
+  paper again each time it runs.</li>
+</ul>
+<p>The table of a survey, with the standard errors of the design, is <code>svy: tabstat</code> (chapter 13).</p>
+<h3 id="correlations-correlate-pwcorr-spearman">Correlations — correlate, pwcorr, spearman</h3>
+<p>Three commands measure how variables move together.</p>
+<pre><code>correlate exppc size expeqi
+pwcorr exppc size expeqi, sig star(0.05)
+spearman exppc size
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>correlate</code></td>
+<td>the correlations, on the observations where every variable is known; <code>covariance</code> gives the covariances, <code>means</code> adds a table of means</td>
+</tr>
+<tr>
+<td><code>pwcorr</code></td>
+<td>the correlation of each pair, on the observations where that pair is known; <code>sig</code> adds the p-values, <code>star(0.05)</code> marks the significant ones</td>
+</tr>
+<tr>
+<td><code>spearman</code></td>
+<td>the correlation of the ranks: how far one variable rises with the other, whatever the shape</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>correlate</code> keeps one sample for the whole matrix; <code>pwcorr</code> keeps more data, but its cells may
+  rest on different samples: compare them with care.</li>
+<li>A correlation measures a straight line, and changes when a variable is replaced by its
+  logarithm; the rank correlation of <code>spearman</code> does not.</li>
+</ul>
+<h3 id="checking-the-data-isid-and-assert">Checking the data — isid and assert</h3>
+<p>Two commands check what the data should satisfy, and stop a script when they do not.</p>
+<pre><code>isid strata psu hid
+isid psu exppc
+assert size &gt; 0
+assert size &lt; 20
+</code></pre>
+<ul>
+<li><strong><code>isid</code></strong> checks that variables identify the observations, before a <code>merge</code> for example. It
+  says nothing when they do; otherwise it stops, r(459), and says how many observations share
+  their values. In <code>bkf98I</code>, a household is identified by its stratum, its PSU and its number in
+  the PSU, <code>hid</code>: <code>isid strata psu hid</code> says nothing; <code>isid psu exppc</code> stops, 26 households
+  sharing a PSU and a spending.</li>
+<li><strong><code>assert</code></strong> checks a condition on every observation. It says nothing when the condition holds;
+  otherwise it stops, r(9), and says how many observations break it:</li>
+</ul>
+<pre><code>. assert size &lt; 20
+r(9);  assertion is false: size &lt; 20  (295 of 8,478 observations, 3.5%)
+       Hint: list size if !(size &lt; 20) shows them
+</code></pre>
+<p>An expression that names no variable is checked once, not on each observation: a result of the
+command before, a scalar, a macro. When it is false, the message gives the values compared:</p>
+<pre><code>. summarize exppc
+. assert r(N) == 8000
+r(9);  assertion is false: r(N) == 8000  (8478 == 8000)
+</code></pre>
+<p>In a script, an <code>assert</code> turns an assumption into a rule: the script stops where the data stop
+matching what you expect (chapter 16).</p>
+</article>
+</div>

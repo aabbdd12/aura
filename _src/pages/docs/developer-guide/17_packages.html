@@ -1,0 +1,408 @@
+<!-- title: 17. Packages — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/17_packages.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2 on" href="17_packages.html">17. Packages</a>
+<a class="l3" href="#the-files-of-this-chapter">The files of this chapter</a>
+<a class="l3" href="#what-a-package-is">What a package is</a>
+<a class="l3" href="#starting-a-package-pkg-new">Starting a package — pkg new</a>
+<a class="l3" href="#the-menu-aurapmenu">The menu — aurap.menu</a>
+<a class="l3" href="#trying-it-pkg-install-from-its-folder">Trying it — pkg install from its folder</a>
+<a class="l3" href="#a-repository-pkg-index">A repository — pkg index</a>
+<a class="l3" href="#a-new-version-pkg-check-pkg-update">A new version — pkg check, pkg update</a>
+<a class="l3" href="#the-libraries-a-package-needs">The libraries a package needs</a>
+<a class="l3" href="#from-a-project-produce-package">From a project — Produce Package</a>
+<a class="l3" href="#when-a-command-of-the-package-fails">When a command of the package fails</a>
+<a class="l3" href="#the-manage-packages-window">The Manage Packages window</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="17-packages">17. Packages</h2>
+<p>A command you wrote works on your computer. A <strong>package</strong> takes it to others: a folder with
+its modules, help pages, dialog boxes, demos and menu entries, and a manifest that lists them.
+<code>pkg install</code> copies the package into the user's AURA folder, and its commands, help pages,
+dialog boxes, demos and menus are there at once, without restarting. This chapter makes a
+package of two commands written in this guide, tries it, puts it in a repository, and updates
+it.</p>
+<h3 id="the-files-of-this-chapter">The files of this chapter</h3>
+<p>The folder <code>examples/dev_guide/ch17</code> is a small repository: the list of its packages,
+<code>aura.cnt</code>, and one package, <code>povtools</code>.</p>
+<pre><code>ch17/
+    aura.cnt                     the list of the packages of the repository
+    povtools/
+        povtools.lst             the manifest
+        povstatus.auru           the command povstatus (chapters 14 and 16)
+        povstatus.aurh           its help page
+        povstatus.auradb         its dialog box
+        povstatus.demo           its demos
+        povstatus.demos/         the data of its demos
+        topshare.auru            the command topshare (chapter 10)
+        topshare.aurh            its help page
+        aurap.menu               its entries in AURA's menus
+        tests/, refs/            its tests and their reference (chapter 16)
+        README.md                what the package is
+</code></pre>
+<h3 id="what-a-package-is">What a package is</h3>
+<p>A package is a folder named after it, with a manifest named after it too: <code>povtools.lst</code>. The
+manifest says the version, what the package does, its author, and every file to copy.</p>
+<pre><code># povtools: its version, what it does (one line each), its author
+v 0.1
+d Poverty status and top shares
+a A. Author
+# povstatus: the module, its help page, its dialog box, its demos
+f povstatus.auru
+f povstatus.aurh
+f povstatus.auradb
+f povstatus.demo
+# the data of its demos, in a folder named after it
+f povstatus.demos/village.csv
+# topshare: the module and its help page, in files of its name
+f topshare.auru
+f topshare.aurh
+# the entries in AURA's menus
+f aurap.menu
+# the tests of povstatus and the reference they compare with
+f tests/test_povstatus.py
+f refs/povstatus_ref.csv
+f refs/povstatus_ref.do
+# what the package is, for whoever opens its folder
+f README.md
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v 0.1</code></td>
+<td>the version: <code>pkg check</code> compares it, number by number (0.10 is after 0.9)</td>
+</tr>
+<tr>
+<td><code>d …</code></td>
+<td>a line of description; several <code>d</code> lines make a longer one</td>
+</tr>
+<tr>
+<td><code>a …</code></td>
+<td>the author</td>
+</tr>
+<tr>
+<td><code>r …</code></td>
+<td>the Python libraries the package needs that AURA does not ship (below)</td>
+</tr>
+<tr>
+<td><code>f …</code></td>
+<td>a file to copy, by its path inside the package: <code>f povstatus.demos/village.csv</code></td>
+</tr>
+<tr>
+<td><code># …</code></td>
+<td>a comment</td>
+</tr>
+</tbody>
+</table>
+<p>A file not listed is not copied. The data of a demo, a child dialog box (<code>.caudb</code>), a
+reference page (<code>.taudb</code>): each has its <code>f</code> line.</p>
+<p><strong>Each command in a file of its name.</strong> AURA finds a command by the name of its file:
+<code>topshare</code> is <code>topshare.auru</code>, not a second <code>@command</code> in <code>povstatus.auru</code>. The help page, the
+dialog box and the demos follow the same name. In the Module Editor, PROBLEMS warns when a file
+in AURA's folders declares a command of another name.</p>
+<p><strong>Not the name of a command of AURA.</strong> The names of AURA's commands are reserved: <code>pkg new</code>
+refuses one, and <code>pkg install</code> refuses a package that brings a command of that name, r(110).</p>
+<h3 id="starting-a-package-pkg-new">Starting a package — pkg new</h3>
+<p><code>pkg new</code> writes the folder of a new package in the working folder: a first module, its help
+page, its demos, the manifest and a README.</p>
+<pre><code>. cd &quot;C:\Users\me\packages&quot;
+. pkg new povtools, author(&quot;A. Author&quot;) description(&quot;Poverty status and top shares&quot;)
+(package povtools made in C:\Users\me\packages\povtools)
+  povtools.auru the command, povtools.aurh its help, povtools.demo its demos,
+  povtools.lst the manifest, README.md
+Write the command, then try the package:  pkg install povtools from &quot;C:\Users\me\packages&quot;
+</code></pre>
+<ul>
+<li><strong>The module</strong> is the first module of the Module Editor (File &gt; New), named <code>povtools</code>: a
+  command that takes one variable, its <code>aura:</code> block, <code>result()</code> and its test block.</li>
+<li><strong>The help page and the demos</strong> are written from the module, as <strong>New Help Page</strong> and <strong>New
+  Demo</strong> do (chapters 12 and 13): the syntax line from <code>args()</code>, the examples from the test
+  block.</li>
+<li><strong><code>parent("folder")</code></strong> writes the package somewhere else than the working folder.</li>
+</ul>
+<p>Here the package holds two commands already written: <code>povstatus</code> (chapters 14 and 16, with its
+help page, dialog box and demos) and <code>topshare</code> (chapter 10, with a help page written for it).
+Their files replace <code>povtools.auru</code>, <code>povtools.aurh</code> and <code>povtools.demo</code>, and the manifest
+lists them, as above.</p>
+<h3 id="the-menu-aurapmenu">The menu — aurap.menu</h3>
+<p>A file <code>aurap.menu</code> in the package puts its commands in AURA's menus. AURA reads it when it
+starts, and again when a package is installed, updated or removed: no restart.</p>
+<pre><code># povtools: its entries in AURA's menus, under Statistics &gt; Poverty Tools
+package: povtools
+author:  A. Author
+version: 0.1
+
+# a submenu of Statistics, named after the package
+submenu Statistics &gt; &amp;Poverty Tools
+
+# povstatus has a dialog box: its entry opens it
+item Poverty Tools &gt; &quot;Poverty Status...&quot; : dialog povstatus
+# topshare has none: its entry opens its help page
+item Poverty Tools &gt; &quot;Top Shares (Help)&quot; : help topshare
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package:</code>, <code>author:</code>, <code>version:</code></td>
+<td>who the menu is of</td>
+</tr>
+<tr>
+<td><code>submenu Parent &gt; &amp;Name</code></td>
+<td>a submenu; <code>&amp;</code> underlines the letter of the keyboard</td>
+</tr>
+<tr>
+<td><code>item Submenu &gt; "Label" : action name</code></td>
+<td>an entry: <code>dialog x</code> opens the dialog box of <code>x</code> (<code>db x</code>), <code>command x</code> runs <code>x</code>, <code>help x</code> opens its help page</td>
+</tr>
+<tr>
+<td><code>separator Submenu</code></td>
+<td>a line between entries</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Where</strong>: under <strong>User</strong>, or in <strong>Data</strong>, <strong>Statistics</strong>, <strong>Graphics</strong> or <strong>Tools</strong>, always
+  in a submenu of the package's own, after AURA's entries.</li>
+<li><strong>Labels</strong> in Title Case, as AURA's menus; an entry that opens a box ends with <code>...</code>.</li>
+<li><strong>Nothing runs</strong> when AURA reads the file: a mistake in it leaves the line out, never the
+  menus of AURA.</li>
+<li><strong><code>pkg disable povtools</code></strong> hides the entries (the commands still work); <code>pkg enable povtools</code>
+  shows them again.</li>
+</ul>
+<h3 id="trying-it-pkg-install-from-its-folder">Trying it — pkg install from its folder</h3>
+<p><code>pkg install</code> takes a package from a folder as well as from the internet. Try the package as a
+user will, from the folder that holds it:</p>
+<pre><code>. pkg install povtools from &quot;C:\Users\me\packages&quot;
+(package povtools 0.1 installed in C:\Users\me\AURA\modules\plus\povtools)
+commands: povstatus, topshare; help povstatus tells more
+its menu entries are in the menus of AURA
+</code></pre>
+<ul>
+<li><strong>The package is copied</strong> into <code>modules/plus/povtools</code> of your AURA folder: <code>povstatus</code>,
+  <code>topshare</code>, their help pages, <code>db povstatus</code>, <code>demo povstatus</code> and <strong>Statistics &gt; Poverty
+  Tools</strong> are there at once.</li>
+<li><strong><code>which povstatus</code></strong> names the file that runs. A command you made the command of the session
+  with Execute (chapter 2) runs before the installed one; <code>discard</code> forgets those copies.</li>
+<li><strong>Installing again</strong> is refused, r(602): <code>pkg install povtools, replace</code> installs it again,
+  after a change; <code>pkg uninstall povtools</code> removes it, with its menu.</li>
+<li><strong>The demos</strong> read their data from the installed <code>povstatus.demos/</code>: a demo that cannot find
+  its file is a file missing from the manifest.</li>
+</ul>
+<h3 id="a-repository-pkg-index">A repository — pkg index</h3>
+<p>A repository is a folder that holds the folders of packages, with their list, <code>aura.cnt</code>.
+<code>pkg index</code> writes the list from the folders:</p>
+<pre><code>. pkg index &quot;C:\Users\me\packages&quot;
+(aura.cnt written in C:\Users\me\packages: 1 package)
+  povtools  0.1    12 files
+</code></pre>
+<pre><code>v 1.0
+d AURA package repository
+p povtools Poverty status and top shares
+</code></pre>
+<ul>
+<li><strong>A package folder without a manifest</strong> gets one, made from its files; its help page gives
+  the description. A manifest written by <code>pkg new</code>, by hand or by Produce Package is kept.</li>
+<li><strong><code>description("…")</code></strong> names the repository: <code>pkg index ".", description("Poverty tools")</code>.</li>
+<li><strong>Run <code>pkg index</code> again</strong> after adding a package or changing a version.</li>
+</ul>
+<p>A user reads the repository with <code>pkg from</code>, which lists its packages; <code>pkg describe</code> shows a
+manifest, and <code>pkg install povtools</code> installs from there:</p>
+<pre><code>. pkg from &quot;C:\Users\me\packages&quot;
+Repository set to:
+  C:\Users\me\packages/
+
+Repository: AURA package repository
+  C:\Users\me\packages/
+  povtools  Poverty status and top shares
+1 package: pkg describe NAME tells more, pkg install NAME installs it.
+
+. pkg describe povtools
+package povtools, version 0.1
+  Poverty status and top shares
+author    A. Author
+files     povstatus.auru
+          povstatus.aurh
+          povstatus.auradb
+          povstatus.demo
+          povstatus.demos/village.csv
+          topshare.auru
+          topshare.aurh
+          aurap.menu
+          tests/test_povstatus.py
+          refs/povstatus_ref.csv
+          refs/povstatus_ref.do
+          README.md
+
+To install it:  pkg install povtools
+</code></pre>
+<p><strong>On GitHub.</strong> Put the folder of the repository on GitHub, <code>aura.cnt</code> at its top. AURA reads its
+files at their "raw" address:</p>
+<pre><code>. pkg from https://raw.githubusercontent.com/me/aura_packages/main/
+</code></pre>
+<ul>
+<li><strong><code>pkg from</code></strong> keeps the repository for the next <code>pkg</code> commands; <code>pkg install povtools from …</code>
+  reads another one once.</li>
+<li><strong>Without <code>pkg from</code></strong>, <code>pkg</code> reads the official repository of AURA.</li>
+<li><strong>A folder</strong> given as a repository is kept by its whole path: <code>pkg check</code> finds it again from
+  any working folder.</li>
+</ul>
+<h3 id="a-new-version-pkg-check-pkg-update">A new version — pkg check, pkg update</h3>
+<p>A new version of the package is its files changed and its version raised in the manifest:
+<code>v 0.1</code> becomes <code>v 0.2</code>. After <code>pkg index</code>, a user's <code>pkg check</code> sees it, and <code>pkg update</code> takes
+it:</p>
+<pre><code>. pkg check
+Package update check:
+  povtools  0.1 -&gt; 0.2   (update available)
+1 update(s) available.  Run:  pkg update _all
+. pkg update povtools
+(package povtools updated: 0.1 -&gt; 0.2)
+</code></pre>
+<ul>
+<li><strong>Each package is checked against the repository it came from</strong>, kept when it was installed.</li>
+<li><strong><code>pkg update _all</code></strong> takes every newer version.</li>
+<li><strong>The version</strong> only says that something changed: a change of the files without a new version
+  stays unseen by <code>pkg check</code>.</li>
+</ul>
+<h3 id="the-libraries-a-package-needs">The libraries a package needs</h3>
+<p>AURA ships its libraries: NumPy, SciPy, statsmodels, pandas, matplotlib, Plotly, linearmodels
+and the others its commands use (chapter 1). A module uses them without declaring them. A
+library AURA does not ship goes in the manifest, by its pip name:</p>
+<pre><code>r scikit-learn
+</code></pre>
+<ul>
+<li><strong><code>pkg install</code></strong> says when such a library is missing; <code>pkg check-deps povtools</code> lists the
+  libraries and what is there; <code>pkg install-deps povtools</code> installs the missing ones with pip.</li>
+<li><strong>In the AURA installed by its installer</strong>, the libraries are part of the program: none can be
+  added, and a package that needs one is used with AURA run from its source (User Guide,
+  chapter 2).</li>
+</ul>
+<h3 id="from-a-project-produce-package">From a project — Produce Package</h3>
+<p>A module project of the Module Editor (chapter 15) becomes a package with <strong>File &gt; Produce
+Package...</strong>. It builds the package folder from the project's <code>out/</code>:</p>
+<ul>
+<li><strong>the files of each command</strong>: modules, help pages, dialog boxes with their child dialog
+  boxes and reference pages, demos and the data of the demos;</li>
+<li><strong>the tests</strong> of <code>out/tests/</code> and the data of the project, when they are asked for;</li>
+<li><strong>the manifest</strong>, its <code>r</code> line with the libraries the modules import that AURA does not ship;</li>
+<li><strong>a menu entry</strong>, if a menu is chosen: it opens the dialog box when there is one, otherwise it
+  runs the command.</li>
+</ul>
+<p>The folder can then be installed (the window offers it), or put in a repository and indexed.</p>
+<h3 id="when-a-command-of-the-package-fails">When a command of the package fails</h3>
+<p>An error in the code of a command of a package is not the user's: the message says so, gives
+the file and the line, and tells the user whom to tell (chapter 16):</p>
+<pre><code>r(999);  povstatus stopped on an error of its own code, not of what you typed
+  -&gt; povstatus.auru, line 21: KeyError: 'mu2'
+  -&gt; tell the author of the package povtools (pkg describe povtools names them)
+</code></pre>
+<p>The author and the description you put in the manifest are what the user finds with <code>pkg
+describe</code>: a <code>d</code> line with the address of the package's page tells where to report an error.</p>
+<h3 id="the-manage-packages-window">The Manage Packages window</h3>
+<p><strong>Tools &gt; Manage Packages...</strong> shows the same in a window. Each button runs the <code>pkg</code> command it
+stands for, shown in Results and kept in Review.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Has</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Installed</strong></td>
+<td>the packages installed and those AURA ships; Enable or Disable their menu, Update, Uninstall, Check Updates</td>
+</tr>
+<tr>
+<td><strong>Browse repository</strong></td>
+<td>a repository chosen in a list (the official one, those added with <strong>Add repository...</strong>), its packages, and Install</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the problems met with packages, why they happen, and what to do.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>package povtools not found in …</code>, r(601)</td>
+<td>no folder of that name in the repository</td>
+<td>the name of the package, or the address given to <code>pkg from</code></td>
+</tr>
+<tr>
+<td><code>no list of packages (aura.cnt) in …</code>, r(601) with <code>pkg dir</code></td>
+<td>the repository has no list</td>
+<td><code>pkg index</code> on its folder; <code>pkg install name</code> works without it</td>
+</tr>
+<tr>
+<td>a command of the package is not found</td>
+<td>its file is not named after it, or is not in the manifest</td>
+<td>one file per command, named after it, each with its <code>f</code> line</td>
+</tr>
+<tr>
+<td><code>db: no dialog available</code> from a menu entry</td>
+<td><code>dialog x</code> with no <code>x.auradb</code> in the package</td>
+<td><code>help x</code> or <code>command x</code> for that entry, or the dialog box in the manifest</td>
+</tr>
+<tr>
+<td>a demo stops: its file is not found</td>
+<td>the folder of its data is not in the manifest</td>
+<td>an <code>f</code> line for each file of <code>name.demos/</code></td>
+</tr>
+<tr>
+<td><code>pkg check</code> sees no update</td>
+<td>the version was not raised, or the repository not indexed again</td>
+<td>raise <code>v</code>, then <code>pkg index</code></td>
+</tr>
+<tr>
+<td>the old code still runs after <code>pkg update</code></td>
+<td>a copy made with Execute runs first</td>
+<td><code>which</code>, then <code>discard</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 18 is for those who change AURA itself: how it is organised, how a command of AURA is
+added, and what must be kept up to date with it.</p>
+</article>
+</div>

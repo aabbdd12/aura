@@ -1,0 +1,597 @@
+<!-- title: 4. The Session and the Data — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/04_the_session_and_the_data.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2 on" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l3" href="#topshare-gains-generate">topshare gains generate()</a>
+<a class="l3" href="#a-second-command-povstatus">A second command: povstatus</a>
+<a class="l3" href="#reading-the-data">Reading the data</a>
+<a class="l3" href="#writing-a-variable">Writing a variable</a>
+<a class="l3" href="#observations">Observations</a>
+<a class="l3" href="#value-labels">Value labels</a>
+<a class="l3" href="#writing-under-if-in-and-by">Writing under if, in and by</a>
+<a class="l3" href="#a-command-that-makes-a-dataset">A command that makes a dataset</a>
+<a class="l3" href="#other-datasets-of-the-workspace">Other datasets of the Workspace</a>
+<a class="l3" href="#long-commands">Long commands</a>
+<a class="l3" href="#what-the-session-refuses">What the session refuses</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="4-the-session-and-the-data">4. The Session and the Data</h2>
+<p>A module reads the data and writes in it through <code>session</code>, the first argument of <code>run()</code>.
+<code>args()</code> gives the observations the user chose, in <code>a.df</code>; the session's methods write a
+variable, replace one, drop observations, name values, read another dataset of the Workspace.
+Each method checks what it is given, as AURA's own commands do: a module never overwrites a
+variable by mistake, nor loses the rows outside an <code>if</code>.</p>
+<p>This chapter gives <code>topshare</code> an option <code>generate()</code>, which writes a variable, and starts a
+second example, <code>povstatus</code>, a command whose whole work is to make a variable with labels.
+Then it goes through each part: reading the data, writing a variable, the observations, the
+value labels, writing under <code>if</code>, <code>in</code> and <code>by</code>, a command that makes a dataset, the other
+datasets of the Workspace, long commands, and what the session refuses.</p>
+<h3 id="topshare-gains-generate">topshare gains generate()</h3>
+<p>In this chapter <code>topshare</code> writes a variable in the user's data.</p>
+<pre><code>topshare varlist [if] [in] [aw|fw=weight] [, top(#) hgroup(varname) generate(newvar)]
+</code></pre>
+<p><strong><code>generate(newvar)</code></strong> writes, for each observation, how much of it is inside the top: 1 for
+an observation entirely inside, a fraction for the one at the edge, 0 below. With
+<code>hgroup()</code>, each group has its own top, as in the lines of the answer.</p>
+<pre><code>. topshare exppc, generate(top10)
+Share of the total held by the top 10%:
+  exppc                    46.10%
+(top10: the part of each observation in the top)
+
+. count if top10 == 1
+  847
+
+. count if top10 &gt; 0 &amp; top10 &lt; 1
+  1
+</code></pre>
+<p>847 households are entirely in the top 10% of 8,478, and one at the edge counts for its part:
+847 plus that fraction make 847.8, a tenth of the households. The whole file is
+<code>examples/dev_guide/ch04/topshare.auru</code>.</p>
+<p><strong>The method now gives the part of each observation.</strong> In chapter 3, <code>_top_share</code> computed the
+parts and kept only their sum. Here the parts are the variable to write, so the method is cut
+in two: <code>_top_parts</code> gives the part of each observation, in its own place, and <code>_top_share</code>
+computes the share from the parts.</p>
+<pre><code># the method: how much of each observation is inside the top
+def _top_parts(x, w, top):
+    &quot;&quot;&quot;For each observation, in its own place: 1 inside the top `top`
+    percent of the weight, a fraction at the edge, 0 below.&quot;&quot;&quot;
+    order = np.argsort(-x, kind=&quot;stable&quot;)  # the largest first
+    mass = w[order] / w.sum()              # the part of each, by weight
+    above = np.cumsum(mass) - mass         # the part above each
+    part = np.empty(len(x))                # one place per observation
+    # how much of each is inside, put back in the observation's place
+    part[order] = np.clip((top / 100 - above) / mass, 0, 1)
+    return part
+
+
+# the share of the total held by the top: each value for its part
+def _top_share(x, w, part):
+    return float((part * w * x).sum() / (w * x).sum())
+</code></pre>
+<ul>
+<li><strong><code>part[order] = …</code></strong> puts each part back in the place of its observation. The parts are
+  computed in the order of the values, from the largest; written through <code>order</code>, the first
+  part goes to the place of the largest value, and so on. <code>part</code> then follows the rows of
+  <code>df</code>, and can become a variable.</li>
+</ul>
+<p><strong><code>run()</code> declares the option and writes the variable.</strong> These are the lines that changed:</p>
+<pre><code>    # one variable or more, two weights, three options
+    a = args(parsed, session,
+             varlist=varlist(min=1, numeric=True),
+             weights=[&quot;aweight&quot;, &quot;fweight&quot;],
+             options={&quot;top&quot;: real(default=10, min=0, max=100),
+                      &quot;hgroup&quot;: varname(),
+                      &quot;generate&quot;: newvarname()})
+    top = a.opt.top                        # 10 when top() is not typed
+    g = a.opt.hgroup                       # None when hgroup() is not
+    new = a.opt.generate                   # the new name, or None
+    if new and len(a.varlist) &gt; 1:
+        # one new variable, so one variable (error(): chapter 6)
+        error(f&quot;generate() takes one variable; {len(a.varlist)} given&quot;,
+              code=103)
+</code></pre>
+<pre><code>        part = _top_parts(x, w, top)       # the whole sample
+        share = _top_share(x, w, part)     # its share: the last line
+        # the groups of hgroup(), in the order of their codes
+        groups = sorted(df[g].unique()) if g else []
+        for k in groups:                   # each group in turn
+            inside = (df[g] == k).to_numpy()   # True for its rows
+            # the parts within the group: its own top
+            part[inside] = _top_parts(x[inside], w[inside], top)
+            s = _top_share(x[inside], w[inside], part[inside])
+            name = _label(session, g, k)   # &quot;Rural&quot;, &quot;Urban&quot;
+            lines.append(f&quot;  {v:&lt;10} {name:&lt;12} {100 * s:6.2f}%&quot;)
+        whole = &quot;All&quot; if g else &quot;&quot;         # its name, under groups
+        lines.append(f&quot;  {v:&lt;10} {whole:&lt;12} {100 * share:6.2f}%&quot;)
+        if new:                            # the parts, as a variable
+            # on the rows kept: the others are missing in the variable
+            values = pd.Series(part, index=df.index)
+            label = f&quot;Part of {v} in the top {top:g}%&quot;
+            session.add_variable(new, values, label=label)
+            lines.append(f&quot;({new}: the part of each observation &quot;
+                         &quot;in the top)&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"generate": newvarname()</code></td>
+<td>an option holding the name of a new variable: <code>args()</code> checks it is a name and that no variable has it yet</td>
+</tr>
+<tr>
+<td><code>error(…, code=103)</code></td>
+<td>one new variable cannot hold the parts of two variables; <code>error()</code> stops the command with its code (chapter 6)</td>
+</tr>
+<tr>
+<td><code>part[inside] = …</code></td>
+<td>with <code>hgroup()</code>, the parts of each group replace those of the whole sample: each group has its own top</td>
+</tr>
+<tr>
+<td><code>pd.Series(part, index=df.index)</code></td>
+<td>the parts, on the row numbers of the observations kept</td>
+</tr>
+<tr>
+<td><code>session.add_variable(new, values, label=label)</code></td>
+<td>the new variable, with its label</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The rows left out are missing in the variable.</strong> <code>df</code> holds the observations kept: those of
+the user's <code>if</code> and <code>in</code>, with a value, a weight and a group. A Series is placed by its index,
+so the other rows of the new variable are missing:</p>
+<pre><code>. topshare exppc if zone == 2, generate(u10)
+Share of the total held by the top 10%:
+  exppc                    43.52%
+(u10: the part of each observation in the top)
+
+. count if missing(u10)
+  5,885
+</code></pre>
+<h3 id="a-second-command-povstatus">A second command: povstatus</h3>
+<p><code>povstatus</code> marks the poor: a new variable, 1 below a poverty line, 0 at or above it, with
+names for its two values. It is short, and it is the example of a command whose work is to
+write in the data. It grows in the next chapters.</p>
+<pre><code>povstatus varname [if] [in], pline(#) generate(newvar)
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch04/povstatus.auru</code>.</p>
+<pre><code>&quot;&quot;&quot;povstatus -- mark the poor: 1 below a poverty line, 0 above it&quot;&quot;&quot;
+
+
+# the command povstatus, as Stata's program define povstatus: the
+# function AURA calls, with the session and the line typed
+@command(&quot;povstatus&quot;)
+def run(session, parsed):
+    # one numeric variable; a line and a new name, both required
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True),
+             options={&quot;pline&quot;: real(required=True),
+                      &quot;generate&quot;: newvarname(required=True)})
+    v = a.varlist[0]                       # the welfare variable
+    z = a.opt.pline                        # the poverty line
+    new = a.opt.generate                   # the new variable's name
+    x = a.df[v]                            # its values, chosen rows
+    # 1 below the line, 0 at or above it, missing where v is missing
+    poor = (x &lt; z).astype(int).where(x.notna())
+    # the new variable and its label; rows not chosen are missing
+    session.add_variable(new, poor, label=f&quot;Poor: {v} below {z:g}&quot;)
+    # names for the two values, kept as the label set povstatus
+    session.define_value_labels(&quot;povstatus&quot;, {0: &quot;Not poor&quot;, 1: &quot;Poor&quot;})
+    session.assign_value_labels(new, &quot;povstatus&quot;)  # given to new
+    n1 = int((poor == 1).sum())            # how many are poor
+    n0 = int((poor == 0).sum())            # how many are not
+    # what the command says: the new variable and its two counts
+    return result(text=f&quot;({new}: {n1:,} Poor, {n0:,} Not poor)&quot;)
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    // poor: 1 below 100000 a year, 0 above
+    povstatus exppc, pline(100000) generate(poor)
+    tabulate poor                     // the counts, with their labels
+end test
+</code></pre>
+<pre><code>. povstatus exppc, pline(100000) generate(poor)
+(poor: 4,269 Poor, 4,209 Not poor)
+
+. tabulate poor
+
+Tabulation of poor
+poor: Poor: exppc below 100000
+──────────┬──────────────────────────
+          │ Freq.   Percent    Cum.
+──────────┼──────────────────────────
+ Not poor │  4209     49.65    49.65
+ Poor     │  4269     50.35   100.00
+──────────┼──────────────────────────
+ Total    │  8478    100.00
+──────────┴──────────────────────────
+</code></pre>
+<ul>
+<li><strong><code>real(required=True)</code>, <code>newvarname(required=True)</code></strong> — a command that cannot do without
+  an option declares it required: <code>povstatus exppc, generate(p2)</code> is <code>r(198)</code>, <em>option
+  pline() required</em> (chapter 3, Options).</li>
+<li><strong><code>(x &lt; z).astype(int)</code></strong> gives 1 or 0 for each observation; <strong><code>.where(x.notna())</code></strong> puts a
+  missing value where <code>x</code> is missing. Without it, a missing <code>x</code> would give 0, "not poor": a
+  comparison with a missing value is false in pandas.</li>
+<li><strong>The label set is named <code>povstatus</code>.</strong> Each variable the command makes is given the same
+  set, defined again with the same names.</li>
+<li><strong><code>tabulate</code>, <code>list</code> and <code>describe</code></strong> show the names of the values, as for any variable of
+  AURA.</li>
+</ul>
+<h3 id="reading-the-data">Reading the data</h3>
+<p>A module reads the data in one of these ways, depending on what it needs.</p>
+<table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a.df</code></td>
+<td>a copy of the observations the user chose, <code>if</code> and <code>in</code> applied</td>
+</tr>
+<tr>
+<td><code>session.get_dataframe()</code></td>
+<td>the whole dataset, the data themselves: read it, never write in it</td>
+</tr>
+<tr>
+<td><code>session.get_dataframe(copy=True)</code></td>
+<td>a copy of the whole dataset</td>
+</tr>
+<tr>
+<td><code>session.variables</code></td>
+<td>the names of the variables, in the order of the dataset</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>a.df</code> keeps the row numbers of the data</strong> (its index). A Series computed on <code>a.df</code>, such
+  as <code>a.df["exppc"] * 2</code> or <code>pd.Series(part, index=df.index)</code>, goes back to its own rows when
+  it is written.</li>
+<li><strong><code>a.df</code> is a copy</strong>: changing it changes nothing in the data. A module writes through the
+  session's methods (below), which keep the labels and check the names.</li>
+<li><strong><code>a.df</code> holds numbers in the types AURA computes with.</strong> A <code>.dta</code> keeps small integers in
+  bytes (<code>size</code>, from 1 to 39) and decimals in floats; in <code>a.df</code>, they are 64-bit integers and
+  doubles, as AURA's expressions read them. In a byte, <code>size * 10</code> would go past 127 and wrap
+  around to a negative number, without a message; in <code>a.df</code> it is right. The variables of the
+  dataset keep their storage type.</li>
+<li><strong>Without data</strong>, a command whose line needs some — variables, <code>if</code>, <code>in</code>, a weight, an
+  option naming a variable — is refused by <code>args()</code>, <code>r(459)</code>: <em>No dataset loaded.</em> A command
+  that needs none (it reads names, or computes on numbers typed) has <code>a.df</code> set to <code>None</code>.</li>
+</ul>
+<h3 id="writing-a-variable">Writing a variable</h3>
+<p>The session writes in the data through these methods, never through the DataFrame itself.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session.add_variable(name, values, label="")</code></td>
+<td>a new variable</td>
+</tr>
+<tr>
+<td><code>session.replace_variable(name, values, label=None)</code></td>
+<td>new values for a variable that exists</td>
+</tr>
+<tr>
+<td><code>session.drop_variables(names)</code></td>
+<td>drops the variables of the list</td>
+</tr>
+<tr>
+<td><code>session.reorder_variables(names)</code></td>
+<td>puts these variables first, in this order</td>
+</tr>
+<tr>
+<td><code>session.set_var_label(name, text)</code></td>
+<td>the label of a variable</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>values</code></strong> is a Series, a list or an array:</p>
+<ul>
+<li><strong>a Series is placed by its index</strong>: the rows it does not have are missing in a new variable,
+  and keep their values in a variable replaced. This is why a module computing on <code>a.df</code> never
+  touches the rows outside the user's <code>if</code>;</li>
+<li><strong>a list or an array gives every row</strong>, in order: as many values as observations.</li>
+</ul>
+<p><strong><code>add_variable</code></strong> checks the name, as <code>generate</code> does:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a variable already</td>
+<td><code>r(110)</code>: <em>variable exppc already defined</em>; the variable is not touched</td>
+</tr>
+<tr>
+<td>not a name (<code>2x</code>)</td>
+<td><code>r(198)</code>: <em>2x invalid name</em></td>
+</tr>
+<tr>
+<td>a reserved name (<code>_n</code>, <code>pi</code>)</td>
+<td><code>r(198)</code>: <em>_n is a reserved name, not a variable name</em></td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>replace_variable</code></strong> follows the type rule of <code>replace</code>: a number too large for the storage
+type widens it (<code>size</code>, a byte, becomes an int for 310); text written into a numeric variable
+is <code>r(109)</code>, <em>type mismatch</em>, and the variable is not touched. A variable that does not exist
+is <code>r(111)</code>, as for <code>drop_variables</code>.</p>
+<p><strong>The storage type of a new variable</strong> comes from the values: <code>True</code>/<code>False</code> give a byte (0,
+1), integers a long, decimals a double, text a <code>str#</code>. <code>describe</code> shows it.</p>
+<p><strong>A display format</strong> is given by AURA's command <code>format</code>, which a module runs with
+<code>run_cmd()</code> (chapter 11):</p>
+<pre><code>run_cmd(f&quot;format {new} %9.4f&quot;)
+</code></pre>
+<p><strong>The interface follows by itself.</strong> The session's methods tell the windows that the data
+changed, and AURA refreshes the Variables panel after each command: a module emits nothing.</p>
+<h3 id="observations">Observations</h3>
+<p><code>session.drop_observations(mask)</code> drops the rows where <code>mask</code> is True, and gives their number.</p>
+<pre><code>n = session.drop_observations(a.df[&quot;exppc&quot;] &gt; 500000)
+</code></pre>
+<ul>
+<li><strong>A mask computed on <code>a.df</code></strong> drops among the observations chosen only: the rows it does not
+  have stay. With <code>if zone == 1</code>, the line above drops 119 rural households.</li>
+<li><strong>The rows left are numbered again from 0</strong>: a Series computed before the drop no longer
+  fits. Drop last, or compute again on the data.</li>
+</ul>
+<h3 id="value-labels">Value labels</h3>
+<p>A label set gives a name to each code of a variable; one set may serve several variables.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session.define_value_labels(set, {code: text})</code></td>
+<td>defines a set, or adds to it; <code>replace=True</code>: these names and no others</td>
+</tr>
+<tr>
+<td><code>session.assign_value_labels(var, set)</code></td>
+<td>gives the set to a variable</td>
+</tr>
+<tr>
+<td><code>session.get_value_labels(var)</code></td>
+<td><code>{code: text}</code> of the variable's set, <code>{}</code> without one</td>
+</tr>
+<tr>
+<td><code>session.label_value(var, code)</code></td>
+<td>the name of one code: <code>"Urban"</code> for <code>zone</code>, 2; the code itself when it has no name</td>
+</tr>
+<tr>
+<td><code>session.apply_labels(series, var)</code></td>
+<td>the Series with each code replaced by its name</td>
+</tr>
+<tr>
+<td><code>session.list_label_sets()</code></td>
+<td>every set, <code>{set: {code: text&#125;&#125;</code></td>
+</tr>
+<tr>
+<td><code>session.get_var_label(var)</code></td>
+<td>the label of the variable, <code>""</code> without one</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The codes are whole numbers</strong>, as AURA's <code>label define</code> requires them.</li>
+<li><strong><code>define_value_labels</code> adds to a set that exists.</strong> A module that makes its own set, as
+  <code>povstatus</code> does, names it after itself, so as not to change a set of the user's.</li>
+</ul>
+<h3 id="writing-under-if-in-and-by">Writing under if, in and by</h3>
+<p><strong><code>if</code> and <code>in</code></strong> — <code>a.df</code> holds the observations chosen, and a Series computed on it is
+placed by its index: the variable is missing outside (<code>u10</code>, above). Nothing more to write.</p>
+<p><strong><code>by</code></strong> — under the prefix <code>by</code>, AURA runs the command once per group, with <code>a.df</code> holding
+the observations of that group. A variable the command makes is written group by group: the
+first group makes it, each next group fills its own rows.</p>
+<pre><code>. bysort zone: povstatus exppc, pline(100000) generate(p4)
+────────────────────────────────────────────────────────────────────────
+-&gt; zone = Rural
+(p4: 3,737 Poor, 2,148 Not poor)
+────────────────────────────────────────────────────────────────────────
+-&gt; zone = Urban
+(p4: 532 Poor, 2,061 Not poor)
+</code></pre>
+<ul>
+<li><strong><code>p4</code> is complete</strong>: the rural rows from the first run, the urban rows from the second.</li>
+<li><strong>Under <code>by</code>, <code>newvarname()</code> accepts the name</strong> the same command made for an earlier group.
+  Once the <code>by</code> is over, the name is taken like any other: <code>povstatus exppc, pline(100000)
+  generate(p4)</code> is <code>r(110)</code>.</li>
+</ul>
+<h3 id="a-command-that-makes-a-dataset">A command that makes a dataset</h3>
+<p>A command that changes the whole dataset — keeps some rows, collapses them — works on the
+active dataset, or puts its result in a new dataset of the Workspace when the user writes
+<code>wsn(name)</code>, as AURA's <code>collapse</code>, <code>sample</code> or <code>merge</code> do.</p>
+<pre><code>from core import wsn
+
+
+def run(session, parsed):
+    a = args(parsed, session, options={&quot;wsn&quot;: string()})
+    # the name asked with wsn(name[, replace]), or None
+    name, replace = wsn.option(parsed.opts, parsed.name)
+    out = a.df.nlargest(5, &quot;exppc&quot;)        # the five richest
+    # a new dataset of the Workspace; else in place of the active one
+    if name is None or session.new_workspace_dataset(
+            out, name=name, replace=replace) is None:
+        session.set_active_data(out)
+    return result(text=f&quot;{len(out)} rows&quot;)
+</code></pre>
+<ul>
+<li><strong><code>session.new_workspace_dataset(df, name=, replace=)</code></strong> puts the data in a new dataset of
+  the Workspace, made active; the dataset that was active stays as it was. The new one keeps
+  what the active one said of the variables it still has: labels, value labels, formats,
+  notes, its survey design when its variables are all there. A name already in the Workspace
+  is <code>r(110)</code> without <code>replace</code>.</li>
+<li><strong>It returns <code>None</code> without a Workspace</strong> — AURA run without its window, as in a test — and
+  the command then works in place.</li>
+<li><strong><code>session.set_active_data(df)</code></strong> puts the data in place of the active dataset, keeping
+  what still holds of its labels, formats, notes and design.</li>
+</ul>
+<h3 id="other-datasets-of-the-workspace">Other datasets of the Workspace</h3>
+<p>A module can read the other datasets the Workspace holds, without making them active.</p>
+<table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session.datasets()</code></td>
+<td>the names of the datasets of the Workspace, the active one included</td>
+</tr>
+<tr>
+<td><code>session.dataset(name)</code></td>
+<td>a copy of the data of one of them</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The active dataset is read as it is now</strong>, the others as they were left.</li>
+<li><strong>A name not in the Workspace</strong> is <code>r(111)</code>, with the names it has.</li>
+<li><strong>Without AURA's window</strong> (a test, a script run by Python), there is no Workspace:
+  <code>session.datasets()</code> is an empty list.</li>
+<li><strong>Two distributions</strong> compared by a command — poverty in 1994 against 1998 — are declared
+  once with <code>distset</code>, and read from <code>session.distset</code>, <code>None</code> until one is declared. The DAAP
+  commands of difference read it.</li>
+</ul>
+<h3 id="long-commands">Long commands</h3>
+<p>A command that may run for a while reports its progress and lets the user stop it.</p>
+<pre><code>for i, rep in enumerate(replications):
+    session.tick()                         # lets the Stop button work
+    session.progress_bar(i + 1, len(replications), &quot;bootstrap&quot;)
+    ...
+session.progress_bar(0, 0)                 # hides the bar when done
+</code></pre>
+<ul>
+<li><strong><code>session.tick()</code></strong> gives the window a moment, and stops the command if the user pressed
+  Stop. It is cheap: call it once in each turn of the outer loop.</li>
+<li><strong><code>session.progress_bar(done, total, label)</code></strong> drives the bar of the status bar; a total of
+  0 hides it. Without AURA's window it does nothing, so the same code runs in a test.</li>
+</ul>
+<h3 id="what-the-session-refuses">What the session refuses</h3>
+<p>Each answer is AURA's, with its code; <code>capture</code> keeps the code in <code>_rc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Done</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>add_variable</code> of a name taken</td>
+<td><code>r(110)</code>: <em>variable exppc already defined</em></td>
+</tr>
+<tr>
+<td><code>add_variable</code> of a word that is not a name</td>
+<td><code>r(198)</code>: <em>2x invalid name</em></td>
+</tr>
+<tr>
+<td><code>add_variable</code> of a reserved name</td>
+<td><code>r(198)</code>: <em>_n is a reserved name, not a variable name</em></td>
+</tr>
+<tr>
+<td><code>replace_variable</code>, <code>drop_variables</code> of a variable absent</td>
+<td><code>r(111)</code>: <em>variable zz not found</em></td>
+</tr>
+<tr>
+<td>text written into a numeric variable</td>
+<td><code>r(109)</code>: <em>type mismatch: text values cannot go into numeric variable 'size'</em></td>
+</tr>
+<tr>
+<td>a command needing data, without data</td>
+<td><code>r(459)</code>: <em>No dataset loaded.</em></td>
+</tr>
+<tr>
+<td><code>generate(exppc)</code>, a <code>newvarname()</code> taken</td>
+<td><code>r(110)</code>: <em>variable exppc already defined</em></td>
+</tr>
+<tr>
+<td><code>generate(a b)</code></td>
+<td><code>r(198)</code>: <em>generate(): one name, 2 given</em></td>
+</tr>
+<tr>
+<td>a required option absent</td>
+<td><code>r(198)</code>: <em>option pline() required</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc expeqi, generate(p)</code></td>
+<td><code>r(103)</code>: <em>generate() takes one variable; 2 given</em> (the module's <code>error()</code>)</td>
+</tr>
+<tr>
+<td><code>session.dataset("c")</code>, not in the Workspace</td>
+<td><code>r(111)</code>: <em>c is not a dataset of the Workspace</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>The next chapters go on with both examples.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>topshare gains</th>
+<th>povstatus gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>missing values and expressions, by AURA's rules</td>
+<td>a line that is a variable or an expression</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a table, a note, and its own errors</td>
+<td>a table of the poor, its own errors</td>
+</tr>
+<tr>
+<td>7</td>
+<td>stored results: <code>r(share)</code>, a matrix</td>
+<td><code>r(N_poor)</code>, <code>r(rate)</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>

@@ -1,0 +1,394 @@
+<!-- title: 12. Help Pages — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/12_help_pages.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2 on" href="12_help_pages.html">12. Help Pages</a>
+<a class="l3" href="#povstatus-has-its-help-page">povstatus has its help page</a>
+<a class="l3" href="#the-first-page-generate-aurh-help">The first page — Generate .aurh Help</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#sections">Sections</a>
+<a class="l3" href="#tags">Tags</a>
+<a class="l3" href="#how-the-window-reads-the-lines">How the window reads the lines</a>
+<a class="l3" href="#examples-the-user-can-run">Examples the user can run</a>
+<a class="l3" href="#data-for-the-examples">Data for the examples</a>
+<a class="l3" href="#a-technical-note">A technical note</a>
+<a class="l3" href="#in-the-module-editor-the-preview-colours-problems">In the Module Editor: the preview, colours, PROBLEMS</a>
+<a class="l3" href="#where-aura-finds-the-page">Where AURA finds the page</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="12-help-pages">12. Help Pages</h2>
+<p>A user meets a command through its help page: <code>help povstatus</code>. The page says what the command
+does, how it is typed, what each option means, what it keeps, and shows examples the user can
+run with a click. A module gives its page as a file <strong><code>name.aurh</code></strong>, beside the module.</p>
+<h3 id="povstatus-has-its-help-page">povstatus has its help page</h3>
+<p>In this chapter <code>povstatus</code> gets its help page.</p>
+<pre><code>. help povstatus
+</code></pre>
+<p><img alt="The help page of povstatus" src="../images/dev_guide/povstatus_help.png" /></p>
+<p>The page opens in AURA's help window, as the page of any command of AURA: a title, sections,
+the syntax in its box, the options with their descriptions, links to other pages (<code>svyset</code>,
+<code>ttest</code>), and the examples:</p>
+<p><img alt="The examples of povstatus, each with its link" src="../images/dev_guide/povstatus_help_examples.png" /></p>
+<ul>
+<li><strong>Each example has its link</strong>, <em>run in command window</em>: AURA loads the data of the page and
+  runs the example, without touching the user's data.</li>
+<li><strong>The examples are numbered</strong> with their titles, by the window.</li>
+<li><strong><code>svy: mean …</code> has a second link</strong>, <em>run in dialog box</em>: the dialog box of the command opens,
+  filled with the example (chapter 14).</li>
+</ul>
+<p>The files are <code>examples/dev_guide/ch12/povstatus.auru</code> (the module of chapter 11) and
+<code>examples/dev_guide/ch12/povstatus.aurh</code>. After <strong>Execute</strong>, <code>help povstatus</code> opens the page
+beside the module.</p>
+<h3 id="the-first-page-generate-aurh-help">The first page — Generate .aurh Help</h3>
+<p>In the Module Editor, <strong>Module &gt; Generate .aurh Help</strong> writes the page of the module in front,
+beside it, from the module itself (read, never run):</p>
+<table>
+<thead>
+<tr>
+<th>Part of the page</th>
+<th>Written from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the title</td>
+<td>the first line of the docstring: <code>"""povstatus -- mark the poor…"""</code></td>
+</tr>
+<tr>
+<td>the syntax line</td>
+<td>the <code>args()</code> declaration: a variable or a list, <code>if</code> and <code>in</code>, the weights, each option with what it takes (<code>pline(exp)</code>), the required options outside the brackets</td>
+</tr>
+<tr>
+<td>the options</td>
+<td>one line per option, its default and whether it is required</td>
+</tr>
+<tr>
+<td>the examples</td>
+<td>the lines of the test block that follow the first one running the command; a comment alone on its line becomes the title of the example below it</td>
+</tr>
+<tr>
+<td>the example data</td>
+<td>the lines of the test block before the first one running the command (<code>sysuse bkf98I, clear</code>)</td>
+</tr>
+<tr>
+<td>the stored results</td>
+<td>the names given to <code>result()</code></td>
+</tr>
+</tbody>
+</table>
+<p>What the module cannot say is left as <em>To be described.</em>: the author writes the descriptions.
+The page works from the start: its examples have their links.</p>
+<p>The same page is written when a help page is made beside a module of its name (<strong>New Help Page</strong>
+in the panel of a project), and when a project is created (chapter 2).</p>
+<h3 id="the-file">The file</h3>
+<p>A page is a text file. A line <code># name — what it does</code> gives the title; <code>##name</code> opens a section;
+the lines below it are its text.</p>
+<pre><code># povstatus — mark the poor: 1 below a poverty line, 0 above it
+
+##description
+{cmd:povstatus} makes a variable that marks the poor: 1 when the welfare variable is
+below the poverty line, 0 when it is at or above it. …
+
+##syntax
+{cmd:povstatus} {it:varname} [{cmd:if}] [{cmd:in}]{cmd:,} {opt:pline(}{it:exp}{opt:)} …
+
+##options
+{opt:pline(}{it:exp}{opt:)}  The poverty line: a number, a variable or an expression, one line
+          for each observation (a line by region, say). Required; above 0.
+{opt:svy}  The rate under the survey design declared by {help:svyset}: weighted, with its
+          linearized standard error and its 95% interval.
+
+##examples
+    The poor, below 100,000 CFA francs a person
+. povstatus exppc, pline(100000) generate(poor)
+
+    The urban households: the rate under the survey design
+. povstatus exppc if zone == 2, pline(100000) generate(poor) svy
+. svy: mean poor if zone == 2
+
+##exampledata
+sysuse bkf98I, clear
+
+##stored_results
+{res:r(N)}  The observations counted (welfare and line known).
+{res:r(rate)}  The rate, in percent of those counted.
+</code></pre>
+<h3 id="sections">Sections</h3>
+<p>A help page is made of sections, each starting with a line <code>##name</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>##description</code></td>
+<td>what the command is for, in a few sentences</td>
+</tr>
+<tr>
+<td><code>##syntax</code></td>
+<td>the syntax line (or lines), kept as written, in a box</td>
+</tr>
+<tr>
+<td><code>##options</code></td>
+<td>one entry per option</td>
+</tr>
+<tr>
+<td><code>##examples</code></td>
+<td>the examples: a line beginning with <code>.</code> is a command; a line of text above them is their title</td>
+</tr>
+<tr>
+<td><code>##exampledata</code></td>
+<td>the commands that make the examples' data; not shown</td>
+</tr>
+<tr>
+<td><code>##stored_results</code></td>
+<td>one entry per result the command keeps</td>
+</tr>
+<tr>
+<td><code>##remarks</code></td>
+<td>the rest: rules, conventions, cautions</td>
+</tr>
+<tr>
+<td><code>##technote</code></td>
+<td>the name of a technical note (below)</td>
+</tr>
+<tr>
+<td><code>##references</code></td>
+<td>the papers and books the command follows</td>
+</tr>
+<tr>
+<td><code>##author</code></td>
+<td>the author, the version</td>
+</tr>
+</tbody>
+</table>
+<p>A section of another name is shown with its name as written (<code>##Profiles of the poor</code>): a page
+can have sections of its own.</p>
+<h3 id="tags">Tags</h3>
+<p>Inside a section, tags show a word as a command, an option, a result or a link.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Shows</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{cmd:text}</code></td>
+<td>bold, blue, fixed width</td>
+<td>a command, a word typed as it is</td>
+</tr>
+<tr>
+<td><code>{opt:text}</code></td>
+<td>bold, green, fixed width</td>
+<td>an option</td>
+</tr>
+<tr>
+<td><code>{it:text}</code></td>
+<td>italic</td>
+<td>what the user writes in its place: <code>{it:varname}</code></td>
+</tr>
+<tr>
+<td><code>{res:text}</code></td>
+<td>green, fixed width</td>
+<td>a stored result: <code>{res:r(N)}</code></td>
+</tr>
+<tr>
+<td><code>{bf:text}</code></td>
+<td>bold</td>
+<td>a word that matters, the head of a paragraph</td>
+</tr>
+<tr>
+<td><code>{err:text}</code></td>
+<td>red</td>
+<td>a warning</td>
+</tr>
+<tr>
+<td><code>{sub:text}</code>, <code>{sup:text}</code></td>
+<td>below, above the line</td>
+<td>formulas: <code>x{sub:i}</code>, <code>σ{sup:2}</code></td>
+</tr>
+<tr>
+<td><code>{help:name}</code></td>
+<td>a link to the page of <code>name</code></td>
+<td>another command</td>
+</tr>
+<tr>
+<td><code>{url:…}</code></td>
+<td>a link to a web page, opened in the browser</td>
+<td>a reference</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A web link</strong>: <code>{url:https://…}</code> shows the address, <code>{url:label|https://…}</code> the label.</li>
+<li><strong>A tag may hold another</strong>: <code>{it:w{sub:i} = hsize{sub:i&#125;&#125;</code>, <code>{bf:Strict — {opt:relax()}.}</code>;
+  the text inside takes both styles. A link holds text only.</li>
+<li><strong>A tag may go on to the next line</strong> of its paragraph.</li>
+<li><strong>A brace without a name and a colon is a brace</strong>: <code>{opt:{hline 20&#125;&#125;</code> shows <code>{hline 20}</code>.</li>
+</ul>
+<h3 id="how-the-window-reads-the-lines">How the window reads the lines</h3>
+<p>The help window reads the lines of a page by a few rules.</p>
+<ul>
+<li><strong>Prose is reflowed</strong>: the lines of a paragraph are joined, to the width of the window; a blank
+  line ends a paragraph.</li>
+<li><strong>A line beginning with <code>{opt:}</code> or <code>{res:}</code></strong> is an entry: the term, then its description;
+  the lines below it, indented, continue the description. When the descriptions of a section are
+  aligned in the file (two spaces or more after the term), they are shown in a column.</li>
+<li><strong>A line beginning with <code>{cmd:}</code></strong> is a syntax line, kept as written and boxed, in <code>##syntax</code>
+  or when it stands alone; followed by the rest of its sentence, it is prose
+  (<code>{cmd:povstatus} makes a variable…</code>).</li>
+<li><strong>A bold line opening a paragraph</strong> (<code>{bf:A subpopulation.}</code>) is an entry of the panel of
+  contents of a long page.</li>
+<li><strong>A line beginning with <code>-</code></strong> is a bullet.</li>
+</ul>
+<h3 id="examples-the-user-can-run">Examples the user can run</h3>
+<p>An example of a help page runs with a click when the page gives its data.</p>
+<ul>
+<li><strong><code>##exampledata</code> is the switch.</strong> With it, each example line has its links; without it, the
+  examples are shown as text, since a link that ran on whatever data the user has would do harm.</li>
+<li><strong>A click</strong> loads the example data in a demo (the user's data are set aside, and come back
+  with <em>End demo</em>), then runs the example.</li>
+<li><strong>The examples of a group</strong> (lines one after the other, without a blank or a title between
+  them) build on each other: a click runs first, in silence, the examples above it in its group.
+  <code>svy: mean poor if zone == 2</code> finds <code>poor</code>, made by the line above it.</li>
+<li><strong>A command that writes a file or opens a window</strong> (<code>save</code>, <code>export</code>, <code>use</code>, <code>graph export</code>…)
+  is never run in silence: it runs only when it is the one clicked.</li>
+<li><strong>A block</strong> (<code>forvalues … {</code> … <code>}</code>, <code>py:</code> … <code>end py</code>) is one example, run whole: each of its
+  lines begins with <code>.</code>, its link is under its last line.</li>
+</ul>
+<h3 id="data-for-the-examples">Data for the examples</h3>
+<p>The data of the examples come from AURA, from a package, or from the page itself.</p>
+<ul>
+<li><strong>Data of AURA</strong>: <code>sysuse bkf98I, clear</code> opens a dataset that comes with AURA
+  (<code>sysuse list</code> lists them).</li>
+<li><strong>Data of a package</strong>: a <code>.dta</code> in the package's folder is found by <code>sysuse</code> once the package is
+  installed (chapter 17): <code>sysuse mydata, clear</code>.</li>
+<li><strong>Data made by the page</strong>: <code>set obs 200</code> then <code>generate</code>; the page cannot break.</li>
+<li><strong>While the module is written</strong>, the data beside it are found when its folder is the working
+  folder.</li>
+</ul>
+<h3 id="a-technical-note">A technical note</h3>
+<p>For a command whose method needs more than a page (an estimator, a variance), <code>##technote</code> gives
+the name of a technical note: an HTML file <code>name.html</code>.</p>
+<pre><code>##technote
+povstatus_method
+</code></pre>
+<p>The page shows a link to the note; the AURA Guide window opens it. AURA looks for the note
+beside the page, then in a <code>technotes</code> folder beside it, then in the <code>technotes</code> folders of
+AURA's packages and of the installed ones.</p>
+<h3 id="in-the-module-editor-the-preview-colours-problems">In the Module Editor: the preview, colours, PROBLEMS</h3>
+<p>A help page opened in the Module Editor has its <strong>preview</strong> at the right of the text: the page as
+the user will see it, drawn by the help window's own renderer.</p>
+<p><img alt="povstatus.aurh in the Module Editor, its preview at the right" src="../images/dev_guide/povstatus_help_editor.png" /></p>
+<ul>
+<li><strong>It follows the writing.</strong> The page is drawn again a moment after each change, from the text
+  as it is, saved or not.</li>
+<li><strong>It follows the cursor.</strong> The preview shows the paragraph of the line the cursor is on; a
+  click in the preview brings the cursor to the line that paragraph comes from.</li>
+<li><strong>Its links work.</strong> <code>{help:…}</code> opens the page in the help window; <em>run in command window</em> and
+  <em>run in dialog box</em> run the example. When the command is not yet one of the session, its
+  module beside the page becomes the command first, as Execute makes it (its test block is not
+  run); a module missing, or with an error, is said.</li>
+<li><strong>The Preview button</strong> (Ctrl+Shift+V, also in the View menu) shows or hides it; the choice and
+  the width of the preview are kept.</li>
+</ul>
+<p>The text is coloured: the title and the sections in bold, the text of each tag in its style (a
+command, an option, a result, a link), the braces of the tags quiet, and the commands of the
+examples and of their data as in a script.</p>
+<p>It is checked while it is written. PROBLEMS lists:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>an error</td>
+<td>a tag AURA does not know (<code>{bold:word}</code>: its text would be shown without it); a tag not closed before the end of its paragraph</td>
+</tr>
+<tr>
+<td>a warning</td>
+<td>a section name that looks mistyped (<code>##exmples</code>); a link to a page that does not exist; a technical note not found; a command of an example AURA does not know; examples without <code>##exampledata</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>View Help</strong> (F5), in place of Execute, saves the page and opens it in the help window, with
+its history and tabs; a page already open there is read again.</p>
+<h3 id="where-aura-finds-the-page">Where AURA finds the page</h3>
+<p><code>help name</code> opens <code>name.aurh</code> from the folder where AURA finds the command <code>name</code>:</p>
+<ul>
+<li><strong>after Execute</strong>, the folder of the session, where the page is copied with the module;</li>
+<li><strong>an installed package</strong>, its folder;</li>
+<li><strong>a mounted folder</strong> (<code>mount</code>), the folder.</li>
+</ul>
+<p>A command without a page shows its docstring in the Results window.</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the mistakes met in help pages, and what PROBLEMS or the window says.</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{bold:word}</code></td>
+<td>PROBLEMS: <em>unknown tag {bold:}: its text is shown without it — did you mean {bf:}?</em></td>
+</tr>
+<tr>
+<td><code>{cmd:a tag never closed</code></td>
+<td>PROBLEMS: <em>{cmd: is not closed: a tag ends with } before the end of its paragraph</em></td>
+</tr>
+<tr>
+<td><code>##exmples</code></td>
+<td>PROBLEMS: <em>##exmples: did you mean ##examples?</em>; the window shows a section "Exmples"</td>
+</tr>
+<tr>
+<td><code>{help:nopage}</code></td>
+<td>PROBLEMS: <em>{help:nopage}: no help page nopage</em>; the link opens nothing</td>
+</tr>
+<tr>
+<td>examples without <code>##exampledata</code></td>
+<td>the examples are text, without links</td>
+</tr>
+<tr>
+<td><code>. sumarize exppc</code> in the examples</td>
+<td>PROBLEMS: <em>example: unknown command 'sumarize' — did you mean summarize?</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 13 writes a demo: a short guided tour of the command, run step by step.</p>
+</article>
+</div>

@@ -363,9 +363,9 @@ header.site-head a.brand, header.site-head a.brand:visited { color: var(--navy);
 <body class="site-manual">
 <div class="announce site-head" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.7</b> — demand systems with DESYCO, quantile groups of equal weight, new panel estimators, LaTeX tables that compile.</span>
-    <span class="short"><b>AURA 1.7</b> is out.</span>
-    <a href="../../release-notes.html#v1.7">See what's new &rarr;</a>
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
@@ -394,6 +394,7 @@ header.site-head a.brand, header.site-head a.brand:visited { color: var(--navy);
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
             <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
@@ -542,7 +543,10 @@ DAAP module then reads it from the current design and reports
 <strong>design-based</strong> standard errors (<a class="secref" href="#design-based-inference">§2.2</a>). A
 <code>.dta</code> file that already carries a survey design has it
 imported automatically. When no design is declared, DAAP assumes simple
-random sampling.</p>
+random sampling. The weight comes only from the design: a weight written
+with a DAAP command (<code>ineq exppc [pw=weight]</code>) is refused,
+r(101). The household size, which makes an estimate per person, goes in
+the option <code>hsize()</code>.</p>
 <h2 data-number="1.5"
 id="main-variables-for-distributive-analysis"><span
 class="header-section-number">1.5</span> Main variables for distributive
@@ -7669,10 +7673,10 @@ span.math.aura-def { border-bottom: 1px dotted #6f86a0; cursor: help; }
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.7"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.7") {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

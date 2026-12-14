@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Estimation — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2 on" href="14_estimation.html">14. Estimation</a>
+<a class="l3" href="#a-linear-regression-regress">A linear regression — regress</a>
+<a class="l3" href="#standard-errors-and-weights">Standard errors and weights</a>
+<a class="l3" href="#categories-and-interactions">Categories and interactions</a>
+<a class="l3" href="#after-the-estimation-predict-test-lincom-nlcom">After the estimation — predict, test, lincom, nlcom</a>
+<a class="l3" href="#margins-and-contrasts-margins-marginsplot-contrast">Margins and contrasts — margins, marginsplot, contrast</a>
+<a class="l3" href="#checking-the-model">Checking the model</a>
+<a class="l3" href="#binary-and-count-outcomes-logit-probit-poisson">Binary and count outcomes — logit, probit, poisson</a>
+<a class="l3" href="#panel-data-xtset-and-xtreg">Panel data — xtset and xtreg</a>
+<a class="l3" href="#instrumental-variables-ivregress">Instrumental variables — ivregress</a>
+<a class="l3" href="#tables-of-models-eststo-esttab-estimates">Tables of models — eststo, esttab, estimates</a>
+<a class="l3" href="#the-dialog-boxes">The dialog boxes</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="14-estimation">14. Estimation</h2>
+<p>An estimation command fits a model to the data: how spending changes with the size of the
+household, how likely a household is to be poor, how investment follows the value of a firm. Each
+command gives a table of coefficients with their standard errors, tests and intervals, and keeps its
+results for the commands that follow: predictions, tests of hypotheses, margins, checks of the model,
+tables for a paper. This chapter shows linear regression and how to read it, the standard errors
+and weights, categories and interactions, what to do after an estimation, binary and count outcomes,
+panel data, instrumental variables, and tables of several models.</p>
+<p>The examples use the survey of Burkina Faso, 1998, with the logarithm of spending per person;
+regressions that follow its survey design are in chapter 13.</p>
+<pre><code>sysuse bkf98I, clear
+generate lexp = ln(exppc)
+label variable lexp &quot;Log of spend. per cap.&quot;
+</code></pre>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch14</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="a-linear-regression-regress">A linear regression — regress</h3>
+<p><code>regress</code> fits a line by least squares: the dependent variable first, then the regressors.</p>
+<pre><code>regress lexp size i.zone
+</code></pre>
+<pre><code>      Source │       SS           df       MS      Number of obs   =     8,478
+─────────────┼──────────────────────────────────   F(2, 8475)      =   1984.90
+       Model │  2040.26596         2  1020.13298   Prob &gt; F        =    0.0000
+    Residual │  4355.69331     8,475  .513946113   R-squared       =    0.3190
+─────────────┼──────────────────────────────────   Adj R-squared   =    0.3188
+       Total │  6395.95927     8,477  .754507405   Root MSE        =     .7169
+
+──────────────────┬────────────────────────────────────────────────────────────────────
+                  │ Coefficient   Std. err.      t      P&gt;|t|     [95% lo     95% hi]
+──────────────────┼────────────────────────────────────────────────────────────────────
+ Household size   │   -0.051632    0.001550   -33.306   0.0000   -0.054671   -0.048593
+ Residential area │
+    Urban         │    0.762247    0.017424    43.747   0.0000    0.728092    0.796402
+                  │
+ Constant         │   11.805469    0.015939   740.655   0.0000   11.774225   11.836714
+──────────────────┴────────────────────────────────────────────────────────────────────
+</code></pre>
+<p><strong>Reading the header</strong></p>
+<ul>
+<li><strong>On the left</strong>, the analysis of variance: the sums of squares the model explains (Model) and
+  leaves (Residual).</li>
+<li><strong>On the right</strong>, the number of observations; the F test that every coefficient but the constant
+  is 0; R-squared, the share of the variance explained, here 32 %; Root MSE, the standard deviation
+  of the residuals.</li>
+</ul>
+<p><strong>Reading the table</strong></p>
+<ul>
+<li><strong>Each coefficient</strong> with its standard error, its t (the coefficient divided by its standard
+  error), the p-value of the test that it is 0, and its 95 % interval.</li>
+<li><strong>Variables and categories are named by their labels</strong>; the categories of <code>i.zone</code> sit under
+  their variable, the constant comes last.</li>
+<li><strong>Since <code>lexp</code> is a logarithm</strong>, a coefficient reads as a change in percent: each additional
+  member lowers the spending per person by about 5 %, and an urban household spends exp(0.762) − 1 = 114 %
+  more than a rural one of the same size.</li>
+</ul>
+<p><strong>The results kept</strong></p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>e(N)</code>, <code>e(r2)</code>, <code>e(r2_a)</code>, <code>e(F)</code>, <code>e(rmse)</code></td>
+<td>the numbers of the header</td>
+</tr>
+<tr>
+<td><code>e(b)</code>, <code>e(V)</code></td>
+<td>the coefficients and their variance matrix</td>
+</tr>
+<tr>
+<td><code>_b[size]</code>, <code>_se[size]</code></td>
+<td>one coefficient and its standard error, in any expression</td>
+</tr>
+<tr>
+<td><code>e(df_r)</code>, <code>e(mss)</code>, <code>e(rss)</code>, <code>e(ll)</code></td>
+<td>the residual degrees of freedom, the sums of squares, the log likelihood</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>display _b[size]</code> writes −0.0516318; <code>ereturn list</code> lists them all.</li>
+<li><strong><code>regress</code> alone</strong> shows the last regression again; <code>regress, beta</code> with the standardized
+  coefficients, <code>regress, level(90)</code> with 90 % intervals. Nothing is estimated again.</li>
+<li><strong>A new estimation replaces</strong> the results <code>e()</code>; <code>estimates store</code> keeps them under a name
+  (<em>Tables of models</em> below).</li>
+</ul>
+<h3 id="standard-errors-and-weights">Standard errors and weights</h3>
+<p>The coefficients come from the data; their standard errors depend on what is assumed of the errors.</p>
+<pre><code>regress lexp size i.zone, vce(robust)
+regress lexp size i.zone, vce(cluster psu)
+regress lexp size i.zone [pw=weight]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Standard errors</th>
+<th style="text-align: right;"><code>size</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(none)</td>
+<td>the errors are independent, of the same variance</td>
+<td style="text-align: right;">0.00155</td>
+</tr>
+<tr>
+<td><code>vce(robust)</code></td>
+<td>robust to a variance that changes from one observation to another (HC1); <code>vce(hc3)</code> is another form</td>
+<td style="text-align: right;">0.00180</td>
+</tr>
+<tr>
+<td><code>vce(cluster psu)</code></td>
+<td>robust to errors that are alike within a cluster; t on the clusters minus 1</td>
+<td style="text-align: right;">0.00261</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Weights</strong>: <code>[aw=w]</code> for observations of unequal precision, <code>[fw=n]</code> for rows that stand for
+  <code>n</code> observations, <code>[pw=weight]</code> for sampling weights — with robust standard errors —, <code>[iw=w]</code>.</li>
+<li><strong>A survey</strong>: the weights, the strata and the clusters together are <code>svy: regress</code> (chapter 13).</li>
+<li><strong><code>noconstant</code></strong> fits the line through the origin.</li>
+</ul>
+<h3 id="categories-and-interactions">Categories and interactions</h3>
+<p>A variable written with a prefix becomes a set of indicators, or a product of variables.</p>
+<pre><code>regress lexp size i.zone              zone: one indicator per level but the first
+regress lexp size ib2.zone            the level 2, Urban, as the reference
+regress lexp size i.gse, baselevels   the reference shown, as a row at 0
+regress lexp c.size##c.size i.zone    size and its square
+regress lexp c.size##i.zone           a slope of size in each zone
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Writing</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i.zone</code></td>
+<td>an indicator for each level of zone but the reference (the first level)</td>
+</tr>
+<tr>
+<td><code>ib2.zone</code>, <code>ib(last).zone</code>, <code>ib(freq).zone</code></td>
+<td>the level 2, the last, or the most frequent as the reference</td>
+</tr>
+<tr>
+<td><code>2.zone</code></td>
+<td>the indicator of level 2 alone</td>
+</tr>
+<tr>
+<td><code>c.size</code></td>
+<td>size as a continuous variable (the default without a prefix)</td>
+</tr>
+<tr>
+<td><code>c.size#c.size</code></td>
+<td>the product: the square of size</td>
+</tr>
+<tr>
+<td><code>c.size#i.zone</code></td>
+<td>size times each indicator of zone: a slope in each zone</td>
+</tr>
+<tr>
+<td><code>c.size##i.zone</code></td>
+<td>the same, with size and zone themselves</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The fit does not change with the reference</strong>, only the level the others are compared with:
+  <code>ib2.zone</code> gives Rural −0.762 instead of Urban +0.762.</li>
+<li><strong>An interaction</strong> is written in the table with its factor first, <code>zone#c.size</code>, its rows by their
+  labels. After <code>regress lexp c.size##i.zone</code>, the slope of size in towns is
+  <code>display _b[size] + _b[2.zone#c.size]</code>: −0.0899, against −0.0430 in rural areas.</li>
+<li><strong>A variable that depends on the others</strong> is left out, with a note, and shown at 0 <em>(omitted)</em>:
+  with <code>rural</code> and <code>urban</code> and a constant, one of them goes. The fit does not change.</li>
+<li><strong>A list of variables</strong> can be written with patterns and ranges: <code>inc*</code>, <code>q1-q5</code> (chapter 5).</li>
+</ul>
+<h3 id="after-the-estimation-predict-test-lincom-nlcom">After the estimation — predict, test, lincom, nlcom</h3>
+<p>The results of the last estimation are read by the commands that follow it.</p>
+<pre><code>regress lexp size i.zone
+predict yhat                      fitted values
+predict res, residuals            residuals
+predict se_hat, stdp              the standard error of each fitted value
+test 2.zone                       is the coefficient of Urban 0?
+test size = -0.05                 is the coefficient of size −0.05?
+lincom size + 2.zone              their sum, with its standard error
+nlcom (ratio: _b[2.zone]/_b[size])
+</code></pre>
+<ul>
+<li><strong><code>predict</code></strong> makes a new variable from the model, for every observation whose regressors are
+  known — in the estimation sample or not. One statistic at a time: <code>xb</code> (the default),
+  <code>residuals</code>, <code>stdp</code>, <code>stdf</code> after <code>regress</code>.</li>
+<li><strong><code>test</code></strong> gives the F test of one or more constraints: <code>test 2.zone</code> gives F(1, 8475) = 1913.84;
+  <code>test size = -0.05</code>, F = 1.11 with a p-value of 0.29, so the coefficient may be −0.05.</li>
+<li><strong><code>testparm i.gse</code></strong> tests that every level of a factor is 0 at once; <code>accumulate</code> adds the
+  constraints of the previous test.</li>
+<li><strong><code>lincom</code></strong> estimates a linear combination of the coefficients, with its standard error, its t
+  and its interval; <strong><code>nlcom</code></strong> a non-linear one, by the delta method: the ratio above is −14.76
+  (standard error 0.62).</li>
+<li><strong>The names</strong> are those of the table: <code>size</code>, <code>2.zone</code> (level 2 of zone), <code>2.zone#c.size</code>,
+  <code>_b[2.zone]</code>, <code>_cons</code>. A reference level is 0.</li>
+</ul>
+<h3 id="margins-and-contrasts-margins-marginsplot-contrast">Margins and contrasts — margins, marginsplot, contrast</h3>
+<p><code>margins</code> gives predictions and effects averaged over the sample; <code>contrast</code> compares the levels of a
+factor.</p>
+<pre><code>regress lexp size i.zone
+margins zone                      the mean prediction in each zone
+margins, at(size=(2 6 10))        the mean prediction at sizes 2, 6 and 10
+marginsplot                       their graph, with their intervals
+regress lexp c.size##i.zone
+margins zone, dydx(size)          the effect of size in each zone
+</code></pre>
+<ul>
+<li><strong><code>margins zone</code></strong> sets every household to each zone in turn and averages the prediction: 11.42
+  for rural, 12.18 for urban.</li>
+<li><strong><code>at()</code></strong> sets variables to values; <strong><code>atmeans</code></strong> puts the others at their means.</li>
+<li><strong><code>dydx(size)</code></strong> gives the effect of size instead of a prediction: −0.043 in rural areas, −0.090
+  in towns, from the model with the interaction.</li>
+<li><strong>After <code>logit</code>, <code>probit</code> and <code>poisson</code></strong>, margins are probabilities or counts (below).</li>
+<li><strong><code>marginsplot</code></strong> draws the last margins with their intervals: a graph of the session, which the
+  Graph Editor opens (chapter 12).</li>
+<li><strong><code>contrast gw.zone</code></strong> compares each zone with the weighted mean of the zones, each counted for its
+  share of the sample (0.694 rural, 0.306 urban): rural −0.233, urban +0.529. <code>contrast r.zone</code>
+  compares with the reference level, <code>g.zone</code> with the plain mean of the levels.</li>
+</ul>
+<h3 id="checking-the-model">Checking the model</h3>
+<p>Seven graphs and four tests check a linear model after <code>regress</code>; the graphs, <code>estat vif</code> and
+<code>estat ovtest</code> also follow <code>svy: regress</code>.</p>
+<pre><code>regress lexp size i.zone
+rvfplot, yline(0)
+avplot size
+estat hettest
+estat ovtest
+estat vif
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rvfplot</code></td>
+<td>the residuals against the fitted values: an even band around 0 when the model fits</td>
+</tr>
+<tr>
+<td><code>rvpplot x</code></td>
+<td>the residuals against one regressor</td>
+</tr>
+<tr>
+<td><code>avplot x</code>, <code>avplots</code></td>
+<td>the added-variable plot of x, or of all regressors: its slope is the coefficient of x</td>
+</tr>
+<tr>
+<td><code>cprplot x</code>, <code>acprplot x</code></td>
+<td>the residual plus b·x against x; with <code>lowess</code>, a smooth that leaves the line if the relation bends</td>
+</tr>
+<tr>
+<td><code>lvr2plot</code></td>
+<td>the leverage of each observation against its squared residual</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Asks</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estat hettest</code></td>
+<td>does the spread of the residuals change with the fitted values?</td>
+<td>chi2(1) = 291.21: yes, use <code>vce(robust)</code></td>
+</tr>
+<tr>
+<td><code>estat imtest</code></td>
+<td>the same question, by White's test</td>
+<td></td>
+</tr>
+<tr>
+<td><code>estat ovtest</code></td>
+<td>do powers of the fitted values add anything (a term missing)?</td>
+<td>F(3, 8472) = 159.11: yes</td>
+</tr>
+<tr>
+<td><code>estat vif</code></td>
+<td>are the regressors collinear?</td>
+<td>1.06: no</td>
+</tr>
+</tbody>
+</table>
+<p><code>hettest</code>, <code>imtest</code>, <code>ovtest</code> and <code>vif</code> are also commands of their own.</p>
+<h3 id="binary-and-count-outcomes-logit-probit-poisson">Binary and count outcomes — logit, probit, poisson</h3>
+<p><code>logit</code> and <code>probit</code> model the probability of a yes-or-no outcome; <code>poisson</code> models a count.</p>
+<pre><code>generate poor = exppc &lt; pline
+logit poor size i.zone
+margins, dydx(size)
+margins zone
+probit poor size i.zone
+poisson size lexp i.zone
+</code></pre>
+<pre><code>. logit poor size i.zone
+Logistic regression                                    Number of obs =   8,478
+                                                       LR chi2(2)    = 1798.94
+                                                       Prob &gt; chi2   =  0.0000
+Log likelihood = -4718.7548                            Pseudo R2     =  0.1601
+
+──────────────────┬────────────────────────────────────────────────────────────────────
+                  │ Coefficient   Std. err.      z      P&gt;|z|     [95% lo     95% hi]
+──────────────────┼────────────────────────────────────────────────────────────────────
+ Household size   │    0.140500    0.005654    24.849   0.0000    0.129419    0.151582
+ Residential area │
+    Urban         │   -1.558308    0.065618   -23.748   0.0000   -1.686917   -1.429698
+                  │
+ Constant         │   -1.203034    0.052011   -23.131   0.0000   -1.304973   -1.101095
+──────────────────┴────────────────────────────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>The header</strong> gives the likelihood-ratio test that every coefficient but the constant is 0, and
+  the pseudo R-squared; the tests use z, not t.</li>
+<li><strong>The coefficients</strong> are on the scale of the log of the odds: their sign says the direction,
+  their size is hard to read.</li>
+<li><strong><code>margins</code></strong> turns them into probabilities: <code>margins, dydx(size)</code> gives 0.0266, each additional
+  member raising the probability of being poor by 2.7 points on average; <code>margins zone</code> gives 0.458 in
+  rural areas and 0.174 in towns.</li>
+<li><strong><code>probit</code></strong> gives other coefficients but nearly the same margins: 0.0256 for the size, 0.457
+  and 0.172 for the zones.</li>
+<li><strong><code>poisson</code></strong> models a count — here the household size — whose logarithm is linear in the
+  regressors.</li>
+<li><strong><code>predict</code></strong> gives the probability (<code>pr</code>) after <code>logit</code> and <code>probit</code>, the count (<code>n</code>) after
+  <code>poisson</code>; <code>vce(robust)</code>, <code>vce(cluster psu)</code> and the weights <code>fw</code>, <code>iw</code>, <code>pw</code> are taken.</li>
+</ul>
+<h3 id="panel-data-xtset-and-xtreg">Panel data — xtset and xtreg</h3>
+<p>A panel follows the same units over several periods: here 11 firms each year from 1935 to 1954.</p>
+<pre><code>sysuse grunfeld, clear
+xtset company year
+xtreg invest value capital              random effects (the default)
+xtreg invest value capital, fe          fixed effects
+xtreg invest value capital, be          between effects
+</code></pre>
+<ul>
+<li><strong><code>xtset</code></strong> declares the variable of the units and, if any, that of the time.</li>
+<li><strong><code>re</code></strong>, random effects: each firm has its own level, taken as random and unrelated to the
+  regressors; the model uses the variation within and between firms.</li>
+<li><strong><code>fe</code></strong>, fixed effects: only the variation within each firm, so that whatever is constant about a
+  firm cannot bias the slopes. The coefficient of the market value is 0.110 (re: 0.109).</li>
+<li><strong><code>be</code></strong>, between effects: the regression on the means of the firms.</li>
+<li><strong>Under the table</strong>: <code>sigma_u</code>, the spread of the firms' levels (82.1), <code>sigma_e</code>, that of the
+  errors (50.3), and <code>rho</code>, the share of the variance due to the firms (0.73); after <code>fe</code>, the F test
+  that the firms' levels are all equal, F(10, 207) = 49.21.</li>
+<li><strong><code>mle</code></strong> and <strong><code>pa</code></strong> give two more estimators: random effects by maximum likelihood, and the
+  population-averaged model.</li>
+</ul>
+<p>To choose between fixed and random effects, the Hausman test compares them:</p>
+<pre><code>quietly xtreg invest value capital, fe
+estimates store fixed
+quietly xtreg invest value capital, re
+estimates store random
+hausman fixed random
+</code></pre>
+<p>Here chi2(2) = 3.97, with a p-value of 0.14: the two sets of coefficients do not differ more than
+chance allows, and random effects can be kept.</p>
+<ul>
+<li><strong>Standard errors</strong>: <code>vce(robust)</code> is robust to correlation within each firm; with <code>fe</code>,
+  <code>vce(cluster v1 v2)</code> within the groups of two variables, <code>vce(dkraay bartlett 2)</code> across firms and
+  over time.</li>
+<li><strong>After <code>xtreg</code></strong>, <code>predict</code> gives <code>xb</code>, <code>u</code> (the level of each unit), <code>e</code> (the error), <code>ue</code> and
+  <code>xbu</code>; <code>test</code> and <code>lincom</code> work as after <code>regress</code>.</li>
+</ul>
+<h3 id="instrumental-variables-ivregress">Instrumental variables — ivregress</h3>
+<p>When a regressor is endogenous — chosen with the outcome, or tied to something unobserved — least
+squares is biased. An instrument moves the regressor without acting on the outcome otherwise.</p>
+<pre><code>sysuse card, clear
+ivregress 2sls lwage exper black south (educ = nearc4)
+</code></pre>
+<ul>
+<li><strong>The syntax</strong>: the dependent variable, the exogenous regressors, then in parentheses the
+  endogenous regressor <code>=</code> its instruments.</li>
+<li><strong>The example</strong> is the return to schooling of Card (1995): men who grew up near a college
+  (<code>nearc4</code>) studied longer for a reason unrelated to their ability. Each year of schooling raises
+  the wage by 22 %, against 8 % by least squares (<code>regress lwage educ exper black south</code>).</li>
+<li><strong>Under the table</strong>, the diagnostics of the instruments:</li>
+</ul>
+<pre><code>Instrument diagnostics
+───────────────────────────────────┬──────────────────────────
+                                   │ Statistic   df   p-value
+───────────────────────────────────┼──────────────────────────
+ Weak ident. (Cragg-Donald Wald F) │    35.179
+ Endogeneity (Durbin)              │    19.397    1    0.0000
+───────────────────────────────────┴──────────────────────────
+</code></pre>
+<ul>
+<li><strong>Weak identification</strong>: an F far above 10 says the instrument moves schooling strongly.</li>
+<li><strong>Endogeneity</strong>: the test of Durbin rejects that schooling is exogenous, so the instrument was
+  needed.</li>
+<li><strong>With more instruments than endogenous regressors</strong>, the test of Sargan (Hansen's J after <code>gmm</code>)
+  asks whether the instruments agree: <code>(educ = nearc4 nearc2)</code> gives 1.63, p = 0.20.</li>
+<li><strong><code>gmm</code></strong> and <strong><code>liml</code></strong> are two more estimators; <code>vce(robust)</code> and <code>vce(cluster v)</code> are taken.</li>
+</ul>
+<h3 id="tables-of-models-eststo-esttab-estimates">Tables of models — eststo, esttab, estimates</h3>
+<p><code>eststo</code> keeps each model as it is fitted; <code>esttab</code> lays them side by side, for the screen or a paper.</p>
+<pre><code>eststo: regress lexp size
+eststo: regress lexp size i.zone
+eststo: regress lexp size i.zone i.sex
+esttab
+esttab, se r2 label
+esttab using table1.rtf, replace
+</code></pre>
+<pre><code>. esttab
+────────┬─────────────────────────────────────────
+        │      (1)           (2)           (3)
+        │     lexp          lexp          lexp
+────────┼─────────────────────────────────────────
+ size   │  -0.0682***    -0.0516***    -0.0518***
+        │ (-40.96)      (-33.31)      (-32.83)
+        │
+ 2.zone │                  0.762***      0.763***
+        │                (43.75)       (43.65)
+        │
+ 2.sex  │                              -0.0205
+        │                              (-0.72)
+        │
+ _cons  │    12.16***      11.81***      11.81***
+        │ (802.38)      (740.66)      (715.32)
+────────┼─────────────────────────────────────────
+ N      │     8478          8478          8478
+────────┴─────────────────────────────────────────
+  t statistics in parentheses
+  * p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001
+</code></pre>
+<ul>
+<li><strong>By default</strong>: each coefficient with its stars, its t in parentheses below, the number of
+  observations at the foot. <code>se</code> puts the standard errors in place of the t, <code>r2</code> adds R-squared,
+  <code>label</code> writes the labels.</li>
+<li><strong>A file</strong>: <code>esttab using table1.rtf</code> for Word; <code>.xlsx</code>, <code>.tex</code> (a document that compiles),
+  <code>.html</code>, <code>.csv</code> and <code>.md</code> too, chosen by the extension. <code>replace</code> writes over the file.</li>
+<li><strong><code>eststo clear</code></strong> forgets the models; <code>eststo name:</code> gives a model a name.</li>
+<li><strong><code>estimates store name</code></strong> keeps the last estimation, <strong><code>estimates restore name</code></strong> makes it the
+  active one again (for <code>predict</code>, <code>test</code>…), <strong><code>estimates table</code></strong> compares models, <code>estimates dir</code>
+  lists them.</li>
+<li><strong><code>estadd</code></strong> adds a result to a model (a row "Controls: Yes"), <strong><code>estpost</code></strong> turns <code>summarize</code>,
+  <code>tabulate</code> or <code>ttest</code> into a table, and <strong><code>cells()</code></strong> says what each cell holds: <code>help esttab</code>.</li>
+</ul>
+<h3 id="the-dialog-boxes">The dialog boxes</h3>
+<p>The menu <strong>Statistics</strong> opens the dialog boxes of the estimations:</p>
+<ul>
+<li><strong>Linear Models &gt; Linear Regression</strong> — <code>regress</code>, with a list of continuous variables and a list
+  of factors;</li>
+<li><strong>Panel Data &gt; Linear Regression (FE / RE)...</strong> — <code>xtreg</code>;</li>
+<li><strong>Endogenous Covariates &gt; Instrumental Variables (2SLS / GMM)...</strong> — <code>ivregress</code>;</li>
+<li><strong>Limited Dependent Variable Models &gt; Binary Choice (Logit / Probit)</strong>, <strong>Count Model
+  (Poisson)</strong>.</li>
+</ul>
+<p>The commands after an estimation (<code>predict</code>, <code>test</code>, <code>margins</code>…) have no menu entry: they belong to
+the flow of an analysis, written after the estimation.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

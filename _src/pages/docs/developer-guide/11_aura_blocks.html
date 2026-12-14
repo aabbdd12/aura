@@ -1,0 +1,432 @@
+<!-- title: 11. AURA's Commands in a Module — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/11_aura_blocks.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2 on" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l3" href="#povstatus-profiles-the-poor">povstatus profiles the poor</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#writing-a-block">Writing a block</a>
+<a class="l3" href="#values-of-python-in-a-command">Values of Python in a command</a>
+<a class="l3" href="#columns-for-a-block-auranamevalue">Columns for a block — aura(name=value)</a>
+<a class="l3" href="#loops-and-conditions">Loops and conditions</a>
+<a class="l3" href="#what-a-block-leaves-in-the-data">What a block leaves in the data</a>
+<a class="l3" href="#the-results-of-a-block">The results of a block</a>
+<a class="l3" href="#errors">Errors</a>
+<a class="l3" href="#what-the-user-sees">What the user sees</a>
+<a class="l3" href="#what-problems-says">What PROBLEMS says</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="11-auras-commands-in-a-module">11. AURA's Commands in a Module</h2>
+<p>A module may need what one of AURA's commands already does: a t test, a regression, a table, a
+graph of the data. Rather than doing it again in Python, it runs the command, in an <strong><code>aura:</code>
+block</strong>: lines of AURA between <code>aura:</code> and <code>end aura</code>, inside the Python of the module.</p>
+<pre><code class="language-python">    aura:
+        quietly summarize exppc
+    end aura
+    mean = session.r[&quot;mean&quot;]               # what summarize has kept
+</code></pre>
+<p>The commands of a block run as the user's commands run, with three differences that make a
+module safe to use:</p>
+<ul>
+<li><strong>They work on the observations the module was given</strong>: its <code>if</code>, its <code>in</code>, the group of a
+  <code>by</code>.</li>
+<li><strong>The variables they make are dropped at <code>end aura</code></strong>, unless the block says to keep them.</li>
+<li><strong>Their results are the module's to read, not the user's</strong>: <code>return list</code> after the module
+  shows what the module returns.</li>
+</ul>
+<h3 id="povstatus-profiles-the-poor">povstatus profiles the poor</h3>
+<p>With the option <code>profile()</code>, <code>povstatus</code> compares the poor and the others on other variables:
+the mean of each group, the difference, and its p-value. AURA's <code>ttest</code> computes them, in a
+block.</p>
+<pre><code>. sysuse bkf98I, clear
+(survey design imported from .dta: weight=weight, psu=psu, strata=strata)
+
+. povstatus exppc, pline(100000) generate(poor) profile(size sex)
+
+poor: exppc below 100000
+──────────┬───────────────────
+          │  Obs.    Percent
+──────────┼───────────────────
+ Not poor │ 4,209       49.65
+ Poor     │ 4,269       50.35
+──────────┼───────────────────
+ Total    │ 8,478      100.00
+──────────┴───────────────────
+
+Profile of the poor (poor)
+──────┬──────────────────────────────────────────────────
+      │   Not poor        Poor       Difference   P&gt;|t|
+──────┼──────────────────────────────────────────────────
+ size │       5.638         9.318         3.680   0.0000
+ sex  │       1.119         1.057        -0.062   0.0000
+──────┴──────────────────────────────────────────────────
+  Note: Means; the difference is Poor - Not poor, tested by ttest (unequal variances)
+</code></pre>
+<ul>
+<li><strong>The poor live in larger households</strong>: 9.3 persons against 5.6.</li>
+<li><strong>The same numbers as <code>ttest</code> typed</strong>: <code>ttest size, by(poor)</code> gives the means 5.63816 and
+  9.31787.</li>
+<li><strong>The table is kept</strong> as <code>r(profile)</code>, a row per variable:</li>
+</ul>
+<pre><code>. matrix list r(profile)
+r(profile)[2,4]
+              mu_0         mu_1         diff            p
+ size    5.6381563     9.317873    3.6797167            0
+  sex    1.1190306    1.0571562  -0.06187441    7.971e-24
+</code></pre>
+<p>With an <code>if</code>, the profile is that of the observations chosen. A variable <code>ttest</code> cannot compare is
+said, and left out:</p>
+<pre><code>. generate empty = .
+(8478 missing values generated)
+
+. povstatus exppc if zone == 2, pline(100000) generate(poor) profile(size empty)
+...
+ size │       5.002         7.859         2.857   0.0000
+...
+Warning: empty: no profile, ttest gave r(2000)
+</code></pre>
+<h3 id="the-file">The file</h3>
+<p>The file is <code>examples/dev_guide/ch11/povstatus.auru</code>, the module of chapter 9 with the option
+<code>profile()</code>. The option is a list of variables:</p>
+<pre><code class="language-python">             options={&quot;pline&quot;: expression(required=True),
+                      &quot;generate&quot;: newvarname(required=True),
+                      &quot;svy&quot;: flag(),
+                      &quot;profile&quot;: varlist_opt()})
+</code></pre>
+<p>The profile is a function of its own. For each variable, a block runs <code>ttest</code>; <code>{v}</code> and <code>{new}</code>
+put the names held by Python in the command; Python then reads what <code>ttest</code> kept:</p>
+<pre><code class="language-python"># the profile of the poor: each variable's mean among the not poor
+# and the poor, by AURA's ttest, run in an aura: block
+def _profile(session, names, new):
+    cells, rows = [], []                   # the table, row by row
+    for v in names:                        # each variable in turn
+        # {v} and {new} are values of Python, put in the command
+        aura:
+            capture quietly ttest {v}, by({new})
+        end aura
+        if aura.rc:                        # refused: said, and skipped
+            warning(f&quot;{v}: no profile, ttest gave r({aura.rc})&quot;)
+            continue
+        r = session.r                      # what ttest has kept
+        # the means of the two groups, their difference, its p-value
+        cells.append([r[&quot;mu_1&quot;], r[&quot;mu_2&quot;], r[&quot;mu_2&quot;] - r[&quot;mu_1&quot;],
+                      r[&quot;p&quot;]])
+        rows.append(v)                     # the variable's row
+    return cells, rows
+</code></pre>
+<ul>
+<li><strong><code>capture</code></strong> lets the module go on when <code>ttest</code> fails, and <strong><code>aura.rc</code></strong> gives the code of
+  the failure (0 when it worked).</li>
+<li><strong><code>quietly</code></strong> keeps the output of <code>ttest</code> from the Results window: the module shows its own
+  table.</li>
+<li><strong><code>ttest … , by(poor)</code></strong> puts the group 0 first: <code>r(mu_1)</code> is the mean of the not poor,
+  <code>r(mu_2)</code> that of the poor.</li>
+</ul>
+<p><code>run()</code> adds the table after the counts, and keeps it:</p>
+<pre><code class="language-python">    shown = [table]                        # the tables, in order
+    if a.opt.profile:                      # the profile of the poor
+        cells, rows = _profile(session, a.opt.profile, new)
+        if cells:                          # at least one variable
+            shown.append(TableSpec(
+                matrix=cells,              # the numbers, row by row
+                rownames=rows,             # a variable on each row
+                colnames=[&quot;Not poor&quot;, &quot;Poor&quot;, &quot;Difference&quot;, &quot;P&gt;|t|&quot;],
+                col_formats=[&quot;%11.3f&quot;, &quot;%11.3f&quot;, &quot;%11.3f&quot;, &quot;%6.4f&quot;],
+                title=f&quot;Profile of the poor ({new})&quot;,
+                notes=[&quot;Means; the difference is Poor - Not poor, &quot;
+                       &quot;tested by ttest (unequal variances)&quot;]))
+            # kept as r(profile): a row per variable
+            keep[&quot;profile&quot;] = pd.DataFrame(cells, index=rows,
+                columns=[&quot;mu_0&quot;, &quot;mu_1&quot;, &quot;diff&quot;, &quot;p&quot;])
+    if not a.opt.svy:                      # the counts only
+        return result(text=shown, **keep)
+</code></pre>
+<p>The test block ends with the profile:</p>
+<pre><code>    // the profile of the poor: the size of their households
+    drop poor
+    generate empty = .                // no observation: a warning
+    povstatus exppc, pline(100000) generate(poor) profile(size empty)
+    matrix list r(profile)            // the table, kept as r()
+end test
+</code></pre>
+<h3 id="writing-a-block">Writing a block</h3>
+<p>A block is written inside a function of the module, between two lines of its own.</p>
+<ul>
+<li><strong><code>aura:</code> and <code>end aura</code></strong>, each alone on its line, at the same indentation, inside a function
+  of the module: <code>run()</code> or any other.</li>
+<li><strong>Each line between them is a command of AURA</strong>, as typed in the command window: comments
+  (<code>//</code>, <code>*</code>, <code>/* */</code>), a long command cut by <code>///</code>, and <code>#delimit ;</code> are read as in a script.</li>
+<li><strong>A module may have as many blocks as it needs</strong>; a block cannot contain another one.</li>
+<li><strong>The lines keep their numbers</strong>: an error, PROBLEMS and a traceback name the line of the
+  file.</li>
+</ul>
+<h3 id="values-of-python-in-a-command">Values of Python in a command</h3>
+<p>A name or an expression of Python between braces is replaced by its value when the line runs:</p>
+<pre><code class="language-python">    k = 3
+    aura:
+        quietly summarize {v} if size &gt; {k}
+        display &quot;{v}: &quot; %9.2f r(mean) &quot; ({len(names)} variables)&quot;
+    end aura
+</code></pre>
+<ul>
+<li><strong>Any expression of the function</strong>: <code>{a.varlist[0]}</code>, <code>{top / 100}</code>, <code>{share:.2f}</code> (with its
+  format, as in Python).</li>
+<li><strong>The value goes in as written</strong>: a text with a <code>"</code> in it ends the text of the command.</li>
+</ul>
+<p>Some braces belong to AURA. They stay as written:</p>
+<table>
+<thead>
+<tr>
+<th>Written in the block</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a <code>{</code> that ends a line, a <code>}</code> that begins one</td>
+<td>the braces of a loop or a condition</td>
+</tr>
+<tr>
+<td><code>${g}</code></td>
+<td>the global macro <code>g</code></td>
+</tr>
+<tr>
+<td><code>&#123;&#123;</code> and <code>&#125;&#125;</code></td>
+<td>a brace: <code>display "&#123;&#123;hline 20&#125;&#125;"</code> draws a line</td>
+</tr>
+<tr>
+<td>any other <code>{…}</code></td>
+<td>a value of Python</td>
+</tr>
+</tbody>
+</table>
+<p><code>display "{hline 20}"</code>, written with single braces, is read as Python: PROBLEMS says <em>a { in an
+AURA command reads a Python value, as in {name}; write &#123;&#123; and &#125;&#125; for a brace</em>.</p>
+<h3 id="columns-for-a-block-auranamevalue">Columns for a block — aura(name=value)</h3>
+<p>A block can also receive columns computed in Python. They are variables of the data while the
+block runs, and dropped at <code>end aura</code>:</p>
+<pre><code class="language-python">    x = a.df[v].to_numpy(float)            # the values, chosen rows
+    aura(lx=np.log(x)):
+        quietly summarize lx
+    end aura
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>The value</th>
+<th>Goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a Series</td>
+<td>on the rows of its index</td>
+</tr>
+<tr>
+<td>an array or a list as long as <code>a.df</code></td>
+<td>on the rows of <code>a.df</code> (its <code>if</code>, <code>in</code>, <code>by</code> group); missing on the others</td>
+</tr>
+<tr>
+<td>an array or a list as long as the data</td>
+<td>on every row</td>
+</tr>
+<tr>
+<td>a number or a text</td>
+<td>the same on every row</td>
+</tr>
+</tbody>
+</table>
+<p>A name that is already a variable is refused, <code>r(110)</code>; an array of another length, <code>r(503)</code>:
+<em>aura(bad=…): 10 values; the data have 8,478 rows and the module was given 2,593</em>.</p>
+<h3 id="loops-and-conditions">Loops and conditions</h3>
+<p><code>forvalues</code>, <code>foreach</code>, <code>while</code>, <code>if</code> and <code>else</code> run in a block as in a script. Each command
+inside them is a command of the block: the module's observations, its results, an error that
+stops it.</p>
+<pre><code class="language-python">    k = 2
+    aura:
+        forvalues i = 1/{k} {
+            quietly summarize exppc if zone == `i'
+            display &quot;zone `i': &quot; %9.0f r(mean)
+        }
+        foreach v in exppc size {
+            if &quot;`v'&quot; == &quot;size&quot; {
+                display &quot;`v': the size&quot;
+            }
+            else {
+                display &quot;`v': spending&quot;
+            }
+        }
+    end aura
+</code></pre>
+<pre><code>zone 1:    117725
+zone 2:    356804
+exppc: spending
+size: the size
+</code></pre>
+<p>The local macros of a block (<code>`i'</code>, <code>`v'</code>) belong to the module: they disappear when it
+ends, as do the module's temporary names.</p>
+<h3 id="what-a-block-leaves-in-the-data">What a block leaves in the data</h3>
+<p>Some changes a block makes in the data stay after it, others do not.</p>
+<table>
+<thead>
+<tr>
+<th>A command of the block</th>
+<th>After <code>end aura</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate</code>, <code>egen</code>: a new variable</td>
+<td>dropped</td>
+</tr>
+<tr>
+<td><code>permanent name …</code></td>
+<td>the variables named are kept</td>
+</tr>
+<tr>
+<td><code>replace</code> of a variable that was there</td>
+<td>kept: the user's variable is changed</td>
+</tr>
+<tr>
+<td><code>keep</code>, <code>drop</code>, <code>sort</code>, <code>collapse</code></td>
+<td>kept: the user's data are changed</td>
+</tr>
+<tr>
+<td><code>scalar</code>, <code>matrix</code></td>
+<td>kept in the session</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">    aura:
+        generate double lx = ln(exppc)
+        generate double resid = lx - 11.5
+        permanent resid                    // resid stays, lx goes
+    end aura
+</code></pre>
+<p><strong>A block that must not change the user's data</strong> works on a copy, between <code>preserve</code> and
+<code>restore</code>:</p>
+<pre><code class="language-python">    aura:
+        preserve
+        quietly keep if zone == 2
+        quietly summarize exppc
+        restore
+    end aura
+    urban = session.r[&quot;mean&quot;]              # read after the restore
+</code></pre>
+<p><strong>A scalar or a matrix for the block only</strong> takes a temporary name, dropped when the module ends:</p>
+<pre><code class="language-python">    aura:
+        tempname s
+        quietly summarize exppc
+        scalar `s' = r(mean)
+    end aura
+</code></pre>
+<h3 id="the-results-of-a-block">The results of a block</h3>
+<p>The commands of a block keep their results, as in a script.</p>
+<ul>
+<li><strong>In the block</strong>, <code>r(mean)</code> reads the results of the command before it, as in a script.</li>
+<li><strong>In Python, after <code>end aura</code></strong>, <code>session.r</code> holds them: <code>session.r["mean"]</code>. An estimation
+  leaves <code>session.e</code>: <code>session.e["b"]</code>, <code>session.e["names"]</code>, <code>session.e["r2"]</code>.</li>
+<li><strong>They are not the module's results</strong>: <code>return list</code> after the module shows what <code>result()</code>
+  returned. The results of <code>ttest</code> in <code>povstatus</code> serve the module; the user sees
+  <code>r(profile)</code>.</li>
+</ul>
+<h3 id="errors">Errors</h3>
+<p>The first command of a block that fails stops the module, as an error stops a script. Its message
+is shown once, with its code, and nothing after it runs: the module never gives a result computed
+after a failure.</p>
+<pre><code class="language-python">    aura:
+        quietly summarize exppc
+        summarize nothere
+        display &quot;not reached&quot;
+    end aura
+    return text(&quot;not reached either&quot;)
+</code></pre>
+<pre><code>r(111);  variable nothere not found
+</code></pre>
+<p>A command that may fail is written with <code>capture</code>, and <code>aura.rc</code> gives its code in Python: 0
+when it worked, the number of its error otherwise. <code>povstatus</code> uses it to leave out a variable
+<code>ttest</code> refuses.</p>
+<h3 id="what-the-user-sees">What the user sees</h3>
+<p>The user sees the output of the block's commands, not its lines.</p>
+<ul>
+<li><strong>The output of each command of a block</strong>, in the Results window, in order, before the
+  module's own tables. <code>quietly</code> in front of a command hides its output; <code>quietly</code> in front of
+  the module hides everything.</li>
+<li><strong>A graph drawn in a block</strong> is a graph of the session: <em>Graph 1 — histogram exppc</em> (chapter
+  10).</li>
+<li><strong>The lines of the block are not shown</strong>, as the lines of a command the user did not type.</li>
+</ul>
+<h3 id="what-problems-says">What PROBLEMS says</h3>
+<p>The Module Editor reads the commands of every block, without running them:</p>
+<ul>
+<li>a command AURA does not know (<em>unknown command 'sumarize' — did you mean summarize?</em>);</li>
+<li>an option a command does not take (<em>option 'robsut' not allowed with 'regress' — Did you mean
+  'robust'?</em>);</li>
+<li>a brace left open (<em>unclosed '{' (missing '}')</em>), a single brace read as Python;</li>
+<li>a block never closed, a block inside another.</li>
+</ul>
+<p>A variable the block names is not checked: whether it exists depends on the data when the
+command runs.</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the mistakes met in blocks, and what AURA answers.</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>AURA answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summarize nothere</code> in a block</td>
+<td><code>r(111); variable nothere not found</code>; the module stops</td>
+</tr>
+<tr>
+<td><code>aura(exppc=…)</code>, exppc already a variable</td>
+<td><code>r(110); variable exppc already defined</code></td>
+</tr>
+<tr>
+<td><code>aura(bad=np.ones(10))</code></td>
+<td><code>r(503); aura(bad=…): 10 values; the data have 8,478 rows and the module was given 2,593</code></td>
+</tr>
+<tr>
+<td><code>forvalues i = 1/2 {</code> never closed</td>
+<td><code>r(198); Unterminated '{' — missing '}'.</code></td>
+</tr>
+<tr>
+<td><code>display "{hline 20}"</code></td>
+<td>PROBLEMS: <em>a { in an AURA command reads a Python value…; write &#123;&#123; and &#125;&#125; for a brace</em></td>
+</tr>
+<tr>
+<td><code>x = (</code> in a module</td>
+<td><code>r(198); '(' was never closed (mymodule.auru, line 3)</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 12 writes the help page of a command: its sections, its examples the user can click, and
+the run in a dialog box.</p>
+</article>
+</div>

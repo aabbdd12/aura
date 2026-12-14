@@ -1,7 +1,14 @@
-"""Write the guides' pages (_src/pages/user-guide.html, developer-guide.html) from
-AURA's Markdown guides, each with a table of contents beside the text.
+"""Write the guides' pages from AURA's Markdown guides, one page per chapter, as in
+the AURA Guide window: docs/user-guide.html and docs/developer-guide.html list the
+chapters; docs/user-guide/<chapter>.html holds one chapter, with the list of all the
+chapters beside it (the chapter read open on its sections); all.html holds the whole
+guide in one page.
 
     python _src/guides.py [path-to-AURA]        (default: C:\\dev_aura)
+
+Sources: <AURA>/docs/user_guide/*.md and docs/developer_guide/*.md, written by
+tools/build_user_guide.py and tools/build_dev_guide.py; the images of docs/images.
+The pages go to _src/pages/docs/..., which build.py turns into the site's pages.
 """
 import html
 import os
@@ -14,56 +21,107 @@ import markdown
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 AURA = sys.argv[1] if len(sys.argv) > 1 else r"C:\dev_aura"
+OUT = os.path.join(HERE, "pages", "docs")
 GUIDES = (
-    ("AURA_User_Guide_v1.0.md", "user-guide", "User Guide",
-     "The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages."),
-    ("AURA_Developer_Guide_v1.0.md", "developer-guide", "Developer Guide",
-     "The AURA Developer Guide: write your own commands as Python modules, with their results, tables, help pages, dialog boxes and packages."),
+    ("user_guide", "user-guide", "User Guide",
+     "The AURA User Guide: the interface, the command language, data, statistics and "
+     "estimation, survey data, graphics, scripts and packages."),
+    ("developer_guide", "developer-guide", "Developer Guide",
+     "The AURA Developer Guide: write your own commands as Python modules, with their "
+     "results, tables, graphs, help pages, demos, dialog boxes and packages."),
 )
+OTHER = {"user_guide": "user-guide", "developer_guide": "developer-guide"}
+LINK = re.compile(r"\[([^\]]+)\]\(([\w.-]+)\.md\)")
 
 
-def strip_toc(text):
-    """The guide's own Table of Contents section: the column beside the text replaces it."""
-    m = re.search(r"^## Table of Contents\s*$", text, re.MULTILINE)
-    if not m:
-        return text
-    nxt = re.search(r"^(## |---\s*$)", text[m.end():], re.MULTILINE)
-    end = m.end() + nxt.start() if nxt else len(text)
-    return text[:m.start()] + text[end:]
+def convert(text):
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
+                           extension_configs={"toc": {"toc_depth": "2-3"}})
+    return md.convert(text), md.toc_tokens
 
 
-def toc_html(tokens, depth=2):
-    out = []
-    for t in tokens:
-        if t["level"] in (2, 3):
-            out.append(f'<a class="l{t["level"]}" href="#{t["id"]}">{html.escape(html.unescape(t["name"]))}</a>')
-        out.extend(toc_html(t.get("children", []), depth).splitlines())
-    return "\n".join(out)
+def links(body, here):
+    """Links among the guides' pages: X.md → X.html, the other guide's folder renamed;
+    a link to AURA's source files (not on the site) keeps its name, as code."""
+    for folder, slug in OTHER.items():
+        body = body.replace(f'href="../{folder}/', f'href="../{slug}/')
+    body = re.sub(r'href="([^"#:]+?)\.md(#[^"]*)?"', lambda m: f'href="{m.group(1)}.html{m.group(2) or ""}"', body)
+    if here == "front":                       # the front page sits one folder up
+        body = re.sub(r'href="(?!\.\./|https?:|#)([^"]+\.html[^"]*)"', r'href="{slug}/\1"', body)
+    body = re.sub(r'<a href="\.\./\.\./[^"]+">(.*?)</a>', r"<code>\1</code>", body)
+    return body
+
+
+def page(title, desc, out, nav, body):
+    text = (f"<!-- title: {title} — AURA | description: {desc} | nav: learn | out: {out} -->\n\n"
+            f'<div class="wrap docs">\n<nav class="toc" aria-label="Contents">\n{nav}\n</nav>\n'
+            f'<article class="doc">\n{body}\n</article>\n</div>\n')
+    # the guides' text braces must not be read as the site's {{placeholders}}
+    return text.replace("{{", "&#123;&#123;").replace("}}", "&#125;&#125;")
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def copy_images():
+    src = os.path.join(AURA, "docs", "images")
+    dst = os.path.join(SITE, "docs", "images")
+    n = 0
+    for here, _dirs, files in os.walk(src):
+        for f in files:
+            if f.lower().endswith((".png", ".jpg", ".gif", ".svg")):
+                rel = os.path.relpath(os.path.join(here, f), src)
+                os.makedirs(os.path.dirname(os.path.join(dst, rel)), exist_ok=True)
+                shutil.copy2(os.path.join(here, f), os.path.join(dst, rel))
+                n += 1
+    return n
 
 
 def main():
-    images = os.path.join(AURA, "docs", "images")
-    os.makedirs(os.path.join(SITE, "docs", "images"), exist_ok=True)
-    for f in os.listdir(images):
-        if f.endswith(".png"):
-            shutil.copy2(os.path.join(images, f), os.path.join(SITE, "docs", "images", f))
-    for src, slug, title, desc in GUIDES:
-        text = open(os.path.join(AURA, "docs", src), encoding="utf-8").read()
-        text = strip_toc(text)
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"],
-                               extension_configs={"toc": {"toc_depth": "2-3"}})
-        body = md.convert(text)
-        # links to AURA's source files (not on the site): the name stays, as code
-        body = re.sub(r'<a href="\.\./[^"]+">(.*?)</a>', r"<code>\1</code>", body)
-        toc = toc_html(md.toc_tokens)
-        page = (f"<!-- title: {title} — AURA | description: {desc} | nav: learn | out: docs/{slug}.html -->\n\n"
-                f'<div class="wrap docs">\n<nav class="toc" aria-label="Contents">\n{toc}\n</nav>\n'
-                f'<article class="doc">\n{body}\n</article>\n</div>\n')
-        # the guides' text braces must not be read as the site's {{placeholders}}
-        page = page.replace("{{", "&#123;&#123;").replace("}}", "&#125;&#125;")
-        with open(os.path.join(HERE, "pages", slug + ".html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(page)
-        print(f"{slug}.html: {len(body) // 1024} KB, {toc.count('<a ')} entries")
+    print("images:", copy_images())
+    for folder, slug, title, desc in GUIDES:
+        src = os.path.join(AURA, "docs", folder)
+        index = open(os.path.join(src, "index.md"), encoding="utf-8").read()
+        chapters = [(name, label) for label, name in LINK.findall(index)]
+        heads = {}                               # chapter → (its title, its sections)
+        bodies = {}
+        for name, label in chapters:
+            text = open(os.path.join(src, name + ".md"), encoding="utf-8").read()
+            body, tokens = convert(text)
+            bodies[name] = links(body, "chapter")
+            top = tokens[0] if tokens else {"name": label, "children": []}
+            heads[name] = (html.unescape(top["name"]), [(c["id"], html.unescape(c["name"]))
+                                                         for c in top.get("children", [])])
+
+        def nav(current, prefix):
+            out = [f'<a class="l2" href="{prefix}../{slug}.html">Guide Contents</a>']
+            for name, _label in chapters:
+                head, sections = heads[name]
+                cls = "l2 on" if name == current else "l2"
+                out.append(f'<a class="{cls}" href="{prefix}{name}.html">{html.escape(head)}</a>')
+                if name == current:
+                    out.extend(f'<a class="l3" href="#{i}">{html.escape(s)}</a>' for i, s in sections)
+            out.append(f'<a class="l2" href="{prefix}all.html">The whole guide in one page</a>')
+            return "\n".join(out)
+
+        # the front page: the guide's title and its chapters
+        body, _t = convert(index)
+        front = page(title, desc, f"docs/{slug}.html",
+                     nav(None, f"{slug}/").replace(f'href="{slug}/../', 'href="'),
+                     links(body, "front").replace("{slug}", slug))
+        write(os.path.join(OUT, f"{slug}.html"), front)
+        for name, _label in chapters:
+            head = heads[name][0]
+            write(os.path.join(OUT, slug, name + ".html"),
+                  page(f"{head} — {title}", desc, f"docs/{slug}/{name}.html", nav(name, ""), bodies[name]))
+        whole = open(os.path.join(src, "all.md"), encoding="utf-8").read()
+        body, _t = convert(whole)
+        write(os.path.join(OUT, slug, "all.html"),
+              page(title, desc, f"docs/{slug}/all.html", nav("all", ""), links(body, "chapter")))
+        print(f"{slug}: front page, {len(chapters)} chapters, the whole guide")
 
 
 if __name__ == "__main__":

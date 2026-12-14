@@ -1,0 +1,465 @@
+<!-- title: 7. Stored Results — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/07_stored_results.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2 on" href="07_stored_results.html">7. Stored Results</a>
+<a class="l3" href="#topshare-keeps-its-share">topshare keeps its share</a>
+<a class="l3" href="#povstatus-keeps-the-counts-and-the-rate">povstatus keeps the counts and the rate</a>
+<a class="l3" href="#result-what-can-be-kept">result() — what can be kept</a>
+<a class="l3" href="#reading-them-back">Reading them back</a>
+<a class="l3" href="#two-other-ways-to-keep-a-value">Two other ways to keep a value</a>
+<a class="l3" href="#what-r-holds-when">What r() holds, when</a>
+<a class="l3" href="#e-and-s">e() and s()</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="7-stored-results">7. Stored Results</h2>
+<p>Inside a module, Python functions pass their values to each other: <code>_top_share</code> returns a number
+and <code>run()</code> uses it. What a command keeps after it has run is for the user: <code>r(share)</code> in a
+<code>display</code>, in a loop, in a matrix. AURA's own commands keep theirs (<code>summarize</code> keeps <code>r(mean)</code>,
+<code>r(sd)</code>…); a module keeps its own the same way, with <code>result()</code>.</p>
+<p>This chapter makes <code>topshare</code> keep its share and the whole table as a matrix, and <code>povstatus</code> its
+counts and its rate. Then it goes through each part: what <code>result()</code> can keep, how the user reads
+it back, the two other ways of keeping a value, and what <code>r()</code> holds after an error, under
+<code>quietly</code>, under <code>by</code>.</p>
+<h3 id="topshare-keeps-its-share">topshare keeps its share</h3>
+<p>The command shows the same table as in chapter 6, and keeps five results. <code>return list</code> lists
+them:</p>
+<pre><code>. quietly topshare exppc [aw=weight], hgroup(zone)
+
+. return list
+topshare — stored results (r-class)
+  r(share) = 45.24169355353693
+  r(N) = 8478
+  r(top) = 10
+  r(varlist) : &quot;exppc&quot;
+  matrix r(shares)[3,2]
+
+. matrix list r(shares)
+r(shares)[3,2]
+                      N      share
+ exppc:Rural       5885  36.086401
+ exppc:Urban       2593  43.822616
+   exppc:All       8478  45.241694
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r(share)</code></td>
+<td>the share of the top, in percent, for the whole sample of the last variable</td>
+</tr>
+<tr>
+<td><code>r(N)</code></td>
+<td>the observations it was computed on</td>
+</tr>
+<tr>
+<td><code>r(top)</code></td>
+<td>the size of the top, in percent</td>
+</tr>
+<tr>
+<td><code>r(varlist)</code></td>
+<td>the variables typed, as one text</td>
+</tr>
+<tr>
+<td><code>r(shares)</code></td>
+<td>the table as a matrix: a row per row of the table, the columns N and share</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The last variable</strong>, as <code>summarize</code>: with <code>topshare exppc expeqi</code>, <code>r(share)</code> and <code>r(N)</code> are
+  those of <code>expeqi</code>; <code>r(shares)</code> holds both.</li>
+<li><strong>The rows of <code>r(shares)</code></strong> are named after the rows of the table: <code>exppc:Rural</code>, <code>exppc:All</code>,
+  or <code>exppc</code> alone without <code>hgroup()</code>.</li>
+</ul>
+<p>The user reads them as those of any command:</p>
+<pre><code>. display r(share)
+45.241694
+
+. display r(shares)[&quot;exppc:Urban&quot;,&quot;share&quot;]
+43.822616
+
+. display r(shares)[2,2]
+43.822616
+</code></pre>
+<p>A loop gives the share of tops of several sizes, one after the other:</p>
+<pre><code>forvalues p = 10(10)50 {
+    quietly topshare exppc [aw=weight], top(`p')
+    display &quot;top `p'%: &quot; %5.2f r(share)
+}
+</code></pre>
+<pre><code>top 10%: 45.24
+top 20%: 59.56
+top 30%: 69.12
+top 40%: 76.43
+top 50%: 82.37
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch07/topshare.auru</code>. Two things change from chapter 6: the
+loop keeps the name of each row for the matrix, and <code>result()</code> gets the values to keep.</p>
+<pre><code>    cells, names = [], []                  # the table, row by row
+    keys = []                              # the rows of r(shares)
+    ...
+                names.append(name)         # its name, on the left
+                keys.append(f&quot;{v}:{name}&quot;)     # exppc:Rural in r()
+                ...
+            names.append(&quot;All&quot;)            # the whole sample, last
+            keys.append(f&quot;{v}:All&quot;)        # exppc:All
+        else:
+            names.append(v)                # the variable alone
+            keys.append(v)                 # exppc, in r()
+    ...
+    # the table again, for the user: a row for each row of the table
+    shares = pd.DataFrame(cells, index=keys, columns=[&quot;N&quot;, &quot;share&quot;])
+    # kept as r(): the last variable's share and N, as summarize does
+    return result(text=table, share=100 * share, N=len(x), top=top,
+                  varlist=a.varlist, shares=shares)
+</code></pre>
+<ul>
+<li><strong>Each keyword of <code>result()</code></strong> after <code>text=</code> is a result: <code>share=100 * share</code> keeps
+  <code>r(share)</code>.</li>
+<li><strong>The DataFrame <code>shares</code></strong> becomes the matrix <code>r(shares)</code>: its index names the rows, its
+  columns name the columns.</li>
+<li><strong><code>varlist=a.varlist</code></strong>, a list of texts, becomes one text: <code>"exppc expeqi"</code>.</li>
+</ul>
+<h3 id="povstatus-keeps-the-counts-and-the-rate">povstatus keeps the counts and the rate</h3>
+<p>In this chapter <code>povstatus</code> keeps what it computed, for the user to read back.</p>
+<pre><code>. quietly povstatus exppc, pline(100000) generate(poor)
+
+. return list
+povstatus — stored results (r-class)
+  r(N) = 8478
+  r(N_poor) = 4269
+  r(rate) = 50.35385704175513
+  r(pline) : &quot;100000&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r(N)</code></td>
+<td>the observations counted: the variable and the line known</td>
+</tr>
+<tr>
+<td><code>r(N_poor)</code></td>
+<td>the poor among them</td>
+</tr>
+<tr>
+<td><code>r(rate)</code></td>
+<td>the poor, in percent of those counted</td>
+</tr>
+<tr>
+<td><code>r(pline)</code></td>
+<td>the line, as it was typed: <code>100000</code>, or <code>zline</code></td>
+</tr>
+</tbody>
+</table>
+<p>A loop puts the rate of three lines in a matrix:</p>
+<pre><code>matrix R = J(3, 2, .)
+local i = 0
+foreach z in 80000 100000 120000 {
+    local ++i
+    quietly povstatus exppc, pline(`z') generate(p`i')
+    matrix R[`i', 1] = `z'
+    matrix R[`i', 2] = r(rate)
+}
+matrix colnames R = line rate
+matrix list R
+</code></pre>
+<pre><code>R[3,2]
+          line       rate
+ r1      80000  37.721161
+ r2     100000  50.353857
+ r3     120000  59.330031
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch07/povstatus.auru</code>; only its last lines change:</p>
+<pre><code>    # kept as r(): the counts, the rate in percent, the line typed
+    return result(text=table, N=known, N_poor=n1,
+                  rate=100 * n1 / known, pline=a.typed.pline)
+</code></pre>
+<h3 id="result-what-can-be-kept">result() — what can be kept</h3>
+<p><code>result()</code> keeps each value under its name, in a form that depends on what it is.</p>
+<table>
+<thead>
+<tr>
+<th>Given to <code>result()</code></th>
+<th>Kept as</th>
+<th><code>return list</code> shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a number: <code>int</code>, <code>float</code>, a NumPy number</td>
+<td>a scalar</td>
+<td><code>r(N) = 8478</code></td>
+</tr>
+<tr>
+<td><code>True</code>, <code>False</code></td>
+<td>1, 0</td>
+<td><code>r(ok) = 1</code></td>
+</tr>
+<tr>
+<td><code>None</code>, <code>float("nan")</code></td>
+<td>a missing value</td>
+<td><code>r(x) = .</code></td>
+</tr>
+<tr>
+<td>a text</td>
+<td>a text</td>
+<td><code>r(var) : "exppc"</code></td>
+</tr>
+<tr>
+<td>a list of texts</td>
+<td>one text, the words joined by a space</td>
+<td><code>r(varlist) : "exppc expeqi"</code></td>
+</tr>
+<tr>
+<td>a list or a NumPy array of numbers</td>
+<td>a matrix; a flat list is one row</td>
+<td><code>matrix r(q)[1,3]</code></td>
+</tr>
+<tr>
+<td>a DataFrame or a Series of numbers</td>
+<td>a matrix named by its index and its columns</td>
+<td><code>matrix r(shares)[3,2]</code></td>
+</tr>
+<tr>
+<td>a dict of numbers: <code>{"Rural": 5885, "Urban": 2593}</code></td>
+<td>a matrix, a row per key</td>
+<td><code>matrix r(n)[2,1]</code></td>
+</tr>
+<tr>
+<td>a <code>TableSpec</code></td>
+<td>a table; <code>display r(name)</code> draws it</td>
+<td><code>table r(t)</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A name</strong> is letters, digits and <code>_</code>, 32 characters at most, not starting with a digit, as a
+  variable's. Another is refused, <code>r(198)</code>: <em>'2n' cannot name a result: letters, digits and _, 32
+  characters at most, not starting with a digit</em>.</li>
+<li><strong>A dict of texts, a set, an object of a library</strong> are refused, <code>r(198)</code>: <em>r(d): a dict of
+  texts or of other things cannot be kept as a result</em>. Keep its values under names of their own.</li>
+<li><strong>A DataFrame with a column of text</strong> is refused, <code>r(109)</code>: a matrix holds numbers. Keep the
+  texts apart.</li>
+<li><strong>The class.</strong> Without one, <code>result()</code> keeps its values in <code>r()</code>. An estimation keeps them in
+  <code>e()</code>, with <code>@command("name", "eclass")</code> (chapter 8).</li>
+</ul>
+<h3 id="reading-them-back">Reading them back</h3>
+<p>The user reads the results of a module as those of any command of AURA.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>return list</code></td>
+<td>the results of the last command that kept some</td>
+</tr>
+<tr>
+<td><code>display r(share)</code></td>
+<td>the value; a text is shown as a text</td>
+</tr>
+<tr>
+<td><code>local s = r(share)</code>, <code>scalar top = r(top)</code></td>
+<td>a local, a scalar</td>
+</tr>
+<tr>
+<td><code>generate z = exppc / r(share)</code></td>
+<td>the value in an expression</td>
+</tr>
+<tr>
+<td><code>matrix S = r(shares)</code></td>
+<td>a copy of the matrix, with its names</td>
+</tr>
+<tr>
+<td><code>r(shares)[2,2]</code>, <code>r(shares)["exppc:Urban","share"]</code></td>
+<td>an element, by position or by names</td>
+</tr>
+<tr>
+<td><code>el(r(shares), 2, 2)</code></td>
+<td>the same element</td>
+</tr>
+<tr>
+<td><code>return dir</code></td>
+<td>the last commands that kept results: <code>topshare1</code>, <code>topshare2</code>…</td>
+</tr>
+<tr>
+<td><code>r(topshare1, share)</code></td>
+<td>the result of an earlier run, by its name in <code>return dir</code></td>
+</tr>
+<tr>
+<td><code>session.stored("share")</code>, in Python</td>
+<td>the value <code>r(share)</code> reads, of a module or of one of AURA's commands; <code>session.stored("b", "e")</code> for <code>e(b)</code>; <code>None</code> when no command kept it</td>
+</tr>
+</tbody>
+</table>
+<p><code>return dir</code> keeps the last six commands that kept results (<code>set nreturn 10</code> keeps ten):</p>
+<pre><code>. quietly topshare exppc
+
+. quietly topshare exppc, top(1)
+
+. quietly summarize size
+
+. return dir
+Stored results (most recent last):
+    topshare1        5 result(s)  [r]
+    topshare2        5 result(s)  [r]
+  * summarize1       10 result(s)  [r]
+
+. display r(topshare1, share)
+46.095331
+
+. display r(share)
+15.156876
+</code></pre>
+<ul>
+<li><strong><code>r(share)</code> reads the last command that kept a share</strong>, <code>topshare2</code> here: <code>summarize</code> keeps no
+  <code>share</code>. <code>r(mean)</code> reads <code>summarize1</code>.</li>
+</ul>
+<h3 id="two-other-ways-to-keep-a-value">Two other ways to keep a value</h3>
+<p>A value computed far from the <code>return</code> line can be kept where it is computed:</p>
+<pre><code>session.results.scalar(&quot;N&quot;, len(x))          # r(N)
+session.results.string(&quot;var&quot;, v)             # r(var)
+session.results.matrix(&quot;q&quot;, [[n0, s0], [n1, s1]],
+                       rownames=[&quot;Not poor&quot;, &quot;Poor&quot;],
+                       colnames=[&quot;N&quot;, &quot;percent&quot;])     # r(q), named
+session.r[&quot;N_poor&quot;] = n1                     # r(N_poor)
+</code></pre>
+<ul>
+<li><strong><code>session.results.matrix()</code></strong> names the rows and the columns of a matrix given as a list or an
+  array; a name list of another length than the matrix is refused, <code>r(503)</code>.</li>
+<li><strong><code>session.r[name] = value</code></strong> is read when the command ends, checked as the values of
+  <code>result()</code>, and kept with them; a name given to both keeps the value of <code>result()</code>.</li>
+<li><strong>The names follow the same rule</strong>, and a wrong one is refused the same way.</li>
+</ul>
+<h3 id="what-r-holds-when">What r() holds, when</h3>
+<p>What <code>r()</code> holds depends on how the last command ended.</p>
+<table>
+<thead>
+<tr>
+<th>After</th>
+<th><code>r()</code> holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a run that keeps results</td>
+<td>those results; the ones of the run before are gone</td>
+</tr>
+<tr>
+<td>a run that stopped with an error before <code>result()</code></td>
+<td>the results of the run before</td>
+</tr>
+<tr>
+<td>a run that keeps nothing</td>
+<td>the results of the commands before, still readable</td>
+</tr>
+<tr>
+<td><code>quietly topshare exppc</code></td>
+<td>the results, as without <code>quietly</code></td>
+</tr>
+<tr>
+<td><code>capture topshare gap</code>, refused</td>
+<td>the results of the run before; <code>_rc</code> holds 411</td>
+</tr>
+<tr>
+<td><code>bysort zone: topshare exppc</code></td>
+<td>the results of the last group</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After an error, <code>r()</code> holds the run before:</strong></p>
+<pre><code>. quietly povstatus exppc, pline(100000) generate(poor)
+
+. capture povstatus exppc, pline(0) generate(p0)
+
+. display _rc
+411
+
+. display r(rate)
+50.353857
+</code></pre>
+<ul>
+<li><strong>The 50.35 is the rate of the line 100000</strong>: the second command stopped before <code>result()</code>.
+  A script that reads <code>r()</code> after <code>capture</code> tests <code>_rc</code> first.</li>
+<li><strong>A command that keeps nothing</strong> leaves the results of the commands before it readable
+  (Stata empties <code>r()</code> then). A module that keeps <code>r(share)</code> only in some cases lets the user read
+  the <code>r(share)</code> of an older run: keep each result at every run, missing (<code>None</code>) when it has no
+  value.</li>
+</ul>
+<p><strong>The commands of an <code>aura:</code> block</strong> keep their results for the module, not for the user:
+<code>session.r["mean"]</code>, after <code>summarize</code> in the block, reads the mean of that <code>summarize</code>. When
+the module ends, <code>return list</code> shows what the module kept, not what its block's commands kept
+(chapter 11).</p>
+<h3 id="e-and-s">e() and s()</h3>
+<p>Besides <code>r()</code>, a command can keep its results in <code>e()</code> or <code>s()</code>, as its class says.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>For</th>
+<th>The command declares</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r()</code></td>
+<td>the results of a command</td>
+<td>nothing: <code>@command("topshare")</code></td>
+</tr>
+<tr>
+<td><code>e()</code></td>
+<td>an estimation: <code>e(b)</code>, <code>e(V)</code>, <code>e(N)</code>, read by <code>test</code>, <code>predict</code>, <code>estimates store</code></td>
+<td><code>@command("name", "eclass")</code> (chapter 8)</td>
+</tr>
+<tr>
+<td><code>s()</code></td>
+<td>a text kept apart from <code>r()</code>, rarely used</td>
+<td><code>@command("name", "sclass")</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>ereturn list</code></strong> shows the results of the last estimation, and <strong><code>sreturn list</code></strong> those of
+  the last command that kept <code>s()</code>; each says so when there are none.</li>
+</ul>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 8 writes a third module, an estimation: its coefficient table, <code>e(b)</code> and <code>e(V)</code>, and what
+<code>test</code>, <code>lincom</code>, <code>predict</code> and <code>estimates store</code> read from them.</p>
+</article>
+</div>

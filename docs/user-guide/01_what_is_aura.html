@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. What is AURA? — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2 on" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l3" href="#what-aura-does">What AURA does</a>
+<a class="l3" href="#the-ideas-behind-aura">The ideas behind AURA</a>
+<a class="l3" href="#who-aura-is-for">Who AURA is for</a>
+<a class="l3" href="#two-ways-to-work">Two ways to work</a>
+<a class="l3" href="#what-aura-is-built-on">What AURA is built on</a>
+<a class="l3" href="#packages-delivered-with-aura">Packages delivered with AURA</a>
+<a class="l3" href="#auras-files">AURA&#x27;s files</a>
+<a class="l3" href="#about-this-guide">About this guide</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="1-what-is-aura">1. What is AURA?</h2>
+<p><strong>AURA</strong> — <em>Applied Unified Research Analytics</em> — is a workbench for applied quantitative
+research: data management, statistics, econometrics, survey data and graphs, for economics, the
+social and policy sciences, and any empirical study that must be done again tomorrow, by you or by
+someone else. You work with it by typing short commands, or by choosing them in menus and dialog
+boxes; each result appears at once, and each step can be kept in a script and run again. This
+chapter says what AURA does, the ideas it is built around, who it is for, what it computes with,
+which packages and files come with it, and how this guide is organised.</p>
+<p><img alt="AURA's window: the commands typed (Review), the datasets in memory (Workspace), the variables, and the results" src="../images/guide/main_window.png" /></p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch01</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="what-aura-does">What AURA does</h3>
+<p>AURA covers the whole path of an empirical study, from the raw file to the table of a paper.</p>
+<ul>
+<li><strong>Data</strong> — opens AURA files (<code>.aura</code>), Stata files (<code>.dta</code>), text files (<code>.csv</code>, <code>.txt</code>),
+  spreadsheets (<code>.xlsx</code>, <code>.ods</code>), SPSS and SAS files; keeps several datasets in memory; creates,
+  recodes and labels variables; merges, appends, reshapes and collapses datasets.</li>
+<li><strong>Description</strong> — summaries, frequency tables, tables of statistics by one or two groups,
+  correlations, confidence intervals, tests of means.</li>
+<li><strong>Estimation</strong> — linear regression, logit, probit, Poisson, panel models (fixed, random and
+  between effects, maximum likelihood, population-averaged), instrumental variables.</li>
+<li><strong>After an estimation</strong> — predictions, margins and their graph, tests and linear or nonlinear
+  combinations of coefficients, contrasts, diagnostic plots and tests of the model.</li>
+<li><strong>Survey data</strong> — the sampling design (strata, clusters, weights) is declared once; means,
+  totals, ratios, proportions, regressions and tables of statistics then take it into account,
+  for the whole population or a subpopulation, with design effects.</li>
+<li><strong>Resampling and simulation</strong> — the bootstrap, repeated simulations, samples drawn by strata
+  and clusters.</li>
+<li><strong>Graphs</strong> — scatter plots, lines and fitted curves in layers, bar charts, box plots, pies,
+  histograms, densities, 3-D surfaces; a Graph Editor to change a graph with the mouse; several
+  graphs merged into one figure; export to PNG, PDF, SVG or EMF (for Word).</li>
+<li><strong>Matrices</strong> — a matrix language and a Matrix Editor.</li>
+<li><strong>Tables for a paper</strong> — estimation tables and tables of statistics, written to Word, Excel,
+  LaTeX or HTML.</li>
+<li><strong>Scripts and logs</strong> — the commands of an analysis kept in a file (<code>.aur</code>) and run again in one
+  go, with macros, loops and conditions; logs of the session as text, or as a page with its
+  graphs.</li>
+</ul>
+<h3 id="the-ideas-behind-aura">The ideas behind AURA</h3>
+<p>Four ideas shape AURA; the chapters of this guide come back to each of them.</p>
+<p><strong>1. A short command language.</strong> Every command has the same shape:</p>
+<pre><code>[prefix:] command [varlist] [if exp] [in range] [weight] [, options]
+</code></pre>
+<ul>
+<li>A <strong>prefix</strong> changes how the command runs: <code>by</code> and <code>bysort</code> repeat it for each group,
+  <code>quietly</code> hides its output, <code>capture</code> keeps going after an error, <code>svy:</code> uses the survey
+  design, <code>bootstrap:</code> and <code>simulate:</code> repeat it many times.</li>
+<li>Some commands take the groups as an option: <code>over()</code> in <code>summarize</code>, <code>graph bar</code> and the
+  survey estimates, <code>by()</code> in <code>egen</code>, <code>collapse</code>, <code>tabstat</code> and several graphs.</li>
+<li>What is done often is short to write: <code>sum</code> is <code>summarize</code>, <code>reg</code> is <code>regress</code>.</li>
+</ul>
+<pre><code>bysort zone: summarize exppc if size &gt; 2 [aw=weight]
+summarize exppc, over(zone)
+</code></pre>
+<p><strong>2. Several datasets in memory.</strong> The Workspace holds several datasets side by side, each under
+its name.</p>
+<ul>
+<li>A command works on the <strong>active</strong> dataset; a double click in the Workspace makes another one
+  active.</li>
+<li><code>merge</code>, <code>append</code>, <code>collapse</code>, <code>reshape</code>, <code>sample</code> and <code>contract</code> put their result in place of
+  the active dataset. With the option <code>wsn(name)</code>, the result goes into a new dataset of the
+  Workspace instead, and the active one is kept as it was.</li>
+<li>A graph can draw from several datasets at once, with the option <code>data()</code>.</li>
+</ul>
+<pre><code>collapse (mean) exppc [aw=weight], by(zone) wsn(byzone)
+</code></pre>
+<p><strong>3. Commands you can add.</strong> A command can be written in Python, in a module (<code>.auru</code>), with its
+help page (<code>.aurh</code>) and, if you like, its dialog box (<code>.auradb</code>).</p>
+<ul>
+<li>Put the module in your personal folder, or in a folder you mount: it becomes a command, without
+  rebuilding or reinstalling AURA.</li>
+<li>Packages written by others are installed from their repository with <code>pkg install</code>; their
+  commands, help pages and menus arrive together.</li>
+<li>A help page is written in a small markup, easy to read even as plain text.</li>
+</ul>
+<p><strong>4. A window that writes commands.</strong> The menus and dialog boxes do not bypass the language: they
+write a command, run it and show it, as if you had typed it.</p>
+<ul>
+<li>The commands of the session stay in Review: copy them, or save them as a script.</li>
+<li>The active dataset, the Workspace, the variables and the commands run are always in view.</li>
+<li>Help pages open in a help window with tabs, contents and search; the guides and manuals in a
+  window of their own, the AURA Guide.</li>
+</ul>
+<p>In short: commands are short, results are immediate, and modules are Python.</p>
+<h3 id="who-aura-is-for">Who AURA is for</h3>
+<p>AURA serves two kinds of users.</p>
+<ul>
+<li><strong>The analyst</strong> does not need to know Python. Short commands — <code>summarize</code>, <code>regress</code>,
+  <code>tabulate</code> — give tables and graphs at once, and a whole analysis can be saved and run again.</li>
+<li><strong>The developer or methodologist</strong> writes a new method once, in Python, as a module. AURA
+  takes care of the rest — reading the command, the datasets, the results kept for later, the
+  window — so the module holds only the statistics.</li>
+</ul>
+<h3 id="two-ways-to-work">Two ways to work</h3>
+<p>The same work can be typed or clicked; either way, a command is written.</p>
+<p><strong>Type a command</strong> in the Command window (bottom right) and press Enter. These two commands open
+a dataset delivered with AURA, then summarize two of its variables:</p>
+<pre><code>sysuse bkf98I, clear
+summarize exppc size
+</code></pre>
+<p><strong>Use the menus</strong> — a menu item opens a dialog box; the box writes the command and runs it.</p>
+<p>Either way:</p>
+<ul>
+<li>the command is shown in the Results window, above its result;</li>
+<li>it is kept in the Review panel (top left).</li>
+</ul>
+<p>So the work done with the mouse can be repeated, copied into a script or sent to a colleague.</p>
+<h3 id="what-aura-is-built-on">What AURA is built on</h3>
+<p>AURA is an independent program, built on the scientific libraries of Python.</p>
+<ul>
+<li>It computes with pandas (the data), statsmodels and linearmodels (the estimations), SciPy and
+  NumPy (the numbers), matplotlib and plotly (the graphs).</li>
+<li>You do <strong>not</strong> need to know Python to use AURA. When you want it, a <code>py:</code> block in a script
+  runs Python code on the active dataset.</li>
+<li>Its results leave AURA easily: data to Stata, CSV, Excel, SPSS or Parquet files; tables to
+  Word, Excel or LaTeX; graphs to image files.</li>
+<li>Its command language is inspired in part by Stata. AURA is not a clone: its commands, its rules
+  and its results are its own.</li>
+</ul>
+<h3 id="packages-delivered-with-aura">Packages delivered with AURA</h3>
+<p>Three packages come with AURA. Each has its entry in the <strong>Statistics</strong> menu and its own manual;
+this guide does not cover their commands.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Its manual</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DAAP</strong> — Distributive Analysis AURA Package</td>
+<td><code>daapmanual</code></td>
+<td>poverty, inequality, social welfare, polarization, redistribution, targeting, pro-poor growth</td>
+</tr>
+<tr>
+<td><strong>SUBSIM</strong></td>
+<td><code>subsimmanual</code></td>
+<td>the effects of a reform of prices and subsidies on households, government revenue and poverty</td>
+</tr>
+<tr>
+<td><strong>DESYCO</strong> — Demand Systems of Consumers</td>
+<td><code>desycomanual</code></td>
+<td>models of consumer demand estimated on household surveys</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auras-files">AURA's files</h3>
+<p>AURA keeps each kind of work in a file of its own.</p>
+<table>
+<thead>
+<tr>
+<th>Extension</th>
+<th>What the file holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.aura</code></td>
+<td>a dataset saved by AURA: the data and what AURA knows about them (labels, notes, display formats, survey design)</td>
+</tr>
+<tr>
+<td><code>.aur</code></td>
+<td>a script: commands run in order</td>
+</tr>
+<tr>
+<td><code>.aurg</code></td>
+<td>a graph: its command and its data, to open or edit later</td>
+</tr>
+<tr>
+<td><code>.log</code></td>
+<td>a log: what the Results window showed, as text</td>
+</tr>
+<tr>
+<td><code>.hlog</code></td>
+<td>a log with its graphs, read in the AURA Viewer</td>
+</tr>
+<tr>
+<td><code>.auru</code></td>
+<td>a module: a command written in Python</td>
+</tr>
+<tr>
+<td><code>.aurh</code></td>
+<td>a help page</td>
+</tr>
+<tr>
+<td><code>.auradb</code></td>
+<td>a dialog box, described in a few lines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="about-this-guide">About this guide</h3>
+<p>The guide goes from the first steps to programming.</p>
+<ul>
+<li><strong>Chapters 2 to 5</strong> — installing AURA, its window, finding help, how a command is written.</li>
+<li><strong>Chapters 6 to 10</strong> — data: opening and saving, the Workspace, variables, datasets,
+  describing the data.</li>
+<li><strong>Chapters 11 to 15</strong> — statistics: estimates and tests, graphs, survey data, estimation,
+  matrices.</li>
+<li><strong>Chapters 16 and 17</strong> — scripts, programming and packages.</li>
+<li><strong>Chapter 18 and Appendix A</strong> — a quick reference and the list of all commands.</li>
+</ul>
+<p>Two habits of the guide:</p>
+<ul>
+<li>The examples use the datasets delivered with AURA. <code>sysuse</code> opens them, so each example can be
+  typed as written.</li>
+<li>The guide explains; the help page of a command gives all its options. Type <code>help</code> and the
+  command's name, for example <code>help summarize</code>.</li>
+</ul>
+<p>To learn AURA step by step, the course
+<a href="https://aabbdd12.github.io/aura/learn.html#course">AURA Learning</a>, on AURA's website, has 62
+short sessions, in English and in French: narrated pages with pictures of AURA, questions,
+and an exercise to do in AURA.</p>
+<p>The <em>AURA Developer Guide</em> (<strong>Help &gt; Developer Guide</strong>) shows how to write modules, help pages,
+dialog boxes and packages.</p>
+<p>AURA is free software, under the GNU General Public License, version 3. <strong>Help &gt; About</strong> shows
+its version, its release date and its license.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

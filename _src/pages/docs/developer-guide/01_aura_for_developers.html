@@ -1,0 +1,349 @@
+<!-- title: 1. AURA for Developers — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/01_aura_for_developers.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2 on" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l3" href="#what-you-can-add">What you can add</a>
+<a class="l3" href="#what-aura-does-for-a-command">What AURA does for a command</a>
+<a class="l3" href="#where-aura-finds-a-command">Where AURA finds a command</a>
+<a class="l3" href="#the-libraries-at-hand">The libraries at hand</a>
+<a class="l3" href="#the-conventions-of-auras-commands">The conventions of AURA&#x27;s commands</a>
+<a class="l3" href="#how-this-guide-is-organised">How this guide is organised</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="1-aura-for-developers">1. AURA for Developers</h2>
+<p>AURA grows without changing its own code. A new command is a Python file that AURA finds and
+runs as soon as it sits in one of the folders AURA searches; around it come a help page, demos,
+a dialog box and menu entries, and together they make a package that any user installs with one
+command. This guide is for whoever writes such a command: a researcher who wants a method AURA
+lacks, the author of a package, or a developer of AURA itself. This chapter says what you can
+add, what AURA does for a command and what is left to it, where AURA looks for commands, which
+libraries are at hand, the conventions AURA's commands follow, and how the guide is organised.</p>
+<h3 id="what-you-can-add">What you can add</h3>
+<p>Each part of a command is a file of its own, named after the command.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>File</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a command</td>
+<td><code>mystat.auru</code> — Python, with the function <code>@command("mystat")</code> declares</td>
+<td>2 to 11</td>
+</tr>
+<tr>
+<td>its help page</td>
+<td><code>mystat.aurh</code> — opened by <code>help mystat</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td>its demos</td>
+<td><code>mystat.demo</code> — played by <code>demo mystat</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td>its dialog box</td>
+<td><code>mystat.auradb</code> — opened by <code>db mystat</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td>its menu entries</td>
+<td><code>aurap.menu</code> — read when AURA starts or a package is installed</td>
+<td>15</td>
+</tr>
+<tr>
+<td>a package</td>
+<td><code>mystat.lst</code>, the manifest, and the files it lists</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Nothing to register.</strong> A module is a command as soon as its file is in a folder AURA
+  searches: no configuration, no restart. AURA finds a command by its file's name:
+  <code>mystat.auru</code> holds the command <code>mystat</code>, which its function declares, as Stata's
+  <code>program define mystat</code> (chapter 2).</li>
+<li><strong>Several commands in one file, while you develop.</strong> A file may declare several commands;
+  <code>do</code> on the file, or Execute in the Module Editor, makes each of them a command of the
+  session (chapter 2). In AURA's folders, each command has its own file.</li>
+<li><strong>Not every file is a command.</strong> A file whose name begins with <code>_</code> (<code>_helpers.py</code>) holds code
+  that modules import; a Python test (<code>test_mystat.py</code>, <code>mystat_test.py</code>, <code>conftest.py</code>) is
+  never a command (<code>core.paths.is_command_module</code>).</li>
+<li><strong><code>.py</code> is accepted too.</strong> Older modules are <code>.py</code> files; a module of the working folder must
+  be <code>.auru</code> (the working folder's Python scripts are not commands).</li>
+</ul>
+<h3 id="what-aura-does-for-a-command">What AURA does for a command</h3>
+<p>Between the line the user types and the result, AURA does the work every command needs.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What AURA does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading</td>
+<td>splits the line into the command, its variables, <code>if</code>, <code>in</code>, the weight and the options, respecting quotes and parentheses; expands the variable lists (<code>x*</code>, <code>q1-q5</code>) and the macros (<code>`n'</code>, <code>$path</code>)</td>
+</tr>
+<tr>
+<td>Naming</td>
+<td>accepts the command shortened to its first letters, three at least (<code>mys</code> for <code>mystat</code>, when no other command starts the same way)</td>
+</tr>
+<tr>
+<td>Selecting</td>
+<td>evaluates the <code>if</code> and the <code>in</code> once, on the whole dataset, and hands the rows chosen to the module (<code>parsed.sample</code>, chapter 3)</td>
+</tr>
+<tr>
+<td>Running</td>
+<td>calls the function of the command, <code>run(session, parsed)</code>: the module receives the session (the data, their labels, the results) and the line read</td>
+</tr>
+<tr>
+<td>Showing</td>
+<td>writes what the module returns in the Results window, in the log if one is open, and keeps the command in Review</td>
+</tr>
+<tr>
+<td>Reporting errors</td>
+<td>shows an error the module raises with its code (<code>r(111)</code>); a Python error in the module shows its line in the module and the library that raised it (chapter 16)</td>
+</tr>
+<tr>
+<td>Keeping results</td>
+<td>archives the results the module posts (<code>r()</code>, <code>e()</code>), which the next commands read (chapter 7)</td>
+</tr>
+<tr>
+<td>Refreshing</td>
+<td>updates the Variables, Workspace and Properties panels after the data change</td>
+</tr>
+</tbody>
+</table>
+<p>The prefixes need nothing from the module either: <code>quietly</code> hides its output, <code>capture</code> keeps
+its error in <code>_rc</code>, <code>by zone:</code> runs it once per group, <code>bootstrap</code> and <code>simulate</code> run it again
+and again.</p>
+<p>What is left to the module is the method itself:</p>
+<ol>
+<li><strong>Declare its arguments</strong> — the variables and options it accepts, with <code>args()</code> (chapter 3).</li>
+<li><strong>Compute</strong> — with any library at hand (below).</li>
+<li><strong>Return</strong> — a text or a table, and the results it keeps; or an error with its code
+   (chapters 6 and 7).</li>
+</ol>
+<h3 id="where-aura-finds-a-command">Where AURA finds a command</h3>
+<p>AURA looks in a fixed order and runs the first command it finds.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Where</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>the commands built into AURA</td>
+<td><code>summarize</code>, <code>tabulate</code>, <code>use</code>, <code>xtreg</code>… registered in its engine: always these</td>
+</tr>
+<tr>
+<td>2</td>
+<td>the commands of this session</td>
+<td>a module tried with <strong>Execute</strong> in the Module Editor (<code>do</code> on the module): a copy, until <code>clear all</code>, <code>discard</code> or the end of the session</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>~/AURA/modules/personal</code></td>
+<td>your own commands, and <code>start.aur</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>~/AURA/modules/plus/&lt;package&gt;</code></td>
+<td>the packages installed, one folder each</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>~/AURA/modules/base</code></td>
+<td>searched after the packages; AURA puts nothing there</td>
+</tr>
+<tr>
+<td>6</td>
+<td>the folders mounted with <code>mount</code>, and their subfolders</td>
+<td>your projects; the AI assistant writes there (chapter 15)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>AURA's own folder of modules (<code>auru/</code>)</td>
+<td>the commands of AURA written as modules: <code>regress</code>, <code>merge</code>, <code>generate</code>, <code>list</code>, <code>collapse</code>…</td>
+</tr>
+<tr>
+<td>8</td>
+<td>the working folder</td>
+<td>the <code>.auru</code> files of a project, next to its data</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>~/AURA</code></strong> is the folder <code>AURA</code> of your home folder, or the folder named by the environment
+  variable <code>AURA_ROOT</code> when it is set.</li>
+<li><strong>A command built into AURA is never replaced</strong>, not even by <strong>Execute</strong>.</li>
+<li><strong>A module of AURA can be.</strong> <code>regress</code>, <code>generate</code> and the other commands of row 7 are modules:
+  a <code>regress.auru</code> in your personal folder, or in a package, would run instead of AURA's. Choose
+  a name AURA does not use.</li>
+<li><strong><code>which mystat</code></strong> says which one runs: <code>built-in</code>, <code>session</code> (tried with Execute) or
+  <code>module</code>, with its file. <strong><code>discard</code></strong> forgets the modules tried with Execute.</li>
+</ul>
+<h3 id="the-libraries-at-hand">The libraries at hand</h3>
+<p>A module imports what it needs at its top, as any Python file. The libraries AURA is built on are
+always there.</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Version</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pandas</td>
+<td>3.1</td>
+<td>the data: each dataset is a DataFrame</td>
+</tr>
+<tr>
+<td>NumPy</td>
+<td>2.5</td>
+<td>arrays and linear algebra</td>
+</tr>
+<tr>
+<td>SciPy</td>
+<td>1.18</td>
+<td>distributions, optimisation, interpolation</td>
+</tr>
+<tr>
+<td>statsmodels</td>
+<td>0.15</td>
+<td>regressions, discrete choice, tests</td>
+</tr>
+<tr>
+<td>linearmodels</td>
+<td>7.1</td>
+<td>panel data, instrumental variables</td>
+</tr>
+<tr>
+<td>patsy</td>
+<td>1.0</td>
+<td>formulas and factor variables (<code>core.factor_vars</code>)</td>
+</tr>
+<tr>
+<td>matplotlib</td>
+<td>3.11</td>
+<td>graphs in two dimensions</td>
+</tr>
+<tr>
+<td>Plotly</td>
+<td>7.1</td>
+<td>graphs in three dimensions</td>
+</tr>
+<tr>
+<td>numba</td>
+<td>0.68</td>
+<td>compiled loops (<code>core.fastmath</code>, chapter 18)</td>
+</tr>
+<tr>
+<td>pyreadstat, openpyxl, pyarrow</td>
+<td></td>
+<td>files of Stata, SPSS and SAS; Excel; the <code>.aura</code> format</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Python 3.15.</strong> AURA 1.8 runs on Python 3.15.</li>
+<li><strong>Loaded at launch.</strong> statsmodels, SciPy, matplotlib and numba are imported when AURA starts,
+  so importing them in a module costs nothing.</li>
+<li><strong>Only these libraries in AURA 1.8.</strong> The program made by the installer carries its libraries
+  and cannot receive another one, so a module uses only those of this table. A later version may
+  let a module bring another library (scikit-learn, say), when it can be added without a
+  conflict.</li>
+</ul>
+<h3 id="the-conventions-of-auras-commands">The conventions of AURA's commands</h3>
+<p>A command that follows them reads like the rest of AURA.</p>
+<ul>
+<li><strong>English</strong> for everything a user reads: the output, the messages, the help page, the dialog
+  box.</li>
+<li><strong>An error has a number and a sentence</strong> — <code>r(111)</code> and <em>variable zz not found</em> — so that
+  <code>capture</code> and <code>_rc</code> work and the user can look the number up (<code>help errors</code>; chapter 6).</li>
+<li><strong>Numbers</strong> are written with a decimal point; the tables follow AURA's rule for the digits of a
+  number (chapter 6).</li>
+<li><strong>A missing value stays missing</strong> — a computation that has no value gives <code>.</code>, never an
+  infinity (chapter 5).</li>
+<li><strong>Menus</strong> are written in Title Case (<code>Summary Statistics</code>).</li>
+<li><strong>The words of a help page</strong> describe the command as it is in AURA; AURA's syntax is inspired
+  in part by other statistical software, but a help page does not send the reader to another
+  program's manual (chapter 12).</li>
+</ul>
+<h3 id="how-this-guide-is-organised">How this guide is organised</h3>
+<p>The chapters follow the work on a command, from the first module to sharing it.</p>
+<table>
+<thead>
+<tr>
+<th>Chapters</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, 2</td>
+<td>the start: AURA as a platform, a first module from start to finish</td>
+</tr>
+<tr>
+<td>3 to 11</td>
+<td>writing a command: its arguments, the session and the data, expressions, what it shows, the results it keeps, estimators, survey data, graphs, the <code>aura:</code> blocks</td>
+</tr>
+<tr>
+<td>12 to 15</td>
+<td>what goes around a command: help pages, demos, dialog boxes, writing with an AI model</td>
+</tr>
+<tr>
+<td>16</td>
+<td>testing and debugging</td>
+</tr>
+<tr>
+<td>17</td>
+<td>packages: sharing a command</td>
+</tr>
+<tr>
+<td>18</td>
+<td>inside AURA, for those who change AURA itself</td>
+</tr>
+<tr>
+<td>19</td>
+<td>a quick reference</td>
+</tr>
+</tbody>
+</table>
+<p>The guide assumes you know how AURA is used (the User Guide) and that you write Python with
+pandas and NumPy. Everything it describes can be done inside AURA, with the Module Editor
+(<strong>Tools &gt; Module Editor</strong>); running AURA's tests needs its source code (chapter 16).</p>
+</article>
+</div>

@@ -363,9 +363,9 @@ header.site-head a.brand, header.site-head a.brand:visited { color: var(--navy);
 <body class="site-manual">
 <div class="announce site-head" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.7</b> — demand systems with DESYCO, quantile groups of equal weight, new panel estimators, LaTeX tables that compile.</span>
-    <span class="short"><b>AURA 1.7</b> is out.</span>
-    <a href="../../release-notes.html#v1.7">See what's new &rarr;</a>
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
@@ -394,6 +394,7 @@ header.site-head a.brand, header.site-head a.brand:visited { color: var(--navy);
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
             <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
@@ -559,7 +560,8 @@ structure)</td>
 <code>svyset</code> declares the sampling weight, the strata and the
 primary sampling units; SUBSIM reads them, weights its statistics and
 gives design-based standard errors for the changes of poverty and
-inequality.</li>
+inequality. The weight comes only from the design: a weight written with
+a SUBSIM command is refused, r(101).</li>
 <li><strong>Several datasets at once.</strong> The input-output table is
 a dataset of the <strong>Workspace</strong>, kept in memory beside the
 household survey: no merging, no file paths in the command.</li>
@@ -2161,8 +2163,8 @@ tables</td>
 <p>Each graph is a graph of the session: it opens in the graph editor,
 can be saved (<code>graph save</code>) and copied to Word (right-click:
 EMF, PNG, its code). The graphs are in black and white unless a scheme
-is chosen (<code>set scheme dasp</code>, <strong>Graphics ▸ Graph
-Preferences…</strong>, or <code>scheme()</code> in
+is chosen (<code>set scheme dasp</code>, <strong>Edit ▸ Preferences ▸
+Graph Preferences…</strong>, or <code>scheme()</code> in
 <code>opgr#()</code>).</p>
 <h2 data-number="6.6" id="stored-results"><span
 class="header-section-number">6.6</span> Stored results</h2>
@@ -2755,10 +2757,10 @@ Press.</p>
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.7"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.7") {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

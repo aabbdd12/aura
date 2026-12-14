@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn — AURA</title>
-<meta name="description" content="Learn AURA: the command reference, the User and Developer guides, the DAAP, SUBSIM and DESYCO manuals, and the release notes.">
+<meta name="description" content="Learn AURA: the AURA Learning course, the command reference, the User and Developer guides, the DAAP, SUBSIM and DESYCO manuals, and the release notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
@@ -15,9 +15,9 @@
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.7</b> — demand systems with DESYCO, quantile groups of equal weight, new panel estimators, LaTeX tables that compile.</span>
-    <span class="short"><b>AURA 1.7</b> is out.</span>
-    <a href="release-notes.html#v1.7">See what's new &rarr;</a>
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="release-notes.html#v1.8">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
@@ -46,6 +46,7 @@
           </div></li>
         <li><a class="top-link on" href="learn.html">Learn</a>
           <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="commands.html">Command reference<small>Every command, searchable</small></a>
             <a href="learn.html#guides">User and Developer guides<small>Read them online</small></a>
             <a href="learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
@@ -71,9 +72,23 @@
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Learn</p>
-    <h1>Guides, manuals and the reference of every command</h1>
+    <h1>A course, guides, manuals and the reference of every command</h1>
     <p>Everything that comes with AURA, to read here before you install it. Inside AURA, <span class="k">help</span> followed by a command opens its page, with examples you run with a click.</p>
-    <nav class="subnav" aria-label="Sections"><a href="commands.html">Command reference</a><a href="#guides">Guides</a><a href="#manuals">Manuals</a><a href="release-notes.html">Release notes</a></nav>
+    <nav class="subnav" aria-label="Sections"><a href="#course">Course</a><a href="commands.html">Command reference</a><a href="#guides">Guides</a><a href="#manuals">Manuals</a><a href="release-notes.html">Release notes</a></nav>
+  </div>
+</section>
+
+<section class="block alt" id="course">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Course</p>
+      <h2>AURA Learning</h2>
+      <p>A free course to learn AURA one question at a time: 62 sessions of about ten minutes, in 13 chapters, from the main window to estimation and survey data. Each session has narrated pages with pictures of AURA, questions, and an exercise to do in AURA with its data. The pages and the voice are in English and in French; a short path of 24 sessions covers the essentials.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="https://aabbdd12.github.io/aura-learning/">Start the course</a>
+      </div>
+    </div>
+    <img src="images/course-index.png" alt="The contents of the AURA Learning course: its chapters and sessions, each with its question." loading="lazy">
   </div>
 </section>
 
@@ -87,7 +102,7 @@
       </div>
       <div class="card">
         <h3>Release notes</h3>
-        <p>What each version added and corrected, from the first release to AURA 1.7.</p>
+        <p>What each version added and corrected, from the first release to AURA 1.8.</p>
         <a class="more" href="release-notes.html">Read the release notes &rarr;</a>
       </div>
     </div>
@@ -101,7 +116,7 @@
       <h2>Help with examples you run with a click</h2>
       <p>Type <span class="k">help</span> and a command: its page opens with the syntax, the options, and examples that load their own data and run with a click — in the command window, or in the command's dialog box, filled in. <b>Help → Getting Started</b> walks through a first session.</p>
     </div>
-    <img src="images/help-demos.jpg" alt="The AURA help window: a command's page with examples that run with a click." loading="lazy">
+    <img src="images/help-demos.png" alt="The AURA help window: a command's page with examples that run with a click." loading="lazy">
   </div>
 </section>
 
@@ -168,7 +183,7 @@
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.7 · <a href="release-notes.html">release notes</a></span>
+      <span>AURA 1.8 · <a href="release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -176,10 +191,10 @@
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.7"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.7") {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

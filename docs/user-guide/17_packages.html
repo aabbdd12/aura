@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Packages — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2 on" href="17_packages.html">17. Packages</a>
+<a class="l3" href="#the-packages-delivered-with-aura">The packages delivered with AURA</a>
+<a class="l3" href="#finding-and-installing-a-package">Finding and installing a package</a>
+<a class="l3" href="#updating-hiding-and-removing">Updating, hiding and removing</a>
+<a class="l3" href="#the-manage-packages-window">The Manage Packages window</a>
+<a class="l3" href="#the-python-libraries-a-package-needs">The Python libraries a package needs</a>
+<a class="l3" href="#when-a-command-of-a-package-fails">When a command of a package fails</a>
+<a class="l3" href="#where-aura-looks-for-commands">Where AURA looks for commands</a>
+<a class="l3" href="#a-dialog-box-for-a-command-the-dialog-studio">A dialog box for a command — the Dialog Studio</a>
+<a class="l3" href="#making-a-package-of-your-own">Making a package of your own</a>
+<a class="l3" href="#writing-a-module-with-an-ai-model">Writing a module with an AI model</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="17-packages">17. Packages</h2>
+<p>A package is a set of commands written for AURA — their modules, help pages, dialog boxes, menu
+entries and demos — gathered so that it installs with one command. AURA comes with three packages;
+others are kept in repositories: the official one on the internet, or any folder. This chapter shows
+the packages delivered, how to find, install, update and remove a package, the Manage Packages
+window, the Python libraries a package may need, where AURA looks for commands, the dialog box of a
+command, and how to make a package of your own, with the help of an AI model if you wish.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch17</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-packages-delivered-with-aura">The packages delivered with AURA</h3>
+<p>Three packages come with AURA, each with its menu under <strong>Statistics</strong>, its help pages and its own
+manual.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>For</th>
+<th>Its manual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAAP</td>
+<td>distributive analysis: poverty, inequality, dominance, targeting</td>
+<td><code>daapmanual</code></td>
+</tr>
+<tr>
+<td>SUBSIM</td>
+<td>subsidy and price reforms: their effects on welfare, poverty and the budget</td>
+<td><code>subsimmanual</code></td>
+</tr>
+<tr>
+<td>DESYCO</td>
+<td>demand systems: AIDS, QUAIDS, EASI, Deaton's unit values</td>
+<td><code>desycomanual</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Their commands</strong> work as AURA's own: <code>help ifgt</code>, the examples of their help pages, their dialog
+  boxes from the menus.</li>
+<li><strong>This guide does not cover them</strong>: each manual opens in the AURA Guide window (chapter 4).</li>
+</ul>
+<h3 id="finding-and-installing-a-package">Finding and installing a package</h3>
+<p>A repository is a place that lists packages: <code>pkg dir</code> shows what it holds.</p>
+<pre><code>. pkg dir
+Repository: AURA official package repository — A. Araar
+  https://raw.githubusercontent.com/aabbdd12/aura_packages/main/
+
+  gepwreg  Percentile Weights Regression with analytical standard errors
+
+1 package: pkg describe NAME tells more, pkg install NAME installs it.
+</code></pre>
+<pre><code>pkg describe gepwreg          its version, author, what it needs, its files
+pkg install gepwreg           installs it
+help gepwreg                  its help page
+pkg list                      the packages installed
+</code></pre>
+<pre><code>. pkg install gepwreg
+package gepwreg installed successfully
+path: C:\Users\me\AURA\modules\plus\gepwreg
+files: 7
+</code></pre>
+<ul>
+<li><strong>The official repository</strong> is used until <code>pkg from</code> sets another: an internet address, or a
+  folder (<code>pkg from "C:/my packages"</code>).</li>
+<li><strong>A package installed</strong> is a command at once, without restarting AURA; its menu, when it has one,
+  appears at once too (gepwreg: <strong>Statistics &gt; Econometrics &gt; Percentile Weights Regression</strong>).</li>
+<li><strong>Installing again</strong> a package already installed is refused, r(602): <code>, replace</code> installs it
+  again; <code>pkg update</code> takes a newer version.</li>
+<li><strong>A package not found</strong> is r(601), and <strong>an address that cannot be reached</strong> r(631) — no
+  connection to the internet, or a wrong address.</li>
+</ul>
+<h3 id="updating-hiding-and-removing">Updating, hiding and removing</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pkg check</code></td>
+<td>compares each package installed with its repository: up to date, or an update available</td>
+</tr>
+<tr>
+<td><code>pkg update gepwreg</code></td>
+<td>installs the newer version, if there is one; <code>pkg update _all</code> for every package</td>
+</tr>
+<tr>
+<td><code>pkg disable gepwreg</code></td>
+<td>hides its menu (the commands still work); <code>pkg enable</code> shows it again</td>
+</tr>
+<tr>
+<td><code>pkg uninstall gepwreg</code></td>
+<td>removes the package, its files and its menu</td>
+</tr>
+</tbody>
+</table>
+<p>AURA keeps the packages installed in <code>~/AURA/modules/plus/</code>, one folder each (chapter 2).</p>
+<h3 id="the-manage-packages-window">The Manage Packages window</h3>
+<p><strong>Tools &gt; Manage Packages...</strong> does the same with buttons; each button runs the <code>pkg</code> command, which
+Review keeps.</p>
+<p><img alt="The Manage Packages window: the packages of the official repository" src="../images/guide/package_manager.png" /></p>
+<ul>
+<li><strong>Installed</strong> lists the packages installed and the three delivered: <strong>Disable</strong>/<strong>Enable</strong> their
+  menu, <strong>Update</strong>, <strong>Uninstall</strong>, <strong>Check Updates</strong>.</li>
+<li><strong>Browse repository</strong> lists the packages of a repository: choose it, <strong>Load</strong>, select a package to
+  read its details, <strong>Install</strong>. <strong>Add repository...</strong> adds an address or a folder to the list.</li>
+</ul>
+<h3 id="the-python-libraries-a-package-needs">The Python libraries a package needs</h3>
+<p>A package may use a Python library that AURA does not have; its manifest says which.</p>
+<pre><code>. pkg check-deps gepwreg
+Dependencies for gepwreg:
+  [      ok] scipy   (installed: 1.18.1)
+</code></pre>
+<ul>
+<li><strong><code>pkg install</code></strong> says when a library is missing, and gives the command that installs it.</li>
+<li><strong><code>pkg install-deps gepwreg</code></strong> installs the missing ones, with pip; nothing is installed without
+  this command.</li>
+<li><strong>In the AURA installed by its installer</strong>, the libraries are part of the program and
+  <code>pkg install-deps</code> cannot add one: a package that needs another library is used with AURA run
+  from its source (chapter 2).</li>
+</ul>
+<h3 id="when-a-command-of-a-package-fails">When a command of a package fails</h3>
+<p>A command can stop on an error of its own code, not of what you typed. For a command of an
+installed package, AURA says so, names the line of the package's file, and tells you whom to
+tell:</p>
+<pre><code>. povrate exppc
+r(999);  povrate stopped on an error of its own code, not of what you typed
+  -&gt; povrate.auru, line 7: NameError: name 'total' is not defined. Did you mean: 'totl'?
+  -&gt; tell the author of the package povtools (pkg describe povtools names them)
+</code></pre>
+<ul>
+<li><strong>r(999)</strong> is the code of such an error: the command, not your data or your syntax, is at
+  fault.</li>
+<li><strong><code>pkg describe povtools</code></strong> gives the author and the page of the package, where the error can
+  be reported with the line above.</li>
+<li><strong>The full Python traceback</strong>, for the author, is shown by <code>set tracedeep on</code> before running the
+  command again.</li>
+</ul>
+<h3 id="where-aura-looks-for-commands">Where AURA looks for commands</h3>
+<p>A command written as a module is found in the first of these folders that has it.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Folder</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>~/AURA/modules/personal</code></td>
+<td>your own commands, and <code>start.aur</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>~/AURA/modules/plus</code></td>
+<td>the packages installed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>the folders mounted</td>
+<td>folders added with <code>mount</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>AURA's own folders</td>
+<td>the modules of AURA</td>
+</tr>
+<tr>
+<td>5</td>
+<td>the working folder</td>
+<td>the modules of a project (<code>above.auru</code>, chapter 16)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p><strong>A command built into AURA</strong> (<code>summarize</code>, <code>regress</code>…) is always AURA's: a module of the same name
+  does not replace it.</p>
+</li>
+<li>
+<p><strong><code>which gepwreg</code></strong> says which file runs: a command of AURA, or a module and its folder.</p>
+</li>
+<li><strong><code>mount "C:/projects/my modules"</code></strong> adds a folder, and its subfolders, to the places searched;
+  <code>mount</code> alone lists them, <code>mount drop</code> removes one. AURA keeps them for the next sessions.</li>
+<li><strong>A module tried in the Module Editor</strong> (<strong>Execute</strong>, or <code>do</code> on the module) wins over every
+  folder for the rest of the session; <code>discard</code> gives the installed one back.</li>
+</ul>
+<h3 id="a-dialog-box-for-a-command-the-dialog-studio">A dialog box for a command — the Dialog Studio</h3>
+<p>A dialog box runs a command without typing it: its fields write the command. It is a text file,
+<code>name.auradb</code>, written in AURADB in the Dialog Studio; here, the box of <code>above</code> (chapter 16).</p>
+<pre><code>AURADB 1.2
+TITLE Observations above the mean
+COMMAND above
+SIZE: 420|80
+# a label is a TEXT, then its field: x y width height
+TEXT t_var 10 10 90 25 LABEL &quot;Variable&quot;
+# a list of the variables: its name goes after the command
+VARNAME var 110 10 295 25
+# the page by / if / in of AURA's own boxes
+INCLUDE byifin
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURADB 1.2</code></td>
+<td>the version of the language</td>
+</tr>
+<tr>
+<td><code>TITLE</code></td>
+<td>the title of the box</td>
+</tr>
+<tr>
+<td><code>COMMAND</code></td>
+<td>the command the box writes</td>
+</tr>
+<tr>
+<td><code>SIZE</code></td>
+<td>the size of a page, width|height, in points</td>
+</tr>
+<tr>
+<td><code>TEXT t_var 10 10 90 25 LABEL "Variable"</code></td>
+<td>a label, at its place: x, y, width, height, from the top left corner of the page</td>
+</tr>
+<tr>
+<td><code>VARNAME var 110 10 295 25</code></td>
+<td>a list of the variables, to choose one: its name is written after the command</td>
+</tr>
+<tr>
+<td><code>INCLUDE byifin</code></td>
+<td>the page <em>by/if/in</em> of AURA's own boxes</td>
+</tr>
+<tr>
+<td><code># …</code></td>
+<td>a comment, to the end of the line</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="The Dialog Studio: the box of above in Preview, its code beside it" src="../images/guide/dialog_studio.png" /></p>
+<ul>
+<li><strong>Tools &gt; Dialog Studio...</strong> opens the Studio; <code>fedit above.auradb</code> opens the box of <code>above</code>, or
+  a new box for the command <code>above</code>, written at the first <strong>Save</strong>.</li>
+<li><strong>Preview</strong> uses the box and shows, under it, the command it writes; the box follows the code
+  half a second after a change.</li>
+<li><strong>Design</strong> moves a field with the mouse, and an edge sizes it. <strong>Update code</strong> writes the new
+  places in their lines; the comments stay.</li>
+<li>The icons of the top bar put the code below the box, beside it, or hide it.</li>
+<li><strong>Insert</strong> adds a field with its label, a group box, a tab; <strong>Inject</strong> adds a page of AURA's own
+  boxes (<em>if/in</em>, <em>by/if/in</em>, <em>Weights</em>…).</li>
+<li><strong>Events</strong> opens the window of the events: what a click, a choice or a check does.</li>
+<li><strong>Problems</strong>, under the code, lists what is wrong, with its line: a word not understood, a field
+  named twice.</li>
+<li><strong>▶ Launch</strong> tries the box in AURA, as its users will see it: the module beside it becomes the
+  command of the session, and <code>db above</code> opens the box.</li>
+<li><strong>File &gt; Open Example</strong> opens an example as a copy. AURA's <strong>Help &gt; AURADB Reference (Dialog
+  Boxes)</strong> (in the Studio, <strong>Help &gt; Dialog Studio and AURADB Reference</strong>) gives the whole
+  language; a link under each of its examples opens it in the Studio.</li>
+<li><strong>Execute</strong> on the module (or <code>do</code> on it) makes <code>above</code> a command of the session, with its box:
+  <code>db above</code> opens it; <strong>OK</strong> runs the command, which Review keeps.</li>
+</ul>
+<h3 id="making-a-package-of-your-own">Making a package of your own</h3>
+<p><code>pkg new</code> writes the skeleton of a package: a folder with every file it needs.</p>
+<pre><code>pkg new mytools, author(&quot;A. Author&quot;) description(&quot;My first package&quot;) ///
+    parent(&quot;C:/work&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mytools.lst</code></td>
+<td>the manifest: version, description, author, the libraries needed, the files</td>
+</tr>
+<tr>
+<td><code>mytools.auru</code></td>
+<td>the module, the command itself (chapter 16)</td>
+</tr>
+<tr>
+<td><code>mytools.aurh</code></td>
+<td>its help page</td>
+</tr>
+<tr>
+<td><code>mytools.demo</code></td>
+<td>its demos (<code>demo mytools</code>)</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>what the package does, for its readers</td>
+</tr>
+</tbody>
+</table>
+<pre><code>v 0.1
+d My first package
+d Created on 2026-12-07 by AURA pkg new
+a A. Author
+f mytools.auru
+f mytools.aurh
+f mytools.demo
+f README.md
+</code></pre>
+<ul>
+<li><strong>The manifest</strong> has one line per item: <code>v</code> the version, <code>d</code> a line of description, <code>a</code> the
+  author, <code>r</code> the Python libraries needed, <code>f</code> a file of the package.</li>
+<li><strong>A dialog box</strong> (<code>mytools.auradb</code>, the section above) and <strong>a menu entry</strong> (<code>aurap.menu</code>) are
+  files of the package too: <code>db mytools</code> opens the box, and so can its menu entry.</li>
+<li><strong>To try it</strong>: <code>pkg from "C:/work"</code>, then <code>pkg install mytools</code>.</li>
+<li><strong>To share it</strong>: put the folder in a repository — a folder, or a web site such as GitHub — with
+  the list of its packages; the Developer Guide gives the files of a repository.</li>
+</ul>
+<h3 id="writing-a-module-with-an-ai-model">Writing a module with an AI model</h3>
+<p>AURA can ask an AI model to write a first version of a command, its help page and its dialog box;
+you check it, test it and correct it.</p>
+<ol>
+<li><strong>Edit &gt; Preferences &gt; AI Settings...</strong> — choose the model: Claude, Gemini, OpenAI, a free service, or a
+   model running on your computer (Ollama, LM Studio); give its key. Nothing is sent before this
+   is done.</li>
+<li><strong>Tools &gt; New Module Project...</strong> — a name and a place: AURA makes the folder of the project,
+   with the module and its help page (<code>out/</code>, the module open in the editor), AURA's rules for
+   the model (<code>docs/</code>), a place for your references (<code>refs/</code>: a paper, the results expected) and
+   small datasets (<code>data/</code>).</li>
+<li><strong>The Module Editor</strong>, its <strong>AI Assistant</strong> panel on the right — describe the command, or the
+   change wanted; the model writes the files and checks them; <strong>Execute</strong> tries them.</li>
+<li><strong>File &gt; Produce Package...</strong> in the Module Editor — the project becomes a package, ready for
+   <code>pkg install</code>, and can be installed at once.</li>
+</ol>
+<ul>
+<li><strong>The project's files</strong>, in the panel on the left of the editor: a right-click makes a module,
+  a help page, a file or a folder in the folder clicked, cuts, copies and pastes one, copies its
+  path, renames or deletes one (to the Recycle Bin); a file dragged onto a folder moves there;
+  the panel follows the files, those made outside AURA too. The Script Editor's Folder panel
+  works the same way (chapter 16).</li>
+<li><strong>The code is a draft</strong>: read it, test it on data whose results you know, as for any command.</li>
+<li><strong>Another tool</strong> (an editor with its own AI) can work on the same project folder: the rules are
+  in its files. The Developer Guide gives the details.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

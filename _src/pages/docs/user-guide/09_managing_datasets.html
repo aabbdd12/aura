@@ -1,0 +1,329 @@
+<!-- title: 9. Managing Datasets — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/09_managing_datasets.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2 on" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l3" href="#seeing-and-editing-the-data-the-data-editor">Seeing and editing the data — the Data Editor</a>
+<a class="l3" href="#sorting-sort-and-gsort">Sorting — sort and gsort</a>
+<a class="l3" href="#keeping-and-dropping-observations">Keeping and dropping observations</a>
+<a class="l3" href="#duplicates">Duplicates</a>
+<a class="l3" href="#trying-something-and-going-back-preserve-and-restore">Trying something and going back — preserve and restore</a>
+<a class="l3" href="#stacking-datasets-append">Stacking datasets — append</a>
+<a class="l3" href="#matching-datasets-by-a-key-merge">Matching datasets by a key — merge</a>
+<a class="l3" href="#summarizing-into-groups-collapse">Summarizing into groups — collapse</a>
+<a class="l3" href="#counting-combinations-contract-and-expand">Counting combinations — contract and expand</a>
+<a class="l3" href="#long-and-wide-reshape">Long and wide — reshape</a>
+<a class="l3" href="#drawing-a-sample-sample">Drawing a sample — sample</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="9-managing-datasets">9. Managing Datasets</h2>
+<p>Chapter 8 worked on the columns of a dataset; this chapter works on its rows and on the dataset as
+a whole. You look at the data and correct a value by hand, sort the rows, keep the ones you need,
+find duplicates, and try a change you can undo. Then you build the dataset the analysis needs:
+stack two surveys, add the variables of another file by a key, turn persons into households,
+count combinations, pass between long and wide layouts, and draw a sample.</p>
+<p>The examples use small datasets delivered with AURA: <code>f1</code> and <code>f2</code> (six households, two waves),
+<code>fi1</code> and <code>fi2</code> (three households, one variable each), <code>ex_collapse_ind</code> (nine persons of three
+households), <code>ex_collapse_household</code> (the three households) and <code>ex_reshape_l</code> (an income in 1980,
+1990 and 2000).</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch09</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="seeing-and-editing-the-data-the-data-editor">Seeing and editing the data — the Data Editor</h3>
+<p>The Data Editor shows the active dataset as a sheet; in Edit mode you can correct a value by
+typing it.</p>
+<p><img alt="The Data Editor, in Edit mode" src="../images/guide/data_editor.png" /></p>
+<ul>
+<li><strong><code>edit</code></strong> opens it in Edit mode, <strong><code>browse</code></strong> in Browse mode, where nothing can be changed. The
+  toolbar buttons <strong>Edit</strong> and <strong>Browse</strong> do the same, and the first button of the window passes
+  from one mode to the other.</li>
+<li><strong><code>edit exppc size</code></strong> shows these variables only; <strong><code>browse in 1/100</code></strong>, these rows.</li>
+<li><strong>Type on a cell</strong> to replace its value: Enter keeps it and goes down, Tab goes to the right,
+  Esc leaves the cell as it was. F2 or a double click opens the value to correct it; Delete makes
+  the chosen cells missing.</li>
+<li><strong>Each change is a command</strong>, <code>replace size = 5 in 12</code>, shown in the Results window and kept in
+  Review: the correction can be found and repeated.</li>
+<li><strong>The colors</strong>: numbers in black, text in red, values with a label in pale blue, dates in green.</li>
+<li><strong>The toolbar of the window</strong>: copy and paste cells, <strong>Filter</strong> the rows by a condition, clear
+  the filter, show the value labels in place of the codes.</li>
+</ul>
+<h3 id="sorting-sort-and-gsort">Sorting — sort and gsort</h3>
+<p><code>sort</code> puts the rows in increasing order of one or more variables; <code>gsort</code> can also decrease.</p>
+<pre><code>sort size income             by size, then by income within each size
+gsort -income                the largest income first
+gsort -income +size          largest income first, then increasing size
+gsort -income, mfirst        the missing values first
+</code></pre>
+<ul>
+<li>Rows with the same values keep the order they had.</li>
+<li>A missing number comes last; <code>mfirst</code> puts it first.</li>
+<li>After a sort, <code>list in 1/3</code> lists the first three rows of the new order: <code>gsort -income</code> then
+  <code>list in 1/3</code> lists the three largest incomes.</li>
+</ul>
+<h3 id="keeping-and-dropping-observations">Keeping and dropping observations</h3>
+<p><code>drop if</code> removes the rows for which a condition is true; <code>keep if</code> keeps only those.</p>
+<pre><code>drop if income &gt; 25
+drop if missing(income)
+keep if zone == 2
+drop in 1/5
+</code></pre>
+<ul>
+<li>AURA says how many rows went: <code>(2 observations deleted)</code>.</li>
+<li><strong>A missing value is not removed by a comparison</strong>: <code>drop if income &gt; 25</code> keeps the rows where
+  income is unknown, since nobody knows whether it is above 25 (chapter 5). Write
+  <code>drop if income &gt; 25 | missing(income)</code> to remove them too.</li>
+<li><code>drop varname</code> removes a variable (chapter 8); <code>drop _all</code> empties the dataset.</li>
+</ul>
+<h3 id="duplicates">Duplicates</h3>
+<p><code>duplicates</code> finds rows that are identical on some variables, or on all of them.</p>
+<pre><code>duplicates report id income size       how many rows have copies
+duplicates list                        the rows that have copies
+duplicates tag id, generate(dup)       dup = the number of other copies (0: none)
+duplicates drop                        keeps one row of each group of identical rows
+duplicates drop id, force              the same, comparing only id
+</code></pre>
+<ul>
+<li><code>report</code>, <code>examples</code> and <code>list</code> only look; <code>tag</code> writes a variable; <code>drop</code> removes the copies.</li>
+<li><strong><code>drop</code> with variables needs <code>force</code></strong>: the rows removed may differ on the other variables.</li>
+</ul>
+<h3 id="trying-something-and-going-back-preserve-and-restore">Trying something and going back — preserve and restore</h3>
+<p><code>preserve</code> keeps a copy of the dataset; <code>restore</code> brings it back. Between them, change the data as
+you like.</p>
+<pre><code>preserve
+keep if zone == 2
+summarize exppc
+restore
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preserve</code></td>
+<td>keeps a copy: values, labels, formats, notes, survey design</td>
+</tr>
+<tr>
+<td><code>restore</code></td>
+<td>brings the copy back, and uses it up</td>
+</tr>
+<tr>
+<td><code>restore, preserve</code></td>
+<td>brings the copy back, and keeps it for another <code>restore</code></td>
+</tr>
+<tr>
+<td><code>restore, not</code></td>
+<td>throws the copy away; the data stay as they are</td>
+</tr>
+<tr>
+<td><code>preserve, wsn(name)</code></td>
+<td>keeps the copy under a name, as a dataset of the Workspace</td>
+</tr>
+<tr>
+<td><code>restore name</code></td>
+<td>brings the named copy back; the copy stays</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>One copy at a time: a second <code>preserve</code> is refused, r(621); <code>restore</code> with no copy, r(622).</li>
+<li>A copy made by a script comes back by itself when the script ends, even on an error — unless
+  the script wrote <code>restore, not</code>. A copy made in the Command window stays until <code>restore</code>.</li>
+</ul>
+<h3 id="stacking-datasets-append">Stacking datasets — append</h3>
+<p><code>append</code> adds the rows of other datasets below those of the active one: a second wave of a survey,
+with the same variables.</p>
+<pre><code>sysuse f2, clear
+sysuse f1, clear
+append using f2, generate(src)
+</code></pre>
+<ul>
+<li><strong>Each name</strong> is a dataset of the Workspace or a file (<code>.aura</code>, <code>.dta</code>, <code>.csv</code>…, or a web
+  address). A file is read for the operation; it does not enter the Workspace.</li>
+<li><strong><code>generate(src)</code></strong> says where each row comes from: one code per dataset, 1, 2… in the order
+  written, labelled with its name.</li>
+<li><strong>A variable missing from a dataset</strong> is missing on its rows.</li>
+<li><strong>A variable that is a number in one and text in another</strong> is refused, r(106); with <code>force</code>,
+  the values of the other kind are made missing, and <code>append</code> says so.</li>
+<li><strong><code>keep(varlist)</code></strong> takes only these variables from the datasets added.</li>
+<li><strong>The result</strong> takes the place of the active dataset; with <code>wsn(name)</code>, it is a new dataset
+  (chapter 7).</li>
+</ul>
+<pre><code>. append using f2, generate(src) wsn(both)
+append: 6 + 6 observations → 12, in the new dataset both
+</code></pre>
+<h3 id="matching-datasets-by-a-key-merge">Matching datasets by a key — merge</h3>
+<p><code>merge</code> adds the variables of other datasets to the active one, matching the rows by key
+variables: an identifier of the household, of the person, of the year.</p>
+<pre><code>merge 1:1 hhid using fi2
+merge m:1 hhid using ex_collapse_household, keepusing(pc_inc)
+</code></pre>
+<p>The first adds <code>var2</code> of <code>fi2</code> to the three households of <code>fi1</code>; the second gives each person of
+<code>ex_collapse_ind</code> the income per person of its household.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1:1</code></td>
+<td>one row per key on each side</td>
+</tr>
+<tr>
+<td><code>m:1</code></td>
+<td>several rows of the active dataset for one row of the other: persons and their household</td>
+</tr>
+<tr>
+<td><code>1:m</code></td>
+<td>the reverse: households and their persons</td>
+</tr>
+<tr>
+<td><code>m:m</code></td>
+<td>several rows on both sides: each row is paired with every row of the same key</td>
+</tr>
+</tbody>
+</table>
+<p><code>merge</code> writes a table of what it found, and a variable <code>_merge</code> that says where each row was
+found:</p>
+<pre><code>. merge 1:1 hhid using fi2
+
+Merge result — master: fi1
+─────┬────────────────────────────────────────────────────────
+     │ Master only (1)   Using only (2)   Matched (3)   Total
+─────┼────────────────────────────────────────────────────────
+ fi2 │               0                0             3       3
+─────┴────────────────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>The active dataset is the master</strong>; the others, datasets of the Workspace or files, are
+  <em>using</em>.</li>
+<li><strong><code>_merge</code></strong>: 1 in the master only, 2 in the using only, 3 in both.</li>
+<li><strong>A side that should have one row per key and has several</strong> is refused, r(459), and the
+  message says which type to write. <code>isid hhid</code> checks a key before merging.</li>
+<li><strong>A variable present on both sides</strong> keeps the master's value. <code>update</code> fills the master's
+  missing values from the other (code 4), and <code>replace</code> takes the other's value where both differ
+  (code 5).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>keepusing(varlist)</code></td>
+<td>brings only these variables from the other dataset</td>
+</tr>
+<tr>
+<td><code>keep(match master)</code></td>
+<td>keeps only these results; <code>keep(1 3)</code> is the same with codes</td>
+</tr>
+<tr>
+<td><code>assert(match)</code></td>
+<td>stops with r(9) if another result appears</td>
+</tr>
+<tr>
+<td><code>generate(name)</code>, <code>nogenerate</code></td>
+<td>names the <code>_merge</code> variable, or makes none</td>
+</tr>
+<tr>
+<td><code>wsn(name)</code></td>
+<td>the result in a new dataset of the Workspace</td>
+</tr>
+</tbody>
+</table>
+<p><code>merge m:m</code> is rarely what is wanted. Often the key misses a variable that numbers the rows
+(<code>merge 1:1 hhid pid</code>), or one side should first be summarized with <code>collapse</code>, then merged <code>m:1</code>.</p>
+<h3 id="summarizing-into-groups-collapse">Summarizing into groups — collapse</h3>
+<p><code>collapse</code> replaces the dataset by one row per group, holding statistics of each group: from
+persons to households, from households to regions.</p>
+<pre><code>collapse (sum) income (count) n=age (max) oldest=age, by(hhid)
+collapse (mean) exppc [aw=weight], by(zone) wsn(zones)
+</code></pre>
+<ul>
+<li><strong>Each statistic</strong> in parentheses applies to the variables after it: <code>(mean)</code> (the default),
+  <code>(sum)</code>, <code>(count)</code>, <code>(min)</code>, <code>(max)</code>, <code>(median)</code>, <code>(p25)</code>…, <code>(sd)</code>, <code>(first)</code>, <code>(last)</code>…
+  <code>help collapse</code> lists them.</li>
+<li><strong><code>n=age</code></strong> gives the result another name, so that one variable can give several statistics.</li>
+<li><strong>A weight</strong> applies to the statistics where it has a meaning: the mean, the sum, the
+  percentiles, the standard deviation, the count.</li>
+<li><strong>Each new variable is labelled</strong> with its statistic: <code>(sum) income</code>.</li>
+<li>The result takes the place of the active dataset; <code>wsn(name)</code> keeps both.</li>
+</ul>
+<h3 id="counting-combinations-contract-and-expand">Counting combinations — contract and expand</h3>
+<p><code>contract</code> replaces the dataset by one row per combination of values, with its count; <code>expand</code> does
+the reverse, repeating rows.</p>
+<pre><code>contract size                        each size, and its count in _freq
+contract zone sex, percent(pct)      each combination, its count and its share
+expand 2 if id &lt;= 2, generate(copy)  two copies of these rows; copy = 1 on the new ones
+</code></pre>
+<ul>
+<li><code>contract</code> counts a missing value as a value, on its own row; <code>nomiss</code> leaves those rows out,
+  <code>zero</code> keeps the combinations that never occur.</li>
+<li><code>expand</code> changes the active dataset in place; <code>generate(copy)</code> marks the rows it added.</li>
+</ul>
+<h3 id="long-and-wide-reshape">Long and wide — reshape</h3>
+<p>A panel can be written wide — one row per household, one column per year — or long — one row per
+household and year. <code>reshape</code> passes from one layout to the other.</p>
+<pre><code>. reshape long income, i(hhid) j(year)
+(j = 1980 1990 2000)
+
+Data                            Wide   →   Long
+─────────────────────────────────────────────────
+Number of observations             3   →   9
+Number of variables                5   →   4
+j variable (3 values)                  →   year
+xij variables:
+    income1980 income1990 income2000   →   income
+─────────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong><code>i(hhid)</code></strong> names the unit, <strong><code>j(year)</code></strong> the variable of the suffixes: <code>income1980</code> becomes
+  <code>income</code> with <code>year</code> = 1980.</li>
+<li><strong><code>reshape wide income, i(hhid) j(year)</code></strong> goes back; <code>reshape wide</code> alone repeats the last
+  reshape the other way.</li>
+<li><strong><code>string</code></strong> reads suffixes that are words: <code>qfood qrent</code> give <code>j</code> = food, rent.</li>
+<li><strong>Nothing is lost without a word</strong>: two rows for the same unit and year, or a variable that is
+  not constant within a unit when going wide, are refused, r(9), with the rows in question.</li>
+</ul>
+<h3 id="drawing-a-sample-sample">Drawing a sample — sample</h3>
+<p><code>sample</code> keeps a random part of the rows and deletes the others.</p>
+<pre><code>set seed 2026
+sample 10                         10 % of the rows
+sample 500, count by(zone)        500 rows in each zone
+sample 10, wsn(tenth)             a new dataset; the data stay as they were
+</code></pre>
+<ul>
+<li><code>set seed</code> makes the draw the same each time.</li>
+<li><code>cluster(psu)</code> draws whole clusters, and <code>by(strata)</code> draws in each stratum: a sample drawn by a
+  survey design, with its weight kept by <code>generate(w)</code> (<code>help sample</code>).</li>
+</ul>
+</article>
+</div>

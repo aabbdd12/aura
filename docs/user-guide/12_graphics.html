@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Graphics — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2 on" href="12_graphics.html">12. Graphics</a>
+<a class="l3" href="#a-first-graph">A first graph</a>
+<a class="l3" href="#the-kinds-of-graphs">The kinds of graphs</a>
+<a class="l3" href="#distributions-histogram-kdensity-cdfplot-box">Distributions — histogram, kdensity, cdfplot, box</a>
+<a class="l3" href="#relations-scatter-line-and-fits">Relations — scatter, line and fits</a>
+<a class="l3" href="#bars-and-pies-graph-bar-graph-hbar-pie">Bars and pies — graph bar, graph hbar, pie</a>
+<a class="l3" href="#several-plots-in-one-graph-twoway">Several plots in one graph — twoway</a>
+<a class="l3" href="#graphs-from-other-datasets-data">Graphs from other datasets — data()</a>
+<a class="l3" href="#titles-legend-axes-and-colors">Titles, legend, axes and colors</a>
+<a class="l3" href="#the-graph-editor">The Graph Editor</a>
+<a class="l3" href="#the-graphs-of-the-session">The graphs of the session</a>
+<a class="l3" href="#merging-graphs-graphmerge">Merging graphs — graphmerge</a>
+<a class="l3" href="#schemes-and-preferences">Schemes and preferences</a>
+<a class="l3" href="#graphs-in-three-dimensions">Graphs in three dimensions</a>
+<a class="l3" href="#beyond-the-commands-graph-mpl">Beyond the commands — graph mpl</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="12-graphics">12. Graphics</h2>
+<p>A graph shows what a table hides: the shape of a distribution, a relation between two variables,
+the gap between groups. In AURA a graph is a command, like any other: written in a script, it draws
+the same graph each time the script runs, and its options say everything about its look. Each graph
+then lives in its own window, keeps the data it was drawn from, and can be changed with the mouse in
+the Graph Editor, saved, exported for a report, or merged with others into one figure. This chapter
+shows the kinds of graphs, their common options, the Graph Editor, and what to do with a graph once
+drawn.</p>
+<p>The examples use the survey of Burkina Faso, 1998, with the logarithm of spending per person:</p>
+<pre><code>sysuse bkf98I, clear
+generate lexp = ln(exppc)
+label variable lexp &quot;Log of spend. per cap.&quot;
+</code></pre>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch12</code>, one script per section:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="a-first-graph">A first graph</h3>
+<p>A graph command draws its graph in a window of its own.</p>
+<pre><code>histogram lexp, normal
+</code></pre>
+<p><img alt="A graph window" src="../images/guide/graph_window.png" /></p>
+<ul>
+<li><strong>The title bar</strong> gives the number of the graph in the session and its command:
+  <em>Graph 1 — histogram lexp, normal</em>.</li>
+<li><strong>An axis is titled</strong> with the label of its variable (its name when it has none), and so is a
+  curve in the legend. A graph has no title unless you give one: <code>title("…")</code>.</li>
+<li><strong>The toolbar</strong> at the foot of the window:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Home, Back, Forward</td>
+<td>the view as drawn, and the views before and after a zoom</td>
+</tr>
+<tr>
+<td>Pan, Zoom</td>
+<td>move the graph with the mouse, or draw a box to zoom in</td>
+</tr>
+<tr>
+<td>Subplots</td>
+<td>the margins around the plot</td>
+</tr>
+<tr>
+<td>Save</td>
+<td>the graph as a picture (PNG, PDF, SVG, EMF…) or as an editable <code>.aurg</code> file</td>
+</tr>
+<tr>
+<td>Start Graph Editor</td>
+<td>the graph opens in the Graph Editor, in place of the window</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A right click</strong> on the graph copies it: as a picture (PNG, JPEG), as a drawing that stays sharp
+  at any size (SVG, or EMF for Word and PowerPoint), or as the commands that draw it again.</li>
+<li><strong>Each graph is the data of its moment</strong>: changing the dataset afterwards does not change it.</li>
+<li><strong>The menu Graphics</strong> opens dialog boxes that write the commands: Graph Builder..., Bar Chart...,
+  Histogram, Pie Chart, the density and distribution functions, and the 3-D graphs.</li>
+</ul>
+<h3 id="the-kinds-of-graphs">The kinds of graphs</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>histogram</code></td>
+<td>the distribution of a variable, in bars</td>
+</tr>
+<tr>
+<td><code>kdensity</code>, <code>cdfplot</code></td>
+<td>a smooth density, a cumulative distribution; several curves to compare</td>
+</tr>
+<tr>
+<td><code>graph box</code>, <code>graph hbox</code></td>
+<td>the quartiles, the median and the extreme values of each group</td>
+</tr>
+<tr>
+<td><code>scatter</code>, <code>line</code>, <code>connected</code></td>
+<td>one variable against another: points, a line, both</td>
+</tr>
+<tr>
+<td><code>lfit</code>, <code>qfit</code>, <code>lfitci</code>, <code>lowess</code></td>
+<td>a straight line, a curve of degree 2, a line with its band, a smooth curve</td>
+</tr>
+<tr>
+<td><code>area</code>, <code>bar</code></td>
+<td>the area under a curve, bars at the values of x</td>
+</tr>
+<tr>
+<td><code>rarea</code>, <code>rline</code>, <code>rcap</code>, <code>rspike</code></td>
+<td>a band, two lines, error bars between a lower and an upper value</td>
+</tr>
+<tr>
+<td><code>twoway</code></td>
+<td>several of the plots above in one graph</td>
+</tr>
+<tr>
+<td><code>graph bar</code>, <code>graph hbar</code></td>
+<td>a statistic of each group, in bars</td>
+</tr>
+<tr>
+<td><code>pie</code>, <code>barofpie</code></td>
+<td>the shares of the groups; a pie with one slice opened in a bar</td>
+</tr>
+<tr>
+<td><code>kdensity2d</code>, <code>kcdf2d</code>, <code>jhistogram2d</code>, <code>surface</code>, <code>threeway</code></td>
+<td>graphs in three dimensions</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Four kinds of graphs, merged into one figure" src="../images/guide/graph_gallery.png" /></p>
+<p>The figure above is four graphs merged by <code>graphmerge</code> (<em>Merging graphs</em> below):</p>
+<pre><code>histogram lexp, normal title(&quot;histogram&quot;)
+kdensity lexp [aw=weight], by(zone) title(&quot;kdensity&quot;)
+twoway (scatter lexp size, mcolor(%20)) (lfit lexp size), title(&quot;twoway&quot;)
+graph bar (mean) exppc [aw=weight], over(zone) over(sex) title(&quot;graph bar&quot;)
+graphmerge 1/4, cols(2)
+</code></pre>
+<h3 id="distributions-histogram-kdensity-cdfplot-box">Distributions — histogram, kdensity, cdfplot, box</h3>
+<p>These graphs show how the values of a variable spread.</p>
+<pre><code>histogram lexp, bin(30) normal
+histogram exppc if exppc &lt; 400000, width(10000) start(0) kdensity
+histogram size, discrete
+histogram lexp, by(zone)
+kdensity lexp [aw=weight], by(zone)
+cdfplot lexp, by(zone)
+graph box lexp [aw=weight], over(gse)
+</code></pre>
+<ul>
+<li><strong><code>histogram</code></strong>: <code>bin(30)</code> bars, or bars of a <code>width()</code> from a <code>start()</code>; <code>normal</code> and
+  <code>kdensity</code> draw a normal curve and a smooth density over the bars; <code>discrete</code> gives one bar to
+  each value. The bars show a density by default; <code>frequency</code>, <code>percent</code> and <code>fraction</code> show
+  counts or shares.</li>
+<li><strong><code>kdensity</code></strong> draws a smooth density (a Gaussian kernel); several variables, or <code>by()</code>, give
+  several curves on the same axes. <code>bwidth()</code> sets the smoothing.</li>
+<li><strong><code>cdfplot</code></strong> draws the share of observations at or below each value.</li>
+<li><strong><code>graph box</code></strong> draws, for each group of <code>over()</code>, a box from the 25th to the 75th percentile with
+  the median across it, whiskers to the most extreme values within 1.5 times the height of the box,
+  and each value beyond them; <code>graph hbox</code> draws the boxes across.</li>
+<li><strong>Weights</strong>: <code>[aw=weight]</code> weights the bars, the densities and the percentiles by the sampling
+  weights.</li>
+<li><strong><code>by(zone)</code></strong> draws one panel for each group, side by side; the panels of a histogram share
+  their bars.</li>
+</ul>
+<h3 id="relations-scatter-line-and-fits">Relations — scatter, line and fits</h3>
+<p><code>scatter</code> puts one variable against another; fitted lines and curves are drawn over the points.</p>
+<pre><code>scatter lexp size
+scatter lexp size, mcolor(%20)
+twoway (scatter lexp size, mcolor(%20)) (lfit lexp size)
+twoway (lfitci lexp size) (scatter lexp size, mcolor(%20))
+twoway (scatter lexp size, mcolor(%20)) (lowess lexp size)
+scatter lexp size [aw=weight]
+</code></pre>
+<ul>
+<li><strong><code>mcolor(%20)</code></strong> draws the points at 20 % of their color: where many points pile up, the darker
+  areas show where most of them are.</li>
+<li><strong><code>line</code></strong> joins the observations in the order of x; <code>connected</code> draws the points and the line.</li>
+<li><strong>The fits</strong>: <code>lfit</code> is the least-squares line, <code>qfit</code> a curve of degree 2, <code>lfitci</code> the line
+  with the band of its 95 % confidence interval (<code>level()</code> changes it), <code>lowess</code> a curve that
+  follows the points (<code>bwidth()</code>, the share of the observations each point uses, 0.8 by default).</li>
+<li><strong>A weight</strong> gives <code>scatter</code> circles whose area follows the weight: the large circles are the
+  observations that count most in a weighted fit.</li>
+<li><strong><code>mlabel(var)</code></strong> writes the value of a variable beside each point.</li>
+</ul>
+<h3 id="bars-and-pies-graph-bar-graph-hbar-pie">Bars and pies — graph bar, graph hbar, pie</h3>
+<p><code>graph bar</code> draws a statistic of each group; <code>pie</code> draws the share of each group.</p>
+<pre><code>graph bar (mean) exppc [aw=weight], over(zone)
+graph bar (mean) exppc [aw=weight], over(zone) over(sex)
+graph hbar (median) exppc [aw=weight], over(gse, sort(1) descending) blabel(bar)
+graph bar (percent), over(gse)
+pie zone [aw=weight]
+</code></pre>
+<ul>
+<li><strong>The statistic</strong> comes first in parentheses: <code>(mean)</code> (the default), <code>(median)</code>, <code>(sum)</code>,
+  <code>(count)</code>, <code>(min)</code>, <code>(max)</code>, <code>(sd)</code>, <code>(p25)</code> and any percentile. <code>(percent)</code> with no variable
+  gives the share of each group.</li>
+<li><strong>Two <code>over()</code></strong> give one group of bars per value of the second, a bar per value of the first.</li>
+<li><strong><code>sort(1) descending</code></strong> orders the bars by their height; <code>blabel(bar)</code> writes the value on each
+  bar.</li>
+<li><strong><code>stack</code></strong> piles the bars of several variables; <code>stack percent</code> makes each pile reach 100.</li>
+<li><strong>The value axis</strong> says what the bars measure, <code>mean of exppc</code>, until <code>ytitle()</code> says otherwise.</li>
+<li><strong><code>pie zone</code></strong> gives one slice per group; <code>pie zone revenue</code> sizes the slices by a variable.
+  <code>barofpie</code> opens one slice in a bar that splits it by a second variable.</li>
+</ul>
+<h3 id="several-plots-in-one-graph-twoway">Several plots in one graph — twoway</h3>
+<p><code>twoway</code> draws several plots on the same axes, each in its own parentheses.</p>
+<pre><code>twoway (scatter lexp size, mcolor(%20)) (lfit lexp size), title(&quot;Spending and size&quot;)
+twoway scatter lexp size, mcolor(%20) || lfit lexp size
+twoway (scatter lexp size, mcolor(%20)) (lfit lexp size), by(zone)
+</code></pre>
+<ul>
+<li><strong>Each plot keeps its own variables and options</strong>, inside its parentheses; the options of the
+  whole graph — titles, legend, axes, <code>by()</code> — come after the last one.</li>
+<li><strong><code>||</code></strong> separates the plots in the same way, without parentheses.</li>
+<li><strong>Each plot is drawn over the plots before it</strong>: in <code>twoway (lfit …) (scatter …)</code> the points cover
+  the line. Reference lines, added texts and the legend stay above every plot; <code>place(back)</code> or
+  <code>place(front)</code> puts a plot behind or in front of all the others.</li>
+<li><strong><code>by(zone)</code></strong> draws a panel for each group, every plot on the group's observations.</li>
+<li><strong><code>scatter lexp size</code> alone</strong> is a <code>twoway</code> of one plot: it takes the same options.</li>
+</ul>
+<p>A band of confidence around the mean of each household size — <code>rarea</code> between a lower and an upper
+value, the line of the means over it:</p>
+<pre><code>preserve
+keep if size &lt;= 20
+collapse (mean) m=lexp (semean) se=lexp, by(size)
+generate lo = m - 1.96*se
+generate hi = m + 1.96*se
+twoway (rarea lo hi size, fcolor(navy%20)) (line m size)
+restore
+</code></pre>
+<p><code>rcap lo hi size</code> draws the same as error bars, <code>rspike</code> without their caps, <code>rline</code> as two lines.</p>
+<h3 id="graphs-from-other-datasets-data">Graphs from other datasets — data()</h3>
+<p><code>data()</code> draws from datasets of the Workspace without making them active.</p>
+<pre><code>sysuse bkf94I, clear
+generate lexp = ln(exppc)
+sysuse bkf98I, clear
+generate lexp = ln(exppcz)                     spending in francs of 1994
+kdensity lexp [aw=weight], data(bkf94I bkf98I)
+twoway (kdensity lexp [aw=weight], data(bkf94I)) (kdensity lexp [aw=weight])
+</code></pre>
+<ul>
+<li><strong>The first graph</strong> draws the two densities, 1994 and 1998, in one frame; in the second, the plot
+  without <code>data()</code> is drawn from the active dataset.</li>
+<li><strong>With several datasets</strong>: <code>kdensity</code> and <code>cdfplot</code> draw a curve for each, <code>histogram</code> a panel
+  for each, <code>graph bar</code> a bar for each in every group, <code>graph box</code> a box for each.</li>
+<li><strong>Each legend entry</strong> is named after its dataset, <code>bkf94I_lexp</code>, until <code>legend(order())</code>
+  renames it.</li>
+<li><strong>What the datasets share must agree</strong>: a variable missing from one of them is refused, r(111),
+  and so is a variable that is a number in one and a date in another, r(109), or a code whose
+  value label differs, r(198).</li>
+</ul>
+<h3 id="titles-legend-axes-and-colors">Titles, legend, axes and colors</h3>
+<p>Every graph takes the same options for its texts, its legend, its axes and its colors.</p>
+<p><strong>Texts</strong></p>
+<pre><code>scatter lexp size, title(&quot;Spending and household size&quot;) subtitle(&quot;Burkina Faso, 1998&quot;)
+scatter lexp size, title(&quot;Spending&quot; &quot;by household size&quot;)          two lines
+scatter lexp size, title(&quot;Spending&quot;, size(large) color(navy) pos(11))
+scatter lexp size, note(&quot;Source: bkf98I&quot;, pos(5)) ytitle(&quot;&quot;)
+</code></pre>
+<ul>
+<li><code>title()</code>, <code>subtitle()</code>, <code>note()</code>, <code>caption()</code>, <code>xtitle()</code> and <code>ytitle()</code> take sub-options after
+  a comma: <code>size()</code>, <code>color()</code>, <code>pos()</code> (a standard place: 11, 12 or 1 above the plot; 7, 6 or 5 at
+  its foot), <code>at(x y)</code> (anywhere, in fractions of the graph), <code>box</code>.</li>
+<li><code>ytitle("")</code> leaves an axis without a title.</li>
+<li><strong>Greek letters and symbols</strong> are written between dollars: <code>title("Effect of $\beta_1$")</code>,
+  <code>$\sigma^2$</code>, <code>x$_{i}$</code>.</li>
+</ul>
+<p><strong>Legend</strong></p>
+<pre><code>twoway (scatter lexp size) (lfit lexp size), legend(order(1 &quot;Households&quot; 2 &quot;Fit&quot;))
+twoway (scatter lexp size) (lfit lexp size), legend(pos(6) ring(1) rows(1))
+twoway (scatter lexp size) (lfit lexp size), legend(off)
+</code></pre>
+<ul>
+<li><strong><code>order()</code></strong> says which entries show, in which order, and with which texts.</li>
+<li><strong><code>pos()</code></strong> is a clock position; with <code>ring(0)</code> the legend is in the plot (1 the top right
+  corner, 11 the top left), with <code>ring(1)</code> outside it (6 below, 3 on the right).</li>
+<li>By default the legend sits in the plot, where it hides the fewest points; a single curve has no
+  legend.</li>
+<li><code>cols()</code>, <code>rows()</code>, <code>title()</code>, <code>region()</code> (its frame) and <code>at(x y)</code> set the rest.</li>
+</ul>
+<p><strong>Axes</strong></p>
+<pre><code>scatter exppc size, yscale(log) ylabel(#6, format(%9.0fc))
+scatter lexp size, xlabel(0(5)40) xrange(0 40)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xlabel(0(5)40)</code>, <code>xlabel(#6)</code></td>
+<td>labels at these values, or about 6 of them</td>
+</tr>
+<tr>
+<td><code>xlabel(1 "Rural" 2 "Urban")</code></td>
+<td>labels with texts</td>
+</tr>
+<tr>
+<td><code>xlabel(…, format(%9.0fc) angle(45) nogrid)</code></td>
+<td>their format, their angle, no grid</td>
+</tr>
+<tr>
+<td><code>xrange(0 40)</code></td>
+<td>the range of the axis</td>
+</tr>
+<tr>
+<td><code>xscale(log)</code>, <code>xscale(reverse)</code>, <code>xscale(alt)</code></td>
+<td>a logarithmic axis, reversed, on the other side</td>
+</tr>
+<tr>
+<td><code>xline(20)</code>, <code>yline(12)</code></td>
+<td>a reference line</td>
+</tr>
+</tbody>
+</table>
+<p>The same options exist for the y axis (<code>ylabel()</code>, <code>yscale()</code>…) and for a right y axis (<code>y2label()</code>).</p>
+<p><strong>Colors, lines and markers</strong></p>
+<pre><code>scatter lexp size, mcolor(navy%30) msymbol(Oh) msize(small)
+line exppc size, lcolor(maroon) lpattern(dash) lwidth(thick)
+histogram lexp, fcolor(teal) fintensity(60) lcolor(white)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>colors: <code>mcolor()</code>, <code>lcolor()</code>, <code>fcolor()</code>, <code>color()</code></td>
+<td>names (<code>navy</code>, <code>maroon</code>, <code>teal</code>, <code>gold</code>…), greys <code>gs0</code> to <code>gs16</code>, <code>#1a476f</code>, <code>rgb(26,71,111)</code>; <code>navy%30</code> at 30 %</td>
+</tr>
+<tr>
+<td><code>fintensity(60)</code></td>
+<td>a fill at 60 % of its color, lighter but not transparent</td>
+</tr>
+<tr>
+<td><code>lpattern()</code></td>
+<td><code>solid</code>, <code>dash</code>, <code>dot</code>, <code>dash_dot</code>, <code>longdash</code>, <code>shortdash</code></td>
+</tr>
+<tr>
+<td><code>lwidth()</code>, <code>msize()</code></td>
+<td><code>vthin</code>, <code>thin</code>, <code>medium</code>, <code>thick</code>, <code>vthick</code>…, or a number</td>
+</tr>
+<tr>
+<td><code>msymbol()</code></td>
+<td><code>O</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>+</code>, <code>X</code>; hollow <code>Oh</code>, <code>Sh</code>, <code>Th</code>, <code>Dh</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regions and objects added</strong></p>
+<pre><code>scatter lexp size, graphregion(fcolor(gs15)) plotregion(lcolor(black))
+scatter lexp size, text(15.5 30 &quot;Large households&quot;, placement(e)) addline(7 20 17 20)
+</code></pre>
+<ul>
+<li><strong><code>graphregion()</code></strong> is the whole graph, <strong><code>plotregion()</code></strong> the plot: their fill, their frame,
+  their margins.</li>
+<li><strong><code>text(y x "…")</code></strong>, <strong><code>addline(y1 x1 y2 x2)</code></strong> and <strong><code>addarrow(y1 x1 y2 x2)</code></strong> put a text, a
+  line or an arrow at points of the data, y first as on the axes. They never change the range of
+  the axes.</li>
+</ul>
+<p><code>help twoway</code> lists every option and sub-option.</p>
+<h3 id="the-graph-editor">The Graph Editor</h3>
+<p>The Graph Editor changes a graph with the mouse, and writes each change in the graph's command.</p>
+<p><img alt="The Graph Editor" src="../images/guide/graph_editor.png" /></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Toolbar</td>
+<td>shows or hides the two panels; adds a text, a line or an arrow; undoes and redoes; closes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Quick Options</td>
+<td>the plots and their variables, and the options changed most often: axes, legend, titles</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The graph</td>
+<td>as its window will draw it; each part answers the mouse</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Objects</td>
+<td>every part of the graph: titles, plots and their curves, axes, legend, notes</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Command</td>
+<td>the command as now written, in its colors, with a <strong>Copy</strong> button</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Opening it</strong>: the <strong>Start Graph Editor</strong> button of a graph's window; the window gives way to the
+editor, and comes back with the edited graph when the editor is closed. <strong>File &gt; Open Graph...</strong> opens
+an <code>.aurg</code> file in its editor.</p>
+<p><strong>With the mouse</strong></p>
+<ul>
+<li><strong>A click</strong> selects a part — a title, the legend, an axis, a curve — and the Objects tree follows.</li>
+<li><strong>Drag</strong> a part to move it anywhere; hold <strong>Shift</strong> as you drop it to put it at the nearest
+  standard place.</li>
+<li><strong>Drag the edges</strong> of the selected plot region to resize the plot.</li>
+<li><strong>A double click</strong> on a part, in the graph or in the Objects tree, opens its window: a text (its
+  lines, font, size, color, box, place), the legend, an axis, a region, a curve. A part not drawn
+  yet — a subtitle, a note — is grey in the tree: double-click it to add it.</li>
+<li><strong>A right click</strong> gives the part's menu.</li>
+</ul>
+<p><strong>Objects added</strong>: <strong>Add Text</strong>, then click where the text goes; <strong>Add Line</strong> or <strong>Add Arrow</strong>, then
+draw it with the button held. The <strong>α</strong> button beside a text field composes Greek letters and
+mathematical symbols.</p>
+<p><strong>Everything is written in the command.</strong> Each change becomes an option of the graph's command:
+<code>legend(pos(7))</code>, <code>text(…)</code>, <code>title(…, size(large))</code>. When the editor is closed, the Results window
+shows the command as edited, followed by "(Graph 2, as changed in the Graph Editor)": copy it into
+your script, and the script draws the edited graph. <strong>Undo</strong> and <strong>Redo</strong> (Ctrl+Z, Ctrl+Y) go back
+and forth through the changes. What the editor does not show stays as written.</p>
+<h3 id="the-graphs-of-the-session">The graphs of the session</h3>
+<p>Each graph drawn is a graph of the session, <em>Graph 1</em>, <em>Graph 2</em>…, until it is closed.</p>
+<pre><code>graph list                        the graphs in memory: number, state, command
+graph save &quot;spend.aurg&quot;, replace  the current graph, editable
+graph use &quot;spend.aurg&quot;            drawn again, from the data kept in the file
+graph export &quot;spend.png&quot;          the current graph as a picture
+graph clear                       closes every graph; the numbering starts again at 1
+</code></pre>
+<ul>
+<li><strong>The current graph</strong> is the last one drawn or edited, or the one whose window was clicked last:
+  <code>graph save</code> and <code>graph export</code> act on it.</li>
+<li><strong>An <code>.aurg</code> file</strong> is not a picture: it keeps the command, the options added in the Graph
+  Editor and the data the graph was drawn from. Reopened, it draws the same graph, whatever the
+  data in memory, and the Graph Editor can change it again.</li>
+<li><strong><code>graph export</code></strong> writes a picture, by the file's extension: PNG or JPEG at 300 dots per inch,
+  the quality of print (<code>width(2000)</code> gives its width in pixels), or PDF, SVG and EMF, drawings that
+  stay sharp at any size. An existing file is replaced only with <code>replace</code>.</li>
+<li><strong>One window for all the graphs</strong>: <code>set wingraph on</code> puts the new graphs in a single <em>Graphs</em>
+  window, one under the other; <code>set wingraph off</code> gives each its own window again. The setting is
+  kept for the next sessions.</li>
+<li><strong>A closed graph</strong> is gone; after <code>graph mem on</code>, closing a window hides its graph instead, so
+  that <code>graphmerge</code> can still take it.</li>
+</ul>
+<h3 id="merging-graphs-graphmerge">Merging graphs — graphmerge</h3>
+<p><code>graphmerge</code> draws several graphs of the session in one figure, in a grid.</p>
+<pre><code>graphmerge 1/4, cols(2) title(&quot;Household spending&quot;)
+graphmerge 1 3, cols(1)
+graphmerge -2 -1, ycommon xcommon
+</code></pre>
+<ul>
+<li><strong>Which graphs</strong>: by number (<code>1 3</code>), a range (<code>1/4</code>), counted from the last (<code>-1</code> the last,
+  <code>-2/-1</code> the last two), or <code>_all</code>.</li>
+<li><strong>The grid</strong>: about square by default; <code>rows()</code> or <code>cols()</code> set it, <code>holes()</code> leaves places empty.</li>
+<li><strong><code>ycommon</code></strong>, <strong><code>xcommon</code></strong> give the graphs the same scales, so that they compare at a glance.</li>
+<li><strong>The size</strong> is that of a page's text, 6.5 inches wide, each graph keeping its proportions; text
+  and markers shrink with the graphs.</li>
+<li><strong><code>title()</code></strong>, <strong><code>note()</code></strong>… belong to the whole figure; <code>saving("fig.aurg")</code> also saves it.</li>
+<li><strong>Each graph is drawn again</strong> from its command and its data: the figure is a drawing, not pasted
+  pictures, and a graph of the session like the others — saved, exported, copied, merged again.</li>
+<li><strong>Graphics &gt; Merge Graphs...</strong> lists the graphs in memory and writes the command.</li>
+</ul>
+<h3 id="schemes-and-preferences">Schemes and preferences</h3>
+<p>A scheme sets the colors and the look of every graph; the preferences set their size and text.</p>
+<pre><code>set scheme monochrome                 black and white: greys, and a dash per curve
+set scheme default                    back to the colors
+set graphtextsize 11                  the size of the graphs' text, in points (10)
+set graphsize 6 4                     the size of a new graph, in inches (8 by 5)
+set graphprefs default                every preference back to its default
+</code></pre>
+<ul>
+<li><strong><code>scheme(monochrome)</code></strong> in a graph's options draws that graph alone in black and white.</li>
+<li><strong><code>, permanently</code></strong> keeps a setting for the next sessions: <code>set scheme monochrome, permanently</code>.</li>
+<li><strong><code>set graphfont</code></strong> sets the font; <strong>Edit &gt; Preferences &gt; Graph Preferences...</strong> sets them all in
+  one box, the tab Graphs of the box of <code>set</code>, a switch on each row keeping it for the next
+  sessions.</li>
+<li>A graph keeps the text size it was drawn with, also when opened again.</li>
+</ul>
+<h3 id="graphs-in-three-dimensions">Graphs in three dimensions</h3>
+<p>Five commands draw a surface over two variables, in the AURA Viewer, where the mouse turns it.</p>
+<pre><code>kdensity2d lexp size
+kcdf2d lexp size
+jhistogram2d lexp size
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kdensity2d x y</code></td>
+<td>the joint density of two variables</td>
+</tr>
+<tr>
+<td><code>kcdf2d x y</code></td>
+<td>their joint cumulative distribution</td>
+</tr>
+<tr>
+<td><code>jhistogram2d x y</code></td>
+<td>their joint histogram, in bars</td>
+</tr>
+<tr>
+<td><code>surface z x y</code></td>
+<td>a surface z = f(x, y)</td>
+</tr>
+<tr>
+<td><code>threeway z1 z2 … x y</code></td>
+<td>several surfaces over the same x and y</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>In the AURA Viewer</strong>, the mouse turns the surface, the wheel zooms, and a button saves it as a
+  picture. Each graph opens in a tab of its own.</li>
+<li><strong>Graphics</strong> opens their dialog boxes: Threeway (3-D Surfaces)..., Joint Density Function, Joint
+  Cumulative Distribution, Joint Histogram.</li>
+</ul>
+<h3 id="beyond-the-commands-graph-mpl">Beyond the commands — graph mpl</h3>
+<p>For a graph that no command draws, <code>graph mpl</code> runs your own matplotlib code on the active dataset,
+each variable under its name, with <code>ax</code>, the plot, ready:</p>
+<pre><code>graph mpl ax.scatter(size, lexp, s=4, alpha=.3); ax.set_xlabel(&quot;Household size&quot;)
+</code></pre>
+<p>The figure is a graph of the session like the others, saved as <code>.aurg</code>; <code>graph mpl using "plot.py"</code>
+runs a script of several lines.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

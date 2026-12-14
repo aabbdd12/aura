@@ -15,9 +15,9 @@
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.7</b> — demand systems with DESYCO, quantile groups of equal weight, new panel estimators, LaTeX tables that compile.</span>
-    <span class="short"><b>AURA 1.7</b> is out.</span>
-    <a href="release-notes.html#v1.7">See what's new &rarr;</a>
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="release-notes.html#v1.8">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
@@ -46,6 +46,7 @@
           </div></li>
         <li><a class="top-link" href="learn.html">Learn</a>
           <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="commands.html">Command reference<small>Every command, searchable</small></a>
             <a href="learn.html#guides">User and Developer guides<small>Read them online</small></a>
             <a href="learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
@@ -109,7 +110,7 @@
   title  = {AURA: Applied Unified Research Analytics},
   author = {Araar, Abdelkrim},
   year   = {2026},
-  note   = {Version 1.7, GPL-3.0-or-later},
+  note   = {Version 1.8, GPL-3.0-or-later},
   url    = {https://aabbdd12.github.io/aura/}
 }</pre>
   </div>
@@ -154,7 +155,7 @@
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.7 · <a href="release-notes.html">release notes</a></span>
+      <span>AURA 1.8 · <a href="release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -162,10 +163,10 @@
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.7"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.7") {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

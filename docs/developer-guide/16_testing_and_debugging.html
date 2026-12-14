@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Testing and Debugging — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2 on" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l3" href="#three-checks">Three checks</a>
+<a class="l3" href="#the-files-of-this-chapter">The files of this chapter</a>
+<a class="l3" href="#tests-in-auras-language-assert">Tests in AURA&#x27;s language — assert</a>
+<a class="l3" href="#the-test-file-teststest_povstatuspy">The test file — tests/test_povstatus.py</a>
+<a class="l3" href="#a-reference-from-another-program-refs">A reference from another program — refs/</a>
+<a class="l3" href="#when-a-command-fails">When a command fails</a>
+<a class="l3" href="#a-line-run-with-a-value-the-error-says-which">A line run with a value — the error says which</a>
+<a class="l3" href="#seeing-what-runs-without-an-error-set-trace">Seeing what runs, without an error — set trace</a>
+<a class="l3" href="#which-file-runs-which-discard">Which file runs — which, discard</a>
+<a class="l3" href="#with-auras-source-code">With AURA&#x27;s source code</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="16-testing-and-debugging">16. Testing and Debugging</h2>
+<p>A command that runs is not yet a command that is right. A share computed on the wrong rows, a
+standard error that ignores the design, a weight read as a count: each gives a number that looks
+plausible. This chapter checks <code>povstatus</code> three ways, each catching what the one before cannot,
+and shows what AURA gives when a command fails.</p>
+<h3 id="three-checks">Three checks</h3>
+<p>A module is checked while it is written, when it runs, and against numbers known in advance.</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>What checks</th>
+<th>What it finds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>While you type</td>
+<td><strong>PROBLEMS</strong>, the panel under the code</td>
+<td>Python that does not compile, a name never defined, a command of an <code>aura:</code> block that cannot be read</td>
+</tr>
+<tr>
+<td>Execute (F5 on the module)</td>
+<td>The <strong>test block</strong>, with <code>assert</code></td>
+<td>A line that stops; a result that is not the number expected</td>
+</tr>
+<tr>
+<td>Run Tests (F5 on the test file)</td>
+<td>Each function <code>test_…</code> of <strong>tests/test_povstatus.py</strong></td>
+<td>A number against a value known, a refusal and its code, a reference from another program</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>PROBLEMS</strong> never runs the module: a variable missing from the data is not its business.</li>
+<li><strong>The test block</strong> runs in the Results window, on the data it loads, as a user would type it.</li>
+<li><strong>The test file</strong> runs each test in a session of its own, on data it builds or loads.</li>
+</ul>
+<h3 id="the-files-of-this-chapter">The files of this chapter</h3>
+<p>The files are in <code>examples/dev_guide/ch16/</code>, in the layout of a module's folder:</p>
+<ul>
+<li><code>povstatus.auru</code>: the module of chapter 14; its test block now checks its numbers with
+  <code>assert</code>;</li>
+<li><code>tests/test_povstatus.py</code>: its test file, four tests;</li>
+<li><code>refs/povstatus_ref.do</code> and <code>refs/povstatus_ref.csv</code>: a reference computed by Stata, and the
+  do-file that computed it.</li>
+</ul>
+<h3 id="tests-in-auras-language-assert">Tests in AURA's language — assert</h3>
+<p><code>assert</code> stops a script when its expression is false. In the test block, it turns a line that
+shows a number into a line that checks it:</p>
+<pre><code># the test block, AURA lines and not Python: Execute runs them; each
+# assert stops the block, at its line, when a number is not the one known
+test:
+    sysuse bkf98I, clear              // the file holds its svyset
+    povstatus exppc, pline(100000) generate(poor)
+    assert r(N) == 8478               // every household counted
+    local npoor = r(N_poor)           // the poor, kept in a local
+    count if exppc &lt; 100000           // the poor, counted another way
+    assert r(N) == `npoor'
+    summarize poor                    // the rate: the mean of poor
+    assert abs(r(rate) - 100 * r(mean)) &lt; 1e-9
+    // under the design: the rate of AURA's svy: mean, and its error
+    drop poor
+    povstatus exppc, pline(100000) generate(poor) svy
+    svy: mean poor
+    assert abs(r(svy_rate) - 100 * _b[poor]) &lt; 1e-9
+    assert abs(r(svy_se) - 100 * _se[poor]) &lt; 1e-9
+    // what it refuses, with its code: a line at 0
+    capture povstatus exppc, pline(0) generate(p0)
+    assert _rc == 411
+end test
+</code></pre>
+<ul>
+<li><strong>An expression without a variable</strong> — <code>r(N) == 8478</code>, <code>_rc == 411</code> — is evaluated once, with
+  or without data in memory, and <code>assert</code> keeps nothing: <code>r()</code> still holds what the command
+  before it kept.</li>
+<li><strong>An expression with a variable</strong> — <code>assert poor == 0 | poor == 1</code> — is checked on each
+  observation, and a missing value counts as false.</li>
+<li><strong><code>r(name)</code> reads the last command that kept <code>name</code>.</strong> After <code>summarize poor</code>, <code>r(mean)</code> is the
+  mean of <code>summarize</code>, and <code>r(rate)</code> is still the rate of <code>povstatus</code>: nothing else keeps a
+  <code>rate</code>.</li>
+<li><strong>When two commands keep the same name</strong>, keep the first in a local before the second runs:
+  <code>count</code> and <code>povstatus</code> both keep <code>r(N)</code>.</li>
+<li><strong>Compare a decimal with a tolerance</strong>, <code>abs(a - b) &lt; 1e-9</code>, not with <code>==</code>: two right ways of
+  computing a mean seldom agree in the last digit.</li>
+<li><strong>Another command is the best reference</strong>: <code>count</code> for a count, <code>summarize</code> for a mean,
+  <code>svy: mean</code> and its <code>_b[poor]</code>, <code>_se[poor]</code> for a rate under the design.</li>
+<li><strong>A refusal is checked through <code>capture</code></strong>: the error is kept in <code>_rc</code>, and the next <code>assert</code>
+  reads it.</li>
+</ul>
+<p>When an <code>assert</code> is false, the block stops at its line. With <code>8000</code> written for <code>8478</code>:</p>
+<pre><code>. assert r(N) == 8000               // every household counted
+r(9);  assertion is false: r(N) == 8000  (8478 == 8000)
+r(9);  povstatus.auru stopped at line 138
+</code></pre>
+<ul>
+<li><strong>The expression as written comes first</strong>, then the values it compared.</li>
+<li><strong><code>line 138</code> is a link</strong> in OUTPUT AURA: a click puts the cursor on the line of the module.</li>
+</ul>
+<h3 id="the-test-file-teststest_povstatuspy">The test file — tests/test_povstatus.py</h3>
+<p>The test block runs on one dataset, as a user would. The test file goes further: small data whose
+answer is known by hand, a reference from another program, and every refusal. It is Python:
+functions named <code>test_…</code>, each with its <code>assert</code>s.</p>
+<pre><code class="language-python">&quot;&quot;&quot;Tests of povstatus: each function test_... runs in a session of its own.
+Run Tests (F5) in the Module Editor runs them, in the order written.&quot;&quot;&quot;
+import csv                                  # the reference written by Stata
+from pathlib import Path                    # where that file is
+
+import pandas as pd                         # the small data of a test
+from core.session import Session            # a session of AURA
+from core.data_engine import DataManager    # its data
+from core.execution_engine import ExecutionEngine   # what runs a command
+
+# the folder of the references: refs/, beside tests/
+REFS = Path(__file__).resolve().parent.parent / &quot;refs&quot;
+
+
+def _eng(df=None):
+    &quot;&quot;&quot;A fresh session on df (none: the test loads its data, sysuse...).&quot;&quot;&quot;
+    s = Session(data_manager=DataManager())     # nothing in it yet
+    if df is not None:
+        s.set_dataframe(df)                     # the data of the test
+    return s, ExecutionEngine(s)                # the session and its engine
+
+
+def _rc(e, line):
+    &quot;&quot;&quot;The code a command stops with (0 when it runs), as capture gives it.&quot;&quot;&quot;
+    e.execute_text(f&quot;capture {line}&quot;)           # its error is kept, not shown
+    return e.session.macros.system[&quot;_rc&quot;]       # what _rc then holds
+
+
+def test_counts_and_rate_by_hand():
+    # four households, two below the line of 100: a rate of 50%
+    s, e = _eng(pd.DataFrame({&quot;x&quot;: [50.0, 80.0, 120.0, 200.0]}))
+    e.execute_text(&quot;povstatus x, pline(100) generate(poor)&quot;)
+    assert s.r[&quot;N&quot;] == 4, f&quot;N = {s.r['N']}, want 4&quot;
+    assert s.r[&quot;N_poor&quot;] == 2, f&quot;N_poor = {s.r['N_poor']}, want 2&quot;
+    assert abs(s.r[&quot;rate&quot;] - 50.0) &lt; 1e-12, f&quot;rate = {s.r['rate']}, want 50&quot;
+    poor = s.get_dataframe()[&quot;poor&quot;].tolist()   # the variable made
+    assert poor == [1, 1, 0, 0], f&quot;poor = {poor}&quot;
+
+
+def test_the_rate_is_that_of_summarize():
+    # another command of AURA as the reference: the mean of poor, in percent
+    s, e = _eng()
+    e.execute_text(&quot;sysuse bkf98I, clear&quot;)
+    e.execute_text(&quot;povstatus exppc, pline(100000) generate(poor)&quot;)
+    rate = s.r[&quot;rate&quot;]                          # what povstatus kept
+    e.execute_text(&quot;summarize poor&quot;)            # its results: s.stored()
+    assert abs(rate - 100 * s.stored(&quot;mean&quot;)) &lt; 1e-9, f&quot;rate = {rate}&quot;
+
+
+def test_the_design_rate_is_that_of_stata():
+    # Stata's svy: mean poor, all and in the urban zone (refs/povstatus_ref.do)
+    with open(REFS / &quot;povstatus_ref.csv&quot;, newline=&quot;&quot;) as f:
+        ref = {row[&quot;sample&quot;]: row for row in csv.DictReader(f)}
+    s, e = _eng()
+    e.execute_text(&quot;sysuse bkf98I, clear&quot;)      # the same file, its svyset
+    for sample, cond in ((&quot;all&quot;, &quot;&quot;), (&quot;zone2&quot;, &quot; if zone == 2&quot;)):
+        e.execute_text(&quot;capture drop poor&quot;)     # made again for each sample
+        e.execute_text(f&quot;povstatus exppc{cond}, pline(100000) generate(poor) svy&quot;)
+        want = float(ref[sample][&quot;rate&quot;]) * 100           # Stata: a share
+        got = s.r[&quot;svy_rate&quot;]                   # povstatus: a percent
+        assert abs(got - want) &lt; 1e-9, f&quot;{sample}: rate {got}, Stata {want}&quot;
+        want = float(ref[sample][&quot;se&quot;]) * 100
+        got = s.r[&quot;svy_se&quot;]
+        assert abs(got - want) &lt; 1e-9, f&quot;{sample}: s.e. {got}, Stata {want}&quot;
+        assert s.r[&quot;df_r&quot;] == int(ref[sample][&quot;df&quot;]), f&quot;{sample}: df_r&quot;
+
+
+def test_what_it_refuses():
+    # each refusal with its code: an error is part of the command
+    s, e = _eng(pd.DataFrame({&quot;x&quot;: [50.0, 80.0]}))
+    assert _rc(e, &quot;povstatus x, pline(0) generate(p)&quot;) == 411   # a line at 0
+    assert _rc(e, &quot;povstatus x, generate(p)&quot;) == 198            # no pline()
+    assert _rc(e, &quot;povstatus nothere, pline(1) generate(p)&quot;) == 111
+    assert _rc(e, &quot;povstatus x, pline(100) generate(p) svy&quot;) == 119  # no svyset
+</code></pre>
+<ul>
+<li><strong><code>_eng()</code></strong> gives a fresh session: the tests never see the data of the session in use, nor
+  each other's.</li>
+<li><strong><code>s.r[…]</code></strong> reads what the command tested kept; <strong><code>s.stored("mean")</code></strong> what <code>r(mean)</code> reads,
+  the result of <code>summarize</code> among them.</li>
+<li><strong>Each <code>assert</code> has a message</strong>, what was got and what was wanted: a failure says which number
+  is wrong.</li>
+<li><strong><code>_rc()</code></strong> runs a line under <code>capture</code> and gives its code, 0 when it runs.</li>
+<li><strong>A file beside the tests</strong> is found from <code>__file__</code>, as <code>REFS</code> is: a path such as
+  <code>"refs/povstatus_ref.csv"</code> would be read from AURA's working folder.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>To check</th>
+<th>Write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a result kept by the command tested</td>
+<td><code>s.r["rate"]</code></td>
+</tr>
+<tr>
+<td>a result of another command (<code>summarize</code>, <code>regress</code>…)</td>
+<td><code>s.stored("mean")</code>, <code>s.stored("b", "e")</code></td>
+</tr>
+<tr>
+<td>a result kept in <code>e()</code></td>
+<td><code>s.e["b"]</code>, <code>s.e["V"]</code></td>
+</tr>
+<tr>
+<td>a variable made</td>
+<td><code>s.get_dataframe()["poor"]</code></td>
+</tr>
+<tr>
+<td>a refusal</td>
+<td><code>_rc(e, line)</code></td>
+</tr>
+<tr>
+<td>the text shown</td>
+<td><code>"\n".join(r.as_text() for r in e.execute_text(line))</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Run Tests.</strong> Open <code>tests/test_povstatus.py</code> in the Module Editor: the button <strong>Run Tests</strong>
+takes the place of Execute, and F5 does the same.</p>
+<p><img alt="Run Tests: the four tests of povstatus" src="../images/dev_guide/povstatus_tests.png" /></p>
+<ol>
+<li>The file is saved.</li>
+<li>The module beside the tests — <code>povstatus.auru</code>, in the folder of the test file or the folder
+   above it — becomes the command for this session, as Execute makes it, its test block not run.</li>
+<li>Each function <code>test_…</code> runs, in the order written, and OUTPUT AURA says which passed.</li>
+</ol>
+<p>A failure gives its line, a link, and the message of its <code>assert</code>. With <code>5</code> written for <code>4</code> in
+the first test:</p>
+<pre><code>. Run Tests: test_povstatus.py
+povstatus is the command for this session (C:\Users\me\work\povstatus\povstatus.auru).
+  FAIL   test_counts_and_rate_by_hand (line 33): N = 4, want 5
+  pass   test_the_rate_is_that_of_summarize
+  pass   test_the_design_rate_is_that_of_stata
+  pass   test_what_it_refuses
+4 tests: 3 passed, 1 failed.
+</code></pre>
+<ul>
+<li><strong>An error that is not an <code>assert</code></strong> — a name misspelt, a result never kept — shows as
+  <code>ERROR</code>, with the error of Python. <code>KeyError: 'rate'</code> most often means that the command
+  stopped with an error, and kept nothing.</li>
+<li><strong>What the tests print</strong> goes to OUTPUT PY.</li>
+<li><strong>Run Tests needs no pytest</strong>: AURA runs the functions itself, in the installed AURA too.</li>
+<li><strong>A right-click on a test file</strong> of the project panel offers <strong>Run Tests</strong> as well.</li>
+</ul>
+<p><strong>A first test file — New Tests.</strong> A right-click on a folder of the project panel offers <strong>New
+Tests (test_name.py)…</strong>. Given <code>povstatus</code>, it writes <code>test_povstatus.py</code>: a test for each line of
+the module's test block that runs the command, each loading the data of the block. They check
+that the lines run; the numbers to check are yours to add, where the comment of each test says.</p>
+<h3 id="a-reference-from-another-program-refs">A reference from another program — refs/</h3>
+<p>A number checked against AURA's own <code>svy: mean</code> could be wrong in both. A reference from another
+program, computed once and kept, breaks the tie. <code>refs/povstatus_ref.do</code> computes the rate of
+bkf98I under its design in Stata, for all households and for the urban zone:</p>
+<pre><code>. svy: mean poor
+. svy, subpop(if zone == 2): mean poor
+</code></pre>
+<p>It writes <code>refs/povstatus_ref.csv</code>, which the test reads:</p>
+<pre><code>sample,rate,se,df
+all,.534003835925566,.0110730068440088,415
+zone2,.2078793819581556,.0161181061981327,415
+</code></pre>
+<ul>
+<li><strong>Keep the program that computed the reference</strong> with it: whoever reads the test can run it
+  again.</li>
+<li><strong>Write the reference with all its digits</strong>: here, AURA and Stata agree to the last one (the
+  differences are below 1e-16).</li>
+<li><strong>Compare in the same units</strong>: Stata gives a share, <code>povstatus</code> a percent.</li>
+</ul>
+<h3 id="when-a-command-fails">When a command fails</h3>
+<p>A command stops in one of three ways, and the message says which.</p>
+<table>
+<thead>
+<tr>
+<th>What stops it</th>
+<th>What AURA says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>error()</code> of the module</td>
+<td>its code and its message: <code>r(411);  pline() is 0 or less for 8,478 observations</code></td>
+</tr>
+<tr>
+<td>a command of an <code>aura:</code> block</td>
+<td>the error of that command, and the module stops there</td>
+</tr>
+<tr>
+<td>a mistake of Python</td>
+<td><code>r(999)</code>, the error and the line of the module</td>
+</tr>
+</tbody>
+</table>
+<p>A mistake of Python that PROBLEMS cannot see — a key misspelt, here <code>r["mu2"]</code> for <code>r["mu_2"]</code>
+in <code>_profile()</code> — stops the command when it runs. With the module open in the Module Editor, the
+Results window says:</p>
+<pre><code>. povstatus exppc, pline(100000) generate(poor) profile(size)
+r(999);  Error in module 'povstatus' — KeyError: 'mu2'
+  -&gt; your module:  povstatus.auru, line 21, in _profile()
+                  cells.append([r[&quot;mu_1&quot;], r[&quot;mu_2&quot;], r[&quot;mu2&quot;] - r[&quot;mu_1&quot;],
+  The full traceback is in OUTPUT AURA, in the Module Editor.
+</code></pre>
+<p>OUTPUT AURA has the whole path of the calls — <code>_profile()</code> called from <code>run()</code>, at line 89 — and
+each line of the module is a link:</p>
+<pre><code>Full traceback of: povstatus exppc, pline(100000) generate(poor) profile(size)
+Traceback (most recent call last):
+  File &quot;C:\Users\me\work\povstatus\povstatus.auru&quot;, line 89, in run
+    cells, rows = _profile(session, a.opt.profile, new)
+                  ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\me\work\povstatus\povstatus.auru&quot;, line 21, in _profile
+    cells.append([r[&quot;mu_1&quot;], r[&quot;mu_2&quot;], r[&quot;mu2&quot;] - r[&quot;mu_1&quot;],
+                                        ~^^^^^^^
+KeyError: 'mu2'
+</code></pre>
+<ul>
+<li><strong>The trace names your file</strong>, not the copy that Execute runs in the session's folder.</li>
+<li><strong>A name misspelt</strong> gets Python's suggestion: <code>NameError: name 'totl' is not defined. Did you
+  mean: 'total'?</code>.</li>
+<li><strong>With the module closed in the editor</strong>, the message ends with a line that names
+  <code>set tracedeep on</code>: it puts the traceback in the Results window, and <code>set tracedeep off</code> takes
+  it away.</li>
+<li><strong>The user of a package does not see this message.</strong> For a module installed with <code>pkg install</code>,
+  the message says that the error is not in what the user typed, gives the file and the line, and
+  whom to tell:</li>
+</ul>
+<pre><code>r(999);  povstatus stopped on an error of its own code, not of what you typed
+  -&gt; povstatus.auru, line 21: KeyError: 'mu2'
+  -&gt; tell the author of the package povstatus (pkg describe povstatus names them)
+</code></pre>
+<ul>
+<li><strong><code>capture</code></strong> keeps the code of any of the three in <code>_rc</code>, and the script goes on: the test
+  block uses it to check a refusal.</li>
+</ul>
+<h3 id="a-line-run-with-a-value-the-error-says-which">A line run with a value — the error says which</h3>
+<p>A line of a script, or of the test block, can run many times with different values: in a loop,
+or with a macro. When it stops, the error gives the line as it ran, its macros replaced. A loop of
+the Script Editor, <code>code</code> being a variable of text:</p>
+<pre><code>foreach v in exppc size code {
+    generate l_`v' = ln(`v')
+}
+</code></pre>
+<p>PROBLEMS says which value stopped it:</p>
+<pre><code>line 2   r(109);  code is text: ln() needs a number   — as it ran: generate l_code = ln(code)
+</code></pre>
+<ul>
+<li><strong>Run by <code>do</code></strong>, the last line says the same:
+  <code>loop.aur stopped at line 2, as it ran: generate l_code = ln(code)</code>.</li>
+<li><strong>In the test block</strong>, Execute shows it in OUTPUT AURA.</li>
+</ul>
+<h3 id="seeing-what-runs-without-an-error-set-trace">Seeing what runs, without an error — set trace</h3>
+<p>An error says where and with what. A wrong result without an error says nothing: which branch of
+an <code>if</code> ran, how many times a loop turned, what a command ran inside it. <code>set trace on</code> shows it:
+each command as it runs, a <code>-</code> before it, the commands run by another one a level below.</p>
+<pre><code>. set trace on
+(trace on — each command is echoed as it runs)
+. povstatus exppc, pline(100000) generate(poor) profile(size sex)
+- povstatus exppc, pline(100000) generate(poor) profile(size sex)
+  - capture quietly ttest size, by(poor)
+  - capture quietly ttest sex, by(poor)
+</code></pre>
+<ul>
+<li><strong><code>set tracedepth 1</code></strong> keeps only the commands typed; <strong><code>set trace off</code></strong> stops the trace.</li>
+<li><strong>The commands of an <code>aura:</code> block</strong> show with the values Python put in them: <code>size</code> and
+  <code>poor</code> for <code>{v}</code> and <code>{new}</code>.</li>
+<li><strong>For the Python of a module</strong>, the trace shows nothing: <code>print()</code> writes a value in OUTPUT PY
+  while the file is open in the editor (chapter 2).</li>
+</ul>
+<h3 id="which-file-runs-which-discard">Which file runs — which, discard</h3>
+<p>Execute runs a copy of the module, taken when it ran: an edit counts after Execute again. <code>which</code>
+says which file runs, and the file it was copied from:</p>
+<pre><code>. which povstatus
+which povstatus:
+  source:  this session (do on the module, Execute), found before the other modules
+  file:    C:\Users\me\AURA\cache\session\4060\povstatus.auru
+  copy of: C:\Users\me\work\povstatus\povstatus.auru  (as it was at Execute)
+  note:    gone with clear all, discard or the end of the session
+</code></pre>
+<ul>
+<li><strong>A result that does not change after an edit</strong>: the copy is older than the file; Execute
+  again.</li>
+<li><strong><code>discard</code></strong> forgets the copies of the session: the command is again the one AURA finds in its
+  folders, or none.</li>
+</ul>
+<h3 id="with-auras-source-code">With AURA's source code</h3>
+<p>AURA's source code, and its Python environment, give two tools more: pytest, and a debugger that
+stops at a line of the module. The installed AURA has neither; the checks above are the same.</p>
+<p><strong>pytest.</strong> The test file is a pytest file. From the folder of the module, with AURA's source
+folder on <code>PYTHONPATH</code> (here <code>C:\aura</code>):</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;C:\aura&quot;
+C:\aura\.venv315\Scripts\python.exe -m pytest tests\test_povstatus.py
+</code></pre>
+<ul>
+<li><strong>AURA finds <code>povstatus.auru</code> in the working folder</strong>: run pytest from the folder of the module.</li>
+</ul>
+<p><strong>VS Code.</strong> The folder <code>tools/vscode/</code> of AURA's source has what VS Code needs: <code>run_auru.py</code>,
+<code>__builtins__.pyi</code>, and <code>launch.json</code>, <code>settings.json</code> for the folder <code>.vscode</code>. Its <code>README.md</code>
+says where each goes. Then F5 on the module runs its test block, and F5 on the test file runs the
+tests:</p>
+<ul>
+<li><strong>A breakpoint in the module stops there</strong>, with its variables in view: the command is the file
+  itself, not a copy.</li>
+<li><strong>A breakpoint in a test stops there too</strong>, and the module called by the test stops at its own.</li>
+<li><strong>Pylance marks the <code>aura:</code> blocks and the test block</strong>: they are not Python. The module runs
+  all the same.</li>
+</ul>
+<p><strong>For another tool.</strong> <code>aura-test.cmd</code>, at the top of AURA's source, checks a module and runs its
+tests from a terminal, with an answer in JSON (chapter 15).</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the usual mistakes in tests: a test that passes for a wrong reason, or fails for a
+reason that is not the command's.</p>
+<ul>
+<li><strong>A test passes for a wrong reason.</strong> <code>s.stored("obs")</code> after <code>summarize</code>: <code>summarize</code> keeps no
+  <code>obs</code>, so <code>s.stored()</code> reads the result of the command tested, and the test compares it with
+  itself. Use a name the other command keeps.</li>
+<li><strong>An expected number written without being computed.</strong> A mean "of about 115,000" is a guess:
+  compute it by hand on a small dataset, or read it from another command or program.</li>
+<li><strong>A decimal compared with <code>==</code></strong>: the test fails on the last digit. Compare with a tolerance.</li>
+<li><strong>A file of a test read by a relative path</strong>: it is read from AURA's working folder. Build the
+  path from <code>__file__</code>.</li>
+<li><strong>A test that depends on the one before</strong>: each runs in a session of its own, in the order
+  written, but a test must not count on it. Load the data in each.</li>
+<li><strong>Random draws without a seed</strong>: <code>set seed 20261213</code> in the test, or
+  <code>np.random.default_rng(1)</code> in Python, so the test gives the same number each time.</li>
+<li><strong>An edit that does not show</strong>: the session runs the copy taken by Execute (<code>which</code>).</li>
+</ul>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 17 makes a package of the module: its help page, its box, its demos, its tests and its
+references, ready for <code>pkg install</code>.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

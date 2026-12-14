@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Graphs — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2 on" href="10_graphs.html">10. Graphs</a>
+<a class="l3" href="#topshare-draws-its-curves">topshare draws its curves</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#draw">draw()</a>
+<a class="l3" href="#the-users-graph-options">The user&#x27;s graph options</a>
+<a class="l3" href="#what-the-user-can-do-with-the-graph">What the user can do with the graph</a>
+<a class="l3" href="#drawn-by-hand-show">Drawn by hand — show()</a>
+<a class="l3" href="#which-way">Which way</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="10-graphs">10. Graphs</h2>
+<p>A module that computes something often has a picture to give with it: a curve, a set of bars, a
+cloud of points. It can draw in two ways.</p>
+<ul>
+<li><strong>AURA draws — <code>draw()</code>.</strong> The module computes its points and writes one of AURA's graph
+  commands on them (<code>twoway</code>, <code>line</code>, <code>scatter</code>, <code>histogram</code>, <code>graph bar</code>…). AURA keeps the
+  points with the graph, draws it with its engine, and the graph behaves as one the user drew:
+  the Graph Editor, <code>graph save</code>, <code>graph export</code>, <code>graphmerge</code>, the user's scheme, the graph
+  options the user types.</li>
+<li><strong>The module draws — <code>show()</code>.</strong> The module makes a matplotlib figure by hand, for a picture
+  AURA's commands do not draw. <code>show()</code> makes it a graph of the session, without the editor.</li>
+</ul>
+<p><code>draw()</code> is the way to choose whenever one of AURA's commands can draw the picture.</p>
+<h3 id="topshare-draws-its-curves">topshare draws its curves</h3>
+<p>With the option <code>graph</code>, <code>topshare</code> draws the share held by the top, for every top from 0% to
+100%. Each group has its curve, then All. The dashed line is the share each part would hold if
+everybody had the same; the vertical line marks the top asked for.</p>
+<pre><code>. sysuse bkf98I, clear
+(survey design imported from .dta: weight=weight, psu=psu, strata=strata)
+
+. topshare exppc [aw=weight], hgroup(zone) graph
+
+Share of the total held by the top 10%
+─────────┬───────────────────
+         │  Obs.   Share (%)
+─────────┼───────────────────
+ exppc   │
+   Rural │ 5,885       36.09
+   Urban │ 2,593       43.82
+   All   │ 8,478       45.24
+─────────┴───────────────────
+  Note: Weights: weight (aweight)
+</code></pre>
+<p><img alt="The curves of topshare, drawn by AURA" src="../images/dev_guide/topshare_curves.png" /></p>
+<ul>
+<li><strong>The curves cross the vertical line at the shares of the table</strong>: 36.09 for Rural, 43.82 for
+  Urban, 45.24 for All.</li>
+<li><strong>The window is titled</strong> <em>Graph 1 — topshare exppc [aw=weight], hgroup(zone) graph</em>: the line
+  typed. <code>graph list</code> and an open <code>.hlog</code> log say the same.</li>
+<li><strong>Start Graph Editor</strong> opens the graph in the Graph Editor, as for a <code>twoway</code> the user typed.</li>
+</ul>
+<p>The user's graph options go on the graph as typed:</p>
+<pre><code>. topshare exppc [aw=weight], top(20) graph lcolor(maroon) title(&quot;Spending held by the top&quot;)
+</code></pre>
+<p>The curve is maroon, the graph has its title. A graph option spelled wrong is refused as for any
+command: <code>lcolr(navy)</code> gives <em>r(121); Option 'lcolr' not allowed with 'topshare'. Did you mean
+'lcolor'?</em></p>
+<h3 id="the-file">The file</h3>
+<p>The file is <code>examples/dev_guide/ch10/topshare.auru</code>, the module of chapter 7 with the option
+<code>graph</code>. Four pieces are new.</p>
+<p><strong>The curve.</strong> The share held by the top t percent, for each t of <code>tops</code>. The observations are
+put from the largest; the weight above each one, and the share it holds, are added up; the curve
+is read between them. At the edge of a top, one observation is inside for its part, as in
+<code>_top_parts</code>, so the curve passes through the shares of the table.</p>
+<pre><code class="language-python"># the share held by the top t percent, for each t of `tops`: the
+# values from the largest, their weights added up, then read at t
+def _curve(x, w, tops):
+    order = np.argsort(-x, kind=&quot;stable&quot;)  # the largest first
+    mass = np.cumsum(w[order]) / w.sum()   # the weight above, then it
+    held = np.cumsum((w * x)[order]) / (w * x).sum()   # their share
+    # from 0: a top of 0% holds nothing; between two observations,
+    # the edge one counts for its part, as in _top_parts
+    return 100 * np.interp(tops / 100, np.r_[0, mass], np.r_[0, held])
+</code></pre>
+<p><strong>The options.</strong> <code>graph</code> is a flag. <code>graph.standard_options()</code> adds the graph options of AURA's
+commands (<code>title()</code>, <code>lcolor()</code>, <code>legend()</code>, <code>xline()</code>…), so the user may type them:</p>
+<pre><code class="language-python">             options={&quot;top&quot;: real(default=10, min=0, max=100),
+                      &quot;hgroup&quot;: varname(),
+                      &quot;generate&quot;: newvarname(),
+                      &quot;graph&quot;: flag(),     # draw the curves
+                      # title(), lcolor()…: the options of the graphs
+                      **graph.standard_options()})
+</code></pre>
+<p><strong>The curves kept.</strong> Each group's values and weights are kept as the table is made, under the
+name its legend gives, then those of All:</p>
+<pre><code class="language-python">                # the group's curve, under its name: exppc, Rural
+                curves.append((f&quot;{v}, {name}&quot;, x[inside], w[inside]))
+</code></pre>
+<p><strong>The drawing.</strong> The points go in a dict of columns, each column with its label; the command is
+a <code>twoway</code> written on those columns; <code>draw()</code> does the rest.</p>
+<pre><code class="language-python"># the curves of the shares, drawn by AURA: a twoway on the points
+# computed here, a graph of the session (editor, graph save…)
+def _draw_curves(curves, top, a):
+    tops = np.linspace(0, 100, 101)        # 0%, 1%… 100% at the top
+    data = {&quot;top&quot;: tops, &quot;equal&quot;: tops}    # x, and the equal shares
+    labels = {&quot;top&quot;: &quot;Top of the distribution (%)&quot;,
+              &quot;equal&quot;: &quot;Equal shares&quot;}     # their names, on the graph
+    ys = []                                # the names of the curves
+    for k, (name, x, w) in enumerate(curves, 1):
+        data[f&quot;s{k}&quot;] = _curve(x, w, tops)    # s1, s2…: the shares
+        labels[f&quot;s{k}&quot;] = name             # exppc, Rural: its legend
+        ys.append(f&quot;s{k}&quot;)
+    # one plot holds every curve: lcolor(navy,maroon), typed by the
+    # user, gives each curve its color (graph.curve_options)
+    style = graph.curve_options(a)         # &quot;&quot; when none is typed
+    curve = f&quot;(line {' '.join(ys)} top{', ' + style if style else ''})&quot;
+    equal = &quot;(line equal top, lpattern(dash) lcolor(gs10))&quot;
+    draw(f&quot;twoway {curve} {equal}, xline({top:g}) &quot;
+         'ytitle(&quot;Share of the total (%)&quot;)', data, labels=labels,
+         options=a)                        # + the title() typed…
+</code></pre>
+<p><code>run()</code> calls it after the table, when the option is typed:</p>
+<pre><code class="language-python">    if a.opt.graph:                        # the curves, by AURA
+        _draw_curves(curves, top, a)
+</code></pre>
+<p>The test block ends with two graphs:</p>
+<pre><code>    // the curves: a graph of the session, the user's options on it
+    topshare exppc [aw=weight], hgroup(zone) graph
+    topshare exppc [aw=weight], top(20) graph lcolor(maroon) ///
+        title(&quot;Spending held by the top&quot;)
+end test
+</code></pre>
+<h3 id="draw">draw()</h3>
+<p><code>draw()</code> draws a graph by one of AURA's commands, on points the module computed.</p>
+<pre><code class="language-python">draw(command, data, labels=None, options=None)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>command</code></td>
+<td>one of AURA's graph commands in two dimensions, written on the columns of <code>data</code>: <code>twoway (…) (…)</code>, <code>line</code>, <code>scatter</code>, <code>connected</code>, <code>area</code>, <code>bar</code>, <code>rarea</code>, <code>rcap</code>, <code>lfit</code>, <code>histogram</code>, <code>kdensity</code>, <code>cdfplot</code>, <code>graph bar</code>, <code>graph hbar</code>, <code>graph box</code>, <code>pie</code></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>the points: a DataFrame, or a dict of columns (lists, arrays, Series); columns of different lengths are filled with missing values</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td><code>{column: label}</code>: the titles of the axes and the entries of the legend; a column without one is named by its name</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>the module's <code>a</code>: the graph options the user typed are added to the command; or a text of options</td>
+</tr>
+</tbody>
+</table>
+<p>It returns the number of the graph. What AURA does:</p>
+<ul>
+<li><strong>The data are kept with the graph.</strong> A copy of <code>data</code> goes with it: the editor, <code>graph save</code>
+  and <code>graph use</code> draw it again from these points, whatever the session does after.</li>
+<li><strong>The look is the user's</strong>: the scheme, the font and the text size in effect when it is
+  drawn (<code>set scheme</code>, Edit &gt; Preferences &gt; Graph Preferences).</li>
+<li><strong>The data in memory are not touched</strong>: the columns of <code>data</code> are not variables of the
+  dataset, and their names cannot clash with them.</li>
+<li><strong><code>if</code> and <code>in</code> are the module's affair</strong>: <code>draw()</code> draws all the points it is given.</li>
+</ul>
+<p><code>data</code> holds the points to draw, not the observations: here 101 points per curve, whatever the
+size of the sample. A graph of the observations themselves (a cloud of 8,478 points, the
+histogram of a variable) is drawn from the columns the module has, <code>a.df[["exppc", "size"]]</code>.</p>
+<h3 id="the-users-graph-options">The user's graph options</h3>
+<p><code>graph.standard_options()</code> declares the options of AURA's graphs, all optional:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>texts</td>
+<td><code>title()</code> <code>subtitle()</code> <code>note()</code> <code>caption()</code> <code>xtitle()</code> <code>ytitle()</code> <code>y2title()</code></td>
+</tr>
+<tr>
+<td>curves</td>
+<td><code>lcolor()</code> <code>lpattern()</code> <code>lwidth()</code> <code>mcolor()</code> <code>msymbol()</code> <code>msize()</code> <code>mlabel()</code> <code>mlabsize()</code> <code>mlabcolor()</code> <code>fcolor()</code> <code>fintensity()</code></td>
+</tr>
+<tr>
+<td>axes</td>
+<td><code>xscale()</code> <code>yscale()</code> <code>xrange()</code> <code>yrange()</code> <code>xlabel()</code> <code>ylabel()</code> <code>xgrid()</code> <code>ygrid()</code> <code>xticks()</code> <code>yticks()</code> <code>xmtick()</code> <code>ymtick()</code> <code>y2scale()</code> <code>y2range()</code></td>
+</tr>
+<tr>
+<td>lines and objects</td>
+<td><code>xline()</code> <code>yline()</code> <code>text()</code> <code>addline()</code> <code>addarrow()</code></td>
+</tr>
+<tr>
+<td>the rest</td>
+<td><code>legend()</code> <code>graphregion()</code> <code>plotregion()</code></td>
+</tr>
+</tbody>
+</table>
+<p>With <code>options=a</code>, <code>draw()</code> adds those the user typed, as typed, after the command's own options.
+One rule follows how AURA reads a graph:</p>
+<ul>
+<li><strong>A command of one plot</strong> (<code>line s1 s2 top</code>) takes them all: <code>lcolor(maroon)</code> colors its
+  curves.</li>
+<li><strong>A <code>twoway</code> of several plots</strong> reads an option of a curve only inside a plot's parentheses.
+  <code>draw()</code> adds the options of the whole graph (titles, axes, legend, lines); the module places
+  the options of a curve where they belong, with <strong><code>graph.curve_options(a)</code></strong>, the text of
+  those the user typed (<code>lcolor(maroon)</code>, or <code>""</code>). <code>topshare</code> puts them in the plot of its
+  curves, not in the dashed line.</li>
+</ul>
+<p>An option the module writes itself and the user types too (<code>xline()</code> here) is written twice; the
+user's comes last.</p>
+<h3 id="what-the-user-can-do-with-the-graph">What the user can do with the graph</h3>
+<p>A graph drawn by <code>draw()</code> is a graph of the session, as one the user typed:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>its window</td>
+<td><em>Graph N — the line typed</em>; with <code>set wingraph on</code>, it goes in the Graphs window</td>
+</tr>
+<tr>
+<td>Start Graph Editor</td>
+<td>opens it in the editor of its kind (2-D, histogram, bars, density, pie); closing the editor draws it again, as changed</td>
+</tr>
+<tr>
+<td><code>graph save</code>, <code>graph use</code></td>
+<td>a <code>.aurg</code> file with its points: it opens in another session, without the data</td>
+</tr>
+<tr>
+<td><code>graph export</code></td>
+<td>a picture: <code>.png</code>, <code>.pdf</code>, <code>.svg</code>, <code>.emf</code></td>
+</tr>
+<tr>
+<td><code>graphmerge</code></td>
+<td>one part of a figure of several graphs</td>
+</tr>
+<tr>
+<td><code>graph list</code>, <code>graph clear</code></td>
+<td>listed, closed</td>
+</tr>
+<tr>
+<td>a <code>.hlog</code> log</td>
+<td>the picture goes in the log, under the line that drew it</td>
+</tr>
+<tr>
+<td>the right click</td>
+<td>Copy as PNG, JPEG, SVG, EMF</td>
+</tr>
+</tbody>
+</table>
+<h3 id="drawn-by-hand-show">Drawn by hand — show()</h3>
+<p><code>show()</code> makes a figure drawn with matplotlib a graph of the session.</p>
+<pre><code class="language-python">show(fig, command=None)
+</code></pre>
+<p>For a picture AURA's commands do not draw, the module makes the figure with matplotlib and gives
+it to <code>show()</code> (<code>examples/dev_guide/ch10/myplot.auru</code>). The figure becomes a graph of the session; <code>show()</code> opens its window and returns
+its number. <code>command</code> is the text after <em>Graph N —</em> in its title: the line typed when it is not
+given.</p>
+<p>The connector <code>graph</code> reads the user's options for a figure made by hand too:
+<code>graph.scatter_kwargs()</code> (and <code>line_kwargs()</code>, <code>hist_kwargs()</code>) turn them into
+matplotlib's arguments; <code>graph.apply_all()</code> writes the titles, the axes, the legend, the lines
+and the objects added. They take a dict: <code>vars(a.opt)</code>.</p>
+<pre><code class="language-python">&quot;&quot;&quot;myplot -- a cloud of points, drawn by hand with matplotlib&quot;&quot;&quot;
+# matplotlib makes the figure; show() makes it a graph of the session
+import matplotlib.pyplot as plt
+
+
+# the command myplot: the variable of the y axis, then that of the x
+@command(&quot;myplot&quot;)
+def run(session, parsed):
+    # two numeric variables, and the options of AURA's graphs
+    a = args(parsed, session,
+             varlist=varlist(min=2, max=2, numeric=True),
+             options=graph.standard_options())
+    y, x = a.varlist                       # the first on the y axis
+    opts = vars(a.opt)                     # the options, as a dict
+    fig, ax = plt.subplots()               # one figure, one plot
+    # the points, in the color and the size the user typed
+    kw = graph.scatter_kwargs(opts)        # mcolor() → color=…
+    ax.scatter(a.df[x], a.df[y], label=y, **kw)
+    graph.apply_all(ax, opts, fig=fig)     # titles, axes, legend…
+    n = show(fig)                          # a graph of the session
+    return text(f&quot;(graph {n})&quot;)            # its number, said
+</code></pre>
+<pre><code>. myplot exppc size if zone == 2, mcolor(navy) title(&quot;Spending and size&quot;)
+(graph 3)
+</code></pre>
+<p>Graph 3, after the two of <code>topshare</code>. The <code>if</code> is applied by <code>args()</code>: <code>a.df</code> holds the 2,593
+urban households.</p>
+<p>What changes from <code>draw()</code>:</p>
+<ul>
+<li><strong>No editor and no <code>.aurg</code>.</strong> AURA has no command to draw the figure again. <code>graph save</code>
+  says so: <em>r(198); graph 3 was drawn by hand by a module (show()): AURA cannot draw it again
+  from a .aurg</em>, and its hint gives <code>graph export</code>.</li>
+<li><strong>The look is the module's</strong>: matplotlib's own, as drawn; the scheme and the preferences of
+  the user are not applied.</li>
+<li><strong>No <code>graphmerge</code></strong>, which draws each graph again from its command: <em>r(198); graph 3 was
+  drawn by hand by a module (show()): graphmerge draws each graph again from its command</em>.</li>
+<li><strong>The rest is the same</strong>: the title, <code>graph list</code>, <code>graph export</code>, the copies of the right
+  click, the <code>.hlog</code> log, <code>graph clear</code>.</li>
+</ul>
+<p><code>show()</code> calls <code>plt.show(block=False)</code> itself: a module never calls <code>plt.show()</code>, which would stop
+AURA until the window is closed.</p>
+<h3 id="which-way">Which way</h3>
+<p>The picture to draw decides the way.</p>
+<table>
+<thead>
+<tr>
+<th>The picture</th>
+<th>The way</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>curves, bars, clouds, densities of points the module computed</td>
+<td><code>draw()</code> on those points</td>
+</tr>
+<tr>
+<td>a graph of the data in memory, as the user would type it</td>
+<td>its command in an <code>aura:</code> block (chapter 11): <code>histogram exppc</code> there draws a graph of the session</td>
+</tr>
+<tr>
+<td>a picture none of AURA's commands draws</td>
+<td>matplotlib and <code>show()</code></td>
+</tr>
+</tbody>
+</table>
+<p>In AURA 1.8 both take graphs in two dimensions, and a module draws only with the libraries that
+come with AURA: matplotlib (and Plotly, for AURA's own graphs in three dimensions). A later
+version may let a module bring another library, when it can be added without a conflict.</p>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the mistakes met with graphs, and what AURA answers.</p>
+<table>
+<thead>
+<tr>
+<th>Typed or written</th>
+<th>AURA answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>draw("summarize p", data)</code></td>
+<td><code>r(198); draw(): summarize is not a 2-D graph command of AURA</code>, and the commands it takes</td>
+</tr>
+<tr>
+<td><code>draw("line y x", {"x": [1, 2]})</code></td>
+<td><code>r(111); draw(): y is not a column of data; its columns: x</code></td>
+</tr>
+<tr>
+<td><code>draw("line y x", [1, 2])</code></td>
+<td><code>r(109); draw(): data is a DataFrame or a dict of columns, not list</code></td>
+</tr>
+<tr>
+<td><code>show("a picture")</code></td>
+<td><code>r(109); show(): a matplotlib figure is expected (fig, ax = plt.subplots())</code></td>
+</tr>
+<tr>
+<td><code>graph save "f.aurg"</code>, <code>graphmerge 3</code>, graph 3 made by <code>show()</code></td>
+<td><code>r(198); graph 3 was drawn by hand by a module (show())…</code></td>
+</tr>
+<tr>
+<td><code>topshare exppc, graph lcolr(navy)</code></td>
+<td><code>r(121); Option 'lcolr' not allowed with 'topshare'. Did you mean 'lcolor'?</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 11 writes AURA's own commands inside a module: the <code>aura:</code> blocks, their results, their
+errors and the observations they work on.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

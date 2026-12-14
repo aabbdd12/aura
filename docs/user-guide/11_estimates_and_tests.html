@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Estimates and Tests — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2 on" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l3" href="#a-mean-and-its-interval-ci">A mean and its interval — ci</a>
+<a class="l3" href="#a-share-ci-proportions">A share — ci proportions</a>
+<a class="l3" href="#a-total-total">A total — total</a>
+<a class="l3" href="#comparing-means-ttest">Comparing means — ttest</a>
+<a class="l3" href="#random-numbers-and-the-seed">Random numbers and the seed</a>
+<a class="l3" href="#drawing-a-sample-sample-and-bsample">Drawing a sample — sample and bsample</a>
+<a class="l3" href="#the-bootstrap-bootstrap">The bootstrap — bootstrap</a>
+<a class="l3" href="#simulations-simulate">Simulations — simulate</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="11-estimates-and-tests">11. Estimates and Tests</h2>
+<p>A mean computed on a sample is an estimate: another sample, drawn the same way, would give
+another value. Each estimate in this chapter comes with its uncertainty — a standard error, a
+confidence interval, a test. The chapter shows the intervals of a mean, a share and a total, the
+t tests that compare means, the random numbers behind every draw, how to draw a sample by a
+survey design, the bootstrap for a statistic without a formula, and simulations that check a
+method on a population you know.</p>
+<p>The examples use the survey of Burkina Faso, 1998: <code>sysuse bkf98I, clear</code>. Estimates that follow
+its survey design are in chapter 13; regressions in chapter 14.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch11</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="a-mean-and-its-interval-ci">A mean and its interval — ci</h3>
+<p><code>ci</code> gives the mean of each variable, its standard error and a confidence interval.</p>
+<pre><code>ci means exppc size
+ci exppc, level(90)
+ci exppc [aw=weight]
+</code></pre>
+<pre><code>. ci means exppc size
+
+Confidence intervals for means
+───────┬─────────────────────────────────────────────────────
+       │ Obs      Mean    Std. err.   [95% conf.   interval]
+───────┼─────────────────────────────────────────────────────
+ exppc │ 8478    190847      4481.2       182063      199631
+ size  │ 8478   7.49104   0.0562483      7.38078      7.6013
+───────┴─────────────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>The standard error</strong> is the standard deviation divided by the square root of the number of
+  observations; the interval is the mean plus or minus a t value times the standard error.</li>
+<li><strong><code>level(90)</code></strong> gives a 90 % interval; the default is 95 %.</li>
+<li><strong>A weight</strong>: <code>[aw=weight]</code> gives the mean of the households weighted by their sampling weights,
+  <code>[fw=n]</code> counts each row <code>n</code> times.</li>
+<li><strong><code>ci means</code></strong> and <strong><code>ci</code></strong> are the same command; with no variable, <code>ci</code> takes every numeric
+  variable.</li>
+</ul>
+<p>What 95 % means is a property of the method: if many samples were drawn the same way, about 95
+of 100 of their intervals would contain the true mean. <code>ci</code> treats the rows as drawn one by one;
+the standard error of a survey, with its strata and clusters, is given by <code>svy: mean</code>
+(chapter 13).</p>
+<h3 id="a-share-ci-proportions">A share — ci proportions</h3>
+<p><code>ci proportions</code> takes a variable of 0 and 1, and gives the share of ones with its interval.</p>
+<pre><code>generate poor = exppc &lt; pline
+ci proportions poor
+ci proportions poor, wilson
+</code></pre>
+<pre><code>. ci proportions poor
+
+Confidence intervals for proportions — Binomial exact
+──────┬────────────────────────────────────────────────────────
+      │ Obs    Proportion   Std. err.   [95% conf.   interval]
+──────┼────────────────────────────────────────────────────────
+ poor │ 8478     0.377212    0.005264     0.366879    0.387629
+──────┴────────────────────────────────────────────────────────
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>The interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exact</code> (the default)</td>
+<td>the binomial exact interval, never outside 0 and 1</td>
+</tr>
+<tr>
+<td><code>wald</code></td>
+<td>the share plus or minus 1.96 standard errors</td>
+</tr>
+<tr>
+<td><code>wilson</code>, <code>agresti</code>, <code>jeffreys</code></td>
+<td>three intervals that stay good when the share is near 0 or 1, or the sample small</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The variable must be 0 or 1</strong>; another one is refused, r(450).</li>
+<li><strong>Only a frequency weight</strong> is taken. A share weighted by sampling weights is the mean of a 0/1
+  variable: <code>ci means poor [aw=weight]</code>.</li>
+<li><strong>The results are kept</strong>: <code>r(proportion)</code>, <code>r(se)</code>, <code>r(lb)</code>, <code>r(ub)</code>.</li>
+</ul>
+<h3 id="a-total-total">A total — total</h3>
+<p><code>total</code> gives the total of each variable with its standard error: here, with the sampling weights,
+the number of persons living in the households of the population.</p>
+<pre><code>total size
+total size [pw=weight], over(zone)
+total size [pw=weight], over(zone) vce(cluster psu)
+</code></pre>
+<pre><code>. total size [pw=weight], over(zone)
+Total estimation                         Number of obs =   8,478
+───────────┬────────────────────────────────────────────────
+           │   Total     Std. err.   [95% conf.   interval]
+───────────┼────────────────────────────────────────────────
+ size@zone │
+   Rural   │ 8,829,981   77,644.48    8,677,779   8,982,183
+   Urban   │ 1,767,396   26,063.21    1,716,306   1,818,487
+───────────┴────────────────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>Weights</strong>: <code>pw</code> (sampling weights), <code>fw</code> (counts), <code>iw</code>.</li>
+<li><strong><code>over(zone)</code></strong> gives a total for each group.</li>
+<li><strong><code>vce(cluster psu)</code></strong> gives standard errors that allow for the clusters: here that of the
+  rural total almost doubles, since the households of a cluster resemble each other.</li>
+<li><strong>The totals are kept as an estimation</strong>: <code>lincom size@1.zone - size@2.zone</code> gives the gap
+  between the two zones with its standard error.</li>
+<li><code>total</code> takes the sum of the weights as known. <code>svy: total</code> (chapter 13) treats it as estimated:
+  the same totals, other standard errors.</li>
+</ul>
+<h3 id="comparing-means-ttest">Comparing means — ttest</h3>
+<p><code>ttest</code> asks whether a mean equals a value, or whether two means are equal.</p>
+<pre><code>ttest exppc == 180000               one mean against a value
+ttest exppc, by(sex)                two groups (unequal variances)
+ttest exppc, by(sex) equal          two groups, one common variance
+ttest exppc == expeqi              two variables of the same rows (paired)
+</code></pre>
+<pre><code>. ttest exppc, by(sex)
+
+Two-sample t test with unequal variances — exppc by sex
+──────────┬──────────────────────────────────────────────────────────────
+          │ Obs      Mean     Std. err.   Std. dev.   [95% lo   95% hi]
+──────────┼──────────────────────────────────────────────────────────────
+ Male     │ 7733     183965     4627.86      406962    174893     193037
+ Female   │  745     262285     16908.5      461511    229091     295479
+ combined │ 8478     190847      4481.2      412612    182063     199631
+──────────┼──────────────────────────────────────────────────────────────
+ diff     │        -78320.1     17530.4               -112727   -43912.8
+──────────┴──────────────────────────────────────────────────────────────
+ diff = mean(Male) - mean(Female)                           t =   -4.4677
+ H0: diff = 0                      Welch's degrees of freedom =    859.18
+
+      Ha: diff &lt; 0           Ha: diff != 0            Ha: diff &gt; 0
+   Pr(T &lt; t) = 0.0000    Pr(|T| &gt; |t|) = 0.0000    Pr(T &gt; t) = 1.0000
+─────────────────────────────────────────────────────────────────────────
+</code></pre>
+<p><strong>Reading the result</strong></p>
+<ul>
+<li><strong>The table</strong> gives each group, the two together, and their difference; the groups are named
+  by their value labels.</li>
+<li><strong>H0</strong>, the null hypothesis, is what is tested: here, no difference between the two means.</li>
+<li><strong>The three alternatives</strong>, in the order of the axis: a difference below 0, different from 0,
+  above 0. Each has its p-value: the smallest level at which H0 would be rejected.</li>
+<li><strong>At 5 %</strong>, H0 is rejected when the p-value is 0.05 or less. Here the household headed by a man
+  spends less per person: H0 is rejected against <code>diff &lt; 0</code> and against <code>diff != 0</code>.</li>
+<li><strong>Not rejected does not mean proved</strong>: the sample may be too small to see a difference.</li>
+<li><strong>Choose the alternative before</strong> looking at the data.</li>
+</ul>
+<p><strong>The forms</strong></p>
+<ul>
+<li><strong>Two groups</strong>: by default each group keeps its own variance, and the degrees of freedom are
+  those of Welch; <code>equal</code> uses one common variance.</li>
+<li><strong>Paired</strong>: <code>ttest exppc == expeqi</code> takes the difference row by row — here the spending per
+  person and per adult equivalent of the same households.</li>
+<li><strong><code>by()</code> needs exactly two groups</strong>; with more, <code>ttest x if gse == 1 | gse == 2, by(gse)</code> keeps
+  two of them.</li>
+<li><strong><code>level(90)</code></strong> changes the intervals; <code>r(t)</code>, <code>r(p)</code>, <code>r(df_t)</code> and the means are kept.</li>
+<li><strong><code>ttest</code> takes no weight.</strong> A weighted mean whose standard error follows the survey design is
+  <code>svy: mean</code>; <code>lincom</code> and <code>test</code> then compare two means (chapter 13).</li>
+</ul>
+<h3 id="random-numbers-and-the-seed">Random numbers and the seed</h3>
+<p>Every draw of this chapter comes from random numbers; <code>set seed</code> makes them the same each time.</p>
+<pre><code>set seed 2026
+generate u = runiform()
+generate z = rnormal(0, 1)
+</code></pre>
+<ul>
+<li><strong>One number per observation</strong>: <code>runiform()</code> gives each row its own draw.</li>
+<li><strong>The seed</strong>: after <code>set seed 2026</code>, the same commands give the same numbers. <code>sample</code>,
+  <code>bsample</code>, <code>bootstrap</code> and <code>simulate</code> draw from the same numbers; <code>bootstrap</code> and <code>simulate</code>
+  also take <code>seed(#)</code>.</li>
+<li><strong>A script that draws</strong> should begin with <code>set seed</code>, so that its results can be found again.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Draws</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runiform()</code>, <code>runiform(a,b)</code></td>
+<td>a number between 0 and 1, or between a and b</td>
+</tr>
+<tr>
+<td><code>runiformint(a,b)</code></td>
+<td>a whole number from a to b</td>
+</tr>
+<tr>
+<td><code>rnormal()</code>, <code>rnormal(m,s)</code></td>
+<td>a normal number, of mean m and standard deviation s</td>
+</tr>
+<tr>
+<td><code>rbinomial(n,p)</code>, <code>rpoisson(m)</code></td>
+<td>a count: successes in n trials, a Poisson count of mean m</td>
+</tr>
+<tr>
+<td><code>rt(df)</code>, <code>rchi2(df)</code>, <code>rbeta(a,b)</code>, <code>rgamma(a,b)</code>…</td>
+<td>other laws; <code>help functions</code> lists them</td>
+</tr>
+</tbody>
+</table>
+<h3 id="drawing-a-sample-sample-and-bsample">Drawing a sample — sample and bsample</h3>
+<p><code>sample</code> draws without replacement, also by a survey design; <code>bsample</code> draws with replacement.</p>
+<p>A sample drawn as a survey would be — 4 clusters in each stratum, all the households of a cluster
+kept:</p>
+<pre><code>set seed 2026
+sample 4, count by(strata) cluster(psu) generate(w) fpc(M)
+svyset psu [pw=w], strata(strata) fpc(M)
+svy: mean exppc
+</code></pre>
+<ul>
+<li><strong><code>cluster(psu)</code></strong> draws whole clusters: <code>sample 4, count cluster(psu)</code> keeps 4 of them.</li>
+<li><strong><code>by(strata)</code></strong> draws in each stratum.</li>
+<li><strong><code>generate(w)</code></strong> writes the weight of the draw: the units of the stratum divided by the units
+  drawn. <strong><code>fpc(M)</code></strong> writes the number of units of the stratum, which <code>svyset</code> reads.</li>
+<li><strong>Two draws</strong> make a design of two stages: clusters, then households in each cluster drawn;
+  the weight is the product of the two.</li>
+<li>Like any <code>sample</code>, it deletes the rows not drawn; <code>wsn(name)</code> puts the sample in a new dataset
+  instead (chapter 9).</li>
+</ul>
+<p><code>bsample</code> replaces the data by a sample drawn <strong>with replacement</strong>, of the same size by default:
+a row may come twice, another not at all. <code>strata()</code> draws within strata, <code>cluster()</code> draws whole
+clusters, and <code>svy</code> follows the design declared by <code>svyset</code>. It is the draw that <code>bootstrap</code> repeats
+for you.</p>
+<h3 id="the-bootstrap-bootstrap">The bootstrap — bootstrap</h3>
+<p>The bootstrap gives a standard error to a statistic that has no formula for it — a median, a
+ratio of percentiles — by redoing the command on many draws within the sample.</p>
+<pre><code>bootstrap p50=r(p50), reps(200) seed(1): summarize exppc, detail
+bootstrap ratio=r(p90)/r(p10), reps(200) seed(1): summarize exppc, detail
+bootstrap, reps(200) seed(1): regress exppc size
+</code></pre>
+<ul>
+<li><strong>The colon ends the options</strong> of <code>bootstrap</code>; what follows is the command redone at each draw.</li>
+<li><strong>The standard error</strong> is the standard deviation of the estimates of the draws; the interval is
+  the estimate plus or minus 1.96 of them, or, with <code>percentile</code>, the 2.5th and 97.5th
+  percentiles of the draws.</li>
+<li><strong>200 draws</strong> give a standard error that moves by about 5 % from one seed to another;
+  <code>reps(1000)</code> brings it closer.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>What to keep</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_b</code>, every coefficient (the default when the command posts one)</td>
+<td><code>bootstrap, reps(200): regress exppc size</code></td>
+</tr>
+<tr>
+<td>a result <code>r(name)</code> or <code>e(name)</code>, under a name</td>
+<td><code>p50=r(p50)</code></td>
+</tr>
+<tr>
+<td>any expression of the results</td>
+<td><code>ratio=r(p90)/r(p10)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>With a survey design — the option <code>svy</code></strong></p>
+<p>The draws of a survey must follow its design: in each stratum, whole clusters are drawn.</p>
+<pre><code>bootstrap, svy reps(200) seed(1): svy: mean exppc
+bootstrap p50=r(p50), svy reps(200) percentile: summarize exppc [aw=weight], detail
+</code></pre>
+<pre><code>. bootstrap, svy reps(200) seed(1): svy: mean exppc
+
+Bootstrap results — svy: mean exppc
+─────────────────────────────────────────────────────────────────────────────
+         Number of obs   Replications   Method            Resampling
+─────────────────────────────────────────────────────────────────────────────
+                 8,478            200   Rao-Wu   svyset: 425 PSUs, 10 strata
+─────────────────────────────────────────────────────────────────────────────
+
+───────┬─────────────────────────────────────────────────────────────────────────────
+       │ Coefficient   Bootstrap std. err.     z     P&gt;|z|    [95% conf.   interval]
+───────┼─────────────────────────────────────────────────────────────────────────────
+ exppc │     173,791              7,636.74   22.76   0.0000      158,824     188,759
+───────┴─────────────────────────────────────────────────────────────────────────────
+  Note: Normal-based 95% confidence interval (200 replications)
+</code></pre>
+<ul>
+<li><strong>Two <code>svy</code>, two roles.</strong> The option <code>svy</code>, before the colon, makes the draws follow the design:
+  in each stratum, whole clusters are drawn, and each draw is written in the weight of the design.
+  The prefix <code>svy:</code>, after the colon, belongs to the command redone.</li>
+<li><strong>The command must read the weight of the design</strong> — a <code>svy:</code> command, <code>[aw=weight]</code>,
+  <code>[pw=weight]</code> — otherwise <code>bootstrap</code> stops: a command that ignored the weight would give a
+  wrong standard error without a word.</li>
+<li><strong>Without the option</strong>, the draws take rows, not clusters, and the standard error is too small.
+  On data declared by <code>svyset</code>, a note says so:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>The mean of <code>exppc</code>, with the design</th>
+<th>Std. err.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>svy: mean exppc</code> (the formula of the design)</td>
+<td>7,089</td>
+</tr>
+<tr>
+<td><code>bootstrap, svy reps(200): svy: mean exppc</code></td>
+<td>7,637</td>
+</tr>
+<tr>
+<td><code>bootstrap, reps(200): svy: mean exppc</code> (rows drawn)</td>
+<td>4,127</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The method</strong> draws, in each stratum of n clusters, n − 1 of them with replacement (Rao and Wu);
+  for a mean, its standard error comes back to that of the formula as the draws grow.
+  <code>method(naive)</code> draws n clusters, <code>method(bayes)</code> gives each cluster a random weight.</li>
+<li><strong>After <code>bootstrap</code></strong>, <code>lincom</code> and <code>test</code> read the variance of the bootstrap:</li>
+</ul>
+<pre><code>bootstrap, svy reps(200) seed(1): svy: mean exppc, over(sex)
+lincom _b[exppc@2.sex] - _b[exppc@1.sex]
+</code></pre>
+<ul>
+<li><strong><code>wsn(boots)</code></strong> keeps the estimates of the draws in a new dataset of the Workspace, one variable
+  per statistic: <code>histogram p50</code> shows how they spread.</li>
+</ul>
+<h3 id="simulations-simulate">Simulations — simulate</h3>
+<p><code>simulate</code> repeats a command many times and keeps its results, one observation per run: the way to
+check a method on a population whose true value is known.</p>
+<p>The survey is taken as the population; each run draws 200 households and computes a 95 % interval
+of the mean of <code>lexp</code>. The share of intervals that contain the true mean should be near 95 %:</p>
+<pre><code>generate lexp = ln(exppc)
+quietly summarize lexp
+scalar theta = r(mean)
+simulate m=r(mean) se=r(se), reps(500) seed(1): ci means lexp if runiform() &lt; 200/_N
+generate cover = abs(m - theta) &lt;= 1.96*se
+summarize cover
+</code></pre>
+<pre><code>. summarize cover
+───────┬─────────────────────────────────────
+       │ Obs    Mean   Std. dev.   Min   Max
+───────┼─────────────────────────────────────
+ cover │ 500   0.948    0.222249     0     1
+───────┴─────────────────────────────────────
+</code></pre>
+<ul>
+<li><strong>What to keep</strong>: <code>name=exp</code>, any expression of the results (<code>r()</code>, <code>e()</code>, <code>_b[x]</code>, <code>_se[x]</code>);
+  <code>_b</code> and <code>_se</code>, every coefficient and standard error. With nothing written, <code>_b</code> when the
+  command posts coefficients, else every result <code>r()</code>.</li>
+<li><strong>Each run starts from the data as they were</strong> before <code>simulate</code>: the data can be a population
+  that each run samples, with no <code>preserve</code> or <code>restore</code>.</li>
+<li><strong>The results take the place of the active dataset</strong>: 500 observations, the variables <code>m</code> and
+  <code>se</code>. <code>wsn(name)</code> puts them in a new dataset of the Workspace instead.</li>
+<li><strong>A run that fails</strong> gives missing values; their number is said under the results.</li>
+</ul>
+<p><strong>Several commands in a run</strong> are written in braces, one per line, in a script or in the Command
+window. Here each run draws a sample by the survey design, then estimates the mean with its design:</p>
+<pre><code>sysuse bkf98I, clear
+generate lexp = ln(exppc)
+simulate b=_b[lexp] se=_se[lexp], reps(300) seed(2): {
+    sample 4, count by(strata) cluster(psu) generate(w) fpc(M)
+    svyset psu [pw=w], strata(strata) fpc(M)
+    svy: mean lexp
+}
+summarize b se
+</code></pre>
+<p>The standard deviation of <code>b</code> over the runs is the true standard error of the design, 0.104; the
+mean of <code>se</code>, 0.096, is what the formula of <code>svy: mean</code> finds. With 4 clusters in each stratum, the
+formula falls a little short.</p>
+<p><strong>A model</strong> works too: a run can make its own data.</p>
+<pre><code>simulate mean=r(mean), reps(200) seed(3): {
+    clear
+    set obs 50
+    generate x = rnormal(10, 2)
+    summarize x
+}
+</code></pre>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

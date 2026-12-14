@@ -1,0 +1,155 @@
+<!-- title: 2. Installation and Launch — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/02_installation_and_launch.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2 on" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l3" href="#what-you-need">What you need</a>
+<a class="l3" href="#install-aura">Install AURA</a>
+<a class="l3" href="#start-aura">Start AURA</a>
+<a class="l3" href="#what-aura-remembers">What AURA remembers</a>
+<a class="l3" href="#your-startup-script-startaur">Your startup script — start.aur</a>
+<a class="l3" href="#your-aura-folder">Your AURA folder</a>
+<a class="l3" href="#updating-aura">Updating AURA</a>
+<a class="l3" href="#uninstalling-aura">Uninstalling AURA</a>
+<a class="l3" href="#running-aura-from-its-source-developers">Running AURA from its source (developers)</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="2-installation-and-launch">2. Installation and Launch</h2>
+<p>AURA installs like any other Windows program, in a few minutes, and it needs nothing else on the
+computer: its Python and all its libraries come with it. This chapter shows how to install it and
+what happens when it starts: the opening message, your startup script, and what AURA remembers
+from one session to the next. It then shows where AURA keeps your own files and settings, how to
+update or remove it, and, for developers, how to run it from its source.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch02</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="what-you-need">What you need</h3>
+<ul>
+<li><strong>Windows 10 or 11, 64-bit.</strong></li>
+<li>About 250 MB to download, about 900 MB on the disk once installed.</li>
+<li><strong>Nothing else.</strong> AURA brings its own Python and every library it uses: no Python, no pip,
+  no package to install first.</li>
+</ul>
+<h3 id="install-aura">Install AURA</h3>
+<ol>
+<li><strong>Download</strong> <code>AURA-1.8-Setup.exe</code>: the <strong>Download</strong> page of the AURA website, or the
+   <strong>Releases</strong> page of <code>github.com/aabbdd12/aura</code>.</li>
+<li><strong>Run it.</strong> Windows may show a SmartScreen notice, as for any new program that is not signed:
+   click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>
+<p><strong>Choose who AURA is for.</strong> The installer asks first:</p>
+<ul>
+<li><strong>for me only</strong> (the usual choice): AURA goes in your own folder,
+  <code>%LOCALAPPDATA%\Programs\AURA</code>, and no administrator rights are needed;</li>
+<li><strong>for all users</strong> of the computer: AURA goes in <code>C:\Program Files\AURA</code>, and Windows asks
+  for administrator rights.</li>
+</ul>
+</li>
+<li>
+<p><strong>Accept the license</strong> (GNU GPL, version 3). Tick <strong>Create a desktop shortcut</strong> if you want one.</p>
+</li>
+<li><strong>Install.</strong> At the end, leave <strong>Launch AURA</strong> ticked to start it.</li>
+</ol>
+<p>The installer also tells Windows to open the HTML logs of AURA (<code>.hlog</code>) in AURA when you
+double-click them.</p>
+<h3 id="start-aura">Start AURA</h3>
+<ul>
+<li>Open <strong>AURA</strong> from the Start menu, or from the desktop shortcut.</li>
+<li>A small window names the libraries as they load ("Loading statsmodels...", "Loading
+  SciPy..."), then the main window opens.</li>
+<li>The first launch after installing can take up to half a minute: Windows checks the new files.
+  The next launches take a few seconds.</li>
+</ul>
+<p><img alt="AURA just after it starts: the opening message in the Results window" src="../images/guide/launch.png" /></p>
+<p>The Results window starts with the opening message:</p>
+<ul>
+<li>the version of AURA and its release date;</li>
+<li>the Python and the Windows that run it (useful when you report a problem);</li>
+<li>two notes: type <code>help</code> to start, or <strong>Help &gt; Getting Started</strong> for a first tour; and, until
+  you have one, where your startup script is (below).</li>
+</ul>
+<h3 id="what-aura-remembers">What AURA remembers</h3>
+<p>From one session to the next, AURA keeps:</p>
+<ul>
+<li>the size and place of its window, the sizes of its panels, the light or dark theme;</li>
+<li>the <strong>working folder</strong>: AURA starts in the folder you were in when you closed it, unless
+  <strong>Edit &gt; Preferences &gt; General Preferences...</strong>, tab Data, names another one;</li>
+<li>your preferences: the look and the fonts of the windows, the graphs, the zoom of the help window
+  and of the guide, the files opened recently, the packages installed;</li>
+<li>the settings of <code>set</code> written with <code>, permanently</code> (chapter 3).</li>
+</ul>
+<p>They are kept in your AURA folder (below), one small file per subject.</p>
+<h3 id="your-startup-script-startaur">Your startup script — start.aur</h3>
+<p>AURA runs your startup script every time it starts, just after the opening message.</p>
+<ul>
+<li><strong>Tools &gt; Edit Startup Script (start.aur)</strong> opens it in the Script Editor. The first time, it
+  is created with a few examples, written as comments.</li>
+<li>Write in it the commands you would type at each start. For example:</li>
+</ul>
+<pre><code>* My startup script: AURA runs it at every launch.
+cd &quot;C:\Users\Public\Documents&quot;
+set scheme monochrome
+global data &quot;C:/Users/Public/Documents&quot;
+</code></pre>
+<ul>
+<li>A <code>cd</code> in the startup script decides the working folder: it comes after the folder of the
+  last session.</li>
+<li>A command that fails is reported in the Results window; AURA starts anyway.</li>
+</ul>
+<h3 id="your-aura-folder">Your AURA folder</h3>
+<p>AURA keeps what is yours in <code>C:\Users\&lt;you&gt;\AURA\</code>. Installing a new version or uninstalling
+AURA does not touch it.</p>
+<pre><code>AURA\
+    modules\
+        personal\    your own commands (.auru) and your startup script, start.aur
+        plus\        the packages you install (pkg install)
+        base\        more commands, looked for after personal and plus (empty at first)
+    config\          your settings, one file per subject
+    cache\           temporary files
+    logs\            hangs.log, written only if AURA stops answering
+</code></pre>
+<p>The command <code>sysdir</code> lists these folders, with the working folder and the startup script:</p>
+<pre><code>sysdir
+</code></pre>
+<h3 id="updating-aura">Updating AURA</h3>
+<ul>
+<li><strong>Help &gt; Check for Updates…</strong> asks the AURA site on GitHub whether a newer version exists.
+  Nothing is downloaded or installed without you.</li>
+<li><code>set checkupdates on</code> asks at every launch, and writes a note in the Results window when a newer
+  version exists. It is off until you turn it on: AURA does not go on the internet by itself.</li>
+<li><strong>To update</strong>, run the new installer. Choose the same answer as the first time (for me only, or
+  for all users); otherwise Windows keeps two copies of AURA.</li>
+</ul>
+<h3 id="uninstalling-aura">Uninstalling AURA</h3>
+<ul>
+<li><strong>Windows Settings &gt; Apps &gt; Installed apps &gt; AURA &gt; Uninstall.</strong></li>
+<li>Your AURA folder stays, with your settings, your commands and your packages. Delete
+  <code>C:\Users\&lt;you&gt;\AURA</code> yourself if you want them gone too.</li>
+</ul>
+<h3 id="running-aura-from-its-source-developers">Running AURA from its source (developers)</h3>
+<p>With Python 3.15 and the libraries listed in <code>requirements-lock.txt</code>:</p>
+<pre><code>pip install -r requirements-lock.txt
+python main.py
+</code></pre>
+<p>The <em>AURA Developer Guide</em> describes the source and how to add commands.</p>
+</article>
+</div>

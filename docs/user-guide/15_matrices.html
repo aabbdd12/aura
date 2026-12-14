@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Matrices — User Guide — AURA</title>
+<meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2 on" href="15_matrices.html">15. Matrices</a>
+<a class="l3" href="#writing-a-matrix">Writing a matrix</a>
+<a class="l3" href="#elements-parts-and-names">Elements, parts and names</a>
+<a class="l3" href="#calculating-operators">Calculating — operators</a>
+<a class="l3" href="#functions">Functions</a>
+<a class="l3" href="#names-after-a-calculation">Names after a calculation</a>
+<a class="l3" href="#least-squares-by-hand">Least squares by hand</a>
+<a class="l3" href="#matrix-commands">Matrix commands</a>
+<a class="l3" href="#results-of-commands-as-matrices">Results of commands as matrices</a>
+<a class="l3" href="#the-matrix-editor">The Matrix Editor</a>
+<a class="l3" href="#a-block-of-matrix-lines">A block of matrix lines</a>
+<a class="l3" href="#text-and-numbers-together-omatrix">Text and numbers together — omatrix</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="15-matrices">15. Matrices</h2>
+<p>A matrix is a table of numbers kept beside the data: a vector of coefficients, a variance matrix,
+a set of prices for several goods and regions. Many results of AURA are matrices — the coefficients
+of an estimation and their variances, the statistics of <code>summarize</code> — and a few lines of matrix
+algebra compute what no command gives directly. This chapter shows how to write a matrix, read and
+change its elements, name its rows and columns, calculate with operators and functions, estimate a
+regression by hand, use the results of commands as matrices, edit a matrix in a window, and write
+several matrix lines as one block.</p>
+<p>A matrix of AURA is a numpy array: it is fast, has no size limit other than memory, and lives in the
+session until it is dropped or <code>clear all</code> is typed. <code>help matrix</code> lists everything.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch15</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="writing-a-matrix">Writing a matrix</h3>
+<p>A matrix is written with a command that starts with <code>matrix</code>, its name, <code>=</code> and an expression.</p>
+<pre><code>matrix A = (1, 2 \ 3, 4)          a comma between elements, \ between rows
+matrix Z = J(3, 4, 0)             3 rows, 4 columns, all zeros
+matrix X = data(size exppc)       the variables as columns, one row per observation
+matrix S = r(stats)               a result of the last command
+matrix V = e(V)                   the variance matrix of the last estimation
+matrix list A
+</code></pre>
+<pre><code>. matrix list A
+A[2,2]
+           c1        c2
+ r1         1         2
+ r2         3         4
+</code></pre>
+<ul>
+<li><strong><code>matrix list</code></strong> shows a matrix: its name and size, then its rows and columns, named <code>r1</code>,
+  <code>c1</code>… until they get names.</li>
+<li><strong><code>.</code> alone is a missing value</strong>: <code>matrix B = (1, . \ 2, 3)</code>.</li>
+<li><strong><code>data(size exppc)</code></strong> names the columns after the variables; <code>data(x, in(1/100) if(x &gt; 0))</code>
+  takes some observations only.</li>
+<li><strong>A matrix holds numbers only</strong>: a text is refused, and so are rows of different lengths, r(503).</li>
+<li><strong><code>matrix dir</code></strong> lists the matrices with their sizes; <code>matrix drop A B</code> removes some,
+  <code>matrix drop _all</code> all of them; <code>matrix rename A B</code> gives a matrix another name.</li>
+</ul>
+<h3 id="elements-parts-and-names">Elements, parts and names</h3>
+<p>An element is written by its row and its column, by number or by name.</p>
+<pre><code>matrix P = (10, 2 \ 3, 7)
+matrix rownames P = rice maize
+matrix colnames P = north south
+display P[&quot;maize&quot;, &quot;south&quot;]       7
+display P[2,1]                    3
+matrix P[2,1] = 4                 one element changed
+matrix list P, format(%9.2f) title(Prices)
+matrix list P[., &quot;south&quot;]         a part: every row, the column south
+</code></pre>
+<pre><code>. matrix list P, format(%9.2f) title(Prices)
+P[2,2]:  Prices
+           north     south
+  rice     10.00      2.00
+ maize      4.00      7.00
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Writing</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P[2,1]</code></td>
+<td>row 2, column 1, counted from 1</td>
+</tr>
+<tr>
+<td><code>P["maize", "south"]</code></td>
+<td>the same element, by the names</td>
+</tr>
+<tr>
+<td><code>P[2, .]</code>, <code>P[., 1]</code></td>
+<td>a whole row, a whole column</td>
+</tr>
+<tr>
+<td><code>P[1/2, .]</code>, <code>P[., "north"/"south"]</code></td>
+<td>rows 1 to 2; the columns from north to south</td>
+</tr>
+<tr>
+<td><code>matrix P[1,1] = (1, 2 \ 3, 4)</code></td>
+<td>a block placed from that corner</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>As many names as rows or columns</strong>, none twice; a name of several words goes between quotes:
+  <code>matrix rownames P = rice "pearl millet"</code>.</li>
+<li><strong>A row or a column that does not exist</strong> is an error in a matrix command, r(503), and a missing
+  value in an expression: <code>display A[3,1]</code> writes <code>.</code>.</li>
+<li><strong>A large matrix</strong> — more than 100 rows or 20 columns — is listed by its top left corner, with a
+  note that gives its size; <code>matrix list X[21/40, .]</code> lists another part, <code>matrix list X, all</code> all
+  of it, and <code>matrix browse X</code> opens it in the Matrix Editor.</li>
+<li><strong>The rounding noise</strong> of a calculation is shown as 0: <code>P*inv(P)</code> lists the identity, although its
+  elements off the diagonal are about 10⁻¹⁷. The value itself is kept.</li>
+</ul>
+<h3 id="calculating-operators">Calculating — operators</h3>
+<p>Matrices are added, multiplied, transposed and joined with operators.</p>
+<pre><code>matrix C = A'                     the transpose
+matrix D = A*A                    the matrix product
+matrix E = A :* A                 element by element
+matrix F = A \ (5, 6)             a row joined below
+matrix G = A , (5 \ 6)            a column joined to the right
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A'</code></td>
+<td>the transpose: rows become columns</td>
+</tr>
+<tr>
+<td><code>A*B</code></td>
+<td>the matrix product; <code>2*A</code> multiplies each element by 2</td>
+</tr>
+<tr>
+<td><code>A + B</code>, <code>A - B</code></td>
+<td>the sum, the difference, of two matrices of the same size</td>
+</tr>
+<tr>
+<td><code>A :* B</code>, <code>A :/ B</code></td>
+<td>the product, the division, element by element</td>
+</tr>
+<tr>
+<td><code>A :^ k</code></td>
+<td>each element to the power k</td>
+</tr>
+<tr>
+<td><code>A^k</code></td>
+<td>A multiplied by itself k times</td>
+</tr>
+<tr>
+<td><code>A \ B</code></td>
+<td>B below A, with as many columns</td>
+</tr>
+<tr>
+<td><code>A , B</code></td>
+<td>B to the right of A, with as many rows</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Sizes must agree</strong>: <code>A + (1, 2, 3)</code> is refused, r(503), and the message gives the two sizes. A
+  number goes to every element: <code>A - 1</code>.</li>
+<li><strong><code>A/B</code></strong> divides by a number only; element by element is <code>A :/ B</code>.</li>
+<li><strong>A 1 x 1 matrix counts as a number</strong> in a product: <code>s2[1,1] * invsym(X'*X)</code>.</li>
+<li><strong>What does not exist is missing</strong>, never infinite: <code>1/0</code>, <code>log(0)</code>.</li>
+</ul>
+<h3 id="functions">Functions</h3>
+<p>Functions make matrices, transform them, or give one number from them.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I(n)</code></td>
+<td>the n x n identity matrix</td>
+</tr>
+<tr>
+<td><code>J(r, c, v)</code></td>
+<td>an r x c matrix whose elements are all v</td>
+</tr>
+<tr>
+<td><code>inv(A)</code></td>
+<td>the inverse of a square matrix</td>
+</tr>
+<tr>
+<td><code>invsym(A)</code></td>
+<td>the inverse of a symmetric matrix; on a singular one, zeros where a row and a column were dropped</td>
+</tr>
+<tr>
+<td><code>pinv(A)</code>, <code>solve(A, B)</code></td>
+<td>the pseudo-inverse; the X with A*X = B</td>
+</tr>
+<tr>
+<td><code>cholesky(A)</code></td>
+<td>the lower triangular L with L*L' = A</td>
+</tr>
+<tr>
+<td><code>corr(V)</code></td>
+<td>a covariance matrix turned into correlations</td>
+</tr>
+<tr>
+<td><code>diag(v)</code>, <code>vecdiag(A)</code></td>
+<td>a diagonal matrix from a vector; the diagonal of A as a row</td>
+</tr>
+<tr>
+<td><code>vec(A)</code></td>
+<td>the columns stacked into one</td>
+</tr>
+<tr>
+<td><code>colsum(A)</code>, <code>rowsum(A)</code></td>
+<td>the sum of each column, of each row</td>
+</tr>
+<tr>
+<td><code>eigenvalues(A)</code></td>
+<td>the eigenvalues, as a row</td>
+</tr>
+<tr>
+<td><code>hadamard(A, B)</code>, <code>kron(A, B)</code></td>
+<td>the element-by-element product; the Kronecker product</td>
+</tr>
+<tr>
+<td><code>sqrt()</code>, <code>exp()</code>, <code>log()</code>, <code>abs()</code>, <code>round(A, u)</code></td>
+<td>applied to each element</td>
+</tr>
+<tr>
+<td><code>matuniform(r, c)</code></td>
+<td>random numbers between 0 and 1</td>
+</tr>
+<tr>
+<td><code>nullmat(G)</code></td>
+<td>G, or nothing while G does not exist yet</td>
+</tr>
+</tbody>
+</table>
+<p><code>nullmat()</code> lets a loop build a matrix row by row:</p>
+<pre><code>forvalues i = 1/3 {
+    matrix G = nullmat(G) \ (`i', `i'^2)
+}
+</code></pre>
+<p><strong>Functions that give one number</strong> work in any expression, with the name of a matrix:
+<code>display det(A)</code>, <code>generate k = rowsof(A)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rowsof(A)</code>, <code>colsof(A)</code></td>
+<td>the number of rows, of columns</td>
+</tr>
+<tr>
+<td><code>det(A)</code>, <code>trace(A)</code>, <code>rank(A)</code></td>
+<td>the determinant, the sum of the diagonal, the rank</td>
+</tr>
+<tr>
+<td><code>sum(A)</code></td>
+<td>the sum of all the elements</td>
+</tr>
+<tr>
+<td><code>el(A, i, j)</code></td>
+<td>element (i,j); outside the matrix, a missing value</td>
+</tr>
+<tr>
+<td><code>rownumb(A, "x")</code>, <code>colnumb(A, "x")</code></td>
+<td>the number of the row, of the column, named x</td>
+</tr>
+<tr>
+<td><code>issymmetric(A)</code>, <code>matmissing(A)</code></td>
+<td>1 if A is symmetric; 1 if A holds a missing value</td>
+</tr>
+<tr>
+<td><code>mreldif(A, B)</code></td>
+<td>the largest relative difference between A and B</td>
+</tr>
+</tbody>
+</table>
+<h3 id="names-after-a-calculation">Names after a calculation</h3>
+<p>A result keeps the names that still make sense.</p>
+<table>
+<thead>
+<tr>
+<th>Calculation</th>
+<th>Names of the result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2*A</code>, <code>A + B</code>, <code>A - B</code></td>
+<td>those of A</td>
+</tr>
+<tr>
+<td><code>A*B</code></td>
+<td>the rows of A, the columns of B</td>
+</tr>
+<tr>
+<td><code>A'</code>, <code>inv(A)</code></td>
+<td>rows and columns swapped</td>
+</tr>
+<tr>
+<td><code>corr()</code>, <code>cholesky()</code>, <code>invsym()</code>, element by element</td>
+<td>kept</td>
+</tr>
+<tr>
+<td>a part <code>A[2/3, .]</code>, a join <code>A \ B</code></td>
+<td>they follow; a block without names gives r# or c#</td>
+</tr>
+</tbody>
+</table>
+<p>When only one side has names, the other has those AURA shows (<code>r1</code>, <code>c1</code>…), and they move too:
+the inverse of a P with row names only has rows <code>c1</code>, <code>c2</code>.</p>
+<h3 id="least-squares-by-hand">Least squares by hand</h3>
+<p>A few lines of matrix algebra give the coefficients and the standard errors of a regression —
+the same as <code>regress</code>.</p>
+<pre><code>sysuse bkf98I, clear
+generate lexp = ln(exppc)
+generate one = 1
+matrix X = data(size one)
+matrix y = data(lexp)
+matrix b = invsym(X'*X)*X'*y              the coefficients
+matrix e = y - X*b                        the residuals
+matrix s2 = e'*e / (rowsof(X) - colsof(X))
+matrix V = s2[1,1] * invsym(X'*X)         their variance matrix
+matrix list b
+display sqrt(V[1,1])                      the standard error of size
+</code></pre>
+<ul>
+<li><strong><code>b</code></strong> gives −0.06816952 for <code>size</code> and 12.162488 for the constant, and the standard error of
+  <code>size</code> is 0.0016644: the numbers of <code>regress lexp size</code>.</li>
+<li><strong><code>V</code></strong> equals <code>e(V)</code> after that regression: <code>matrix list e(V)</code> shows it.</li>
+</ul>
+<h3 id="matrix-commands">Matrix commands</h3>
+<p>A few commands make matrices from the data, or variables from matrices.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matrix accum XX = size lexp</code></td>
+<td>X'X from the data, with a column of ones last; weights, <code>noconstant</code>, <code>deviations</code>, <code>means(M)</code></td>
+</tr>
+<tr>
+<td><code>matrix symeigen Q lam = XX</code></td>
+<td>the eigenvectors (columns of Q) and eigenvalues (row lam) of a symmetric matrix, from the largest</td>
+</tr>
+<tr>
+<td><code>matrix svd U w V = A</code></td>
+<td><code>A = U*diag(w)*V'</code>, the singular values from the largest</td>
+</tr>
+<tr>
+<td><code>matrix score yhat = b</code></td>
+<td>b times the variables its columns name: after <code>matrix b = e(b)</code>, the prediction of the model</td>
+</tr>
+<tr>
+<td><code>mkmat size lexp, matrix(M)</code></td>
+<td>variables as the columns of a matrix</td>
+</tr>
+<tr>
+<td><code>svmat M, names(col)</code></td>
+<td>the columns of a matrix as variables</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>svmat</code></strong> refuses a name that is already a variable, r(110); <code>names(stub)</code> gives other names.</li>
+<li><strong><code>matrix accum</code></strong> says how many observations it used: <code>(8,478 observations)</code>.</li>
+</ul>
+<h3 id="results-of-commands-as-matrices">Results of commands as matrices</h3>
+<p>The commands leave matrices among their results; a matrix command reads them by their names.</p>
+<pre><code>summarize exppc size
+matrix S = r(stats)
+matrix list S
+regress lexp size
+matrix b = e(b)
+matrix list e(V)
+</code></pre>
+<pre><code>. matrix list S
+S[2,5]
+                N       mean         sd        min        max
+ exppc       8478  190847.18  412611.56  1608.4286   17238569
+  size       8478  7.4910356  5.1791182          1         39
+</code></pre>
+<ul>
+<li><strong><code>r(stats)</code></strong> of <code>summarize</code> is one row per variable: N, mean, standard deviation, minimum,
+  maximum.</li>
+<li><strong><code>e(b)</code></strong> and <strong><code>e(V)</code></strong> of an estimation are the coefficients and their variance matrix, named
+  after the regressors (<code>size</code>, <code>_cons</code>).</li>
+<li><strong><code>return list</code></strong> and <strong><code>ereturn list</code></strong> list the results of the last command and of the last
+  estimation, matrices included.</li>
+<li>A module can return a matrix of its own: <code>return matrix T = M</code> (chapter 16).</li>
+</ul>
+<h3 id="the-matrix-editor">The Matrix Editor</h3>
+<p>The Matrix Editor shows a matrix as a sheet; in Edit mode, a value is typed into a cell.</p>
+<p><img alt="The Matrix Editor" src="../images/guide/matrix_editor.png" /></p>
+<ul>
+<li><strong><code>matrix edit P</code></strong> opens a matrix to change it; <strong><code>matrix edit X, rows(3) cols(4)</code></strong> makes a new
+  one, of missing values (<code>fill(0)</code>: of zeros); <strong><code>matrix browse e(V)</code></strong> shows a result, read only.</li>
+<li><strong>Data &gt; Matrix Editor</strong> and <strong>Data &gt; New Matrix</strong> open the same window.</li>
+<li><strong>The names</strong> are typed in their own bands, above and on the left, with a double click.</li>
+<li><strong>+ Row</strong>, <strong>+ Column</strong>, <strong>− Rows</strong> and <strong>− Columns</strong> add or remove rows and columns.</li>
+<li><strong>Each change is a command</strong>: <code>matrix P[2,1] = 4</code> for a cell, <code>matrix P[1,1] = (…)</code> for a
+  block pasted from a spreadsheet, <code>matrix colnames P = …</code> for a name.</li>
+<li><strong>The changes wait in a draft</strong>: the window shows them, the matrix of the session does not
+  change, and the bar below counts them (<em>1 change not written</em>).</li>
+<li><strong>Update</strong> writes them in Review, as one command or a <code>matrix:</code> block; a script with these lines
+  makes the matrix again. <strong>Discard</strong> forgets them.</li>
+<li><strong>Close</strong> closes the window; with changes not written, it asks first whether to write them.</li>
+</ul>
+<h3 id="a-block-of-matrix-lines">A block of matrix lines</h3>
+<p>Between <code>matrix:</code> and <code>end matrix</code>, each on a line of its own, every line is a matrix statement
+written without the word <code>matrix</code>.</p>
+<pre><code>matrix:
+    P = (10, 2 \ 3, 7)
+    rownames P = rice maize
+    Pi = inv(P)
+    list Pi
+end matrix
+</code></pre>
+<ul>
+<li><strong>Each line runs</strong> as <code>matrix</code> followed by it, and Review keeps it so.</li>
+<li><strong>The Results window</strong> shows the block as it is written.</li>
+<li><strong>A block goes</strong> in a script, in lines pasted, inside a loop, or in the Command window, which waits
+  for <code>end matrix</code>. A block without <code>end matrix</code> is refused, r(198).</li>
+<li><strong>Other commands</strong> (<code>display</code>, <code>generate</code>) go outside the block.</li>
+</ul>
+<h3 id="text-and-numbers-together-omatrix">Text and numbers together — omatrix</h3>
+<p>An <code>omatrix</code> is a table of rows and columns that holds text as well as numbers: a way to carry
+labels and values together, not to calculate.</p>
+<pre><code>omatrix T = data(zone sex size)
+omatrix S = T[1/3, .]
+matrix M = T[., 3]                a column of numbers, back to a matrix
+omatrix P = (&quot;Dakar&quot;, 350 \ &quot;Thies&quot;, 200)
+omatrix colnames P = city price
+omatrix P[2,2] = 210              one element changed
+omatrix P = P \ (&quot;Kaolack&quot;, 250)  a row joined below
+omatrix list P
+</code></pre>
+<pre><code>. omatrix list P
+P[3,2]
+───┬─────────────────
+   │   city    price
+───┼─────────────────
+ 1 │   Dakar     350
+ 2 │   Thies     210
+ 3 │ Kaolack     250
+───┴─────────────────
+</code></pre>
+<ul>
+<li><strong>Each column holds numbers or texts.</strong> A text written in a column of numbers makes it a column
+  of texts, its numbers kept as written; when every cell reads as a number again, or is empty,
+  it is numbers again.</li>
+<li><strong><code>omatrix edit P</code></strong> opens the Omatrix Editor, which works as the Matrix Editor: a cell takes a
+  number or a text, the changes wait until <strong>Update</strong>. <code>omatrix edit T, rows(3) cols(2)</code> makes a
+  new omatrix; <code>omatrix browse P</code> shows one, read only.</li>
+<li><code>omatrix list</code>, <code>omatrix dir</code>, <code>omatrix drop</code>, <code>omatrix rename</code>, <code>rownames</code> and <code>colnames</code> work
+  as for matrices; a large omatrix is listed by its corner, <code>, all</code> lists it whole.</li>
+<li>For most uses, a matrix with named rows and columns, or a dataset, is the simpler choice.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

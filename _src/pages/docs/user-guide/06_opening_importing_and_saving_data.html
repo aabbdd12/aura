@@ -1,0 +1,388 @@
+<!-- title: 6. Opening, Importing and Saving Data — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/06_opening_importing_and_saving_data.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2 on" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l3" href="#the-working-folder">The working folder</a>
+<a class="l3" href="#opening-a-dataset-use">Opening a dataset — use</a>
+<a class="l3" href="#the-datasets-delivered-with-aura-sysuse">The datasets delivered with AURA — sysuse</a>
+<a class="l3" href="#importing-a-file-import">Importing a file — import</a>
+<a class="l3" href="#the-import-window">The import window</a>
+<a class="l3" href="#typing-data-input">Typing data — input</a>
+<a class="l3" href="#saving-save">Saving — save</a>
+<a class="l3" href="#exporting-for-another-program-export">Exporting for another program — export</a>
+<a class="l3" href="#what-each-format-keeps">What each format keeps</a>
+<a class="l3" href="#files-on-the-disk">Files on the disk</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="6-opening-importing-and-saving-data">6. Opening, Importing and Saving Data</h2>
+<p>Data reach AURA in three ways: you open a dataset saved by AURA or Stata, you import a file made
+by another program — a text file, a spreadsheet, an SPSS or SAS file — or you type the data
+yourself. When the work is done, you save it in AURA's own format, which keeps everything, or
+export it for another program. This chapter shows where AURA looks for files, how to open,
+import and type data, what AURA tells you about a file it reads, how to save and export, what
+each format keeps, and the commands that handle files on the disk.</p>
+<p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch06</code>:
+<strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
+<h3 id="the-working-folder">The working folder</h3>
+<p>AURA reads and writes files in the working folder, unless you give the full path of a file.</p>
+<pre><code>cd                        shows the working folder (pwd too)
+cd &quot;C:\data&quot;              changes it
+cd ..                     goes up one folder
+dir                       lists its files
+dir *.csv                 only the files that end with .csv
+</code></pre>
+<ul>
+<li>The status bar shows the working folder (<strong>Path</strong>).</li>
+<li>AURA starts in the folder you were in when you closed it (chapter 2).</li>
+<li>A path with spaces goes between quotes: <code>"C:\My data\survey.dta"</code>. Forward slashes work too:
+  <code>"C:/data/survey.dta"</code>.</li>
+</ul>
+<h3 id="opening-a-dataset-use">Opening a dataset — use</h3>
+<p><code>use</code> opens a dataset and makes it the active one.</p>
+<pre><code>use &quot;C:\data\survey.dta&quot;
+use survey
+use &quot;https://aabbdd12.github.io/aura-learning/data/village.csv&quot;
+</code></pre>
+<ul>
+<li><strong>File &gt; Open Data...</strong> chooses the file in a window, then runs the same <code>use</code> command, which
+  goes to Review.</li>
+<li><strong>File &gt; Open Recent</strong> lists the data files opened lately (ten, the last first) and opens one
+  with the same <code>use</code> command; <strong>Clear Recent</strong> empties the list.</li>
+<li><strong>A name without an extension</strong> is read as <code>name.aura</code>, else <code>name.dta</code>.</li>
+<li><strong>A file on the web</strong> is opened from its address.</li>
+<li><strong>The dataset goes into the Workspace</strong>, under the name of its file, and becomes active. The
+  datasets that were open stay open (chapter 7).</li>
+<li><strong>A file already open</strong> is opened again in its place. If its data were changed since, it is
+  opened beside them under another name (<code>survey_2</code>): nothing is lost. <code>use survey, clear</code> reads
+  it again in its place, leaving the changes aside.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Files <code>use</code> opens</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.aura</code></td>
+<td>datasets saved by AURA</td>
+</tr>
+<tr>
+<td><code>.dta</code></td>
+<td>Stata datasets</td>
+</tr>
+<tr>
+<td><code>.csv</code>, <code>.txt</code>, <code>.tsv</code></td>
+<td>text files</td>
+</tr>
+<tr>
+<td><code>.xlsx</code>, <code>.xls</code>, <code>.ods</code></td>
+<td>spreadsheets</td>
+</tr>
+<tr>
+<td><code>.sav</code>, <code>.por</code>, <code>.sas7bdat</code>, <code>.xpt</code></td>
+<td>SPSS and SAS files</td>
+</tr>
+<tr>
+<td><code>.parquet</code>, <code>.feather</code>, <code>.json</code></td>
+<td>other formats of data</td>
+</tr>
+</tbody>
+</table>
+<p>A Stata file brings its labels, its display formats and, when it has one, its survey design:
+AURA says so under the number of observations.</p>
+<h3 id="the-datasets-delivered-with-aura-sysuse">The datasets delivered with AURA — sysuse</h3>
+<p>Some thirty datasets come with AURA — those of the examples, the manuals and the course.
+<code>sysuse</code> opens them by their name, wherever AURA is installed.</p>
+<pre><code>sysuse list
+sysuse bkf98I, clear
+</code></pre>
+<ul>
+<li><code>sysuse list</code> gives each dataset with its observations, its variables and what it holds.</li>
+<li>These datasets stay as they are: what you change is the copy in memory. To keep your work,
+  save it under another name: <code>save my_bkf98I</code>.</li>
+</ul>
+<h3 id="importing-a-file-import">Importing a file — import</h3>
+<p><code>import</code> reads a file made by another program, and says what it understood of it.</p>
+<pre><code>import prices.csv
+import &quot;survey.xlsx&quot;, sheet(Household)
+import &quot;enquete.sav&quot;
+</code></pre>
+<p>In a text file, AURA finds the separator (comma, semicolon, tab, spaces), the decimal comma and
+the encoding of the accents, and says what it found under the number of observations:</p>
+<pre><code>. import prices.csv
+Imported: prices.csv
+(6 observations, 5 variables)
+(separator: semicolon)
+(read as dates: visit; import …, text(visit) keeps the text)
+(decimal comma: income)
+(code: the zeros at the beginning are lost; import …, text(code) keeps them)
+(read as missing: n/a (income))
+</code></pre>
+<p>Read these notes: they tell you what to check, and how to read the file otherwise.</p>
+<ul>
+<li><strong>Dates.</strong> A column written <code>2024-03-05</code> (year, month, day) is read as dates. A date written
+  <code>05/03/2024</code> may be the 5th of March or the 3rd of May: it stays text, and <code>date()</code> reads it
+  (chapter 8).</li>
+<li><strong>Codes.</strong> A code written <code>01034</code> loses its first zero if it is read as a number; <code>text(code)</code>
+  keeps it as text.</li>
+<li><strong>Missing values.</strong> An empty place, a point and words such as <code>NA</code> or <code>n/a</code> are read as
+  missing, and AURA names them.</li>
+<li><strong>Numbers.</strong> <code>1,100</code> may be eleven hundred or one and a tenth: AURA does not choose, and the
+  column stays text unless <code>decimal()</code> or <code>numeric()</code> says so.</li>
+<li><strong>Labels.</strong> An SPSS or SAS file brings its variable and value labels.</li>
+</ul>
+<p>The options of <code>import</code> that change the reading:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>delimiter(semicolon)</code></td>
+<td>the separator: <code>comma</code>, <code>tab</code>, <code>space</code>, <code>semicolon</code>, <code>pipe</code>, or a character</td>
+</tr>
+<tr>
+<td><code>decimal(comma)</code></td>
+<td>the decimal sign: <code>point</code>, <code>comma</code>, or <code>any</code></td>
+</tr>
+<tr>
+<td><code>varnames(0)</code></td>
+<td>the first line holds data, not names; the variables are named <code>v1</code>, <code>v2</code>…</td>
+</tr>
+<tr>
+<td><code>skip(2)</code></td>
+<td>leaves out the first lines: a title, a date</td>
+</tr>
+<tr>
+<td><code>text(code)</code></td>
+<td>keeps these columns as text</td>
+</tr>
+<tr>
+<td><code>numeric(income)</code></td>
+<td>reads these columns as numbers; what is not a number is missing, and listed</td>
+</tr>
+<tr>
+<td><code>missing(-99 "no answer")</code></td>
+<td>the words that mean a missing value</td>
+</tr>
+<tr>
+<td><code>sheet(Household)</code></td>
+<td>the sheet of a workbook (the first one otherwise)</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>reads again a file already open, in its place</td>
+</tr>
+</tbody>
+</table>
+<p>Before opening a text file, <code>type prices.csv</code> shows it as it is.</p>
+<h3 id="the-import-window">The import window</h3>
+<p><strong>File &gt; Import Data...</strong> opens a text file in a window, to see how it will be read before
+reading it. For a spreadsheet or another kind of file, it runs <code>import</code> directly.</p>
+<p><img alt="The import window: what AURA found, the file as it is, the data as they will be read, and the lines to look at" src="../images/guide/import_window.png" /></p>
+<ul>
+<li><strong>Delimiters</strong> and <strong>Reading</strong> show what AURA found: change them if it is wrong.</li>
+<li><strong>The File, As It Is</strong> shows the file; the lines to look at are marked.</li>
+<li><strong>The Data, As They Will Be Read</strong> shows each column with its kind: number, text, date.
+  A click on the name of a column changes its name, or how it is read (number, text, not read).</li>
+<li><strong>Compact</strong> means that every line has the values expected; <strong>Warning</strong>, that some have more or
+  fewer. Here, line 6 has one value too many.</li>
+<li><strong>To Look At</strong> lists what deserves a look: a line, a column, a value, and how it is read.</li>
+<li>The command at the bottom is the one <strong>Import</strong> runs. It holds only what you changed, and goes
+  to Review: the same import can be run again without the window.</li>
+</ul>
+<h3 id="typing-data-input">Typing data — input</h3>
+<p><code>input</code> turns a few lines typed in the Command window, or in a script, into a dataset.</p>
+<pre><code>input str10 name size income
+Amina 5 120
+Boubacar 3 200
+&quot;El Hadj&quot; 4 .
+end
+</code></pre>
+<ul>
+<li>The first line gives the names; a type (<code>byte</code>, <code>int</code>, <code>long</code>, <code>float</code>, <code>double</code>, <code>str10</code>)
+  applies to the name after it. Without a type, AURA chooses from the values.</li>
+<li>Each line is one observation. A text with a space goes between quotes; a value not known is a
+  point; <code>end</code> closes the block.</li>
+<li>A line with too few or too many values is refused; in the Command window it stays in the box,
+  to be corrected.</li>
+<li>The data typed are a new dataset of the Workspace, made active: <code>inp_data1</code>, <code>inp_data2</code>…, or
+  the name given by <code>wsn(name)</code>. The dataset that was active stays in the Workspace.</li>
+</ul>
+<h3 id="saving-save">Saving — save</h3>
+<p><code>save</code> writes the active dataset in AURA's own format, <code>.aura</code>, which keeps everything.</p>
+<pre><code>save prices
+save &quot;C:\data\prices.aura&quot;
+save prices, replace
+save
+</code></pre>
+<ul>
+<li><strong>File &gt; Save Data (.aura)...</strong> does the same, the file chosen in a window.</li>
+<li><strong>A name without an extension</strong> is saved as <code>name.aura</code>.</li>
+<li><strong>A file is never written over by accident.</strong> If the file exists, <code>save</code> is refused unless you
+  write <code>, replace</code>. <code>save</code> alone writes again the <code>.aura</code> file the dataset came from.</li>
+<li><strong>The old file stays whole</strong> until the new one is complete: a full disk, or a computer that
+  stops, does not damage it.</li>
+<li><strong>The message gives the full path</strong> of the file written.</li>
+<li><strong>When AURA closes</strong>, it names the datasets whose changes are nowhere on the disk, and asks:
+  save, close without saving, or stay.</li>
+</ul>
+<p>A <code>.aura</code> file holds the data and what AURA knows about them: variable and value labels, notes,
+display formats, the survey design.</p>
+<h3 id="exporting-for-another-program-export">Exporting for another program — export</h3>
+<p><code>export</code> writes the active dataset in the format of another program. The extension of the file
+chooses the format.</p>
+<pre><code>export &quot;prices.dta&quot;
+export &quot;prices.xlsx&quot;
+export &quot;prices.csv&quot;, replace
+</code></pre>
+<ul>
+<li><strong>File &gt; Export Data As</strong> offers the formats, each with its window to choose the file.</li>
+<li>A Stata file is written in format 118: Stata 14 to 19 open it, whatever their edition.</li>
+<li><code>export</code> says what the file cannot hold:</li>
+</ul>
+<pre><code>. export &quot;bkf.dta&quot;
+Exported: C:\Users\Public\Documents\bkf.dta
+(8478 observations, 15 variables)
+(not kept in a .dta file: survey design)
+(a .aura file keeps them)
+(after opening the file, declare the design again: svyset psu [pw=weight], strata(strata))
+</code></pre>
+<h3 id="what-each-format-keeps">What each format keeps</h3>
+<p>What a file keeps depends on its format; <code>save</code> and <code>export</code> always say what is left out.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Values</th>
+<th>Variable labels</th>
+<th>Value labels</th>
+<th>Display formats</th>
+<th>Notes</th>
+<th>Survey design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.aura</code></td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>.dta</code> (Stata), <code>.sav</code> (SPSS)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>.por</code> (SPSS), <code>.xpt</code> (SAS)</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>.csv</code>, <code>.xlsx</code>, <code>.ods</code>, <code>.parquet</code>, <code>.feather</code>, <code>.json</code></td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>Keep your work in <code>.aura</code>; export a copy for the others.</p>
+<p><strong>The survey design.</strong> The design of a survey — its strata, its clusters (the primary sampling
+units) and its weights — is declared once with <code>svyset</code>, and <code>svydes</code> describes it (chapter 13).
+What happens to it from file to file:</p>
+<ul>
+<li><strong>A <code>.aura</code> file keeps it.</strong> Open the file again and the design is there.</li>
+<li><strong>A Stata file brings it</strong> when it was declared in Stata. AURA reads it and says so:
+  <code>(survey design imported from .dta: weight=weight, psu=psu, strata=strata)</code>.</li>
+<li><strong>An exported file leaves it out</strong>, a <code>.dta</code> file too. The message of <code>export</code> gives the
+  <code>svyset</code> command to type after opening the file, in AURA or in Stata (example above).</li>
+</ul>
+<p>A grouping made by <code>xtile …, proportions</code> (chapter 10) is kept in a <code>.aura</code> file only, like the
+design.</p>
+<h3 id="files-on-the-disk">Files on the disk</h3>
+<p>A few commands handle files without leaving AURA.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dir</code>, <code>dir *.csv</code></td>
+<td>lists the files of the working folder (<code>ls</code> too)</td>
+</tr>
+<tr>
+<td><code>type prices.csv</code></td>
+<td>shows a text file; <code>lines(10)</code>, its first lines only</td>
+</tr>
+<tr>
+<td><code>copy "a.csv" "b.csv"</code></td>
+<td>copies a file; <code>, replace</code> writes over an existing one</td>
+</tr>
+<tr>
+<td><code>frename "a.csv" "b.csv"</code></td>
+<td>renames or moves a file (<code>mv</code> too)</td>
+</tr>
+<tr>
+<td><code>erase "a.csv"</code></td>
+<td>deletes a file (<code>rm</code> too)</td>
+</tr>
+<tr>
+<td><code>mkdir "results"</code></td>
+<td>makes a folder</td>
+</tr>
+<tr>
+<td><code>rmdir "results"</code></td>
+<td>removes an empty folder</td>
+</tr>
+<tr>
+<td><code>shell</code> <em>command</em></td>
+<td>runs a command of Windows (<code>!</code> too)</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>

@@ -1,0 +1,656 @@
+<!-- title: 18. Inside AURA — Developer Guide — AURA | description: The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages. | nav: learn | out: docs/developer-guide/18_inside_aura.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2 on" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l3" href="#the-files-of-aura">The files of AURA</a>
+<a class="l3" href="#from-a-typed-line-to-a-result">From a typed line to a result</a>
+<a class="l3" href="#adding-a-command-of-aura">Adding a command of AURA</a>
+<a class="l3" href="#results-tables-and-graphs">Results, tables and graphs</a>
+<a class="l3" href="#errors-and-their-codes">Errors and their codes</a>
+<a class="l3" href="#the-windows">The windows</a>
+<a class="l3" href="#what-aura-keeps-between-sessions">What AURA keeps between sessions</a>
+<a class="l3" href="#speed">Speed</a>
+<a class="l3" href="#tests">Tests</a>
+<a class="l3" href="#building-and-publishing">Building and publishing</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="18-inside-aura">18. Inside AURA</h2>
+<p>The chapters before this one write modules: files that AURA finds and runs, without changing AURA.
+This chapter is for the developer who changes AURA itself: a command built into it, a window, a
+catalogue, the build. It says where each part lives, what a typed line goes through, and every
+place a new command of AURA must be declared. The code is AURA's source, in the folder where you
+cloned it.</p>
+<h3 id="the-files-of-aura">The files of AURA</h3>
+<p>AURA's source is one folder. The program starts in <code>main.py</code>; the rest is grouped by what it
+does.</p>
+<table>
+<thead>
+<tr>
+<th>Folder or file</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main.py</code></td>
+<td>the main window, <code>AURAApp</code>, and the start of the program</td>
+</tr>
+<tr>
+<td><code>gui/</code></td>
+<td>the parts of the windows: the main window's mixins (<code>app_console.py</code>, <code>app_workspace.py</code>…), menus (<code>menu.py</code>), dialog boxes, editors, the AURA Viewer (<code>qt_viewer/</code>)</td>
+</tr>
+<tr>
+<td><code>gui_dialogs.py</code></td>
+<td>the dialog boxes of AURA's commands, and their base class <code>BaseStatDialog</code></td>
+</tr>
+<tr>
+<td><code>core/</code></td>
+<td>the engine: reading a command, running it, the session, the data, the results, the tables, the errors</td>
+</tr>
+<tr>
+<td><code>commands/</code></td>
+<td>commands built into AURA, one file each or a few related ones</td>
+</tr>
+<tr>
+<td><code>auru/</code></td>
+<td>commands of AURA written as modules (<code>.auru</code>, <code>.py</code>), every help page (<code>.aurh</code>), the data of <code>sysuse</code> (<code>data/</code>)</td>
+</tr>
+<tr>
+<td><code>modules/</code></td>
+<td>the graph engine (<code>graph_engine.py</code>), the data editor, the script and module editors</td>
+</tr>
+<tr>
+<td><code>daap/</code>, <code>subsim/</code>, <code>desyco/</code></td>
+<td>the three packages that come with AURA: their commands, boxes, manuals</td>
+</tr>
+<tr>
+<td><code>auradb/</code></td>
+<td>the language of dialog boxes, the Dialog Studio, the reference pages (<code>inject/</code>)</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>the guides: one file per chapter in <code>guide/</code> and <code>dev_guide/</code>, the pages built from them, the pictures</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>the programs that write files from the code: guides, help pages, catalogues, the version</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>the tests of AURA; <code>packages/daap/tests</code> holds those of DAAP</td>
+</tr>
+<tr>
+<td><code>examples/</code></td>
+<td>the examples of the two guides, one folder per chapter</td>
+</tr>
+<tr>
+<td><code>aura.spec</code>, <code>installer/</code></td>
+<td>the build of <code>AURA.exe</code> (PyInstaller) and of its installer (Inno Setup)</td>
+</tr>
+</tbody>
+</table>
+<p><code>main.py</code> is short on purpose. <code>AURAApp</code> is the main window and its commands; what it shows is
+written in six mixins of <code>gui/</code>, one per part of the window.</p>
+<pre><code class="language-python">class AURAApp(ThemeMixin, StatusBarMixin, LayoutMixin, StartupProfileMixin,
+              ConsolePanelMixin, WorkspaceMixin):
+</code></pre>
+<p>They share the same <code>self</code>: a mixin is a file of methods, not a separate object. A method of
+the console calls one of the workspace as <code>self._ws_get_active()</code>, wherever it is written.</p>
+<h3 id="from-a-typed-line-to-a-result">From a typed line to a result</h3>
+<p>A line typed in the Command window, run by a script, or sent by a dialog box goes to one method:
+<code>ExecutionEngine.execute_text(line)</code> in <code>core/execution_engine.py</code>. It returns the results to show,
+a list of <code>AURAResult</code>. The steps follow, in the order the code takes them.</p>
+<ol>
+<li><strong>Lines that are not commands.</strong> A comment returns nothing. <code>graph mpl</code> and a <code>py:</code> block are
+   run as Python, before any macro is replaced: the Python stays as written.</li>
+<li><strong>Comments and macros.</strong> <code>/* */</code> is taken out; texts in <code>¨…¨</code> are put aside
+   (<code>core.quoting.protect</code>); <code>`local'</code>, <code>$global</code> and <code>`=exp'</code> are replaced
+   (<code>core.macros.expand</code>).</li>
+<li><strong>Prefixes read before the results.</strong> <code>bootstrap</code> and <code>simulate</code> take the rest of the line as
+   their command, with <code>r()</code> and <code>e()</code> still written: they read them after each run.</li>
+<li><strong>Results in the text.</strong> <code>r(mean)</code>, <code>e(N)</code>, <code>_b[x]</code> are replaced by their values
+   (<code>macros.expand_results</code>); every quoted text becomes one plain <code>"…"</code> (<code>quoting.strings</code>).</li>
+<li><strong>Other prefixes.</strong> <code>by</code> and <code>bysort</code> run the command for each group
+   (<code>commands/by_prefix.py</code>); <code>eststo:</code> runs it, then stores it (<code>commands/esttab.py</code>).</li>
+<li><strong>Macro commands.</strong> <code>local</code>, <code>global</code>, <code>scalar</code>, <code>matrix</code>, <code>tokenize</code>… are run by
+   <code>macros.apply</code> and never reach the reader of commands.</li>
+<li><strong>Reading.</strong> <code>AURAParser.parse</code> (<code>core/command_parser.py</code>) gives a <code>Command</code>: its name, its
+   variables, <code>if</code>, <code>in</code>, the weight, the options, the prefixes <code>quietly</code> and <code>capture</code>, a <code>svy:</code>.</li>
+<li><strong>Running.</strong> <code>ExecutionEngine.execute(parsed)</code> checks, then runs the command.</li>
+</ol>
+<p><code>execute</code> does its checks first, in this order, and any of them stops the command with its
+code.</p>
+<ul>
+<li><strong>Where <code>if</code> and <code>in</code> are written</strong>, and whether the command takes them
+  (<code>core.qualifiers.check_qualifier_place</code>, <code>mark_sample</code>). The rows chosen are evaluated once,
+  on the whole dataset, and given to the command as <code>parsed.sample</code>.</li>
+<li><strong>The options</strong>, against the command's catalogue (<code>core.option_guard.check_options</code>), and the
+  type of the weight (<code>core.weights.check_weight</code>). Only for a command of AURA: a module of the
+  user checks its own with <code>args()</code>.</li>
+<li><strong>A weight with DAAP or SUBSIM</strong>: refused, r(101); their weight is the survey design's.</li>
+<li><strong>A weight written as an expression</strong>, <code>[aw=hhsize*weight]</code>: computed into a column for the
+  time of the command (<code>_weight_expression</code>).</li>
+</ul>
+<p>Then the command runs. A command built into AURA, found in the registry, runs first
+(<code>_execute_builtin</code>); otherwise AURA looks for a module (<code>_execute_plugin</code>), in this order:</p>
+<ol>
+<li>a module made the command of the session: by Execute or <code>do module.auru</code> (a copy in the
+   session's folder), or a module the AI has just written;</li>
+<li>the user's personal folder, the packages installed (<code>plus/</code>), the folders mounted;</li>
+<li>AURA's own modules, in <code>auru/</code>;</li>
+<li>the current folder, for a project's own <code>.auru</code> files.</li>
+</ol>
+<p>The names of AURA's commands are AURA's: a module of the user replaces one written as a module
+(<code>regress</code>, <code>generate</code>…) for the session only, and never one built into the engine
+(<code>tabulate</code>, <code>ineq</code>…). Chapter 2 says how this looks to the developer of a module.</p>
+<p>What the command returns becomes results. An error raised as <code>AURAError</code> becomes a red result
+with its code (<code>r(111);</code>), sets <code>_rc</code>, and goes to the Problems panel when a script runs;
+<code>capture</code> keeps only the code. At the end, the values the command kept (<code>r()</code>, <code>e()</code>) go to the
+archive of results (<code>session.commit_command_results</code>, <code>core/returns.py</code>).</p>
+<h3 id="adding-a-command-of-aura">Adding a command of AURA</h3>
+<p>A command built into AURA is a Python function <code>run(session, parsed)</code> in <code>commands/</code>, registered
+in <code>ExecutionEngine._build_default_registry</code>. <code>total</code> is a good example: it reads variables,
+<code>if</code>, <code>in</code>, weights and options, and keeps <code>e()</code> results.</p>
+<pre><code class="language-python">from commands.total import run_total
+registry.register(&quot;total&quot;, run_total)        # totals and their SEs
+</code></pre>
+<p>The function, <code>run_total(session, parsed)</code>, receives the session and the command read, as a
+module does, and raises <code>AURAError</code> with a code when something is wrong. Its first lines make the
+usual checks.</p>
+<table>
+<thead>
+<tr>
+<th>What <code>run_total</code> does</th>
+<th>With</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>no data in memory: r(459)</td>
+<td><code>raise AURAError("no data in memory", code=Codes.NO_DATA)</code></td>
+</tr>
+<tr>
+<td>no variable: r(100)</td>
+<td><code>Codes.VARLIST_REQUIRED</code>, with a hint</td>
+</tr>
+<tr>
+<td>the rows of <code>if</code> and <code>in</code></td>
+<td><code>qualifiers.select(df, parsed.if_cond, parsed.obs_range, session)</code></td>
+</tr>
+<tr>
+<td>the rows a weight keeps</td>
+<td><code>core.weights.weight_rows(values, wtype, name)</code></td>
+</tr>
+<tr>
+<td>the results kept</td>
+<td><code>session.post_results(e, kind="e")</code>, then <code>session.set_estimation_model(…)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Registering the function makes the command run. It is not enough for it to behave as a command
+of AURA: each part of AURA that checks or shows commands keeps its own list. The table says
+where <code>total</code> is declared in each.</p>
+<table>
+<thead>
+<tr>
+<th>Part of AURA</th>
+<th>Where</th>
+<th><code>total</code> there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>its options</td>
+<td><code>core/option_guard.py</code>, <code>ALLOWED_OPTIONS</code></td>
+<td><code>{"level", "noheader", "over", "vce"}</code></td>
+</tr>
+<tr>
+<td>the shortest form of an option</td>
+<td><code>core/option_guard.py</code>, <code>ABBREVIATIONS</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>its weights</td>
+<td><code>core/weights.py</code>, <code>ALLOWED_WEIGHTS</code></td>
+<td><code>{"fweight", "iweight", "pweight"}</code></td>
+</tr>
+<tr>
+<td><code>if</code> and <code>in</code></td>
+<td><code>core/qualifiers.py</code>, <code>TAKES_IFIN</code> (or <code>TAKES_IN_ONLY</code>)</td>
+<td>in <code>TAKES_IFIN</code></td>
+</tr>
+<tr>
+<td>lists of variables (<code>x*</code>, <code>a-b</code>)</td>
+<td><code>core/varlists.py</code>, <code>COMMANDS</code></td>
+<td>in it</td>
+</tr>
+<tr>
+<td>run for each group by <code>by</code></td>
+<td><code>commands/by_prefix.py</code>, <code>REPEATED</code></td>
+<td>in it</td>
+</tr>
+<tr>
+<td>its help page</td>
+<td><code>auru/total.aurh</code></td>
+<td>its syntax line writes <code>{cmd:TOTal}</code></td>
+</tr>
+<tr>
+<td>its error codes</td>
+<td><code>core/errors.py</code>, <code>MEANINGS</code></td>
+<td>100, 111, 459, 2000… already there</td>
+</tr>
+<tr>
+<td>its dialog box</td>
+<td><code>gui_dialogs.py</code>, then <code>gui/command_dialogs.py</code>, <code>_BUILDERS</code></td>
+<td><code>db total</code> opens the box of <code>svy: total</code></td>
+</tr>
+<tr>
+<td>its menu entry</td>
+<td><code>gui/menu.py</code></td>
+<td>Statistics &gt; Survey Data Analysis &gt; Total</td>
+</tr>
+<tr>
+<td>its tests</td>
+<td><code>tests/test_total.py</code></td>
+<td>the numbers of StataNow for the same data</td>
+</tr>
+</tbody>
+</table>
+<p>A command without its options in a catalogue refuses none: <code>tests/test_option_catalog.py</code>
+fails for it. Two ways give it one.</p>
+<ul>
+<li><strong>Written by hand</strong> in <code>ALLOWED_OPTIONS</code>, as for <code>total</code>: the right choice for a command of
+  the core, whose options are few and chosen.</li>
+<li><strong>Made by the tool</strong> <code>tools/option_catalogs.py</code>, which writes <code>core/option_catalog.py</code> from
+  each command's help page (<code>{opt:…}</code> of <code>##syntax</code> and <code>##options</code>) and code (<code>o.get("x")</code>,
+  <code>parsed.opt("x")</code>…). It is used for DAAP, SUBSIM and the commands of the core that have no
+  catalogue written by hand. Run it after a command reads a new option, or a help page declares
+  one; the test fails until then.</li>
+</ul>
+<pre><code>.venv315/Scripts/python.exe tools/option_catalogs.py
+</code></pre>
+<p>In a catalogue, <code>*</code> lets the options the command does not read pass on: a curve of DAAP gives
+them to its graph, which checks them. Options with a number (<code>pl1</code>, <code>pl2</code>… of <code>imdpov</code>) are
+declared by their stem, in <code>ALLOWED_NUMBERED</code>.</p>
+<p>The help page needs its abbreviation in capitals on its syntax line: <code>TOTal</code> says that <code>tot</code> is
+enough. AURA computes the shortest unique form (three letters at least); the tool writes it on
+every page.</p>
+<pre><code>.venv315/Scripts/python.exe tools/mark_aurh_abbrev.py
+</code></pre>
+<p>The User Guide lists every command in its Appendix A, read from the help pages when the guide is
+built: a new page is there at the next build.</p>
+<h3 id="results-tables-and-graphs">Results, tables and graphs</h3>
+<p>Chapters 6, 7 and 10 show what a module gives back; a command of AURA uses the same parts.</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r()</code>, <code>e()</code>, <code>s()</code> and their archive</td>
+<td><code>core/returns.py</code>; <code>session.results.scalar(…)</code>, <code>session.post_results(…)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>the model that <code>predict</code>, <code>test</code>, <code>margins</code> read</td>
+<td><code>session.set_estimation_model(…)</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>tables</td>
+<td><code>core/tables.py</code>: <code>TableSpec</code>, <code>StackedTable</code>, written as text, HTML, LaTeX, RTF</td>
+<td>6</td>
+</tr>
+<tr>
+<td>tables saved to a file, copied as rich text</td>
+<td><code>core/results_doc.py</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>a coefficient table</td>
+<td><code>core.tables.build_coefficient_table</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>the 2-D graph engine</td>
+<td><code>modules/graph_engine.py</code>, <code>GraphEngine.generate</code>; its options in <code>auru/connect/graph.py</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>the graphs of the session</td>
+<td><code>core/graphs.py</code>, <code>AuraGraph</code>, <code>GraphRegistry</code>; <code>modules/graph_capture.adopt_figure</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>a graph read as a tree of plots and curves</td>
+<td><code>core/graph_object.py</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>the windows of the graphs</td>
+<td><code>gui/mpl_backend.py</code>, <code>gui/graph_gallery.py</code></td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>A table is written once, as a <code>TableSpec</code>, and AURA writes it where it goes: the Results window,
+a log, a <code>.rtf</code>, a <code>.xlsx</code>. A command never formats its numbers itself: the rule of AURA for
+numbers in a table (<code>core.tables</code>, ten characters at most) applies to every command the same
+way.</p>
+<h3 id="errors-and-their-codes">Errors and their codes</h3>
+<p>Every error of AURA is an <code>AURAError</code> (<code>core/errors.py</code>) with a message, a code and an optional
+hint. The codes are named in the class <code>Codes</code>: <code>Codes.UNKNOWN_VAR</code> is 111,
+<code>Codes.UNKNOWN_OPTION</code> 121.</p>
+<pre><code class="language-python">raise AURAError(f&quot;variable {v} not found&quot;, code=Codes.UNKNOWN_VAR)
+</code></pre>
+<p>The meaning of each code is one line of the table <code>MEANINGS</code>, in the same file. It makes the page
+<code>help errors</code>, and the message of <code>error #</code>. Three things go together:</p>
+<ul>
+<li>a code raised anywhere in AURA has its line in <code>MEANINGS</code>;</li>
+<li>a line of <code>MEANINGS</code> is for a code still raised;</li>
+<li>the page <code>auru/errors.aurh</code> is the table, written by the tool.</li>
+</ul>
+<pre><code>.venv315/Scripts/python.exe tools/build_errors_help.py
+</code></pre>
+<p><code>tests/test_errors_help.py</code> fails when one of the three is not true. Code 999 is kept for an
+error of AURA's own code: a command never raises it on purpose.</p>
+<h3 id="the-windows">The windows</h3>
+<p>The main window is <code>AURAApp</code> and its mixins (section <em>The files of AURA</em>). It creates its widgets
+in <code>setup_main_ui</code>; the menus are built by <code>MenuBuilder</code> in <code>gui/menu.py</code>, which also reads the
+menus of the packages (<code>aurap.menu</code>, chapter 17).</p>
+<p>The parts of AURA do not call the window: they say what happened, and the window listens. A
+command that changes the data emits an event on <code>session.events</code>; <code>main.py</code> refreshes what shows
+the data.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Sent when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data_updated</code></td>
+<td>the data changed</td>
+</tr>
+<tr>
+<td><code>variable_added</code>, <code>variable_replaced</code>, <code>variables_dropped</code></td>
+<td>a variable changed</td>
+</tr>
+<tr>
+<td><code>workspace_use</code>, <code>workspace_load</code>, <code>workspace_keep_active</code></td>
+<td>the active dataset changes</td>
+</tr>
+<tr>
+<td><code>packages_changed</code></td>
+<td>a package was installed, updated, removed</td>
+</tr>
+<tr>
+<td><code>output_created</code></td>
+<td>a result was shown</td>
+</tr>
+</tbody>
+</table>
+<p>A command never opens a window itself. When it needs one (<code>browse</code>, <code>db</code>, <code>help</code>), it returns an
+action, <code>AURAResult(type="action", content="dialog:summarize")</code>, and the window opens it.</p>
+<p>The dialog boxes of AURA's commands are classes of <code>gui_dialogs.py</code>, built on <code>BaseStatDialog</code>
+(one page) or <code>StataDialogBase</code> of <code>modules/dialog_framework.py</code> (tabs). Three methods matter to the rest of
+AURA.</p>
+<ul>
+<li><strong><code>generate_command()</code></strong> writes the command from the box; OK runs it as a typed line.</li>
+<li><strong><code>preset_from_command(cmd)</code></strong> reads a command back into the box. A link <em>run in dialog box</em>
+  under an example of a help page uses it; AURA first puts the box back as it opened, so an
+  example never keeps a field of the one before.</li>
+<li><strong><code>presets(cmd)</code></strong>, optional, says whether the box can show this example; the link is not
+  written when it cannot.</li>
+</ul>
+<p>A new box is then registered under its command in <code>gui/command_dialogs.py</code>, <code>_BUILDERS</code>, for
+<code>db cmd</code>, and given an entry in <code>gui/menu.py</code>. The fields follow the rules of <code>gui/stata_pages.py</code>
+(<code>form</code>, <code>row</code>, <code>ByIfInPage</code>, <code>WeightsPage</code>), so every box of AURA looks alike. The settings
+boxes (Edit &gt; Preferences) use <code>gui/modern_box.py</code>.</p>
+<h3 id="what-aura-keeps-between-sessions">What AURA keeps between sessions</h3>
+<p>AURA keeps the user's choices in <code>~/AURA/config/</code>, one JSON file per kind of choice.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout.json</code></td>
+<td>the size and place of the main window, its panels, the working folder</td>
+</tr>
+<tr>
+<td><code>appearance.json</code></td>
+<td>the look of the windows, their fonts, the Studio and the editors</td>
+</tr>
+<tr>
+<td><code>settings.json</code></td>
+<td>the settings of <code>set …, permanently</code> (<code>core/kept_settings.py</code>)</td>
+</tr>
+<tr>
+<td><code>graph_prefs.json</code>, <code>graph_window.json</code></td>
+<td>the graph preferences, <code>set wingraph</code></td>
+</tr>
+<tr>
+<td><code>viewer.json</code></td>
+<td>the AURA Viewer and the AURA Guide</td>
+</tr>
+<tr>
+<td><code>adopath.json</code></td>
+<td>the folders mounted</td>
+</tr>
+<tr>
+<td><code>ai.json</code></td>
+<td>the settings of AI Settings</td>
+</tr>
+<tr>
+<td><code>installed.json</code>, <code>repositories.json</code>, <code>menu_disabled.json</code></td>
+<td>the packages</td>
+</tr>
+</tbody>
+</table>
+<p>The tests never write there. <code>tests/conftest.py</code> points every one of these files elsewhere
+before anything of AURA is imported, through variables of the environment.</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>What it does in the tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURA_ROOT</code></td>
+<td>AURA's folder: a new temporary folder</td>
+</tr>
+<tr>
+<td><code>AURA_SETTINGS_FILE</code>, <code>AURA_APPEARANCE_FILE</code>, <code>AURA_GRAPH_PREFS_FILE</code>, <code>AURA_GRAPH_WINDOW_FILE</code>, <code>AURA_VIEWER_CONFIG_FILE</code></td>
+<td>each file of choices: a file of its own</td>
+</tr>
+<tr>
+<td><code>AURA_DISABLE_STARTUP_PROFILE</code></td>
+<td>the user's <code>start.aur</code> is not run</td>
+</tr>
+<tr>
+<td><code>AURA_DISABLE_WATCHDOG</code></td>
+<td>no report of a frozen window is written</td>
+</tr>
+<tr>
+<td><code>MPLBACKEND=Agg</code></td>
+<td>graphs are drawn without windows</td>
+</tr>
+</tbody>
+</table>
+<p>A new file of choices needs the same: a variable read by its module, and its line in
+<code>conftest.py</code>. A test that writes to <code>~/AURA</code> writes to the developer's own AURA.</p>
+<h3 id="speed">Speed</h3>
+<p>AURA loads its large libraries when it starts, with their names on the starting screen:
+statsmodels, SciPy, matplotlib, numba. The list is <code>LIBRARIES</code> in <code>core/lazy.py</code>.</p>
+<p>A module of AURA that uses one of them imports it through <code>LazyModule</code>, so that <code>import main</code>
+stays light for the tests.</p>
+<pre><code class="language-python">sm = LazyModule(&quot;statsmodels.api&quot;)
+</code></pre>
+<p>A new library on this list needs two lines: one in <code>LIBRARIES</code>, one in <code>hiddenimports</code> of
+<code>aura.spec</code>. PyInstaller does not see a library named in a text, and <code>AURA.exe</code> would start
+without it. <code>tests/test_lazy.py</code> checks both.</p>
+<p>The long loops of AURA are compiled by numba, in <code>core/fastmath.py</code>: the variance of a survey
+design (<code>psu_cov</code>), kernel densities (<code>kde_sum</code>), local regressions (<code>local_poly</code>),
+percentiles by group (<code>group_percentile</code>). Each has a plain Python version of the same
+computation, used when numba is missing (<code>HAVE_NUMBA</code>) and by the tests as a reference.</p>
+<h3 id="tests">Tests</h3>
+<p>AURA's tests are in <code>tests/</code>, DAAP's in <code>packages/daap/tests</code>. They run with the Python of the
+project.</p>
+<pre><code>.venv315/Scripts/python.exe -m pytest tests/test_total.py -q
+</code></pre>
+<p>A few rules keep them quick and safe.</p>
+<ul>
+<li><strong>Run the tests of what changed</strong>, a few files, while working. The whole suite, about 8,000
+  tests and fifteen minutes, runs before an installer, in parts: <code>tests/test_[a-d]*</code>,
+  <code>tests/test_[e-f]*</code>, <code>tests/test_g*</code>, <code>tests/test_[h-r]*</code>, <code>tests/test_[s-z]*</code>, then
+  <code>packages/daap/tests</code>.</li>
+<li><strong>Run them in the foreground.</strong> A second pytest started at the same time, with another
+  Python, blocks the windows of the first.</li>
+<li><strong>Compare with a reference</strong>, not with the library AURA calls: the numbers of StataNow kept in
+  <code>tests/stata_ref/</code> and <code>tests/regress_ref/</code>. A test that compares AURA with statsmodels cannot
+  see what AURA does wrong around it.</li>
+<li><strong>A test that builds the main window</strong> builds it in a root of its own, destroyed at the end:
+  windows left over hide the widgets of the tests that follow.</li>
+</ul>
+<p><code>conftest.py</code> also replaces the message boxes and file dialogs of Tk by answers given at once,
+keeps viewers closed, and puts the working folder back after each test.</p>
+<h3 id="building-and-publishing">Building and publishing</h3>
+<p>The version of AURA is written once, in <code>core/version.py</code>: <code>AURA_VERSION</code> and
+<code>AURA_RELEASE_DATE</code>. A release goes through these steps, in this order.</p>
+<ol>
+<li>Set the version and the date in <code>core/version.py</code>, then copy them to the installer and to
+   <code>CITATION.cff</code>: <code>python tools/sync_version.py</code>.</li>
+<li>Build the two guides: <code>python tools/build_user_guide.py</code>, <code>python tools/build_dev_guide.py</code>.</li>
+<li>Run the whole suite of tests, in parts.</li>
+<li>Build <code>AURA.exe</code>: <code>pyinstaller aura.spec</code> writes <code>dist/AURA/</code>.</li>
+<li>Build the installer with Inno Setup: <code>installer/aura.iss</code> writes <code>dist/AURA-&lt;version&gt;-Setup.exe</code>.</li>
+<li>Install it and try it, then publish it on GitHub, with its notes.</li>
+</ol>
+<p>The other tools of <code>tools/</code> write files from the code, between releases.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>option_catalogs.py</code></td>
+<td><code>core/option_catalog.py</code>, the options of the commands without a catalogue written by hand</td>
+</tr>
+<tr>
+<td><code>mark_aurh_abbrev.py</code></td>
+<td>the abbreviation on the syntax line of every help page</td>
+</tr>
+<tr>
+<td><code>build_errors_help.py</code></td>
+<td><code>auru/errors.aurh</code>, the page <code>help errors</code></td>
+</tr>
+<tr>
+<td><code>build_technotes.py</code></td>
+<td>the manuals of DAAP, SUBSIM and DESYCO, as HTML</td>
+</tr>
+<tr>
+<td><code>check_staged.py</code></td>
+<td>nothing: it checks the files before a commit (a control character, Python that does not compile, line endings only)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>Most of what goes wrong after a change to AURA comes from a list that was not updated with it.</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a new command accepts any option</td>
+<td>it has no catalogue of options</td>
+<td>write them in <code>ALLOWED_OPTIONS</code>, or run <code>tools/option_catalogs.py</code>; <code>tests/test_option_catalog.py</code> names the commands without one</td>
+</tr>
+<tr>
+<td>a new option is refused, r(121)</td>
+<td>the catalogue is older than the option</td>
+<td>add it to <code>ALLOWED_OPTIONS</code>, or run <code>tools/option_catalogs.py</code> again</td>
+</tr>
+<tr>
+<td><code>if</code> is refused, r(101), by a command that reads it</td>
+<td>the command is not in <code>TAKES_IFIN</code></td>
+<td>add it in <code>core/qualifiers.py</code></td>
+</tr>
+<tr>
+<td><code>x*</code> or <code>a-b</code> is not read as a list</td>
+<td>the command is not in <code>varlists.COMMANDS</code></td>
+<td>add it in <code>core/varlists.py</code></td>
+</tr>
+<tr>
+<td><code>by g:</code> is refused, r(190)</td>
+<td>the command is not in <code>by_prefix.REPEATED</code></td>
+<td>add it in <code>commands/by_prefix.py</code>, after checking it reads <code>parsed.sample</code></td>
+</tr>
+<tr>
+<td><code>tests/test_errors_help.py</code> fails</td>
+<td>a code raised without its line in <code>MEANINGS</code>, or a page not written again</td>
+<td>add the line, then run <code>tools/build_errors_help.py</code></td>
+</tr>
+<tr>
+<td><code>AURA.exe</code> fails on a library that works from the source</td>
+<td>the library is missing from <code>hiddenimports</code></td>
+<td>add it in <code>aura.spec</code></td>
+</tr>
+<tr>
+<td>a test passes alone and fails in the suite</td>
+<td>it reads what a test before it left: a working folder, a window, a file of choices</td>
+<td>find what it reads that the other one wrote</td>
+</tr>
+<tr>
+<td>a test changed the developer's own AURA</td>
+<td>a file of choices without its variable in <code>conftest.py</code></td>
+<td>add the variable, read by its module</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 19 gathers, in tables, the names that the chapters of this guide use: the functions a
+module receives, the types of <code>args()</code>, the parts of the session, the tags of a help page.</p>
+</article>
+</div>

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Expressions and Missing Values — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2 on" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l3" href="#povstatus-takes-a-line-that-is-an-expression">povstatus takes a line that is an expression</a>
+<a class="l3" href="#topshare-says-what-it-leaves-out">topshare says what it leaves out</a>
+<a class="l3" href="#evaluating-an-expression-aevaluate">Evaluating an expression — a.evaluate()</a>
+<a class="l3" href="#choosing-rows-acondition">Choosing rows — a.condition()</a>
+<a class="l3" href="#an-option-holding-an-expression-expression">An option holding an expression — expression()</a>
+<a class="l3" href="#missing-values-auras-rules">Missing values: AURA&#x27;s rules</a>
+<a class="l3" href="#missing-values-in-pandas-and-numpy">Missing values in pandas and NumPy</a>
+<a class="l3" href="#what-the-session-writes">What the session writes</a>
+<a class="l3" href="#what-aura-refuses">What AURA refuses</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="5-expressions-and-missing-values">5. Expressions and Missing Values</h2>
+<p>Users type expressions: a condition after <code>if</code>, a poverty line that depends on the size of the
+household, a <code>subpop()</code>. AURA reads them by its own rules, which are not those of Python: in
+AURA, <code>1/0</code> is missing and a comparison with a missing value is missing; in pandas, <code>1/0</code> is
+infinite and <code>x &lt; 3</code> is false where <code>x</code> is missing. A module that evaluates what the user typed
+must follow AURA's rules, and a module that computes in Python must know where the two differ.</p>
+<p>This chapter lets <code>povstatus</code> take a poverty line that is a variable or an expression, and makes
+<code>topshare</code> say which observations it leaves out. Then it goes through each part: evaluating an
+expression in a module, choosing rows with a condition, an option that holds an expression,
+the rules of missing values in AURA, in pandas and in NumPy, and what the session writes.</p>
+<h3 id="povstatus-takes-a-line-that-is-an-expression">povstatus takes a line that is an expression</h3>
+<p>In this chapter the poverty line of <code>povstatus</code> becomes an expression of AURA.</p>
+<pre><code>povstatus varname [if] [in], pline(exp) generate(newvar)
+</code></pre>
+<p><strong><code>pline(exp)</code></strong> is now a number, a variable, or any expression of AURA: one line for each
+observation. An observation whose line is missing has a missing status.</p>
+<pre><code>. povstatus exppc, pline(100000) generate(poor)
+(poor: 4,269 Poor, 4,209 Not poor)
+
+. povstatus exppc, pline(cond(zone == 2, 120000, 80000)) generate(poor2)
+(poor2: 3,559 Poor, 4,919 Not poor)
+
+. tabulate zone poor2
+
+Two-way tabulation of zone by poor2
+zone: Residential area
+poor2: Poor: exppc below cond(zone == 2, 120000, 80000)
+───────┬─────────────────┬───────
+       │      poor2      │
+ zone  │ Not poor   Poor │ Total
+───────┼─────────────────┼───────
+ Rural │     3034   2851 │  5885
+ Urban │     1885    708 │  2593
+───────┼─────────────────┼───────
+ Total │     4919   3559 │  8478
+───────┴─────────────────┴───────
+</code></pre>
+<p>The second line is 120,000 in the towns and 80,000 in the countryside: <code>cond(test, a, b)</code> is an
+AURA function. A line held in a variable works the same way; where the variable is missing, so
+is the status:</p>
+<pre><code>. generate zline = 120000 if zone == 2
+(5885 missing values generated)
+
+. povstatus exppc, pline(zline) generate(poor3)
+(poor3: 708 Poor, 1,885 Not poor, 5,885 missing)
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch05/povstatus.auru</code>.</p>
+<pre><code>&quot;&quot;&quot;povstatus -- mark the poor: 1 below a poverty line, 0 above it&quot;&quot;&quot;
+
+
+# the command povstatus, as Stata's program define povstatus: the
+# function AURA calls, with the session and the line typed
+@command(&quot;povstatus&quot;)
+def run(session, parsed):
+    # one numeric variable; a line and a new name, both required
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True),
+             options={&quot;pline&quot;: expression(required=True),
+                      &quot;generate&quot;: newvarname(required=True)})
+    v = a.varlist[0]                       # the welfare variable
+    z = a.opt.pline                        # the line of each row
+    new = a.opt.generate                   # the new variable's name
+    x = a.df[v]                            # its values, chosen rows
+    # 1 below the line, 0 at or above; missing if v or the line is
+    poor = (x &lt; z).astype(int).where(x.notna() &amp; z.notna())
+    # the label says the line as it was typed
+    label = f&quot;Poor: {v} below {a.typed.pline}&quot;
+    # the new variable and its label; rows not chosen are missing
+    session.add_variable(new, poor, label=label)
+    # names for the two values, kept as the label set povstatus
+    session.define_value_labels(&quot;povstatus&quot;, {0: &quot;Not poor&quot;, 1: &quot;Poor&quot;})
+    session.assign_value_labels(new, &quot;povstatus&quot;)  # given to new
+    n1 = int((poor == 1).sum())            # how many are poor
+    n0 = int((poor == 0).sum())            # how many are not
+    nm = int(poor.isna().sum())            # how many are not known
+    # what the command says: the new variable and its counts
+    text = f&quot;({new}: {n1:,} Poor, {n0:,} Not poor&quot;
+    if nm:                                 # the missing, when there are
+        text += f&quot;, {nm:,} missing&quot;
+    return result(text=text + &quot;)&quot;)
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    // one line for everybody, a number
+    povstatus exppc, pline(100000) generate(poor)
+    // a line for the towns, another elsewhere: an expression
+    povstatus exppc, pline(cond(zone == 2, 120000, 80000)) generate(p2)
+    tabulate zone p2                  // the line of each zone
+end test
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Chapter 4</th>
+<th>Chapter 5</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"pline": real(required=True)</code></td>
+<td><code>"pline": expression(required=True)</code></td>
+<td><code>a.opt.pline</code> is the line of each observation, a Series on the rows of <code>a.df</code>, computed by AURA's rules</td>
+</tr>
+<tr>
+<td><code>.where(x.notna())</code></td>
+<td><code>.where(x.notna() &amp; z.notna())</code></td>
+<td>a missing line gives a missing status, as a missing value of <code>exppc</code> does</td>
+</tr>
+<tr>
+<td><code>below {z:g}</code></td>
+<td><code>below {a.typed.pline}</code></td>
+<td>the label says the line as the user typed it: <code>a.typed</code> keeps each option as text</td>
+</tr>
+<tr>
+<td>two counts</td>
+<td>three when some are missing</td>
+<td>the missing are said, never hidden in "Not poor"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="topshare-says-what-it-leaves-out">topshare says what it leaves out</h3>
+<p><code>topshare</code> leaves out the observations with a missing value, a missing group, or a missing or
+zero weight, as AURA's summaries do. It now says how many:</p>
+<pre><code>. generate urb = exppc if zone == 2
+(5885 missing values generated)
+
+. topshare urb
+Share of the total held by the top 10%:
+  urb                      43.52%
+  (5,885 observations of urb left out: a missing value or group, a missing or zero weight)
+</code></pre>
+<p>Three lines change in <code>examples/dev_guide/ch05/topshare.auru</code>. The rows chosen are kept
+apart, before the missing ones are dropped:</p>
+<pre><code>        # the variable, the weight, the group, on the rows chosen
+        chosen = a.df[[v] + [c for c in (a.weight, g) if c]]
+        df = chosen.dropna()               # rows with a missing: out
+</code></pre>
+<p>After the weights have kept their rows, the difference is counted:</p>
+<pre><code>        df, w = df[keep], w[keep]          # only the rows kept
+        out = len(chosen) - len(df)        # how many were left out
+</code></pre>
+<p>And said, after the lines of the variable, only when there is something to say:</p>
+<pre><code>        if out:                            # said, never silent
+            lines.append(f&quot;  ({out:,} observations of {v} left out: &quot;
+                         &quot;a missing value or group, a missing or zero &quot;
+                         &quot;weight)&quot;)
+</code></pre>
+<h3 id="evaluating-an-expression-aevaluate">Evaluating an expression — a.evaluate()</h3>
+<p><code>a.evaluate(text)</code> gives the values of an expression for the rows of <code>a.df</code>, by the rules of
+AURA's <code>generate</code>: a Series on the index of <code>a.df</code>.</p>
+<pre><code>a = args(parsed, session, anything=anything(name=&quot;e&quot;))
+values = a.evaluate(a.e)                   # what the user typed after the command
+size_line = a.evaluate(&quot;60000*size^0.5&quot;)   # an expression of the module's own
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exppc * 2</code></td>
+<td>the values; missing where <code>exppc</code> is</td>
+</tr>
+<tr>
+<td><code>exppc * k</code>, <code>k</code> a scalar (<code>scalar k = 2</code>)</td>
+<td>the session's scalars are read by name</td>
+</tr>
+<tr>
+<td><code>gap == .</code>, <code>!missing(gap)</code>, <code>size^2</code></td>
+<td>AURA's forms: the test of a missing value, not, a power</td>
+</tr>
+<tr>
+<td><code>exppc / 0</code>, <code>ln(0)</code></td>
+<td>missing, never infinite</td>
+</tr>
+<tr>
+<td><code>gap &gt; 100000</code></td>
+<td>missing where <code>gap</code> is: not false</td>
+</tr>
+<tr>
+<td><code>100000</code></td>
+<td>the same number on every row</td>
+</tr>
+<tr>
+<td><code>_n</code>, <code>exppc[_n-1]</code></td>
+<td>the number of the observation in the whole dataset, as in <code>generate</code>; under <code>by</code>, in the group</td>
+</tr>
+<tr>
+<td><code>sum(1)</code></td>
+<td>the running count of the rows chosen, as in <code>generate … if</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>numeric=True</code></strong>: a result in text is refused, <code>r(109)</code>; <code>what=</code> names it in the message.</li>
+<li><strong>The answers are AURA's</strong>: a name unknown is <code>r(111)</code>, a function unknown <code>r(133)</code> with the
+  nearest names, a function given too few or too many arguments <code>r(198)</code> (<em>cond(): too few
+  arguments</em>), a parenthesis not closed <code>r(198)</code>.</li>
+</ul>
+<p><strong>Why not the expression engine itself.</strong> <code>auru.expr_engine.eval_expr</code> is what <code>a.evaluate()</code>
+calls, but alone it needs three things done first, and forgetting one gives a wrong answer
+without a message: the expression written in Python's forms (<code>normalize_expr</code>: without it,
+<code>gap == .</code> compares with nothing and gives 0), the session's scalars given by hand, and the
+whole dataset rather than <code>a.df</code>, so that <code>_n</code> means what it means in <code>generate</code>. <code>a.evaluate()</code>
+does the three, and turns Python's errors into AURA's.</p>
+<h3 id="choosing-rows-acondition">Choosing rows — a.condition()</h3>
+<p><code>a.condition(text)</code> gives the rows of <code>a.df</code> that a condition chooses, by the rules of <code>if</code>: a
+boolean Series on the index of <code>a.df</code>. It is the way to read an option such as <code>subpop()</code>.</p>
+<pre><code>a = args(parsed, session, options={&quot;subpop&quot;: string()})
+rows = a.condition(a.opt.subpop)           # True for the rows chosen
+df = a.df[rows]                            # those rows only
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Rows chosen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subpop(zone == 2)</code></td>
+<td>2,593: the urban households</td>
+</tr>
+<tr>
+<td><code>subpop(gap &gt; 100000)</code></td>
+<td>2,061: a missing <code>gap</code> leaves the row out</td>
+</tr>
+<tr>
+<td><code>subpop(zone)</code></td>
+<td>8,478: a number alone is true where it is not 0</td>
+</tr>
+<tr>
+<td>nothing</td>
+<td>every row</td>
+</tr>
+</tbody>
+</table>
+<h3 id="an-option-holding-an-expression-expression">An option holding an expression — expression()</h3>
+<p>An option of type <code>expression()</code> gives the module the values of what the user typed.</p>
+<pre><code>options={&quot;pline&quot;: expression(required=True)}
+</code></pre>
+<ul>
+<li><strong><code>a.opt.pline</code> holds the values</strong>, computed by <code>a.evaluate()</code> on the rows of <code>a.df</code>; a
+  number typed gives the same value on every row.</li>
+<li><strong><code>a.typed.pline</code> holds the text</strong> as it was typed, <code>"cond(zone == 2, 120000, 80000)"</code>, for a
+  label or a title. <code>a.typed</code> has every option declared: its text, <code>True</code> for an option without
+  value, <code>None</code> when it is absent.</li>
+<li><strong><code>numeric=True</code> by default</strong>: <code>pline("a")</code> is <code>r(109)</code>, <em>pline(): the expression gives text,
+  not numbers</em>. <code>expression(numeric=False)</code> accepts text.</li>
+<li><strong><code>required=True</code></strong>: absent, <code>r(198)</code>, <em>option pline() required</em>; typed empty, <code>pline()</code>,
+  <code>r(198)</code> too.</li>
+<li><strong>A default</strong> is an expression too: <code>expression(default="100000")</code>.</li>
+</ul>
+<h3 id="missing-values-auras-rules">Missing values: AURA's rules</h3>
+<p>AURA treats a missing value the same way everywhere; a module follows the same rules.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>AURA's rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a calculation: <code>x * 2</code>, <code>x + y</code></td>
+<td>missing where a value is missing</td>
+</tr>
+<tr>
+<td>a summary: <code>summarize</code>, a mean, a total</td>
+<td>the missing values are left out</td>
+</tr>
+<tr>
+<td>a comparison: <code>x &gt; 3</code>, <code>x == y</code></td>
+<td>missing where a value is missing; <code>x == .</code> is the test of a missing value</td>
+</tr>
+<tr>
+<td>and <code>&amp;</code>, or, not <code>!</code></td>
+<td>the part known decides when it suffices; otherwise missing (below)</td>
+</tr>
+<tr>
+<td><code>if</code></td>
+<td>a condition whose result is missing leaves the row out</td>
+</tr>
+<tr>
+<td>what does not exist: <code>1/0</code>, <code>ln(0)</code>, <code>sqrt(-1)</code></td>
+<td>missing, never infinite</td>
+</tr>
+<tr>
+<td>text</td>
+<td>an empty text, <code>""</code>, is missing</td>
+</tr>
+</tbody>
+</table>
+<p><strong>And, or, not with a missing value.</strong> <code>1 | .</code> is 1 and <code>0 &amp; .</code> is 0: the part known is
+enough. <code>0 | .</code>, <code>1 &amp; .</code> and <code>!.</code> are missing: the answer depends on the value not known.</p>
+<h3 id="missing-values-in-pandas-and-numpy">Missing values in pandas and NumPy</h3>
+<p>A module computes in Python, whose rules differ. With <code>x = pd.Series([150000, NaN, 50000])</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Gives</th>
+<th>AURA would give</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x &lt; 100000</code></td>
+<td><code>[False, False, True]</code>: false where <code>x</code> is missing</td>
+<td>missing</td>
+</tr>
+<tr>
+<td><code>x == x</code></td>
+<td><code>[True, False, True]</code>: a missing value is not equal to itself</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>x.sum()</code>, <code>x.mean()</code></td>
+<td>200000, 100000: pandas leaves the missing out</td>
+<td>the same</td>
+</tr>
+<tr>
+<td><code>np.sum(x.to_numpy())</code>, <code>np.max(…)</code></td>
+<td><code>nan</code>: NumPy does not leave it out</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>np.nansum(…)</code>, <code>np.nanmax(…)</code></td>
+<td>200000, 150000: NumPy's functions that leave it out</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>x.astype(int)</code></td>
+<td>an error: a missing value has no integer</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>x / 0</code></td>
+<td><code>inf</code></td>
+<td>missing</td>
+</tr>
+</tbody>
+</table>
+<p>Three habits follow:</p>
+<ul>
+<li><strong>After a comparison, put back the missing</strong>: <code>(x &lt; z).astype(int).where(x.notna())</code>, as
+  <code>povstatus</code> does; otherwise a missing value counts as "not poor".</li>
+<li><strong>Drop the missing before NumPy</strong>: <code>x.dropna().to_numpy(float)</code>, as <code>topshare</code> does; or use
+  the <code>nan…</code> functions.</li>
+<li><strong>Count what you drop</strong>, and say it, as <code>topshare</code> does.</li>
+</ul>
+<h3 id="what-the-session-writes">What the session writes</h3>
+<p>The session's methods (chapter 4) write what a module gives by AURA's rules:</p>
+<ul>
+<li><strong><code>NaN</code> is a missing value</strong> in a numeric variable.</li>
+<li><strong><code>inf</code> and <code>-inf</code> are written as missing values</strong>: a module that divides by zero in pandas
+  does not leave an infinite number in the data.</li>
+<li><strong>In a text variable, <code>None</code>, <code>NaN</code> and <code>""</code> are all missing</strong>: <code>missing()</code>, <code>count if
+  missing()</code> and <code>describe</code> count them alike. <code>list</code> shows the first two as <code>.</code> and an empty
+  text as a blank cell.</li>
+</ul>
+<h3 id="what-aura-refuses">What AURA refuses</h3>
+<p>Each answer is AURA's, with its code; <code>capture</code> keeps the code in <code>_rc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a name unknown in an expression</td>
+<td><code>r(111)</code>: <em>variable zz not found</em></td>
+</tr>
+<tr>
+<td>a function unknown</td>
+<td><code>r(133)</code>: <em>unknown function rond()</em> / <em>Did you mean round(), cond()?</em></td>
+</tr>
+<tr>
+<td>a function given too few arguments</td>
+<td><code>r(198)</code>: <em>cond(): too few arguments</em></td>
+</tr>
+<tr>
+<td>a parenthesis not closed</td>
+<td><code>r(198)</code>: <em>a parenthesis is not closed: (exppc</em></td>
+</tr>
+<tr>
+<td>a number alone among conditions (below)</td>
+<td><code>r(198)</code>: <em>5 alone is true for every observation</em></td>
+</tr>
+<tr>
+<td>text compared with a number</td>
+<td><code>r(109)</code>: <em>type mismatch: t is text, compared with a number</em></td>
+</tr>
+<tr>
+<td>an <code>expression()</code> option that gives text</td>
+<td><code>r(109)</code>: <em>pline(): the expression gives text, not numbers</em></td>
+</tr>
+<tr>
+<td>an <code>expression()</code> option typed empty</td>
+<td><code>r(198)</code>: <em>Option 'pline' requires an expression.</em></td>
+</tr>
+<tr>
+<td>a required option absent</td>
+<td><code>r(198)</code>: <em>option pline() required</em></td>
+</tr>
+</tbody>
+</table>
+<p>A number alone: <code>size == 2 | 5</code> would be true for every observation, since 5 is not 0;
+the user meant <code>size == 2 | size == 5</code>, and AURA says so.</p>
+<h3 id="what-comes-next">What comes next</h3>
+<p>The next chapters go on with both examples.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>topshare gains</th>
+<th>povstatus gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>a table, a note, and its own errors</td>
+<td>a table of the poor, its own errors</td>
+</tr>
+<tr>
+<td>7</td>
+<td>stored results: <code>r(share)</code>, a matrix</td>
+<td><code>r(N_poor)</code>, <code>r(rate)</code></td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

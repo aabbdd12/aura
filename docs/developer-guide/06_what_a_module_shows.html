@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. What a Module Shows: Text, Tables, Errors — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2 on" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l3" href="#topshare-shows-a-table">topshare shows a table</a>
+<a class="l3" href="#povstatus-shows-a-table-of-the-poor">povstatus shows a table of the poor</a>
+<a class="l3" href="#what-run-returns">What run() returns</a>
+<a class="l3" href="#a-table-tablespec">A table — TableSpec</a>
+<a class="l3" href="#how-a-number-is-written">How a number is written</a>
+<a class="l3" href="#a-dataframe">A DataFrame</a>
+<a class="l3" href="#notes-and-warnings-note-warning">Notes and warnings — note(), warning()</a>
+<a class="l3" href="#print-for-checking-while-writing">print() — for checking, while writing</a>
+<a class="l3" href="#errors-error">Errors — error()</a>
+<a class="l3" href="#under-quietly-capture-and-in-a-script">Under quietly, capture, and in a script</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="6-what-a-module-shows-text-tables-errors">6. What a Module Shows: Text, Tables, Errors</h2>
+<p>What <code>run()</code> returns is what the Results window shows: a text, a table, several of them. Around
+it, a module can add a note, a warning, or stop with an error and its code. Each of these is
+shown as AURA's own commands show theirs, and each behaves as theirs: <code>quietly</code> hides the
+result, <code>capture</code> keeps the code of an error, a script stops at an error and goes on after a
+warning.</p>
+<p>This chapter gives <code>topshare</code> and <code>povstatus</code> a table each, notes for what happened, a
+warning, and errors of their own. Then it goes through each part: what <code>run()</code> may return, a
+table and how its numbers are written, a DataFrame, notes and warnings, <code>print()</code>, errors, and
+what AURA does with all of it under <code>quietly</code>, <code>capture</code> and in a script.</p>
+<h3 id="topshare-shows-a-table">topshare shows a table</h3>
+<p>The lines of chapter 5 become a table: one row per variable, or per group and then All under
+each variable, with the number of observations used and the share of the top.</p>
+<pre><code>. topshare exppc expeqi [aw=weight], hgroup(zone)
+
+Share of the total held by the top 10%
+─────────┬───────────────────
+         │  Obs.   Share (%)
+─────────┼───────────────────
+ exppc   │
+   Rural │ 5,885       36.09
+   Urban │ 2,593       43.82
+   All   │ 8,478       45.24
+─────────┼───────────────────
+ expeqi  │
+   Rural │ 5,885       33.91
+   Urban │ 2,593       42.21
+   All   │ 8,478       42.52
+─────────┴───────────────────
+  Note: Weights: weight (aweight)
+</code></pre>
+<p>What happened during the run comes under the table: a note for the observations left out, a
+warning when the top is too small to hold one whole observation.</p>
+<pre><code>. topshare urb
+
+Share of the total held by the top 10%
+─────┬───────────────────
+     │  Obs.   Share (%)
+─────┼───────────────────
+ urb │ 2,593       43.52
+─────┴───────────────────
+(5,885 observations of urb left out: a missing value or group, a missing or zero weight)
+
+. topshare exppc in 1/30, top(2)
+
+Share of the total held by the top 2%
+───────┬──────────────────
+       │ Obs.   Share (%)
+───────┼──────────────────
+ exppc │   30       10.41
+───────┴──────────────────
+Warning: exppc: the top 2% holds less than one observation
+</code></pre>
+<p>And what makes a share meaningless is refused, with a code:</p>
+<pre><code>. generate gap = exppc - 100000
+
+. topshare gap
+r(411);  gap has 4,269 negative values: a share of its total has no meaning
+
+. topshare exppc if zone == 9
+r(2000);  no observations of exppc
+          Hint: the if, the in, the weight or the missing values left none
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch06/topshare.auru</code>. The methods <code>_top_parts</code>,
+<code>_top_share</code> and <code>_label</code> do not change; two functions are added after them, and <code>run()</code>
+builds a table.</p>
+<pre><code># the values a share can be computed on, or an error that says why not
+def _check(v, x, w):
+    if len(x) == 0:                        # nothing left to compute on
+        error(f&quot;no observations of {v}&quot;, code=2000,
+              hint=&quot;the if, the in, the weight or the missing values &quot;
+                   &quot;left none&quot;)
+    if (x &lt; 0).any():                      # a share of what, then?
+        n = int((x &lt; 0).sum())             # how many are negative
+        error(f&quot;{v} has {n:,} negative values: a share of its total &quot;
+              &quot;has no meaning&quot;, code=411)
+    if (w * x).sum() == 0:                 # the total: nothing to share
+        error(f&quot;the total of {v} is 0&quot;, code=459)
+
+
+# a top too small to hold one whole observation: worth a warning
+def _edge(what, part, top):
+    if top &gt; 0 and part.max() &lt; 1:         # none is wholly inside
+        warning(f&quot;{what}: the top {top:g}% holds less than one &quot;
+                &quot;observation&quot;)
+
+
+# the command topshare, as Stata's program define topshare: the
+# function AURA calls, with the session and the line typed
+@command(&quot;topshare&quot;)
+def run(session, parsed):
+    # one variable or more, two weights, three options
+    a = args(parsed, session,
+             varlist=varlist(min=1, numeric=True),
+             weights=[&quot;aweight&quot;, &quot;fweight&quot;],
+             options={&quot;top&quot;: real(default=10, min=0, max=100),
+                      &quot;hgroup&quot;: varname(),
+                      &quot;generate&quot;: newvarname()})
+    top = a.opt.top                        # 10 when top() is not typed
+    g = a.opt.hgroup                       # None when hgroup() is not
+    new = a.opt.generate                   # the new name, or None
+    if new and len(a.varlist) &gt; 1:
+        # one new variable, so one variable
+        error(f&quot;generate() takes one variable; {len(a.varlist)} given&quot;,
+              code=103)
+    cells, names = [], []                  # the table, row by row
+    titles = {}                            # a title over each variable
+    for v in a.varlist:                    # each variable in turn
+        # the variable, the weight, the group, on the rows chosen
+        chosen = a.df[[v] + [c for c in (a.weight, g) if c]]
+        df = chosen.dropna()               # rows with a missing: out
+        # the weights, or 1 for each observation without a weight
+        w = (df[a.weight].to_numpy(float) if a.weight
+             else np.ones(len(df)))
+        # the rows the weight keeps (a zero weight leaves one out)
+        keep = weight_rows(w, a.weight_type, a.weight or &quot;weight&quot;)
+        df, w = df[keep], w[keep]          # only the rows kept
+        out = len(chosen) - len(df)        # how many were left out
+        x = df[v].to_numpy(float)          # the values, as numbers
+        _check(v, x, w)                    # an error stops it here
+        part = _top_parts(x, w, top)       # the whole sample
+        share = _top_share(x, w, part)     # its share: the last row
+        _edge(v, part, top)                # a warning, if it must
+        if g:                              # the groups, then All
+            titles[len(cells)] = v         # the variable over them
+            for k in sorted(df[g].unique()):   # in the order of codes
+                inside = (df[g] == k).to_numpy()   # True for its rows
+                # the parts within the group: its own top
+                part[inside] = _top_parts(x[inside], w[inside], top)
+                s = _top_share(x[inside], w[inside], part[inside])
+                name = _label(session, g, k)   # &quot;Rural&quot;, &quot;Urban&quot;
+                cells.append([int(inside.sum()), 100 * s])  # a row
+                names.append(name)         # its name, on the left
+                _edge(f&quot;{v}, {name}&quot;, part[inside], top)
+            names.append(&quot;All&quot;)            # the whole sample, last
+        else:
+            names.append(v)                # the variable alone
+        cells.append([len(x), 100 * share])    # its row
+        if out:                            # said, never silent
+            note(f&quot;({out:,} observations of {v} left out: a missing &quot;
+                 &quot;value or group, a missing or zero weight)&quot;)
+        if new:                            # the parts, as a variable
+            # on the rows kept: the others are missing in the variable
+            values = pd.Series(part, index=df.index)
+            label = f&quot;Part of {v} in the top {top:g}%&quot;
+            session.add_variable(new, values, label=label)
+            note(f&quot;({new}: the part of each observation in the top)&quot;)
+    table = TableSpec(
+        matrix=cells,                      # the numbers, row by row
+        rownames=names,                    # the name of each row
+        colnames=[&quot;Obs.&quot;, &quot;Share (%)&quot;],    # the name of each column
+        col_formats=[&quot;%12.0fc&quot;, &quot;%9.2f&quot;],  # 8,478 and 46.10
+        title=f&quot;Share of the total held by the top {top:g}%&quot;,
+        section_titles=titles,             # the variables over groups
+        rowname_prefix=[&quot;  &quot; if g else &quot;&quot;] * len(cells),  # indented
+        h_separators=set(titles) - {0},    # a rule between variables
+        rule_before_titles=True,           # the rule above the title
+        notes=[f&quot;Weights: {a.weight} ({a.weight_type})&quot;]
+              if a.weight else [])         # under the table
+    return result(text=table)              # the table, then the notes
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    // two variables, weighted, a share for each zone
+    topshare exppc expeqi [aw=weight], hgroup(zone)
+    generate gap = exppc - 100000     // negative values
+    capture topshare gap              // refused: r(411)
+    display _rc
+end test
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Chapter 5</th>
+<th>Chapter 6</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a line of text per row, built by hand</td>
+<td><code>cells</code>, <code>names</code>, then one <code>TableSpec</code></td>
+<td>the table draws its columns, its rules and its numbers as AURA's commands do</td>
+</tr>
+<tr>
+<td><code>lines.append(f"  ({out:,} observations …)")</code></td>
+<td><code>note(f"({out:,} observations …)")</code></td>
+<td>what happened during the run, under the table rather than inside it</td>
+</tr>
+<tr>
+<td>nothing for a top too small</td>
+<td><code>_edge()</code>: <code>warning(…)</code></td>
+<td>a result to read with care, not an error</td>
+</tr>
+<tr>
+<td>nothing for negative values or no observations</td>
+<td><code>_check()</code>: <code>error(…, code=…)</code></td>
+<td>a share of such values has no meaning: refused, with its code</td>
+</tr>
+<tr>
+<td>the weight said nowhere</td>
+<td><code>notes=["Weights: weight (aweight)"]</code></td>
+<td>what the table is computed with goes with the table</td>
+</tr>
+</tbody>
+</table>
+<h3 id="povstatus-shows-a-table-of-the-poor">povstatus shows a table of the poor</h3>
+<p><code>povstatus</code> now answers with a table: the observations not poor and poor, their part of those
+counted, and the total. The missing are said in a note; a line that leaves everybody on one
+side brings a warning; a line at 0 or below is refused before anything is made.</p>
+<pre><code>. povstatus exppc, pline(100000) generate(poor)
+
+poor: exppc below 100000
+──────────┬───────────────────
+          │  Obs.    Percent
+──────────┼───────────────────
+ Not poor │ 4,209       49.65
+ Poor     │ 4,269       50.35
+──────────┼───────────────────
+ Total    │ 8,478      100.00
+──────────┴───────────────────
+
+. generate zline = 120000 if zone == 2
+(5885 missing values generated)
+
+. povstatus exppc, pline(zline) generate(p3)
+
+p3: exppc below zline
+──────────┬───────────────────
+          │  Obs.    Percent
+──────────┼───────────────────
+ Not poor │ 1,885       72.70
+ Poor     │   708       27.30
+──────────┼───────────────────
+ Total    │ 2,593      100.00
+──────────┴───────────────────
+(5,885 observations not counted: exppc or the line is missing; p3 is missing there)
+
+. povstatus exppc, pline(1000) generate(p1)
+
+p1: exppc below 1000
+──────────┬───────────────────
+          │  Obs.    Percent
+──────────┼───────────────────
+ Not poor │ 8,478      100.00
+ Poor     │     0        0.00
+──────────┼───────────────────
+ Total    │ 8,478      100.00
+──────────┴───────────────────
+Warning: every observation counted is not poor: is pline(1000) the line meant?
+
+. povstatus exppc, pline(0) generate(p0)
+r(411);  pline() is 0 or less for 8,478 observations
+         Hint: a poverty line is an amount above 0
+</code></pre>
+<p>The file is <code>examples/dev_guide/ch06/povstatus.auru</code>.</p>
+<pre><code>&quot;&quot;&quot;povstatus -- mark the poor: 1 below a poverty line, 0 above it&quot;&quot;&quot;
+
+
+# the command povstatus, as Stata's program define povstatus: the
+# function AURA calls, with the session and the line typed
+@command(&quot;povstatus&quot;)
+def run(session, parsed):
+    # one numeric variable; a line and a new name, both required
+    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True),
+             options={&quot;pline&quot;: expression(required=True),
+                      &quot;generate&quot;: newvarname(required=True)})
+    v = a.varlist[0]                       # the welfare variable
+    z = a.opt.pline                        # the line of each row
+    new = a.opt.generate                   # the new variable's name
+    x = a.df[v]                            # its values, chosen rows
+    bad = int((z &lt;= 0).sum())              # lines at 0 or below
+    if bad:                                # refused: nothing is made
+        error(f&quot;pline() is 0 or less for {bad:,} observations&quot;,
+              code=411, hint=&quot;a poverty line is an amount above 0&quot;)
+    # 1 below the line, 0 at or above; missing if v or the line is
+    poor = (x &lt; z).astype(int).where(x.notna() &amp; z.notna())
+    n1 = int((poor == 1).sum())            # how many are poor
+    n0 = int((poor == 0).sum())            # how many are not
+    nm = int(poor.isna().sum())            # how many are not known
+    known = n0 + n1                        # the observations counted
+    if known == 0:                         # nothing to count
+        error(f&quot;no observation with {v} and the line known&quot;, code=2000)
+    # the label says the line as it was typed
+    label = f&quot;Poor: {v} below {a.typed.pline}&quot;
+    # the new variable and its label; rows not chosen are missing
+    session.add_variable(new, poor, label=label)
+    # names for the two values, kept as the label set povstatus
+    session.define_value_labels(&quot;povstatus&quot;, {0: &quot;Not poor&quot;, 1: &quot;Poor&quot;})
+    session.assign_value_labels(new, &quot;povstatus&quot;)  # given to new
+    table = TableSpec(
+        # the counts, and their part of those counted, in percent
+        matrix=[[n0, 100 * n0 / known], [n1, 100 * n1 / known],
+                [known, 100.0]],
+        rownames=[&quot;Not poor&quot;, &quot;Poor&quot;, &quot;Total&quot;],    # the rows
+        colnames=[&quot;Obs.&quot;, &quot;Percent&quot;],      # the columns
+        col_formats=[&quot;%12.0fc&quot;, &quot;%9.2f&quot;],  # 4,209 and 49.65
+        h_separators={2},                  # a rule above Total
+        title=f&quot;{new}: {v} below {a.typed.pline}&quot;)    # what it holds
+    if nm:                                 # the missing: said
+        note(f&quot;({nm:,} observations not counted: {v} or the line is &quot;
+             f&quot;missing; {new} is missing there)&quot;)
+    if n0 == 0 or n1 == 0:                 # all on one side: say it
+        side = &quot;poor&quot; if n1 else &quot;not poor&quot;
+        warning(f&quot;every observation counted is {side}: is &quot;
+                f&quot;pline({a.typed.pline}) the line meant?&quot;)
+    return result(text=table)              # the table, then the notes
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    povstatus exppc, pline(100000) generate(poor)
+    // a line in a variable, missing outside the towns
+    generate zline = 120000 if zone == 2
+    povstatus exppc, pline(zline) generate(p3)
+    capture povstatus exppc, pline(0) generate(p0)
+    display _rc                       // 411: the line is refused
+end test
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Chapter 5</th>
+<th>Chapter 6</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(poor: 4,269 Poor, 4,209 Not poor)</code></td>
+<td>a table with the counts, the percents and the total</td>
+<td>the answer as AURA's <code>tabulate</code> gives one</td>
+</tr>
+<tr>
+<td><code>, 5,885 missing</code> in the line</td>
+<td><code>note(…)</code></td>
+<td>the observations not counted, said under the table</td>
+</tr>
+<tr>
+<td>nothing for a line at 0</td>
+<td><code>error(…, code=411)</code>, before the variable is made</td>
+<td>refused before anything is written: nothing half done</td>
+</tr>
+<tr>
+<td>nothing when all are on one side</td>
+<td><code>warning(…)</code></td>
+<td>probably a line typed wrong, but not an error</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-run-returns">What run() returns</h3>
+<p>What <code>run()</code> returns decides what the Results window shows.</p>
+<table>
+<thead>
+<tr>
+<th><code>run()</code> returns</th>
+<th>The Results window shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a text, <code>"…"</code></td>
+<td>the text as written; <code>\n</code> starts a new line</td>
+</tr>
+<tr>
+<td>a table: <code>TableSpec</code>, <code>StackedTable</code></td>
+<td>the table, drawn as AURA draws its own</td>
+</tr>
+<tr>
+<td>a pandas DataFrame</td>
+<td>a table of AURA (below)</td>
+</tr>
+<tr>
+<td>a list: <code>[text, table, …]</code></td>
+<td>each part, one under another</td>
+</tr>
+<tr>
+<td><code>result(text=…, name=value)</code></td>
+<td>the same, and the values kept as results (chapter 7)</td>
+</tr>
+<tr>
+<td><code>None</code>, or <code>result()</code> without text</td>
+<td>nothing</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>text(s)</code></strong> is the same as returning <code>s</code>.</li>
+<li><strong>A number returned alone</strong>, <code>return 3.14159</code>, is shown as <code>3.14159</code>; a module says what a
+  number is: <code>f"The share is {share:.2f}%"</code>.</li>
+<li><strong>The tables of older modules</strong> — <code>Table</code>, <code>table_from_dict()</code>, <code>table_from_matrix()</code> — still
+  run, drawn with dashes. This guide uses <code>TableSpec</code>, which draws as AURA's commands do.</li>
+</ul>
+<h3 id="a-table-tablespec">A table — TableSpec</h3>
+<p>A table is built once, as a <code>TableSpec</code>, and AURA draws it as it draws its own.</p>
+<pre><code>table = TableSpec(matrix=[[5885, 36.09], [2593, 43.82]],   # the cells
+                  rownames=[&quot;Rural&quot;, &quot;Urban&quot;],             # on the left
+                  colnames=[&quot;Obs.&quot;, &quot;Share (%)&quot;],          # on top
+                  col_formats=[&quot;%12.0fc&quot;, &quot;%9.2f&quot;],        # 5,885, 36.09
+                  title=&quot;Share of the total held by the top 10%&quot;)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matrix</code></td>
+<td>the cells, row by row: numbers, texts; <code>None</code> and <code>NaN</code> show as <code>.</code></td>
+</tr>
+<tr>
+<td><code>rownames</code></td>
+<td>the name of each row, on the left; one per row</td>
+</tr>
+<tr>
+<td><code>colnames</code></td>
+<td>the name of each column; each row of <code>matrix</code> has one cell per name</td>
+</tr>
+<tr>
+<td><code>col_formats</code></td>
+<td>the format of each column (below); <code>None</code> for the automatic one</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>the line above the table</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>lines under the table, each after <code>Note:</code></td>
+</tr>
+<tr>
+<td><code>section_titles</code></td>
+<td><code>{row: "title"}</code>: a title above that row, as the variable over its groups</td>
+</tr>
+<tr>
+<td><code>rowname_prefix</code></td>
+<td>a text before each row name: <code>"  "</code> indents the rows under a title</td>
+</tr>
+<tr>
+<td><code>h_separators</code></td>
+<td>the rows above which a rule is drawn: <code>{2}</code> above the third row</td>
+</tr>
+<tr>
+<td><code>rule_before_titles</code></td>
+<td><code>True</code>: the rule above a section title, not below it</td>
+</tr>
+<tr>
+<td><code>rowname_header</code></td>
+<td>a text over the row names</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A row with too few cells</strong>, or a row name missing, is a Python error: <code>ValueError:
+  TableSpec: each matrix row must have 2 cells</code>, shown with the line of the module.</li>
+<li><strong>The window and the files agree</strong>: a table shown can be copied to Word or saved as <code>.xlsx</code>,
+  <code>.tex</code>, <code>.html</code> from the Results window's right-click menu, its numbers kept as numbers.</li>
+<li><strong><code>StackedTable(sub_tables=[a, b])</code></strong> draws tables one under another, with one vertical bar
+  through them; chapter 8 builds the header of an estimation with it.</li>
+</ul>
+<h3 id="how-a-number-is-written">How a number is written</h3>
+<p>Without a format, a cell is written by AURA's rule for tables. A format chosen for a column
+decides instead.</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Automatic</th>
+<th>Format</th>
+<th>Written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>8478</code>, or NumPy's <code>np.int64(8478)</code></td>
+<td><code>8,478</code></td>
+<td><code>%12.0fc</code></td>
+<td><code>8,478</code></td>
+</tr>
+<tr>
+<td><code>190847.123</code></td>
+<td><code>190847</code></td>
+<td><code>%10.0g</code></td>
+<td><code>190847.1</code></td>
+</tr>
+<tr>
+<td><code>0.000123</code></td>
+<td><code>0.000123</code></td>
+<td><code>%9.0g</code></td>
+<td><code>.000123</code></td>
+</tr>
+<tr>
+<td><code>1234567.891</code></td>
+<td><code>1234568</code></td>
+<td><code>%14.2fc</code></td>
+<td><code>1,234,567.89</code></td>
+</tr>
+<tr>
+<td><code>0.4615</code></td>
+<td><code>0.4615</code></td>
+<td><code>.1%</code></td>
+<td><code>46.2%</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Automatic</strong>: an integer with thousands separators; a decimal number with 4 significant
+  digits, a large one with its own digits (190847, not 190800).</li>
+<li><strong>Never more than 10 characters</strong>: a longer number gets fewer decimals, then scientific
+  notation (<code>5.99e+15</code>), as the <code>%9.0g</code> of AURA's tables does.</li>
+<li><strong>AURA's display formats</strong> — <code>%9.2f</code>, <code>%12.0fc</code>, <code>%10.0g</code>, <code>%td</code> — are written as <code>format</code>
+  and <code>display</code> write them: <code>%9.0g</code> writes no zero before the point, <code>c</code> adds the commas.</li>
+<li><strong>Python's formats</strong> work too: <code>.2f</code>, <code>,.0f</code>, <code>.1%</code>, <code>{:.3f}</code>.</li>
+</ul>
+<h3 id="a-dataframe">A DataFrame</h3>
+<p>A module that computes with pandas can return its DataFrame: AURA shows it as a table. Its
+index gives the row names, its columns the column names.</p>
+<pre><code># the observations and the mean of v in each zone
+df = a.df.groupby(&quot;zone&quot;)[v].agg([&quot;count&quot;, &quot;mean&quot;])
+return df                                  # shown as a table
+</code></pre>
+<pre><code>──────┬────────────────
+ zone │ count    mean
+──────┼────────────────
+ 1    │ 5,885   117725
+ 2    │ 2,593   356804
+──────┴────────────────
+</code></pre>
+<p>A few lines more give the names the user reads:</p>
+<pre><code># the labels of zone as row names, and names for the columns
+df.index = [session.label_value(&quot;zone&quot;, k) for k in df.index]
+df.columns = [&quot;Obs.&quot;, &quot;Mean&quot;]
+return result(text=df)                     # the same as return df
+</code></pre>
+<pre><code>───────┬────────────────
+       │  Obs.    Mean
+───────┼────────────────
+ Rural │ 5,885   117725
+ Urban │ 2,593   356804
+───────┴────────────────
+</code></pre>
+<ul>
+<li><strong>A plain index</strong> (0, 1, 2, …) gives the row names 1, 2, 3, as <code>list</code> numbers the
+  observations; <strong>a named index</strong>, as after <code>groupby("zone")</code> or <code>set_index("zone")</code>, gives
+  its values, and its name over them.</li>
+<li><strong>A missing value</strong> shows as <code>.</code>.</li>
+<li><strong>For formats, notes, titles</strong>, make a <code>TableSpec</code>: <code>core.tables.spec_from_frame(df)</code> gives
+  the one AURA would draw, to change before returning it.</li>
+</ul>
+<h3 id="notes-and-warnings-note-warning">Notes and warnings — note(), warning()</h3>
+<p>A note or a warning is shown under the result, and the module goes on.</p>
+<pre><code>note(message, hint=None)
+warning(message, hint=None)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Shows</th>
+<th>Under the result</th>
+<th>Stops the module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>note("(…)")</code></td>
+<td>the message as written</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>warning("…")</code></td>
+<td><code>Warning: …</code>, in red</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>error("…", code=…)</code></td>
+<td><code>r(code);  …</code>, in red</td>
+<td>—</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Both are said during the run and shown after the result</strong>, in the order given: <code>run()</code>
+  goes on, the table comes first, then the notes and warnings.</li>
+<li><strong>A note says what happened</strong>: observations left out, a variable made. AURA's commands write
+  it as a sentence in parentheses: <code>(5,885 observations … left out: …)</code>.</li>
+<li><strong>A warning says what to read with care</strong>: a result that may surprise, a value probably typed
+  wrong. It is not an error: <code>_rc</code> stays 0 and a script goes on.</li>
+<li><strong>A note of the table, or <code>note()</code></strong>: <code>TableSpec(notes=…)</code> explains the table — the weights,
+  a definition — and goes with it into a copied or saved table; <code>note()</code> says what happened in
+  this run.</li>
+<li><strong><code>hint=</code></strong> adds a second line under the message.</li>
+</ul>
+<h3 id="print-for-checking-while-writing">print() — for checking, while writing</h3>
+<p>A line added to <code>topshare</code>, under <code>x = …</code>, to see what it computes on:</p>
+<pre><code>        print(&quot;rows kept:&quot;, len(x), &quot;largest:&quot;, x.max())
+</code></pre>
+<ul>
+<li><strong>The module open in the Module Editor</strong>: what it prints goes to the panel <strong>OUTPUT PY</strong>,
+  under the code, and not to the Results window; a line first says which command ran.</li>
+</ul>
+<pre><code>. topshare exppc
+rows kept: 8478 largest: 17238568.5
+</code></pre>
+<ul>
+<li><strong>Each run adds its lines</strong> there — Execute, or the command typed in the Command window,
+  even under <code>quietly</code> or <code>capture</code>; the tab of the panel counts the runs not yet seen.</li>
+<li><strong>The module not open in an editor</strong>: the lines show in the Results window, before the
+  command's result; <code>quietly</code> hides them there.</li>
+<li><strong>A module that stops on an error</strong> shows what it printed before the error: the place to
+  look first.</li>
+<li><strong>It is for the author</strong>: what the user reads is returned, as a text, a table or a note.
+  Remove the <code>print()</code> calls once the module works.</li>
+</ul>
+<h3 id="errors-error">Errors — error()</h3>
+<p><code>error()</code> stops the command with a code, as AURA's own commands do.</p>
+<pre><code>error(message, code=198, hint=None)
+</code></pre>
+<ul>
+<li><strong>The command stops</strong>: nothing after <code>error()</code> runs, nothing more is shown; AURA writes
+  <code>r(code);  message</code>, and the hint under it.</li>
+<li><strong><code>capture</code></strong> keeps the code in <code>_rc</code>; <strong>a script stops</strong> at the error, as a do-file does.</li>
+<li><strong>The code says what kind of error it is</strong>; <code>help errors</code> gives the whole list.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>For example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>198</td>
+<td>invalid syntax — the default</td>
+<td>an option written in a way the command does not take</td>
+</tr>
+<tr>
+<td>102, 103</td>
+<td>too few, too many variables</td>
+<td><code>generate()</code> with two variables</td>
+</tr>
+<tr>
+<td>109</td>
+<td>type mismatch</td>
+<td>text where a number is needed</td>
+</tr>
+<tr>
+<td>111</td>
+<td>not found</td>
+<td>a variable, a dataset, a file</td>
+</tr>
+<tr>
+<td>125</td>
+<td>invalid choice</td>
+<td>a word not among those allowed</td>
+</tr>
+<tr>
+<td>411</td>
+<td>nonpositive values</td>
+<td>a value at 0 or below where it must be above</td>
+</tr>
+<tr>
+<td>459</td>
+<td>something that should be true of your data is not</td>
+<td>a total of 0, a variable that does not vary</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>no observations</td>
+<td>nothing left after <code>if</code>, <code>in</code> and the missing values</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>insufficient observations</td>
+<td>too few to estimate</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Refuse before writing</strong>: <code>povstatus</code> checks the line before it makes the variable, so a
+  refusal leaves the data as they were.</li>
+<li><strong>What <code>args()</code> refuses comes first</strong> (chapter 3): a variable not found, an option not
+  declared, a number out of its bounds. The module checks only what <code>args()</code> cannot know: the
+  values themselves.</li>
+<li><strong>A Python error in the module</strong> — an index out of range, a name misspelt — is shown as
+  <code>r(999)</code>, with the file and the line: a mistake of the module, not of the user. The message
+  fits its reader: you get Python's suggestion for a name misspelt, and the whole traceback in
+  OUTPUT AURA while the module is open in the Module Editor; the user of a package is told whom
+  to tell (chapter 16). A case the user can cause deserves its <code>error()</code> with a code.</li>
+<li><strong>The method stays apart</strong>: <code>_top_share</code> knows nothing of AURA; <code>run()</code> checks the values
+  (<code>_check</code>) before calling it.</li>
+</ul>
+<h3 id="under-quietly-capture-and-in-a-script">Under quietly, capture, and in a script</h3>
+<p>The prefixes and scripts of AURA treat the output of a module as that of any command.</p>
+<table>
+<thead>
+<tr>
+<th>The command</th>
+<th>What is shown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topshare exppc</code></td>
+<td>the result, then the notes and warnings</td>
+</tr>
+<tr>
+<td><code>quietly topshare exppc</code></td>
+<td>nothing; an error is still shown</td>
+</tr>
+<tr>
+<td><code>capture topshare gap</code></td>
+<td>nothing; <code>_rc</code> holds 411</td>
+</tr>
+<tr>
+<td>in a script, <code>do</code>, Execute</td>
+<td>the same; the script stops at an error and goes on after a warning</td>
+</tr>
+<tr>
+<td>under <code>log using</code></td>
+<td>the log keeps what the window shows</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>_rc</code> is written by <code>capture</code></strong>: the code of the error, or 0 when the command ended
+  without one, after a warning too.</li>
+</ul>
+<h3 id="what-comes-next">What comes next</h3>
+<p>The next chapters go on with both examples.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>topshare gains</th>
+<th>povstatus gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>stored results: <code>r(share)</code>, a matrix of the shares</td>
+<td><code>r(N_poor)</code>, <code>r(rate)</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>an estimation module, with a coefficient table</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

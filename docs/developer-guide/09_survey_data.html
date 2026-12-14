@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Survey Data — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2 on" href="09_survey_data.html">9. Survey Data</a>
+<a class="l3" href="#povstatus-under-the-design">povstatus under the design</a>
+<a class="l3" href="#what-povstatus-keeps">What povstatus keeps</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#adesign">a.design</a>
+<a class="l3" href="#psu_cov">psu_cov()</a>
+<a class="l3" href="#the-contributions-of-a-statistic">The contributions of a statistic</a>
+<a class="l3" href="#the-degrees-of-freedom">The degrees of freedom</a>
+<a class="l3" href="#when-the-contributions-are-not-known-bootstrap-svy">When the contributions are not known — bootstrap, svy</a>
+<a class="l3" href="#a-trap-an-ingredient-that-is-estimated">A trap: an ingredient that is estimated</a>
+<a class="l3" href="#what-goes-wrong">What goes wrong</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="9-survey-data">9. Survey Data</h2>
+<p>A household survey does not draw its households one by one. It draws <strong>primary units</strong> (villages,
+enumeration areas) inside <strong>strata</strong> (regions, urban and rural), then households inside each unit,
+and gives each household a <strong>weight</strong>: the number of households it stands for. <code>svyset</code> declares
+this design. A standard error that ignores it is wrong, most often too small: households of one
+village resemble each other, so a village counts less than its number of households.</p>
+<p>AURA's <code>svy:</code> commands (<code>mean</code>, <code>total</code>, <code>ratio</code>, <code>proportion</code>, <code>regress</code>, <code>tabstat</code>) compute
+with the design. A module receives two things to do the same by hand:</p>
+<ul>
+<li><strong><code>a.design</code></strong>: the design <code>svyset</code> declared, over every row of the data;</li>
+<li><strong><code>psu_cov()</code></strong>: the function the <code>svy:</code> commands use for the variance.</li>
+</ul>
+<p>The module writes the <strong>contributions</strong> of its statistic (each row's part in it), and
+<code>psu_cov()</code> turns them into a variance. For a statistic whose contributions are not known
+(a quantile, a share of the top), the end of the chapter gives the other way: <code>bootstrap, svy</code>.</p>
+<h3 id="povstatus-under-the-design">povstatus under the design</h3>
+<p>With the option <code>svy</code>, <code>povstatus</code> adds the poverty rate under the design: weighted, with its
+standard error and its interval.</p>
+<pre><code>. sysuse bkf98I, clear
+(survey design imported from .dta: weight=weight, psu=psu, strata=strata)
+
+. povstatus exppc, pline(100000) generate(poor) svy
+
+poor: exppc below 100000
+──────────┬───────────────────
+          │  Obs.    Percent
+──────────┼───────────────────
+ Not poor │ 4,209       49.65
+ Poor     │ 4,269       50.35
+──────────┼───────────────────
+ Total    │ 8,478      100.00
+──────────┴───────────────────
+
+Under the survey design
+──────┬────────────────────────────────────────────────
+      │  Percent    Std. err.   [95% conf.   interval]
+──────┼────────────────────────────────────────────────
+ Poor │     53.40      1.1073        51.22       55.58
+──────┴────────────────────────────────────────────────
+(design: 425 primary units in 10 strata, 415 degrees of freedom)
+</code></pre>
+<ul>
+<li><strong>The counts</strong> are those of the households in the file: 50.35% of them are poor.</li>
+<li><strong>The rate under the design</strong> weighs each household by what it stands for: 53.40% of the
+  households of the country are poor, give or take 1.11 points.</li>
+</ul>
+<p><code>svy: mean</code> gives the same numbers, as a share:</p>
+<pre><code>. svy: mean poor
+Survey: Mean estimation
+
+Number of strata =  10             Number of obs   =     8,478
+Number of PSUs   = 425             Population size = 1,398,888
+                                   Design df       =       415
+──────┬───────────────────────────────────────────────
+      │                        Linearized
+      │   Mean     Std. err.   [95% conf.   interval]
+──────┼───────────────────────────────────────────────
+ poor │ 0.534004    0.011073     0.512238    0.555770
+──────┴───────────────────────────────────────────────
+</code></pre>
+<p>With an <code>if</code>, the rows chosen are a <strong>subpopulation</strong>: the other rows stay in the design, as in
+<code>svy: mean … if</code>. The urban rate:</p>
+<pre><code>. povstatus exppc if zone == 2, pline(100000) generate(poor) svy
+...
+ Poor │     20.79      1.6118        17.62       23.96
+
+. svy: mean poor if zone == 2
+...
+ poor │ 0.207879    0.016118     0.176196    0.239563
+</code></pre>
+<h3 id="what-povstatus-keeps">What povstatus keeps</h3>
+<p>With <code>svy</code>, <code>povstatus</code> keeps the rate, its standard error and its interval.</p>
+<pre><code>. quietly povstatus exppc, pline(100000) generate(poor) svy
+
+. return list
+povstatus — stored results (r-class)
+  r(svy_rate) = 53.4003835925566
+  r(svy_se) = 1.107300684400885
+  r(svy_lb) = 51.22376626363059
+  r(svy_ub) = 55.57700092148261
+  r(df_r) = 415
+  r(N) = 8478
+  r(N_poor) = 4269
+  r(rate) = 50.35385704175513
+  r(pline) : &quot;100000&quot;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r(svy_rate)</code></td>
+<td>the rate under the design, in percent</td>
+</tr>
+<tr>
+<td><code>r(svy_se)</code></td>
+<td>its standard error, in points of percent</td>
+</tr>
+<tr>
+<td><code>r(svy_lb)</code>, <code>r(svy_ub)</code></td>
+<td>the bounds of its 95% interval</td>
+</tr>
+<tr>
+<td><code>r(df_r)</code></td>
+<td>the design's degrees of freedom: primary units − strata</td>
+</tr>
+<tr>
+<td><code>r(N)</code>, <code>r(N_poor)</code>, <code>r(rate)</code>, <code>r(pline)</code></td>
+<td>as in chapter 7: the counts of the file</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>svy</code>, <code>povstatus</code> keeps only the results of chapter 7. With <code>svy</code> and no design:</p>
+<pre><code>. svyset, clear
+(survey design cleared)
+
+. povstatus exppc, pline(100000) generate(poor3) svy
+r(119);  the survey design is not set
+         Hint: declare it first: svyset psu [pw=weight], strata(strata)
+</code></pre>
+<h3 id="the-file">The file</h3>
+<p>The file is <code>examples/dev_guide/ch09/povstatus.auru</code>. Three imports come first:</p>
+<pre><code class="language-python">import numpy as np                         # the square root
+import pandas as pd                        # a Series over all the rows
+from scipy import stats                    # the t of the interval
+</code></pre>
+<p>The option <code>svy</code> is a flag, and the design is read before anything is made:</p>
+<pre><code class="language-python">    a = args(parsed, session,
+             varlist=varlist(min=1, max=1, numeric=True),
+             options={&quot;pline&quot;: expression(required=True),
+                      &quot;generate&quot;: newvarname(required=True),
+                      &quot;svy&quot;: flag()})
+    ...
+    d = a.design                           # svyset's design, or None
+    if a.opt.svy and d is None:            # svy asked, nothing set
+        error(&quot;the survey design is not set&quot;, code=119,
+              hint=&quot;declare it first: svyset psu [pw=weight], &quot;
+                   &quot;strata(strata)&quot;)
+</code></pre>
+<p>The end of the command computes the rate under the design:</p>
+<pre><code class="language-python">    # kept as r(): the counts, the rate in percent, the line typed
+    keep = dict(N=known, N_poor=n1, rate=100 * n1 / known,
+                pline=a.typed.pline)
+    if not a.opt.svy:                      # the counts only
+        return result(text=table, **keep)
+
+    # ── the rate under the survey design ─────────────────────────────
+    w = d.weight[poor.index]               # the design weight, chosen
+    used = poor.notna() &amp; w.notna()        # rows with both known
+    W = w[used].sum()                      # the weight they carry
+    p = (w * poor)[used].sum() / W         # the rate, from 0 to 1
+    # each row's part in the rate, on every row of the data: 0 for a
+    # row not chosen (outside the subpopulation, still in the design),
+    # missing for a row chosen without poor (left out of the design)
+    u = pd.Series(0.0, index=d.index)      # 0 everywhere at first
+    u[poor.index] = (w * (poor - p) / W).where(used)
+    V = psu_cov(u, d.strata, d.psu, d.fpc)  # the design's variance
+    se = float(np.sqrt(V[0, 0]))           # the standard error
+    t = stats.t.ppf(0.975, d.df_r)         # t of 95%, on design df
+    lb, ub = p - t * se, p + t * se        # the interval's bounds
+    design = TableSpec(
+        # the rate, its error and its interval, all in percent
+        matrix=[[100 * p, 100 * se, 100 * lb, 100 * ub]],
+        rownames=[&quot;Poor&quot;],                 # the one row
+        colnames=[&quot;Percent&quot;, &quot;Std. err.&quot;, &quot;[95% conf.&quot;, &quot;interval]&quot;],
+        col_formats=[&quot;%9.2f&quot;, &quot;%9.4f&quot;, &quot;%9.2f&quot;, &quot;%9.2f&quot;],
+        title=&quot;Under the survey design&quot;)   # what the table is
+    note(f&quot;(design: {d.N_psu} primary units in {d.N_strata} strata, &quot;
+         f&quot;{d.df_r} degrees of freedom)&quot;)  # the plan the error uses
+    # kept as r() too: the design's rate, its error and interval
+    return result(text=[table, design], svy_rate=100 * p,
+                  svy_se=100 * se, svy_lb=100 * lb, svy_ub=100 * ub,
+                  df_r=d.df_r, **keep)
+</code></pre>
+<p>The test block compares each run with <code>svy: mean</code>:</p>
+<pre><code>test:
+    sysuse bkf98I, clear              // the file holds its svyset
+    povstatus exppc, pline(100000) generate(poor) svy
+    svy: mean poor                    // the same rate, as a share
+    drop poor                         // made again for one zone
+    povstatus exppc if zone == 2, pline(100000) generate(poor) svy
+    svy: mean poor if zone == 2       // a subpopulation, the same
+end test
+</code></pre>
+<h3 id="adesign">a.design</h3>
+<p><code>a.design</code> is <code>None</code> when <code>svyset</code> declared nothing. Otherwise:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d.weight</code></td>
+<td>the weight of each row; 1 for every row when <code>svyset</code> names no weight</td>
+</tr>
+<tr>
+<td><code>d.strata</code></td>
+<td>the stratum of each row, or <code>None</code>: one stratum</td>
+</tr>
+<tr>
+<td><code>d.psu</code></td>
+<td>the primary unit of each row, or <code>None</code>: each row is a unit</td>
+</tr>
+<tr>
+<td><code>d.fpc</code></td>
+<td>the finite population correction of each row, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>d.index</code></td>
+<td>the rows of the data</td>
+</tr>
+<tr>
+<td><code>d.names</code></td>
+<td>what <code>svyset</code> declared, by role: <code>{"weight": "weight", "psu": "psu", …}</code></td>
+</tr>
+<tr>
+<td><code>d.df_r</code></td>
+<td>the design's degrees of freedom: primary units − strata</td>
+</tr>
+<tr>
+<td><code>d.N_psu</code>, <code>d.N_strata</code></td>
+<td>the number of primary units, of strata</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every row of the data</strong>, not only the rows of <code>a.df</code>: a variance needs every primary unit,
+  also those the command's <code>if</code> leaves out. <code>d.weight[poor.index]</code> takes the weights of the
+  rows chosen.</li>
+<li><strong>The primary units are nested in the strata</strong>: unit 1 of stratum 1 and unit 1 of stratum 2
+  are two units.</li>
+<li><strong>The counts</strong> take the rows whose weight, stratum and unit are known.</li>
+<li><strong>Built when read</strong>: a module that never reads <code>a.design</code> costs nothing.</li>
+</ul>
+<h3 id="psu_cov">psu_cov()</h3>
+<p><code>psu_cov()</code> gives the variance of statistics under the survey design, from their contributions.</p>
+<pre><code class="language-python">V = psu_cov(A, strata, psu, fpc)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>A</code></td>
+<td>the contributions: one row per row of the data, one column per statistic (a Series, a DataFrame or an array)</td>
+</tr>
+<tr>
+<td><code>strata</code>, <code>psu</code>, <code>fpc</code></td>
+<td>the design: <code>d.strata</code>, <code>d.psu</code>, <code>d.fpc</code>, or <code>None</code></td>
+</tr>
+</tbody>
+</table>
+<p>It returns the <i>k</i> × <i>k</i> covariance of the totals of the columns of <code>A</code>. In each stratum <i>h</i>,
+it adds the contributions of each primary unit, then</p>
+<p class="math" align="center"><i>V</i> = Σ<sub><i>h</i></sub>(1 − <i>f</i><sub><i>h</i></sub>) · <i>n</i><sub><i>h</i></sub>/(<i>n</i><sub><i>h</i></sub> − 1) · Σ<sub><i>i</i></sub>(<i>z</i><sub><i>h</i><i>i</i></sub> − <span style="text-decoration: overline"><i>z</i></span><sub><i>h</i></sub>)(<i>z</i><sub><i>h</i><i>i</i></sub> − <span style="text-decoration: overline"><i>z</i></span><sub><i>h</i></sub>)′</p>
+
+<p>with <i>z</i><sub><i>h</i><i>i</i></sub> the total of unit <i>i</i>, <span style="text-decoration: overline"><i>z</i></span><sub><i>h</i></sub> their mean, <i>n</i><sub><i>h</i></sub> the units of the stratum and <i>f</i><sub><i>h</i></sub>
+its sampling fraction (0 without <code>fpc</code>). It is the function of AURA's <code>svy:</code> commands, compiled.</p>
+<p>What a row's contribution says:</p>
+<table>
+<thead>
+<tr>
+<th>The row</th>
+<th>Its contribution</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>used by the statistic</td>
+<td>its part in the statistic</td>
+<td>it makes the variance</td>
+</tr>
+<tr>
+<td>outside the rows chosen (<code>if</code>, <code>in</code>)</td>
+<td><strong>0</strong></td>
+<td>it stays in the design: its unit and stratum still count</td>
+</tr>
+<tr>
+<td>chosen, but a value is missing</td>
+<td><strong>missing</strong></td>
+<td>it is left out of the design, as the <code>svy:</code> commands do</td>
+</tr>
+</tbody>
+</table>
+<p>A unit whose rows are all missing leaves the design; a unit whose rows are all 0 stays in it.</p>
+<h3 id="the-contributions-of-a-statistic">The contributions of a statistic</h3>
+<p>The contribution of a row is how much the statistic moves when that row's weight grows: the
+statistic's <strong>influence function</strong>, row by row. For the common statistics:</p>
+<table>
+<thead>
+<tr>
+<th>Statistic</th>
+<th>Its contribution, row <i>i</i></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a total <i>T</i> = Σ<i>w</i><i>y</i></td>
+<td><i>w</i><sub><i>i</i></sub> · <i>y</i><sub><i>i</i></sub></td>
+</tr>
+<tr>
+<td>a mean <i>m</i> = Σ<i>w</i><i>y</i>/Σ<i>w</i></td>
+<td><i>w</i><sub><i>i</i></sub> · (<i>y</i><sub><i>i</i></sub> − <i>m</i>)/<i>W</i>, with <i>W</i> = Σ<i>w</i></td>
+</tr>
+<tr>
+<td>a rate <i>p</i>, the mean of a 0/1 variable <i>d</i></td>
+<td><i>w</i><sub><i>i</i></sub> · (<i>d</i><sub><i>i</i></sub> − <i>p</i>)/<i>W</i></td>
+</tr>
+<tr>
+<td>a ratio <i>R</i> = Σ<i>w</i><i>y</i>/Σ<i>w</i><i>x</i></td>
+<td><i>w</i><sub><i>i</i></sub> · (<i>y</i><sub><i>i</i></sub> − <i>R</i> · <i>x</i><sub><i>i</i></sub>)/<i>X</i>, with <i>X</i> = Σ<i>w</i><i>x</i></td>
+</tr>
+<tr>
+<td>two statistics at once</td>
+<td>one column each: <code>psu_cov()</code> gives their covariance too</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>An estimator</strong> (a regression, a GLM): the contributions are the rows of <strong>scores</strong>, <i>w</i><sub><i>i</i></sub> times
+  the derivative of the row's term with respect to the coefficients, and the variance is the
+  sandwich <code>B @ psu_cov(scores, …) @ B</code>, with <i>B</i> the inverse of minus the Hessian. It is what
+  <code>svy: regress</code> does. With statsmodels, <code>model.score_obs()</code> and
+  <code>model.hessian(..., observed=True)</code> give them; for <code>svy: poisson</code>, this sandwich gives Stata's
+  standard errors to the 8th digit.</li>
+<li><strong>A function of statistics</strong> (a difference of two rates, an elasticity): the contributions of
+  each, then the delta method, or <code>nlcom</code> after a command that keeps <code>e(b)</code> and <code>e(V)</code>.</li>
+</ul>
+<h3 id="the-degrees-of-freedom">The degrees of freedom</h3>
+<p>The interval of a design-based estimate uses the degrees of freedom of the design.</p>
+<ul>
+<li><strong>The t of the interval</strong> is that of the design, on <code>d.df_r</code> degrees of freedom (here 415),
+  not the normal: the design has 425 units, not 8,478 independent households.</li>
+<li><strong>With few units</strong> (20 units in 5 strata: 15 degrees of freedom), the difference counts: t is
+  2.13 instead of 1.96.</li>
+<li><strong>A stratum with a single unit</strong> has no variance of its own; <code>psu_cov()</code> gives it none.</li>
+</ul>
+<h3 id="when-the-contributions-are-not-known-bootstrap-svy">When the contributions are not known — bootstrap, svy</h3>
+<p>For a quantile, a share of the top or a Gini, the contributions are hard to write. <code>bootstrap,
+svy</code> needs none of them: it draws primary units inside each stratum, gives the units drawn new
+weights (Rao-Wu), and runs the whole command again with these weights, 200 times.</p>
+<p><code>topshare</code> of chapter 7 knows nothing of the design. Given the weight of <code>svyset</code>:</p>
+<pre><code>. set seed 2026
+
+. bootstrap s=r(share), svy reps(200): topshare exppc [aw=weight]
+
+Bootstrap results — topshare exppc [aw=weight]
+─────────────────────────────────────────────────────────────────────────
+     Number of obs   Replications   Method            Resampling
+─────────────────────────────────────────────────────────────────────────
+             8,478            200   Rao-Wu   svyset: 425 PSUs, 10 strata
+─────────────────────────────────────────────────────────────────────────
+
+───┬─────────────────────────────────────────────────────────────────────────────
+   │ Coefficient   Bootstrap std. err.     z     P&gt;|z|    [95% conf.   interval]
+───┼─────────────────────────────────────────────────────────────────────────────
+ s │     45.2417                1.4283   31.68   0.0000      42.4423     48.0411
+───┴─────────────────────────────────────────────────────────────────────────────
+  Note: Normal-based 95% confidence interval (200 replications)
+</code></pre>
+<ul>
+<li><strong>The one condition</strong>: the module computes with the weight of <code>svyset</code>, here given as
+  <code>[aw=weight]</code>. The bootstrap writes each replication's weights in that variable.</li>
+<li><strong>AURA checks it</strong>: before the replications, it runs the command once with other weights; a
+  command whose result does not move does not use the weight, and is refused.</li>
+</ul>
+<pre><code>. bootstrap s=r(share), svy reps(200): topshare exppc
+r(198);  bootstrap: the command does not use the survey weight, so the svy bootstrap cannot reach it
+         Hint: use a svy: command or a weight [pw=weight], or drop the svy option
+</code></pre>
+<ul>
+<li><strong>The price</strong>: the command runs 200 times (here 1.7 seconds), and the standard error has its
+  own noise, about ±5% with 200 replications.</li>
+</ul>
+<h3 id="a-trap-an-ingredient-that-is-estimated">A trap: an ingredient that is estimated</h3>
+<p>A relative poverty line, 60% of the median, is itself an estimate. Its variation is a term of
+the rate's influence function, and <code>povstatus</code> cannot see it: it receives the line already
+computed.</p>
+<pre><code>. _pctile exppc [aw=weight], percentiles(50)
+
+. local z = 0.6*r(r1)
+
+. quietly povstatus exppc, pline(`z') generate(p60) svy
+
+. display r(svy_rate) &quot;  &quot; r(svy_se)
+20.339048  0.75215303
+
+. ipov exppc, opl(median) prop(60)
+...
+ exppc    │   0.2034      0.0055   37.2873   0.0000       0.1927      0.2141   56573.38
+</code></pre>
+<ul>
+<li><strong>The same rate</strong>, 20.34%, and two standard errors: 0.75 points when the line is taken as
+  given, 0.55 when the line is an estimate (<code>ipov</code> of DAAP adds its term, with the density of
+  spending at the line).</li>
+<li><strong>The bootstrap does not see it either</strong> around this <code>povstatus</code>: the local is replaced once,
+  before the replications, so each one keeps the same line.</li>
+<li><strong>To get it</strong>: estimate the line inside the module, and the bootstrap redoes it in each
+  replication; or add its term to the contributions, as <code>ipov</code> does.</li>
+</ul>
+<h3 id="what-goes-wrong">What goes wrong</h3>
+<p>These are the mistakes met with survey data, and what AURA answers.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>AURA answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>povstatus exppc, pline(100000) generate(p) svy</code>, no <code>svyset</code></td>
+<td><code>r(119); the survey design is not set</code></td>
+</tr>
+<tr>
+<td><code>psu_cov(u, d.strata, d.psu)</code> with 10 contributions</td>
+<td><code>r(503); psu_cov(): strata has 8,478 rows, the contributions 10</code></td>
+</tr>
+<tr>
+<td><code>psu_cov(u, …)</code> with every contribution missing</td>
+<td><code>r(2000); psu_cov(): no contribution is known</code></td>
+</tr>
+<tr>
+<td><code>bootstrap …, svy: cmd</code> on a command that ignores the weight</td>
+<td><code>r(198); bootstrap: the command does not use the survey weight…</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-comes-next">What comes next</h3>
+<p>Chapter 10 draws graphs from a module: the graph engine of AURA, the session's graphs, and the
+Graph Editor.</p>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

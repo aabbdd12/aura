@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Arguments — args() — Developer Guide — AURA</title>
+<meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
+    <span class="short"><b>AURA 1.8</b> is out.</span>
+    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../developer-guide.html">Guide Contents</a>
+<a class="l2" href="01_aura_for_developers.html">1. AURA for Developers</a>
+<a class="l2" href="02_a_first_module.html">2. A First Module</a>
+<a class="l2 on" href="03_arguments.html">3. Arguments — args()</a>
+<a class="l3" href="#topshare-takes-more">topshare takes more</a>
+<a class="l3" href="#the-new-file">The new file</a>
+<a class="l3" href="#what-changed-and-why">What changed, and why</a>
+<a class="l3" href="#by-costs-nothing">by costs nothing</a>
+<a class="l3" href="#what-args-does">What args() does</a>
+<a class="l3" href="#variables-varlist">Variables — varlist()</a>
+<a class="l3" href="#options">Options</a>
+<a class="l3" href="#weights">Weights</a>
+<a class="l3" href="#if-and-in">if and in</a>
+<a class="l3" href="#names-that-are-not-variables-namelist-and-name">Names that are not variables — namelist() and name()</a>
+<a class="l3" href="#free-text-anything">Free text — anything()</a>
+<a class="l3" href="#what-args-refuses">What args() refuses</a>
+<a class="l3" href="#handing-a-value-back-to-a-script-auralocal">Handing a value back to a script — aura.local()</a>
+<a class="l3" href="#reading-the-command-line-yourself">Reading the command line yourself</a>
+<a class="l3" href="#what-comes-next">What comes next</a>
+<a class="l2" href="04_the_session_and_the_data.html">4. The Session and the Data</a>
+<a class="l2" href="05_expressions_and_missing_values.html">5. Expressions and Missing Values</a>
+<a class="l2" href="06_what_a_module_shows.html">6. What a Module Shows: Text, Tables, Errors</a>
+<a class="l2" href="07_stored_results.html">7. Stored Results</a>
+<a class="l2" href="08_an_estimation_module.html">8. An Estimation Module</a>
+<a class="l2" href="09_survey_data.html">9. Survey Data</a>
+<a class="l2" href="10_graphs.html">10. Graphs</a>
+<a class="l2" href="11_aura_blocks.html">11. AURA&#x27;s Commands in a Module</a>
+<a class="l2" href="12_help_pages.html">12. Help Pages</a>
+<a class="l2" href="13_demos.html">13. Demos</a>
+<a class="l2" href="14_dialog_boxes.html">14. Dialog Boxes</a>
+<a class="l2" href="15_writing_a_module_with_ai.html">15. Writing a Module with AI</a>
+<a class="l2" href="16_testing_and_debugging.html">16. Testing and Debugging</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_inside_aura.html">18. Inside AURA</a>
+<a class="l2" href="19_quick_reference.html">19. Quick Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="3-arguments-args">3. Arguments — args()</h2>
+<p>A command receives what the user typed after its name: variables, a weight, an <code>if</code>, an <code>in</code>,
+options. <code>args()</code> reads it in one call: the module declares what it accepts, and AURA checks the
+line, converts each value to its type and refuses the rest with AURA's own code and message,
+before <code>run()</code> goes further.</p>
+<p>This chapter makes <code>topshare</code> take more: a percent of its own with <code>top()</code>, a weight, several
+variables, and a group variable with <code>hgroup()</code>. Then it goes through each part of <code>args()</code>: the
+variables, the options and their types, the weights, <code>if</code> and <code>in</code>, names that are not variables,
+free text, what <code>args()</code> refuses, how a module hands a value back to a script, and how to read the
+command line yourself when <code>args()</code> is not enough.</p>
+<h3 id="topshare-takes-more">topshare takes more</h3>
+<p>In this chapter <code>topshare</code> takes several variables, a weight and two options.</p>
+<pre><code>topshare varlist [if] [in] [aw|fw=weight] [, top(#) hgroup(varname)]
+</code></pre>
+<ul>
+<li><strong><code>top(#)</code></strong> — the percent at the top, 10 when the option is not typed.</li>
+<li><strong>A weight</strong>, <code>aw</code> or <code>fw</code> — each observation counts for its weight.</li>
+<li><strong>Several variables</strong> — one line for each.</li>
+<li><strong><code>hgroup(varname)</code></strong> — one line for each group of the variable, then one for the whole sample.</li>
+</ul>
+<pre><code>. topshare exppc
+Share of the total held by the top 10%:
+  exppc                    46.10%
+
+. topshare exppc expeqi [aw=weight], top(20) hgroup(zone)
+Share of the total held by the top 20%:
+  exppc      Rural         50.18%
+  exppc      Urban         59.29%
+  exppc      All           59.56%
+  expeqi     Rural         47.87%
+  expeqi     Urban         57.45%
+  expeqi     All           56.92%
+</code></pre>
+<p>With one variable and nothing else, the share is that of chapter 2, to the digit. The command
+still answers in lines of text: a table comes in chapter 6, stored results in chapter 7.</p>
+<h3 id="the-new-file">The new file</h3>
+<p>The file is <code>examples/dev_guide/ch03/topshare.auru</code>.</p>
+<pre><code>&quot;&quot;&quot;topshare -- the share of a total held by the top p percent&quot;&quot;&quot;
+# NumPy does the computing
+import numpy as np
+# AURA's rule for the observations a weight keeps
+from core.weights import weight_rows
+
+
+# the method alone, now with a weight for each observation
+def _top_share(x, w, top):
+    &quot;&quot;&quot;The share of sum(w*x) held by the top `top` percent of the
+    weight; the observation at the edge counts for its part.&quot;&quot;&quot;
+    order = np.argsort(-x, kind=&quot;stable&quot;)  # the largest first
+    x, w = x[order], w[order]              # both in that order
+    mass = w / w.sum()                     # the part of each, by weight
+    above = np.cumsum(mass) - mass         # the part above each
+    # how much of each is inside the top: 1, a fraction, or 0
+    part = np.clip((top / 100 - above) / mass, 0, 1)
+    # the values inside, each for its part and weight, over the total
+    return float((part * w * x).sum() / (w * x).sum())
+
+
+# the name of a group: its value label, or the value itself
+def _label(session, var, value):
+    label = session.label_value(var, value)    # &quot;Rural&quot;, or the code
+    # a code is written without useless decimals: 1, not 1.0
+    if isinstance(label, (int, float)):
+        return f&quot;{label:g}&quot;
+    return str(label)                      # a label, or a text code
+
+
+# the command topshare, as Stata's program define topshare: the
+# function AURA calls, with the session and the line typed
+@command(&quot;topshare&quot;)
+def run(session, parsed):
+    # one variable or more, two weights, two options
+    a = args(parsed, session,
+             varlist=varlist(min=1, numeric=True),
+             weights=[&quot;aweight&quot;, &quot;fweight&quot;],
+             options={&quot;top&quot;: real(default=10, min=0, max=100),
+                      &quot;hgroup&quot;: varname()})
+    top = a.opt.top                        # 10 when top() is not typed
+    g = a.opt.hgroup                       # None when hgroup() is not
+    # the first line: what the lines below give
+    lines = [f&quot;Share of the total held by the top {top:g}%:&quot;]
+    for v in a.varlist:                    # each variable in turn
+        # the variable, the weight, the group: missing rows left out
+        df = a.df[[v] + [c for c in (a.weight, g) if c]].dropna()
+        # the weights, or 1 for each observation without a weight
+        w = (df[a.weight].to_numpy(float) if a.weight
+             else np.ones(len(df)))
+        # the rows the weight keeps (a zero weight leaves one out)
+        keep = weight_rows(w, a.weight_type, a.weight or &quot;weight&quot;)
+        df, w = df[keep], w[keep]          # only the rows kept
+        x = df[v].to_numpy(float)          # the values, as numbers
+        # the groups of hgroup(), in the order of their codes
+        groups = sorted(df[g].unique()) if g else []
+        for k in groups:                   # each group in turn
+            inside = (df[g] == k).to_numpy()   # True for its rows
+            share = _top_share(x[inside], w[inside], top)
+            name = _label(session, g, k)   # &quot;Rural&quot;, &quot;Urban&quot;
+            lines.append(f&quot;  {v:&lt;10} {name:&lt;12} {100 * share:6.2f}%&quot;)
+        share = _top_share(x, w, top)      # the whole sample
+        whole = &quot;All&quot; if g else &quot;&quot;         # its name, under groups
+        lines.append(f&quot;  {v:&lt;10} {whole:&lt;12} {100 * share:6.2f}%&quot;)
+    # the lines, one under another
+    return result(text=&quot;\n&quot;.join(lines))
+
+# the test block, AURA lines and not Python: Execute runs them
+test:
+    sysuse bkf98I, clear              // the data of the examples
+    topshare exppc, top(20)           // the top 20%
+    // two variables, weighted, a share for each zone
+    topshare exppc expeqi [aw=weight], hgroup(zone)
+end test
+</code></pre>
+<h3 id="what-changed-and-why">What changed, and why</h3>
+<p>The table sets the module of chapter 2 beside the one of this chapter, line by line.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter 2</th>
+<th>Chapter 3</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist(min=1, max=1, numeric=True)</code></td>
+<td><code>varlist(min=1, numeric=True)</code></td>
+<td>no <code>max</code>: one variable or more, each its line</td>
+</tr>
+<tr>
+<td>no <code>weights=</code></td>
+<td><code>weights=["aweight", "fweight"]</code></td>
+<td>the command takes these two weights; any other is refused</td>
+</tr>
+<tr>
+<td>no <code>options=</code></td>
+<td><code>"top": real(default=10, min=0, max=100)</code></td>
+<td>a percent of the user's own, a number from 0 to 100</td>
+</tr>
+<tr>
+<td></td>
+<td><code>"hgroup": varname()</code></td>
+<td>an option holding one variable, checked to exist</td>
+</tr>
+<tr>
+<td><code>_top_share(x, 10)</code></td>
+<td><code>_top_share(x, w, top)</code></td>
+<td>the weights and the percent are given to the method</td>
+</tr>
+<tr>
+<td>one sentence</td>
+<td>one line per variable, per group</td>
+<td>the answer grows with what is asked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The method takes a weight.</strong> In chapter 2 each observation was <code>1/n</code> of the whole; now it is
+its weight over the sum of the weights, <code>w / w.sum()</code>. With every weight 1, this is <code>1/n</code> again,
+which is why <code>topshare exppc</code> gives 46.10% in both chapters.</p>
+<ul>
+<li><strong>The values are sorted with their weights.</strong> <code>np.argsort(-x)</code> gives the order of the
+  observations from the largest value; <code>x[order]</code> and <code>w[order]</code> put values and weights in that
+  order together. <code>kind="stable"</code> keeps tied values in their order, so the answer never changes
+  from one run to the next.</li>
+<li><strong>An observation of weight 2 counts as two of weight 1.</strong> <code>topshare exppc [fw=size]</code> gives
+  41.17%: the share of total expenditure held by the top 10% of the persons, where <code>topshare
+  exppc</code> gives the top 10% of the households.</li>
+</ul>
+<p><strong>The weights follow AURA's rule.</strong> <code>weight_rows(w, type, name)</code> gives the observations a
+weight keeps, as for every weighted command of AURA: a missing or zero weight leaves the
+observation out, a negative weight is <code>r(402)</code>, a frequency weight that is not whole is <code>r(401)</code>.</p>
+<pre><code>. topshare exppc [fw=weight]
+r(401);  weight has non-integer values; frequency weights must be whole numbers.
+         Hint: a weight that is not a count is an aweight: [aw=…]
+</code></pre>
+<p><strong>The missing values are left out together.</strong> <code>dropna()</code> runs on the variable, the weight and
+the group variable at once: an observation with a missing group is in no group, and not in
+<code>All</code> either, so the groups add up to the whole.</p>
+<p><strong>The groups come from <code>hgroup()</code>.</strong> <code>sorted(df[g].unique())</code> gives the values of the group
+variable, in the order of their codes; <code>_label()</code> writes each with its value label (<code>Rural</code>,
+<code>Urban</code>), or its code when the value has none.</p>
+<pre><code>. topshare exppc if zone == 2, hgr(zone)
+Share of the total held by the top 10%:
+  exppc      Urban         43.52%
+  exppc      All           43.52%
+</code></pre>
+<p>The <code>if</code> keeps the urban observations only, so the one group is the whole sample; <code>hgr</code> is
+<code>hgroup</code> shortened (Options, below).</p>
+<h3 id="by-costs-nothing">by costs nothing</h3>
+<p>The command computes on <code>a.df</code>, which holds the observations of the user's <code>if</code> and <code>in</code>. Under
+the prefix <code>by</code>, <code>a.df</code> holds those of each group in turn, and the module runs once per group:</p>
+<pre><code>. bysort zone: topshare exppc
+────────────────────────────────────────────────────────────────────────
+-&gt; zone = Rural
+Share of the total held by the top 10%:
+  exppc                    35.70%
+────────────────────────────────────────────────────────────────────────
+-&gt; zone = Urban
+Share of the total held by the top 10%:
+  exppc                    43.52%
+</code></pre>
+<p><code>hgroup(zone)</code> and <code>bysort zone:</code> give the same shares; <code>hgroup()</code> puts them in one answer, with
+the line of the whole sample.</p>
+<h3 id="what-args-does">What args() does</h3>
+<p><code>args()</code> is called once, at the top of <code>run()</code>. It is given to every module, with the
+declarations it takes (<code>varlist</code>, <code>real</code>, <code>varname</code>…): a module imports none of them.</p>
+<table>
+<thead>
+<tr>
+<th>Keyword of args()</th>
+<th>Declares</th>
+<th>When absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist=varlist(...)</code></td>
+<td>the variables typed after the command</td>
+<td>no variable is read</td>
+</tr>
+<tr>
+<td><code>options={...}</code></td>
+<td>the options, each with its type</td>
+<td>an option typed is refused</td>
+</tr>
+<tr>
+<td><code>weights=[...]</code></td>
+<td>the weight types accepted</td>
+<td>a weight typed is refused</td>
+</tr>
+<tr>
+<td><code>if_in=True</code></td>
+<td>whether <code>if</code> and <code>in</code> are accepted</td>
+<td>they are accepted</td>
+</tr>
+<tr>
+<td><code>namelist=namelist(...)</code> or <code>name(...)</code></td>
+<td>names that are not variables</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>anything=anything(...)</code></td>
+<td>the words as they were typed</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>sw=True</code></td>
+<td>options naming other datasets (chapter 4)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>It returns an object, <code>a</code> in this guide:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a.varlist</code></td>
+<td>the variables, a list of names, written out and checked</td>
+</tr>
+<tr>
+<td><code>a.depvar</code>, <code>a.indepvars</code></td>
+<td>the first variable, and the others</td>
+</tr>
+<tr>
+<td><code>a.opt.name</code></td>
+<td>the value of each option declared, converted; its default when absent</td>
+</tr>
+<tr>
+<td><code>a.weight</code>, <code>a.weight_type</code></td>
+<td>the weight variable and its type (<code>"aweight"</code>, <code>"fweight"</code>, <code>"pweight"</code>, <code>"iweight"</code>), or <code>None</code></td>
+</tr>
+<tr>
+<td><code>a.df</code></td>
+<td>the data, with the user's <code>if</code> and <code>in</code> applied</td>
+</tr>
+<tr>
+<td><code>a.if_cond</code>, <code>a.obs_range</code></td>
+<td>the condition as typed, and the range <code>(first, last)</code>, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>a.namelist</code>, <code>a.name</code>, <code>a.anything</code></td>
+<td>the names or the text declared (below)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>What <code>args()</code> refuses stops the command</strong> with <code>r(code)</code> and AURA's message, as an error of
+  AURA's own commands: <code>capture</code> keeps the code in <code>_rc</code> (the full list is below).</li>
+<li><strong><code>args()</code> reads only what is declared.</strong> Words typed after the command are left in
+  <code>parsed.vars</code> when no <code>varlist</code>, <code>namelist</code> or <code>anything</code> is declared, for a module that reads
+  them itself (factor variables, chapter 8).</li>
+<li><strong>In a <code>.py</code> module</strong>, the same names come from <code>auru.connect.inputs</code>:
+  <code>from auru.connect.inputs import args, varlist, real, varname</code>.</li>
+</ul>
+<h3 id="variables-varlist">Variables — varlist()</h3>
+<p><code>varlist()</code> declares the variables of the command.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Means</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>min</code></td>
+<td>at least this many</td>
+<td><code>0</code>: the list may be empty</td>
+</tr>
+<tr>
+<td><code>max</code></td>
+<td>at most this many</td>
+<td><code>None</code>: no limit</td>
+</tr>
+<tr>
+<td><code>numeric=True</code></td>
+<td>each variable holds numbers</td>
+<td>any</td>
+</tr>
+<tr>
+<td><code>string=True</code></td>
+<td>each variable holds text</td>
+<td>any</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The list is written out first</strong>, as for AURA's own commands: <code>exp*</code>, <code>exppc-expeqi</code> (the
+  order of the dataset), <code>_all</code>, <code>q1..q20</code>, <code>exp* !exppcz</code>. Then each name is checked, then the
+  list is counted: <code>topshare exp*</code> gives five lines.</li>
+<li><strong>A variable that does not exist</strong> is <code>r(111)</code>, with the names that nearly match.</li>
+<li><strong>Text where numbers are needed</strong>, or the reverse, is <code>r(109)</code>: <em>name is text: the variable must
+  be numeric</em>.</li>
+<li><strong>A factor variable</strong> (<code>i.zone</code>, <code>c.size#i.zone</code>) is refused, <code>r(101)</code>: a module that takes
+  them declares no <code>varlist</code> and reads <code>parsed.vars</code> with <code>core.factor_vars</code> (chapter 8).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Accepts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>varlist(min=1, max=1, numeric=True)</code></td>
+<td>one numeric variable (chapter 2)</td>
+</tr>
+<tr>
+<td><code>varlist(min=1, numeric=True)</code></td>
+<td>one or more (this chapter)</td>
+</tr>
+<tr>
+<td><code>varlist(min=2, max=2)</code></td>
+<td>exactly two</td>
+</tr>
+<tr>
+<td><code>varlist(string=True)</code></td>
+<td>text variables, possibly none</td>
+</tr>
+</tbody>
+</table>
+<h3 id="options">Options</h3>
+<p>An option is declared by its name and its type; <code>a.opt.name</code> holds its value, converted.</p>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Typed</th>
+<th><code>a.opt.name</code></th>
+<th>Refused</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>flag()</code></td>
+<td><code>, detail</code></td>
+<td><code>True</code>; <code>False</code> when absent</td>
+<td>a value, <code>detail(3)</code>: <code>r(198)</code></td>
+</tr>
+<tr>
+<td><code>integer(95, min=10, max=99)</code></td>
+<td><code>, level(90)</code></td>
+<td><code>90</code></td>
+<td>not a whole number <code>r(109)</code>; out of the bounds <code>r(126)</code></td>
+</tr>
+<tr>
+<td><code>real(10, min=0, max=100)</code></td>
+<td><code>, top(1)</code></td>
+<td><code>1.0</code></td>
+<td>not a number <code>r(109)</code>; out of the bounds <code>r(126)</code></td>
+</tr>
+<tr>
+<td><code>string("none")</code></td>
+<td><code>, title("A title")</code></td>
+<td><code>"A title"</code>, without its quotes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>varname()</code></td>
+<td><code>, hgroup(zone)</code></td>
+<td><code>"zone"</code>; <code>None</code> when absent</td>
+<td>not found <code>r(111)</code>; two names <code>r(101)</code></td>
+</tr>
+<tr>
+<td><code>varlist_opt()</code></td>
+<td><code>, by(zone sex)</code></td>
+<td><code>["zone", "sex"]</code>, written out (<code>by(exp*)</code>)</td>
+<td>not found <code>r(111)</code></td>
+</tr>
+<tr>
+<td><code>newvarname()</code></td>
+<td><code>, generate(poor)</code></td>
+<td><code>"poor"</code>; <code>None</code> when absent</td>
+<td>not a name <code>r(198)</code>; a variable already <code>r(110)</code> (chapter 4)</td>
+</tr>
+<tr>
+<td><code>expression()</code></td>
+<td><code>, pline(60000*size^0.5)</code></td>
+<td>its values for the rows of <code>a.df</code>, a Series (chapter 5)</td>
+<td>text, by default <code>r(109)</code>; a name unknown <code>r(111)</code></td>
+</tr>
+<tr>
+<td><code>choice("ols", "robust")</code></td>
+<td><code>, vce(robust)</code></td>
+<td><code>"robust"</code>, in lower case; the first choice when absent</td>
+<td>another word <code>r(125)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first argument of each type is its default: <code>integer(95)</code> is 95 when the option is absent;
+<code>real(default=10)</code>, as <code>topshare</code> writes it, says the same with its name.</p>
+<ul>
+<li><strong>An option may be shortened</strong> to its first three letters or more (<code>hgr(zone)</code>,
+  <code>lev(90)</code>); an option of fewer letters is written whole. <code>hg(zone)</code> is refused.</li>
+<li><strong>The exact name always wins</strong>: with <code>level</code> and <code>levels</code> declared, <code>level(90)</code> is <code>level</code>.
+  An abbreviation of two options (<code>lev</code>) is refused, <code>r(198)</code>: <em>lev: ambiguous abbreviation
+  (level, levels)</em>.</li>
+<li><strong>An option not declared</strong> is refused, <code>r(121)</code>, with the option meant: <em>Option 'tpo' not
+  allowed with 'topshare'.</em> / <em>Did you mean 'top'?</em>.</li>
+<li><strong>An option that needs a value</strong>, typed without one (<code>, top</code>), is <code>r(109)</code>: <em>Option 'top'
+  requires an argument.</em></li>
+<li><strong>Bounds are included</strong>: <code>real(min=0, max=100)</code> accepts 0 and 100, so <code>topshare exppc, top(0)</code>
+  answers 0.00%. A value the bounds cannot leave out — here 0 — the module refuses itself, with
+  <code>error()</code>; <code>topshare</code> does so in chapter 6.</li>
+<li><strong>An option the command cannot do without</strong> is declared <code>required=True</code> — every type but
+  <code>flag()</code> takes it: <code>real(required=True)</code>. Absent, it is <code>r(198)</code>: <em>option pline() required</em>.</li>
+<li><strong><code>a.opt.name</code> is in lower case</strong>, as the option was declared.</li>
+</ul>
+<h3 id="weights">Weights</h3>
+<p><code>weights=</code> lists the weight types the command accepts.</p>
+<pre><code>a = args(parsed, session, varlist=varlist(min=1), weights=[&quot;aweight&quot;, &quot;fweight&quot;])
+</code></pre>
+<ul>
+<li><strong><code>a.weight</code></strong> is the weight variable, <strong><code>a.weight_type</code></strong> its type, both <code>None</code> without a
+  weight. A weight is optional: declaring it does not require it.</li>
+<li><strong>A weight the module does not declare is refused</strong>, as AURA's own commands refuse it: no
+  <code>weights=</code> at all is <code>r(101)</code>, <em>weights not allowed with topshare</em> (the <code>topshare</code> of chapter
+  2); a type not listed is <code>r(121)</code>, <em>Weight type 'pweight' not allowed with 'topshare'.</em> /
+  <em>Allowed: aweight, fweight.</em> A weight is never ignored.</li>
+<li><strong>A weight written as an expression</strong>, <code>[aw=weight*size]</code>, reaches the module as a variable:
+  AURA computes it in a column for the command, and <code>a.weight</code> is its name. <code>topshare exppc
+  [aw=weight*size]</code> gives 39.62%.</li>
+<li><strong>The rule of every weighted command</strong> is <code>core.weights.weight_rows(w, type, name)</code>: the
+  observations a weight keeps (above). A missing or zero weight leaves the observation out; a
+  negative weight is <code>r(402)</code>; a frequency weight that is not whole is <code>r(401)</code>.</li>
+<li><strong><code>weights="aweight fweight"</code></strong>, one string, is read as the list.</li>
+</ul>
+<h3 id="if-and-in">if and in</h3>
+<p>AURA reads the <code>if</code> and the <code>in</code> typed with a command once, on the whole dataset, before
+<code>run()</code> is called: a mistake in the condition stops there (<code>topshare exppc if zz == 1</code> is
+<code>r(111)</code>, <em>if: variable zz not found</em>), and <code>_n</code> and <code>_N</code> in it count the whole dataset.</p>
+<ul>
+<li><strong><code>a.df</code> holds the observations chosen.</strong> A module that computes on <code>a.df</code> has nothing more
+  to write.</li>
+<li><strong><code>if_in=False</code></strong> refuses them: <em>if not allowed with name.</em>, <code>r(101)</code>.</li>
+<li><strong>A module that is given <code>if</code> or <code>in</code> and never reads them</strong> has its results replaced by an
+  error, <code>r(101)</code>: <em>name does not apply the if/in it was given; its results are not shown.</em>
+  Reading them is calling <code>args()</code>, <code>parsed.work_df(session)</code>, or reading <code>parsed.sample</code>,
+  <code>parsed.if_cond</code> or <code>parsed.obs_range</code>.</li>
+<li><strong><code>parsed.sample</code></strong> is the choice itself: a boolean Series on the index of the whole dataset,
+  <code>None</code> without <code>if</code> or <code>in</code>. A command that writes in the data (chapter 4) changes the rows of
+  <code>parsed.sample</code> only.</li>
+<li><strong>Under <code>by</code></strong>, <code>parsed.sample</code> and <code>a.df</code> hold the observations of one group at a time, and
+  <code>_n</code> and <code>_N</code> count in the group; the command runs once per group (<code>bysort zone: topshare
+  exppc</code>, above).</li>
+<li><strong>A condition given in an option</strong> — a <code>subpop()</code>, a <code>cond()</code> — is the module's own:
+  <code>a.condition(text)</code> gives the rows it chooses, by the rules of <code>if</code> (chapter 5).</li>
+</ul>
+<p><strong>Never evaluate a condition with <code>df.eval</code> or <code>df.query</code>.</strong> AURA's rules are not pandas':</p>
+<ul>
+<li>a condition whose result is missing leaves the observation out: <code>if x != 0</code> does not choose a
+  row where <code>x</code> is missing;</li>
+<li>a numeric variable alone is true where it is not zero: <code>if urban</code>;</li>
+<li><code>in a/b</code> counts the whole dataset, before any <code>if</code>;</li>
+<li>a condition may use <code>missing()</code>, <code>x == .</code>, <code>!</code>, AURA's functions and the session's scalars.</li>
+</ul>
+<h3 id="names-that-are-not-variables-namelist-and-name">Names that are not variables — namelist() and name()</h3>
+<p>A command whose words are names — of datasets, of new variables, of results — declares them
+instead of a <code>varlist</code>. A name is checked as a name; it need not exist.</p>
+<pre><code>a = args(parsed, session, namelist=namelist(min=2, max=3, id=&quot;thing&quot;))
+a.namelist                 # [&quot;a&quot;, &quot;b&quot;] for: cmd a b
+
+a = args(parsed, session, namelist=name(name=&quot;who&quot;, id=&quot;person&quot;))
+a.who                      # &quot;ann&quot; for: cmd ann
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Declaration</th>
+<th>Arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>namelist()</code></td>
+<td><code>min=1</code>, <code>max=None</code>, <code>name=</code> the attribute (<code>namelist</code> by default), <code>id=</code> the word of the messages, <code>local=False</code></td>
+</tr>
+<tr>
+<td><code>name()</code></td>
+<td><code>required=True</code>, <code>name=</code> (<code>name</code> by default), <code>id=</code>, <code>local=False</code></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing, when a name is needed</td>
+<td><code>r(100)</code>: <em>thing required</em></td>
+</tr>
+<tr>
+<td>too few</td>
+<td><code>r(102)</code>: <em>thing:  too few specified</em></td>
+</tr>
+<tr>
+<td>too many</td>
+<td><code>r(103)</code>: <em>thing:  too many specified</em></td>
+</tr>
+<tr>
+<td>a word that cannot be a name (<code>2b</code>)</td>
+<td><code>r(198)</code>: <em>2b invalid name</em></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A name</strong> starts with a letter or <code>_</code>, then letters, digits or <code>_</code>, 32 characters at most.</li>
+<li><strong><code>local=True</code></strong> takes names of local macros: a digit may come first, 31 characters at most.</li>
+</ul>
+<h3 id="free-text-anything">Free text — anything()</h3>
+<p><code>anything()</code> gives the words typed after the command, as they were typed.</p>
+<pre><code>a = args(parsed, session, anything=anything(name=&quot;e&quot;, id=&quot;expression&quot;))
+a.e                        # &quot;a + b&quot; for: cmd a + b
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required=True</code></td>
+<td>nothing typed is <code>r(100)</code>: <em>expression required</em></td>
+</tr>
+<tr>
+<td><code>name=</code>, <code>id=</code></td>
+<td>the attribute, and the word of the messages</td>
+</tr>
+<tr>
+<td><code>equalok=False</code></td>
+<td>a lone <code>=</code> is refused, <code>r(101)</code>: <em>=exp not allowed</em></td>
+</tr>
+<tr>
+<td><code>everything=False</code></td>
+<td><code>True</code>: the text runs to the comma, <code>if</code>, <code>in</code> and <code>using</code> included</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The text stops</strong> at <code>if</code>, <code>in</code>, <code>using</code>, a weight in brackets, or the comma; <code>x[1]</code> stays in
+  the text, it is not a weight.</li>
+<li><strong>With <code>everything=True</code></strong>, the module also writes, at its top level, the line below, so that
+  AURA does not read those words as an <code>if</code> and an <code>in</code> before the module runs:</li>
+</ul>
+<pre><code>__aura_free_text__ = True
+</code></pre>
+<h3 id="what-args-refuses">What args() refuses</h3>
+<p>Each answer is AURA's, with its code; <code>capture</code> keeps the code in <code>_rc</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Typed</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>topshare</code></td>
+<td><code>r(101)</code>: <em>a variable is required</em></td>
+</tr>
+<tr>
+<td><code>topshare exppcc</code></td>
+<td><code>r(111)</code>: <em>variable exppcc not found</em> / <em>Did you mean exppc, exppcz, exppci?</em></td>
+</tr>
+<tr>
+<td><code>topshare name</code> (a text variable)</td>
+<td><code>r(109)</code>: <em>name is text: the variable must be numeric</em></td>
+</tr>
+<tr>
+<td><code>topshare i.zone</code></td>
+<td><code>r(101)</code>: <em>i.zone: factor variables are not allowed with topshare</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, tpo(5)</code></td>
+<td><code>r(121)</code>: <em>Option 'tpo' not allowed with 'topshare'.</em> / <em>Did you mean 'top'?</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, top</code></td>
+<td><code>r(109)</code>: <em>Option 'top' requires an argument.</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, top(x)</code></td>
+<td><code>r(109)</code>: <em>Option 'top' requires a number; got 'x'.</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, top(120)</code></td>
+<td><code>r(126)</code>: <em>Option 'top' must be &lt;= 100; got 120.</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, hgroup(zz)</code></td>
+<td><code>r(111)</code>: <em>variable zz not found</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc, hgroup(zone sex)</code></td>
+<td><code>r(101)</code>: <em>hgroup(): one variable, 2 given</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc [pw=weight]</code></td>
+<td><code>r(121)</code>: <em>Weight type 'pweight' not allowed with 'topshare'.</em></td>
+</tr>
+<tr>
+<td><code>topshare exppc [fw=weight]</code></td>
+<td><code>r(401)</code>: <em>weight has non-integer values; frequency weights must be whole numbers.</em> (<code>weight_rows</code>)</td>
+</tr>
+<tr>
+<td><code>topshare exppc if zz == 1</code></td>
+<td><code>r(111)</code>: <em>if: variable zz not found</em></td>
+</tr>
+</tbody>
+</table>
+<p>The <code>r(401)</code> line is not <code>args()</code>'s: it is <code>weight_rows()</code>, called by the module. What neither
+can know — a percent of 0, a variable with negative values — the module checks itself
+(chapter 6).</p>
+<h3 id="handing-a-value-back-to-a-script-auralocal">Handing a value back to a script — aura.local()</h3>
+<p>A module has its own local macros, which end with it. <code>aura.local()</code> reads and writes those of the
+script, or the Command window, that ran the command.</p>
+<pre><code>aura.local(&quot;answer&quot;, 42)        # `answer' is 42 in the script that ran the command
+mine = aura.local(&quot;mine&quot;)       # a local of that script; &quot;&quot; if it has none
+</code></pre>
+<ul>
+<li><strong>The value is kept as text</strong>, as every local macro: <code>42</code> becomes <code>"42"</code>.</li>
+<li><strong>In a <code>py:</code> block of a script</strong>, the same calls act on the script's own locals.</li>
+<li><strong>For numbers that other commands read</strong>, the stored results are the way (chapter 7):
+  <code>r(share)</code> is read by <code>display</code>, <code>generate</code>, <code>local s = r(share)</code>.</li>
+</ul>
+<h3 id="reading-the-command-line-yourself">Reading the command line yourself</h3>
+<p><code>args()</code> covers most commands. When it is not enough — factor variables, words of a syntax of
+your own — the line is in <code>parsed</code>, the second argument of <code>run()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parsed.name</code></td>
+<td>the command's full name: <code>topshare</code>, even typed <code>topsh</code></td>
+</tr>
+<tr>
+<td><code>parsed.vars</code></td>
+<td>the words before <code>if</code>, <code>in</code>, the weight and the comma, as typed: <code>exp*</code> is not written out here</td>
+</tr>
+<tr>
+<td><code>parsed.opts</code></td>
+<td>the options, <code>{name: value}</code>: the name in lower case, <code>True</code> for an option without value, the value as text, quotes kept</td>
+</tr>
+<tr>
+<td><code>parsed.opt(name, default)</code>, <code>parsed.has_opt(name)</code></td>
+<td>one option, and whether it is there</td>
+</tr>
+<tr>
+<td><code>parsed.if_cond</code>, <code>parsed.obs_range</code></td>
+<td>the condition as typed, and the range, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>parsed.weight</code>, <code>parsed.weight_type</code></td>
+<td>the weight variable and its type, or <code>None</code></td>
+</tr>
+<tr>
+<td><code>parsed.sample</code></td>
+<td>the observations of <code>if</code> and <code>in</code> (above)</td>
+</tr>
+<tr>
+<td><code>parsed.work_df(session)</code></td>
+<td>a copy of the data, <code>if</code> and <code>in</code> applied</td>
+</tr>
+<tr>
+<td><code>parsed.raw</code></td>
+<td>the command line as typed (<code>topsh exppc</code>), macros replaced, without <code>quietly</code> or <code>capture</code> before it</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>parsed.depvar()</code></strong> and <strong><code>parsed.indepvars()</code></strong> are methods here, where <code>a.depvar</code> and
+  <code>a.indepvars</code> are attributes.</li>
+<li><strong>Read by hand, nothing is checked</strong>: a variable that does not exist, an option not known, a
+  weight not wanted reach the module as they were typed. <code>args()</code> with the part it can declare,
+  and <code>parsed</code> for the rest, is the safe way.</li>
+</ul>
+<h3 id="what-comes-next">What comes next</h3>
+<p>The next chapters add to <code>topshare</code>, one part of AURA at a time.</p>
+<table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>topshare gains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td><code>generate()</code>: the part of each observation inside the top, as a new variable</td>
+</tr>
+<tr>
+<td>5</td>
+<td>missing values and expressions, by AURA's rules</td>
+</tr>
+<tr>
+<td>6</td>
+<td>a table, a note, and its own errors: <code>top(0)</code>, negative values</td>
+</tr>
+<tr>
+<td>7</td>
+<td>stored results: <code>r(share)</code>, a matrix of every line</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

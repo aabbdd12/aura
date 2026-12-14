@@ -1,0 +1,765 @@
+<!-- title: Appendix A. Command Reference — User Guide — AURA | description: The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages. | nav: learn | out: docs/user-guide/appendix_a.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../user-guide.html">Guide Contents</a>
+<a class="l2" href="01_what_is_aura.html">1. What is AURA?</a>
+<a class="l2" href="02_installation_and_launch.html">2. Installation and Launch</a>
+<a class="l2" href="03_the_interface.html">3. The Interface</a>
+<a class="l2" href="04_getting_help.html">4. Getting Help</a>
+<a class="l2" href="05_the_command_language.html">5. The Command Language</a>
+<a class="l2" href="06_opening_importing_and_saving_data.html">6. Opening, Importing and Saving Data</a>
+<a class="l2" href="07_the_workspace.html">7. The Workspace</a>
+<a class="l2" href="08_variables.html">8. Variables</a>
+<a class="l2" href="09_managing_datasets.html">9. Managing Datasets</a>
+<a class="l2" href="10_describing_data.html">10. Describing Data</a>
+<a class="l2" href="11_estimates_and_tests.html">11. Estimates and Tests</a>
+<a class="l2" href="12_graphics.html">12. Graphics</a>
+<a class="l2" href="13_survey_data.html">13. Survey Data</a>
+<a class="l2" href="14_estimation.html">14. Estimation</a>
+<a class="l2" href="15_matrices.html">15. Matrices</a>
+<a class="l2" href="16_scripts_and_programming.html">16. Scripts and Programming</a>
+<a class="l2" href="17_packages.html">17. Packages</a>
+<a class="l2" href="18_quick_reference.html">18. Quick Reference</a>
+<a class="l2 on" href="appendix_a.html">Appendix A. Command Reference</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="appendix-a-command-reference">Appendix A. Command Reference</h2>
+<p>Full syntax for every command is available in-app via <code>help &lt;command&gt;</code>. This list is generated from the help files.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>append</code></td>
+<td>Add the rows of a file, or stack datasets of the Workspace</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>twoway layer</td>
+</tr>
+<tr>
+<td><code>assert</code></td>
+<td>Check that a condition holds for every observation</td>
+</tr>
+<tr>
+<td><code>bar</code></td>
+<td>bar charts (graph bar / hbar) and twoway bar layer</td>
+</tr>
+<tr>
+<td><code>barofpie</code></td>
+<td>Pie chart with one slice expanded into a detail bar</td>
+</tr>
+<tr>
+<td><code>bootstrap</code></td>
+<td>bootstrap a command's coefficients</td>
+</tr>
+<tr>
+<td><code>box</code></td>
+<td>Box plot: medians, quartiles and the values far from them</td>
+</tr>
+<tr>
+<td><code>browse</code></td>
+<td>Open the interactive data browser</td>
+</tr>
+<tr>
+<td><code>bsample</code></td>
+<td>draw a bootstrap sample (sampling with replacement)</td>
+</tr>
+<tr>
+<td><code>by</code></td>
+<td>repeat a command for each group</td>
+</tr>
+<tr>
+<td><code>capture</code></td>
+<td>run a command without stopping on its error</td>
+</tr>
+<tr>
+<td><code>cd</code></td>
+<td>Change or display the current working directory</td>
+</tr>
+<tr>
+<td><code>cdfplot</code></td>
+<td>Empirical cumulative distribution curve (1-D)</td>
+</tr>
+<tr>
+<td><code>cf</code></td>
+<td>Compare the active dataset with another workspace alias</td>
+</tr>
+<tr>
+<td><code>ci</code></td>
+<td>Confidence intervals for means and proportions</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>Drop data and / or session state from memory</td>
+</tr>
+<tr>
+<td><code>codebook</code></td>
+<td>Detailed per-variable summary</td>
+</tr>
+<tr>
+<td><code>collapse</code></td>
+<td>Aggregate the active dataset into summary statistics</td>
+</tr>
+<tr>
+<td><code>comments</code></td>
+<td>Writing for the reader, in a script</td>
+</tr>
+<tr>
+<td><code>compare</code></td>
+<td>Compare two variables observation by observation</td>
+</tr>
+<tr>
+<td><code>compress</code></td>
+<td>Store variables in the smallest types that keep every value</td>
+</tr>
+<tr>
+<td><code>confirm</code></td>
+<td>Check that something exists or has the right form</td>
+</tr>
+<tr>
+<td><code>contract</code></td>
+<td>Replace the data by the frequency of each combination</td>
+</tr>
+<tr>
+<td><code>contrast</code></td>
+<td>Contrasts of the levels of a factor</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>Copy a file on disk</td>
+</tr>
+<tr>
+<td><code>correlate</code></td>
+<td>Pairwise correlations (or covariances) of numeric variables</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Number of observations</td>
+</tr>
+<tr>
+<td><code>datasrc</code></td>
+<td>Register and manage data sources for multi-dataset analyses</td>
+</tr>
+<tr>
+<td><code>db</code></td>
+<td>Open a command's dialog box</td>
+</tr>
+<tr>
+<td><code>decode</code></td>
+<td>String variable from a labelled numeric variable</td>
+</tr>
+<tr>
+<td><code>demo</code></td>
+<td>Guided demonstrations</td>
+</tr>
+<tr>
+<td><code>describe</code></td>
+<td>Summary of a dataset's variables</td>
+</tr>
+<tr>
+<td><code>destring</code></td>
+<td>Read numbers written as text</td>
+</tr>
+<tr>
+<td><code>dir</code></td>
+<td>List files in a directory</td>
+</tr>
+<tr>
+<td><code>discard</code></td>
+<td>Forget the commands tried in this session</td>
+</tr>
+<tr>
+<td><code>display</code></td>
+<td>Show texts and values</td>
+</tr>
+<tr>
+<td><code>do</code></td>
+<td>Run a script</td>
+</tr>
+<tr>
+<td><code>drop</code></td>
+<td>Drop variables or observations</td>
+</tr>
+<tr>
+<td><code>ds</code></td>
+<td>List variables by name, type or label</td>
+</tr>
+<tr>
+<td><code>duplicates</code></td>
+<td>Report, tag, list, or drop duplicate observations</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td>Open the data editor in edit mode</td>
+</tr>
+<tr>
+<td><code>egenerate</code></td>
+<td>Extended generate (group, row and value-matching functions)</td>
+</tr>
+<tr>
+<td><code>encode</code></td>
+<td>Numeric variable from a string variable, with value labels</td>
+</tr>
+<tr>
+<td><code>erase</code></td>
+<td>Delete a file from disk</td>
+</tr>
+<tr>
+<td><code>ereturn</code></td>
+<td>Post and list estimation (e-class) results</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>Stop with a chosen return code</td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>The error codes of AURA</td>
+</tr>
+<tr>
+<td><code>estadd</code></td>
+<td>Add results to estimates</td>
+</tr>
+<tr>
+<td><code>estat</code></td>
+<td>Statistics after an estimation</td>
+</tr>
+<tr>
+<td><code>estimates</code></td>
+<td>Store models and build comparison tables</td>
+</tr>
+<tr>
+<td><code>estpost</code></td>
+<td>Descriptive results as estimates</td>
+</tr>
+<tr>
+<td><code>eststo</code></td>
+<td>Store estimates for a table</td>
+</tr>
+<tr>
+<td><code>esttab</code></td>
+<td>Table of estimation results</td>
+</tr>
+<tr>
+<td><code>expand</code></td>
+<td>Duplicate observations</td>
+</tr>
+<tr>
+<td><code>export</code></td>
+<td>Write the active dataset to a foreign format</td>
+</tr>
+<tr>
+<td><code>fedit</code></td>
+<td>Open a file in the appropriate AURA editor</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>Locate a file or list a package on the AURA adopath</td>
+</tr>
+<tr>
+<td><code>foreach</code></td>
+<td>Repeat commands for each item of a list</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td>The display format of variables</td>
+</tr>
+<tr>
+<td><code>forvalues</code></td>
+<td>Repeat commands over a range of numbers</td>
+</tr>
+<tr>
+<td><code>frename</code></td>
+<td>Rename (or move) a file on disk</td>
+</tr>
+<tr>
+<td><code>functions</code></td>
+<td>Functions for generate / replace expressions</td>
+</tr>
+<tr>
+<td><code>generate</code></td>
+<td>Create a new variable</td>
+</tr>
+<tr>
+<td><code>gettoken</code></td>
+<td>Take the first word of a macro</td>
+</tr>
+<tr>
+<td><code>global</code></td>
+<td>Define a global macro</td>
+</tr>
+<tr>
+<td><code>graph</code></td>
+<td>Save, reopen and edit AURA graphs (.aurg)</td>
+</tr>
+<tr>
+<td><code>graphmerge</code></td>
+<td>One figure of several graphs</td>
+</tr>
+<tr>
+<td><code>gsort</code></td>
+<td>Generalised sort with mixed ascending / descending keys</td>
+</tr>
+<tr>
+<td><code>hausman</code></td>
+<td>Hausman specification test (fixed against random effects)</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>Open a help page or list installed modules</td>
+</tr>
+<tr>
+<td><code>hettest</code></td>
+<td>Tests of a linear regression: heteroskedasticity, functional form, collinearity</td>
+</tr>
+<tr>
+<td><code>histo</code></td>
+<td>Quick histogram of one variable</td>
+</tr>
+<tr>
+<td><code>histogram</code></td>
+<td>Histogram of a numeric variable</td>
+</tr>
+<tr>
+<td><code>if</code></td>
+<td>Choose rows, or choose which commands run</td>
+</tr>
+<tr>
+<td><code>import</code></td>
+<td>Import foreign-format data</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>Type data in, one line for each observation</td>
+</tr>
+<tr>
+<td><code>inspect</code></td>
+<td>Quick numerical synopsis of one or more variables</td>
+</tr>
+<tr>
+<td><code>isid</code></td>
+<td>Check that varlist uniquely identifies the observations</td>
+</tr>
+<tr>
+<td><code>ivregress</code></td>
+<td>Instrumental-variables regression (2SLS / GMM / LIML)</td>
+</tr>
+<tr>
+<td><code>jhistogram2d</code></td>
+<td>Joint (bivariate) histogram, 3-D</td>
+</tr>
+<tr>
+<td><code>kcdf2d</code></td>
+<td>Joint (bivariate) empirical CDF, 3-D</td>
+</tr>
+<tr>
+<td><code>kdensity</code></td>
+<td>Kernel density curve (1-D)</td>
+</tr>
+<tr>
+<td><code>kdensity2d</code></td>
+<td>Joint (bivariate) Gaussian kernel density, 3-D</td>
+</tr>
+<tr>
+<td><code>keep</code></td>
+<td>Keep variables or observations; drop the rest</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>Variable and value labels</td>
+</tr>
+<tr>
+<td><code>labelbook</code></td>
+<td>Detailed report of every value-label set</td>
+</tr>
+<tr>
+<td><code>levelsof</code></td>
+<td>List the distinct values of a variable</td>
+</tr>
+<tr>
+<td><code>lfit</code></td>
+<td>Linear-fit line overlay (twoway)</td>
+</tr>
+<tr>
+<td><code>lfitci</code></td>
+<td>A straight fit and the band of its confidence interval (twoway)</td>
+</tr>
+<tr>
+<td><code>lincom</code></td>
+<td>Linear combination of coefficients</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td>Line plot of y against x</td>
+</tr>
+<tr>
+<td><code>linfit</code></td>
+<td>Linear fit with confidence band</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td>Print observations to the console</td>
+</tr>
+<tr>
+<td><code>local</code></td>
+<td>Define a local macro</td>
+</tr>
+<tr>
+<td><code>log</code></td>
+<td>Keep what the Results window shows in a file</td>
+</tr>
+<tr>
+<td><code>logit</code></td>
+<td>Logistic (logit) regression</td>
+</tr>
+<tr>
+<td><code>lookfor</code></td>
+<td>Find variables by a word in their name or label</td>
+</tr>
+<tr>
+<td><code>lowess</code></td>
+<td>A curve that follows the points (twoway)</td>
+</tr>
+<tr>
+<td><code>macro</code></td>
+<td>Manipulate and list macros</td>
+</tr>
+<tr>
+<td><code>margins</code></td>
+<td>Predictive margins and marginal effects</td>
+</tr>
+<tr>
+<td><code>matrix</code></td>
+<td>Mata-style matrix algebra (numpy-backed)</td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td>Means of variables</td>
+</tr>
+<tr>
+<td><code>merge</code></td>
+<td>Add the variables of other datasets to the active one, by a key</td>
+</tr>
+<tr>
+<td><code>mkdir</code></td>
+<td>Create a directory</td>
+</tr>
+<tr>
+<td><code>mkmat</code></td>
+<td>Build a matrix from variables</td>
+</tr>
+<tr>
+<td><code>mount</code></td>
+<td>Register a developer folder AURA searches</td>
+</tr>
+<tr>
+<td><code>mvdecode</code></td>
+<td>Make missing the codes that stand for a missing answer</td>
+</tr>
+<tr>
+<td><code>mvencode</code></td>
+<td>Write a number in place of the missing values</td>
+</tr>
+<tr>
+<td><code>nlcom</code></td>
+<td>Nonlinear combinations of estimates (delta method)</td>
+</tr>
+<tr>
+<td><code>nlexp</code></td>
+<td>Nonlinear expression of survey means (one line)</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>Dataset and per-variable annotations</td>
+</tr>
+<tr>
+<td><code>numlabel</code></td>
+<td>The code written before each label</td>
+</tr>
+<tr>
+<td><code>numlist</code></td>
+<td>Write out a list of numbers</td>
+</tr>
+<tr>
+<td><code>omatrix</code></td>
+<td>bi-indexed, mixed (values or strings) container</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>Reorder variables in the dataset</td>
+</tr>
+<tr>
+<td><code>pctile</code></td>
+<td>Percentiles and quantile groups (pctile, xtile, _pctile)</td>
+</tr>
+<tr>
+<td><code>pie</code></td>
+<td>Pie chart of category shares</td>
+</tr>
+<tr>
+<td><code>pkg</code></td>
+<td>Find, install, update and remove packages</td>
+</tr>
+<tr>
+<td><code>poisson</code></td>
+<td>Poisson regression (count data)</td>
+</tr>
+<tr>
+<td><code>predict</code></td>
+<td>Post-estimation predictions</td>
+</tr>
+<tr>
+<td><code>preserve</code></td>
+<td>Keep a copy of the dataset, to come back to it</td>
+</tr>
+<tr>
+<td><code>probit</code></td>
+<td>Probit regression</td>
+</tr>
+<tr>
+<td><code>pwcorr</code></td>
+<td>Pairwise correlations</td>
+</tr>
+<tr>
+<td><code>py</code></td>
+<td>Run raw Python on the active dataset (a script block)</td>
+</tr>
+<tr>
+<td><code>qfit</code></td>
+<td>Quadratic-fit line overlay (twoway)</td>
+</tr>
+<tr>
+<td><code>quietly</code></td>
+<td>Run a command without showing its output</td>
+</tr>
+<tr>
+<td><code>quotes</code></td>
+<td>The three ways to write a text</td>
+</tr>
+<tr>
+<td><code>range</code></td>
+<td>Range / dispersion report for numeric variables</td>
+</tr>
+<tr>
+<td><code>rarea</code></td>
+<td>twoway layer</td>
+</tr>
+<tr>
+<td><code>rcap</code></td>
+<td>twoway layer</td>
+</tr>
+<tr>
+<td><code>recast</code></td>
+<td>Change the storage type of variables</td>
+</tr>
+<tr>
+<td><code>recode</code></td>
+<td>Transform numeric values according to a list of rules</td>
+</tr>
+<tr>
+<td><code>regress</code></td>
+<td>Linear regression (OLS)</td>
+</tr>
+<tr>
+<td><code>rename</code></td>
+<td>Rename variables</td>
+</tr>
+<tr>
+<td><code>replace</code></td>
+<td>Overwrite values of an existing variable</td>
+</tr>
+<tr>
+<td><code>reshape</code></td>
+<td>Convert between wide and long layouts</td>
+</tr>
+<tr>
+<td><code>restore</code></td>
+<td>Bring back the dataset kept by preserve</td>
+</tr>
+<tr>
+<td><code>return</code></td>
+<td>Stored results (r/e/s) and their archive</td>
+</tr>
+<tr>
+<td><code>rline</code></td>
+<td>twoway layer</td>
+</tr>
+<tr>
+<td><code>rmdir</code></td>
+<td>Remove a directory</td>
+</tr>
+<tr>
+<td><code>rspike</code></td>
+<td>twoway layer</td>
+</tr>
+<tr>
+<td><code>rvfplot</code></td>
+<td>Diagnostic plots after a linear regression</td>
+</tr>
+<tr>
+<td><code>sample</code></td>
+<td>Draw a random sample of the observations</td>
+</tr>
+<tr>
+<td><code>save</code></td>
+<td>Save the active dataset as a .aura archive</td>
+</tr>
+<tr>
+<td><code>scalar</code></td>
+<td>Define a scalar</td>
+</tr>
+<tr>
+<td><code>scatter</code></td>
+<td>Scatter plot of y against x</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>Settings of the session</td>
+</tr>
+<tr>
+<td><code>shell</code></td>
+<td>Run an operating-system command</td>
+</tr>
+<tr>
+<td><code>simulate</code></td>
+<td>Monte-Carlo simulations</td>
+</tr>
+<tr>
+<td><code>sort</code></td>
+<td>Sort observations in ascending order</td>
+</tr>
+<tr>
+<td><code>spearman</code></td>
+<td>Spearman's rank correlation</td>
+</tr>
+<tr>
+<td><code>sreturn</code></td>
+<td>Post and list stored-settings (s-class) results</td>
+</tr>
+<tr>
+<td><code>summarize</code></td>
+<td>Summary statistics</td>
+</tr>
+<tr>
+<td><code>svmat</code></td>
+<td>Save a matrix's columns as variables</td>
+</tr>
+<tr>
+<td><code>svy</code></td>
+<td>Survey-weighted estimation</td>
+</tr>
+<tr>
+<td><code>svydes</code></td>
+<td>Describe the survey design</td>
+</tr>
+<tr>
+<td><code>svyset</code></td>
+<td>Declare the survey design</td>
+</tr>
+<tr>
+<td><code>sysdir</code></td>
+<td>show AURA's system directories</td>
+</tr>
+<tr>
+<td><code>sysuse</code></td>
+<td>Open a dataset that comes with AURA</td>
+</tr>
+<tr>
+<td><code>tabstat</code></td>
+<td>Table of summary statistics</td>
+</tr>
+<tr>
+<td><code>tabulate</code></td>
+<td>One-way and two-way frequency tables</td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td>Wald test of linear hypotheses on coefficients</td>
+</tr>
+<tr>
+<td><code>threeway</code></td>
+<td>Overlay several 3-D surfaces on one set of axes</td>
+</tr>
+<tr>
+<td><code>timer</code></td>
+<td>time the execution of AURA code</td>
+</tr>
+<tr>
+<td><code>tokenize</code></td>
+<td>Split a text into numbered local macros</td>
+</tr>
+<tr>
+<td><code>tostring</code></td>
+<td>Convert numeric variables to string</td>
+</tr>
+<tr>
+<td><code>total</code></td>
+<td>Totals and their standard errors</td>
+</tr>
+<tr>
+<td><code>ttest</code></td>
+<td>One-sample, two-sample and paired t-tests</td>
+</tr>
+<tr>
+<td><code>twoway</code></td>
+<td>Layer several plots on one set of axes</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>Display the contents of a text file</td>
+</tr>
+<tr>
+<td><code>unab</code></td>
+<td>Write out a list of variables in a macro</td>
+</tr>
+<tr>
+<td><code>unicode</code></td>
+<td>Encodings in a do-file</td>
+</tr>
+<tr>
+<td><code>use</code></td>
+<td>Load a dataset</td>
+</tr>
+<tr>
+<td><code>varlist</code></td>
+<td>Lists of variables</td>
+</tr>
+<tr>
+<td><code>view</code></td>
+<td>Open a file in AURA's help window, the AURA Viewer, or its own application</td>
+</tr>
+<tr>
+<td><code>viewsource</code></td>
+<td>Inspect the source of a module or help file (read-only)</td>
+</tr>
+<tr>
+<td><code>which</code></td>
+<td>Show how a command resolves</td>
+</tr>
+<tr>
+<td><code>while</code></td>
+<td>Repeat commands as long as a condition holds</td>
+</tr>
+<tr>
+<td><code>workspace</code></td>
+<td>Manage the multi-dataset workspace</td>
+</tr>
+<tr>
+<td><code>xtreg</code></td>
+<td>Panel-data regression (random, fixed and between effects)</td>
+</tr>
+<tr>
+<td><code>xtset</code></td>
+<td>Declare panel (longitudinal) data</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>
