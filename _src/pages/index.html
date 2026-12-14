@@ -11,12 +11,13 @@
       </div>
       <p class="meta">Free and open (GPLv3) · Windows 10/11, 64-bit · nothing else to install</p>
     </div>
-    <div class="collage" aria-label="AURA at work: the main window, a dialog box, graphs and a 3-D surface">
-      <img class="c-main" src="images/main-window.png" alt="The AURA main window with command results.">
-      <img class="c-tl" src="images/graphmerge.png" alt="A figure of four graphs merged with graphmerge: household spending in Burkina Faso.">
-      <img class="c-bl" src="images/dialog-regress.png" alt="The dialog box of regress.">
-      <img class="c-tr" src="images/viewer-hlog.png" alt="The AURA Viewer showing an html log: commands, results and a density curve.">
-      <img class="c-br" src="images/graph-3d.png" alt="An interactive 3-D surface.">
+    <div class="rotator" id="rotator" aria-roledescription="carousel" aria-label="AURA at work">
+      <figure class="slide on"><img src="images/hero-data-editor.webp" alt="The Data Editor: the households of Burkina Faso, 1998, with their survey design."><figcaption>Data Editor</figcaption></figure>
+      <figure class="slide"><img src="images/hero-script-editor.webp" alt="The Script Editor: a script of the User Guide, the folder of the examples, and its results." loading="lazy"><figcaption>Script Editor</figcaption></figure>
+      <figure class="slide"><img src="images/hero-module-editor.webp" alt="The Module Editor: a command written in Python, its test block's output, and the AI assistant." loading="lazy"><figcaption>Module Editor</figcaption></figure>
+      <figure class="slide"><img src="images/hero-graph-editor.webp" alt="The Graph Editor: a stacked bar chart, its options, its parts, and the command it writes." loading="lazy"><figcaption>Graph Editor</figcaption></figure>
+      <figure class="slide"><img src="images/hero-graphs.webp" alt="Graphs made with AURA: bars, lines, scatter plots, a nested pie and a density." loading="lazy"><figcaption>Graphs</figcaption></figure>
+      <div class="dots" role="group" aria-label="Pictures"><button type="button" aria-label="Show the Data Editor" class="on"></button><button type="button" aria-label="Show the Script Editor"></button><button type="button" aria-label="Show the Module Editor"></button><button type="button" aria-label="Show the Graph Editor"></button><button type="button" aria-label="Show the Graphs"></button></div>
     </div>
   </div>
 </section>
@@ -158,3 +159,25 @@
     </div>
   </div>
 </div>
+
+<!-- SCRIPTS -->
+<script>
+  /* the pictures of the hero, one after the other; a click on a dot shows its picture */
+  (function () {
+    var box = document.getElementById("rotator");
+    if (!box) return;
+    var slides = box.querySelectorAll(".slide"), dots = box.querySelectorAll(".dots button");
+    var at = 0, timer = null, still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function show(i) {
+      slides[at].classList.remove("on"); dots[at].classList.remove("on");
+      at = (i + slides.length) % slides.length;
+      slides[at].classList.add("on"); dots[at].classList.add("on");
+    }
+    function start() { if (!still && !timer) timer = setInterval(function () { show(at + 1); }, 5000); }
+    function stop() { clearInterval(timer); timer = null; }
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { stop(); show(i); start(); }); });
+    box.addEventListener("mouseenter", stop);
+    box.addEventListener("mouseleave", start);
+    start();
+  })();
+</script>
