@@ -118,16 +118,7 @@
   .hero .lede { font-size: 19px; color: var(--muted); margin: 1.2rem 0 1.8rem; max-width: 34em; }
   .cta { display: flex; flex-wrap: wrap; gap: 1rem; }
   .meta { margin-top: 1.2rem; font-size: 14px; color: var(--faint); }
-  .collage { position: relative; aspect-ratio: 16 / 12; }
-  .collage img { position: absolute; border-radius: 6px; box-shadow: var(--shadow);
-                 border: 1px solid var(--line); background: #fff; }
-  .collage .c-main { left: 25.0%; top: 27.9%; width: 50.0%; z-index: 1; }
-  .collage .c-tl { left: 17.9%; top: 3.6%; width: 26.6%; z-index: 2; }
-  .collage .c-tr { left: 56.9%; top: 2.1%; width: 23.6%; z-index: 2; }
-  .collage .c-ml { left: 0.0%; top: 39.1%; width: 28.7%; z-index: 2; }
-  .collage .c-mr { left: 72.2%; top: 38.7%; width: 27.8%; z-index: 2; }
-  .collage .c-bl { left: 14.4%; top: 75.3%; width: 33.6%; z-index: 2; }
-  .collage .c-br { left: 55.9%; top: 72.5%; width: 25.8%; z-index: 2; }
+  .hero-shot { display: block; width: 100%; height: auto; }
   @media (max-width: 900px) {
     .hero { padding-top: 36px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
