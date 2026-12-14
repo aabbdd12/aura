@@ -112,8 +112,9 @@
 
   /* ── hero ─────────────────────────────────────────────────────────── */
   .hero { padding: 56px 0 40px; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
-  .hero h1 { font-weight: 500; font-size: clamp(36px, 4.4vw, 54px); line-height: 1.12;
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.7fr); gap: 28px;
+                align-items: center; max-width: 1480px; }   /* the picture as large as it can be */
+  .hero h1 { font-weight: 500; font-size: clamp(34px, 3.6vw, 50px); line-height: 1.12;
              letter-spacing: -0.015em; }
   .hero .lede { font-size: 19px; color: var(--muted); margin: 1.2rem 0 1.8rem; max-width: 34em; }
   .cta { display: flex; flex-wrap: wrap; gap: 1rem; }
