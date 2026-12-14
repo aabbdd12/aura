@@ -45,7 +45,16 @@ def settings(text):
     return out, text[m.end():]
 
 
+def stamp(rel):
+    """A short fingerprint of a file of the site: {{v:assets/site.css}} in a page gives it, so that
+    the address changes with the file and a browser never shows a copy it kept."""
+    import hashlib
+    with open(os.path.join(SITE, *rel.split("/")), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:10]
+
+
 def fill(text, values):
+    text = re.sub(r"\{\{v:([\w./-]+)\}\}", lambda m: stamp(m.group(1)), text)
     return re.sub(r"\{\{(\w+)\}\}", lambda m: values.get(m.group(1), m.group(0)), text)
 
 
