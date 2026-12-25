@@ -11,6 +11,7 @@
 <a class="l3" href="#the-panels-on-the-left">The panels on the left</a>
 <a class="l3" href="#the-results-window">The Results window</a>
 <a class="l3" href="#the-command-window">The Command window</a>
+<a class="l3" href="#moving-the-panels">Moving the panels</a>
 <a class="l3" href="#the-status-bar">The status bar</a>
 <a class="l3" href="#preferences-and-settings">Preferences and settings</a>
 <a class="l2" href="04_getting_help.html">4. Getting Help</a>
@@ -39,7 +40,7 @@ active dataset, and the details of one of them (Properties). On the right is the
 AURA: you write a command at the bottom, in the Command window, and its answer appears above it,
 in the Results window. The menus and the toolbar at the top reach every action; the status bar at
 the bottom tells which dataset is active and in which folder you work. This chapter goes through
-these parts one by one, then shows how to change their look.</p>
+these parts one by one, then shows how to move the panels and how to change their look.</p>
 <p><img alt="The window of AURA, its parts numbered" src="../images/guide/interface.png" /></p>
 <table>
 <thead>
@@ -72,8 +73,8 @@ these parts one by one, then shows how to change their look.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>Workspace Data</td>
-<td>the datasets in memory; ★ marks the active one</td>
+<td>Workspace</td>
+<td>the datasets in memory; a green dot marks the active one</td>
 </tr>
 <tr>
 <td>6</td>
@@ -98,11 +99,12 @@ these parts one by one, then shows how to change their look.</p>
 <tr>
 <td>10</td>
 <td>Status bar</td>
-<td>the active dataset, the working folder, the log</td>
+<td>the active dataset, its survey design, the working folder, the log</td>
 </tr>
 </tbody>
 </table>
 <h3 id="the-menus">The menus</h3>
+<p>The menus follow the work: open the data, change them, analyse them, draw them.</p>
 <table>
 <thead>
 <tr>
@@ -136,6 +138,14 @@ these parts one by one, then shows how to change their look.</p>
 <td>the Script and Module Editors, the Dialog Studio, the AURA Viewer, module projects, packages, the startup script, the commands of the session as a script</td>
 </tr>
 <tr>
+<td><strong>User</strong></td>
+<td>the menus of the packages you installed (not there when you have none)</td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>the panels: show or hide each one, their first places, the arrangements kept under a name</td>
+</tr>
+<tr>
 <td><strong>Help</strong></td>
 <td>the User and Developer Guides and their examples, the AURADB Reference, Getting Started, command help, the modules installed, Check for Updates, About</td>
 </tr>
@@ -144,6 +154,7 @@ these parts one by one, then shows how to change their look.</p>
 <p>A menu item opens a dialog box. The box writes the command, runs it and shows it in Results and
 Review, as if you had typed it.</p>
 <h3 id="the-toolbar">The toolbar</h3>
+<p>The toolbar holds the actions of every day, in groups: files, data, editors, outputs.</p>
 <table>
 <thead>
 <tr>
@@ -201,22 +212,32 @@ or a loop.</p>
 <ul>
 <li>A click puts the command back in the Command window, to change it.</li>
 <li>A double click runs it again.</li>
-<li>Ctrl + click or Shift + click selects several lines. A right click copies them or saves them
-  in a file.</li>
+<li>Ctrl + click or Shift + click selects several lines: they go together to the Command window. A
+  right click, or the icon <code>…</code>, copies them or saves them in a file.</li>
+<li>The magnifying glass finds a command: those that hold the words stand out, and Enter goes to
+  the one before.</li>
 </ul>
-<p><strong>Workspace Data</strong> — the datasets in memory: name, observations, variables.</p>
+<p><strong>Workspace</strong> — the datasets in memory: name, observations × variables.</p>
 <ul>
-<li>The ★ marks the active dataset, the one the commands work on.</li>
+<li>The green dot marks the active dataset, the one the commands work on.</li>
 <li>A double click on another dataset makes it active. AURA writes the command it runs
   (<code>workspace use</code>), so the change is kept in Review.</li>
 </ul>
-<p><strong>Variables</strong> — the variables of the active dataset: name, storage type, label.</p>
+<p><strong>Variables</strong> — the variables of the active dataset: name and label. The sign before the name says
+what the variable holds: <code>#</code> a number, <code>A</code> a text, <code>D</code> a date.</p>
 <ul>
-<li>A click writes the name of the variable in the Command window.</li>
+<li>A click writes the name of the variable in the Command window, at the cursor.</li>
+<li>The field above the list keeps the variables whose name or label holds what you write:
+  <code>educ</code> finds <code>educ</code>, and <code>years</code> finds it too if its label is <em>Years of education</em>. With a star,
+  only the name counts: <code>exp*</code>. The title says how many are shown, <code>6 of 15</code>; Esc shows them all.</li>
+<li>A right click, or the icon <code>…</code>, runs <code>summarize</code> or <code>codebook</code> on the variable, or opens the
+  Variables Manager.</li>
 </ul>
-<p><strong>Properties</strong> — the details of the variable chosen in Variables: its name, label, type, display
+<p><strong>Properties</strong> — the details of the variable chosen in Variables: its label, storage type, display
 format and value labels.</p>
-<p>Drag the line between two panels to change their sizes.</p>
+<p>Drag the gray strip between two panels to change their sizes. The title of the panel you are
+working in is on a blue bar. The pin and the cross at the right of a title fold the panel and
+hide it: see <em>Moving the panels</em>, below.</p>
 <h3 id="the-results-window">The Results window</h3>
 <p>It shows each command, then its answer: tables, notes, messages.</p>
 <ul>
@@ -286,6 +307,9 @@ Command window, the only one where you write.</p>
 <h3 id="the-command-window">The Command window</h3>
 <p>Type a command and press <strong>Enter</strong>. A long command wraps onto the next line; it stays one
 command.</p>
+<p>The window also takes several commands, one per line. Paste them, or begin a new line with
+<strong>Shift+Enter</strong>: they stay there while you read and correct them, then <strong>Enter</strong> runs them all, in
+order. A block (<code>foreach … { … }</code>) and a command cut by <code>///</code> are written as in a script.</p>
 <table>
 <thead>
 <tr>
@@ -296,7 +320,11 @@ command.</p>
 <tbody>
 <tr>
 <td>Enter</td>
-<td>runs the command</td>
+<td>runs the command, or all the lines of the window</td>
+</tr>
+<tr>
+<td>Shift+Enter</td>
+<td>begins a new line</td>
 </tr>
 <tr>
 <td>↑ / ↓</td>
@@ -316,14 +344,15 @@ command.</p>
 </tr>
 <tr>
 <td>Ctrl+V</td>
-<td>pastes; with several lines, each complete line runs in order</td>
+<td>pastes; several lines stay in the window until Enter</td>
 </tr>
 </tbody>
 </table>
 <p>While you type:</p>
 <ul>
 <li>the parts of the command take colors: the command in blue, the options in green, <code>if</code>, <code>in</code>,
-  <code>by</code> and the weights in purple, the texts in red, the macros in orange;</li>
+  <code>by</code> and the weights in plain blue, the texts between quotes in purple, the macros in
+  orange; red is only for errors;</li>
 <li>the rest of the word is <strong>suggested in gray</strong> — a command, a variable, an option, a function.
   Tab takes it; anything else goes on as if nothing had been suggested.</li>
 </ul>
@@ -333,16 +362,89 @@ command.</p>
 <li>an option that stays black is not an option of this command, or the comma before the options
   is missing: in <code>summarize income detail</code>, <code>detail</code> stays black.</li>
 </ul>
-<p>To make the box taller, drag the line above it.</p>
+<p>To make the box taller, drag the gray strip above it.</p>
+<h3 id="moving-the-panels">Moving the panels</h3>
+<p>Results stays in the middle of the window. The five other panels — Review, Workspace, Variables,
+Properties, Command — go where they serve you best: on another side, in one place with tabs, in a
+window of their own on a second screen, or folded on the edge to leave more room to Results.</p>
+<p><img alt="Variables moved to the right, Properties in a tab with it, Review and Workspace folded on the left edge" src="../images/guide/panels_moved.png" /></p>
+<p><strong>To move a panel</strong>, drag its title. Guides appear: one on each side of the window, and a cross
+of them on the panel under the mouse. Bring the mouse on a guide: a blue box shows where the panel will
+land. Release the button, and it is there.</p>
+<p><img alt="Variables being dragged: the guides, and the blue box that shows where it will land" src="../images/guide/panels_guides.png" /></p>
+<table>
+<thead>
+<tr>
+<th>You release the mouse</th>
+<th>The panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>on a guide of a side</td>
+<td>goes along that side of the window, or of the panel under the mouse</td>
+</tr>
+<tr>
+<td>on the guide in the middle of the cross (not on Results)</td>
+<td>shares the place of that panel: each one has a tab</td>
+</tr>
+<tr>
+<td>anywhere else</td>
+<td>becomes a window, which you can take to another screen</td>
+</tr>
+</tbody>
+</table>
+<p>Escape, before you release the button, leaves the panel where it was.</p>
+<p><strong>In its title</strong>, each panel has its own icons first, then these two (Command has only the pin,
+so that no slip of the mouse hides the place where you write):</p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the pin</td>
+<td>folds the panel: only a tab stays on the edge. The mouse on the tab makes the panel slide out over the window; it goes back when the mouse leaves, or stays while you work in it. The pin again keeps it open</td>
+</tr>
+<tr>
+<td>the cross</td>
+<td>hides the panel. Its neighbours take the room. The menu <strong>Window</strong> shows it again, where it was</td>
+</tr>
+</tbody>
+</table>
+<p>Two gestures are quicker than the guides. A double click on a title detaches the panel, and a
+second one puts it back. A right click on it gives every choice in a menu.</p>
+<p><strong>The menu Window</strong> lists the panels, with a check mark before those in sight. A click hides one
+or shows it again. <strong>Reset Panels</strong> gives every panel its first place and size: whatever you
+moved, the window of this chapter comes back.</p>
+<p><strong>Keep an arrangement</strong> when you work in two ways: one for writing, say, and one for reading long
+tables. <strong>Window &gt; Save Arrangement...</strong> asks for its name, <strong>Window &gt; Load Arrangement</strong> takes it
+again.</p>
+<p>Each choice of the menu is a command, <code>window</code>, that you can also type or write in a script:</p>
+<pre><code class="language-aura">window                                  // where each panel is
+window dock variables, right            // on the right side
+window dock properties, tab(variables)  // in the same place, with a tab
+window fold review workspace            // folded on the edge
+window float command                    // in a window of its own
+window show _all                        // every panel in sight
+window save &quot;reading&quot;, replace          // keep this arrangement
+window reset                            // the first places
+window load &quot;reading&quot;                   // take it again
+</code></pre>
+<p>AURA opens as you left it, the detached panels included. To always begin with the same
+arrangement, write <code>window load "reading"</code> in <code>start.aur</code> (chapter 2).</p>
 <h3 id="the-status-bar">The status bar</h3>
+<p>The line at the foot of the window says what the next command works on. From left to right:</p>
 <ul>
-<li><strong>Active</strong> — the name of the active dataset.</li>
-<li><strong>Path</strong> — the working folder, where AURA reads and writes files given without a folder; the
-  Script Editor's Folder panel shows it, and <strong>File &gt; Open Working Folder...</strong> changes it (chapter
-  16).</li>
+<li><strong>The active dataset</strong>, then its <strong>survey design</strong> when it has one (<code>svyset: psu, strata, weight</code>).</li>
+<li><strong>The working folder</strong>, where AURA reads and writes files given without a folder; the Script
+  Editor's Folder panel shows it, and <strong>File &gt; Open Working Folder...</strong> changes it (chapter 16).</li>
 <li><strong>Log</strong> — the file of the log, while a log is open.</li>
+<li><strong>Obs</strong> and <strong>Vars</strong> — the number of observations and variables of the active dataset.</li>
 <li><strong>Data</strong> and <strong>Mem</strong> — the memory used by the data and by AURA, in MB.</li>
-<li><strong>Vars</strong> and <strong>Obs</strong> — the number of variables and observations of the active dataset.</li>
 </ul>
 <h3 id="preferences-and-settings">Preferences and settings</h3>
 <p><strong>Edit &gt; Preferences</strong> gathers what changes how AURA looks and works, in four entries:</p>
@@ -373,14 +475,19 @@ command.</p>
 </tbody>
 </table>
 <p><strong>General Preferences...</strong> has three tabs.</p>
-<p><img alt="General Preferences: the windows of AURA at the left, the skin, font and layout of the one chosen" src="../images/guide/preferences.png" /></p>
+<p><img alt="General Preferences: the windows of AURA at the left, the look of the one chosen" src="../images/guide/preferences.png" /></p>
 <ul>
-<li><strong>Windows</strong> — a list of AURA's windows at the left (the AURA window, the Script Editor, the
-  Module Editor, the Dialog Studio, the Help window, the Viewer and Guide); for the one chosen,
-  its <strong>Skin</strong> (the theme, the background of a window, the colours of the commands, the
-  suggestions in gray), its <strong>Font</strong> (the Results window, the Command window, the code of an
-  editor, the zoom of the help) and its <strong>Layout</strong> (Reset Panels, the panels of an editor, long
-  lines wrapped).</li>
+<li><strong>Windows</strong> — a list of AURA's windows at the left (the AURA window, the dialog boxes, the
+  Script Editor, the Module Editor, the Graph Editor, the Dialog Studio, the Help window, the
+  Viewer and Guide). For the AURA window:
+  the theme, the colours of the commands, the suggestions in gray; then one line for each of its
+  parts (Results, Command, Review, Workspace, Variables, Properties), with its background, its
+  font and its size; and <strong>Reset Panels</strong>, as in the menu <strong>Window</strong>. For the
+  dialog boxes: their background — that of the window, light, dark, a pale colour of the list,
+  or any other (<strong>Choose a Colour...</strong>) — with a small box that shows it; the fields stay clear
+  on it. For the others: their theme, the font of their code, the zoom of the help, their panels,
+  long lines wrapped. The page of the Graph Editor also opens <strong>Graph Preferences</strong> (chapter 12): the
+  scheme, the font and the size of the graphs.</li>
 <li><strong>Data</strong> — the working folder (<strong>Change...</strong> runs <code>cd</code>), the folder AURA opens in (that of the
   last session, a folder chosen, or AURA's folder), the list of the files opened lately.</li>
 <li><strong>Developer</strong> — the folders mounted for commands in development (<strong>Add...</strong> and <strong>Remove</strong>
@@ -405,7 +512,7 @@ something, shown in Results and kept in Review. The switch at the right of a row
 <li><strong>The editors</strong> keep their own menus too: <strong>View &gt; Dark Theme / Light Theme</strong> in the Module
   Editor, <strong>View &gt; Font and Size...</strong> and <strong>View &gt; Wrap Long Lines</strong> in both editors (chapter 16).</li>
 </ul>
-<p>AURA keeps these choices, the size and place of its window and the sizes of its panels from one
-session to the next (chapter 2).</p>
+<p>AURA keeps these choices, the size and place of its window and the arrangement of its panels
+from one session to the next (chapter 2).</p>
 </article>
 </div>

@@ -24,7 +24,7 @@ SITE = os.path.dirname(HERE)
 AURA = sys.argv[1] if len(sys.argv) > 1 else r"C:\dev_aura"
 MATHJAX = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js"
 MANUALS = (
-    ("daap/technotes/daap_manual.html", "manuals/daap/daap_manual.html", None),
+    ("daap/technotes/daap_manual.html", "manuals/daap/daap_manual.html", "daap/technotes/figures"),
     ("subsim/technotes/subsim_manual.html", "manuals/subsim/subsim_manual.html", "subsim/technotes/figures"),
     ("desyco/technotes/desyco_manual.html", "manuals/desyco/desyco_manual.html", "desyco/technotes/figures"),
 )
@@ -195,7 +195,7 @@ def main():
                 + '<div class="mbody">' + m.group(1) + "</div></div>\n" + toggle + "\n"
                 + script + "\n" + TOC_JS + "</body>")
         text = text[:m.start()] + body + text[m.end():]
-        text = text.replace("</head>", FONTS + style + "</head>", 1)
+        text = text.replace("</head>", '<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">' + FONTS + style + "</head>", 1)
         dest = os.path.join(SITE, *out.split("/"))
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8", newline="\n") as f:

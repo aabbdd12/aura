@@ -172,6 +172,9 @@ of the panel below the code, RESULTS (the console) and PROBLEMS (the triangle).<
   never changes the working folder. The name of the folder heads the panel; the status bar, at
   the bottom of the window, gives its whole path.</li>
 <li><strong>Show or hide it</strong>: the first button of the toolbar, <strong>View &gt; Folder Panel</strong> or Ctrl+B.</li>
+<li><strong>Only the scripts</strong>: the funnel at the right of its title, or <strong>View &gt; Only the Scripts
+  (*.aur)</strong>. The panel then shows the <code>.aur</code> files and the folders; its title says <code>*.aur</code>. A
+  second click brings every file back. The choice is kept for the next sessions.</li>
 <li><strong>Double-click</strong>: a script or a text opens in a tab; a help page or a log opens in AURA's viewer;
   a data file (<code>.dta</code>, <code>.aura</code>, <code>.xlsx</code>…) is opened in AURA (<code>use</code>); a module goes to the Module
   Editor. A folder opens or closes; its files are read only then, so a large folder costs nothing.</li>
@@ -312,7 +315,7 @@ r(111);  broken.aur stopped at line 2
 <li><strong><code>capture</code></strong> before a command lets the script go on after an error of that command; <code>_rc</code> then
   holds the error's code (0 if all went well). With <code>capture noisily</code>, the error is shown, and
   the script still goes on; the Problems panel does not count it, the script having no fault.</li>
-<li><strong>Lines pasted</strong> into the Command window go on after an error: they are typed lines, not a
+<li><strong>Several lines</strong> run from the Command window go on after an error: they are typed lines, not a
   script.</li>
 <li><strong>A line with macros</strong> is shown as it ran, its macros replaced, when the line written differs:
   <code>loop.aur stopped at line 2, as it ran: generate l_code = ln(code)</code>.</li>

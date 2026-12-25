@@ -113,8 +113,8 @@ does.</p>
 </tbody>
 </table>
 <p><code>main.py</code> is short on purpose. <code>AURAApp</code> is the main window and its commands; what it shows is
-written in six mixins of <code>gui/</code>, one per part of the window.</p>
-<pre><code class="language-python">class AURAApp(ThemeMixin, StatusBarMixin, LayoutMixin, StartupProfileMixin,
+written in seven mixins of <code>gui/</code>, one per part of the window.</p>
+<pre><code class="language-python">class AURAApp(WindowMixin, ThemeMixin, StatusBarMixin, LayoutMixin, StartupProfileMixin,
               ConsolePanelMixin, WorkspaceMixin):
 </code></pre>
 <p>They share the same <code>self</code>: a mixin is a file of methods, not a separate object. A method of
@@ -382,9 +382,40 @@ hint. The codes are named in the class <code>Codes</code>: <code>Codes.UNKNOWN_V
 <p><code>tests/test_errors_help.py</code> fails when one of the three is not true. Code 999 is kept for an
 error of AURA's own code: a command never raises it on purpose.</p>
 <h3 id="the-windows">The windows</h3>
-<p>The main window is <code>AURAApp</code> and its mixins (section <em>The files of AURA</em>). It creates its widgets
-in <code>setup_main_ui</code>; the menus are built by <code>MenuBuilder</code> in <code>gui/menu.py</code>, which also reads the
-menus of the packages (<code>aurap.menu</code>, chapter 17).</p>
+<p>The main window is <code>AURAApp</code> and its mixins (section <em>The files of AURA</em>). <code>gui/app_window.py</code>
+creates its widgets, in <code>setup_main_ui</code>; their colours, icons and lists come from
+<code>gui/main_look.py</code>, where each widget names a colour of the palette
+(<code>look.skin(frame, bg="surf")</code>) and takes the one of the theme. The menus are built by
+<code>MenuBuilder</code> in <code>gui/menu.py</code>, which also reads the menus of the packages (<code>aurap.menu</code>,
+chapter 17).</p>
+<p>The panels around Results are moved by the user: <code>gui/dock.py</code>. A panel is a frame, and it stays
+the same frame wherever it goes; Tk itself makes a window of it (<code>wm manage</code>) and takes it back
+(<code>wm forget</code>), so the code that fills a panel knows nothing of its place.</p>
+<table>
+<thead>
+<tr>
+<th>Part of <code>gui/dock.py</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Layout</code></td>
+<td>the plan: rows, columns and tabs, without Tk; it gives each panel its rectangle</td>
+</tr>
+<tr>
+<td><code>Panel</code></td>
+<td>a panel: its title, its icons, the inside where the widgets go (<code>panel.body</code>)</td>
+</tr>
+<tr>
+<td><code>DockArea</code></td>
+<td>the area: <code>add</code>, <code>dock</code>, <code>fold</code>, <code>float</code>, <code>hide</code>, <code>show</code>, and <code>state()</code> / <code>restore()</code> for the file</td>
+</tr>
+</tbody>
+</table>
+<p><code>_first_panels</code> of <code>gui/app_window.py</code> adds the five panels. <code>session.panels</code> gives them to the
+command <code>window</code> (<code>commands/window.py</code>); a session without AURA's window has none, and the
+command says so.</p>
 <p>The parts of AURA do not call the window: they say what happened, and the window listens. A
 command that changes the data emits an event on <code>session.events</code>; <code>main.py</code> refreshes what shows
 the data.</p>
@@ -433,8 +464,28 @@ AURA.</p>
 </ul>
 <p>A new box is then registered under its command in <code>gui/command_dialogs.py</code>, <code>_BUILDERS</code>, for
 <code>db cmd</code>, and given an entry in <code>gui/menu.py</code>. The fields follow the rules of <code>gui/stata_pages.py</code>
-(<code>form</code>, <code>row</code>, <code>ByIfInPage</code>, <code>WeightsPage</code>), so every box of AURA looks alike. The settings
-boxes (Edit &gt; Preferences) use <code>gui/modern_box.py</code>.</p>
+(<code>form</code>, <code>row</code>, <code>ByIfInPage</code>, <code>WeightsPage</code>), so every box of AURA looks alike.</p>
+<p>The look of the boxes — light or dark as the main window, or on the colour chosen in the
+Preferences — is in <code>gui/box_look.py</code>. A file of boxes
+or of windows takes it with two lines: <code>box_tk</code> in the place of tkinter's <code>tk</code>, and <code>LOOK</code>.</p>
+<pre><code class="language-python">from gui import box_tk as tk
+
+
+class DemoBrowserDialog(tk.Toplevel):
+    LOOK = &quot;modern&quot;                      # the look of the dialog boxes (gui.box_look)
+</code></pre>
+<ul>
+<li><strong>The widgets are written as before</strong>: <code>tk.Entry</code>, <code>tk.Checkbutton</code>, <code>tk.LabelFrame</code> take the
+  options you know, and give the widget of the look. A box built on <code>BaseStatDialog</code> or
+  <code>StataDialogBase</code> has <code>LOOK</code> already.</li>
+<li><strong>A colour written in the code</strong> is read by its meaning: <code>#666</code> is the gray of the notes in
+  every theme. A colour to show as it is, that of a curve, uses <code>tk.Swatch</code>.</li>
+<li><strong>The buttons of a window's foot</strong>: <code>box_look.dress_foot(frame, "OK")</code> draws them, the one named
+  in blue.</li>
+<li><strong>A dialog made with AURADB</strong> has this look without a line.</li>
+<li><strong><code>tests/test_box_look.py</code></strong> opens every box, at two scales of the screen, and says what it cuts.</li>
+</ul>
+<p>The settings boxes (<strong>Edit &gt; Preferences</strong>) have a look of their own, in <code>gui/modern_box.py</code>.</p>
 <h3 id="what-aura-keeps-between-sessions">What AURA keeps between sessions</h3>
 <p>AURA keeps the user's choices in <code>~/AURA/config/</code>, one JSON file per kind of choice.</p>
 <table>
@@ -446,8 +497,8 @@ boxes (Edit &gt; Preferences) use <code>gui/modern_box.py</code>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>layout.json</code></td>
-<td>the size and place of the main window, its panels, the working folder</td>
+<td><code>layout.json</code>, <code>arrangements.json</code></td>
+<td>the size and place of the main window, its panels, the working folder; the arrangements kept under a name</td>
 </tr>
 <tr>
 <td><code>appearance.json</code></td>

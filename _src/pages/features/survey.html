@@ -1,0 +1,29 @@
+<!-- title: Survey data — AURA | description: The design of the survey in every standard error: means, totals, ratios, proportions and models. | nav: features | tabs: features | tab: survey | out: features/survey.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Survey data</p>
+      <h1>The design of the survey, in every standard error</h1>
+      <p>Declare the strata, primary sampling units and weights once with <span class="k">svyset</span> — a <span class="k">.dta</span> file brings its own design. <span class="k">svy:</span> then gives means, totals, ratios, proportions, regressions, logit, probit and poisson models with linearized standard errors, by subpopulation or by group if needed — also by quantile groups of exactly equal weight, the estimated cut points taken into account in the standard errors; <span class="k">bootstrap</span> resamples the design.</p>
+      <pre class="code">svyset psu [pw=weight], strata(strata)
+svy: mean exppc size
+svy: proportion poor
+svy: mean exppc, over(zone) nquantiles(5)
+svy, subpop(zone == 1): regress lexp size
+svy: logit poor size i.zone, or</pre>
+    </div>
+    <pre class="code" aria-label="The output of svy: mean">Survey: Mean estimation
+
+Number of strata =  10         Number of obs   =     8,478
+Number of PSUs   = 425         Population size = 1,398,888
+                               Design df       =       415
+───────┬──────────────────────────────────────────────
+       │                       Linearized
+       │   Mean    Std. err.   [95% conf.   interval]
+───────┼──────────────────────────────────────────────
+ exppc │ 173,791    7,089.46      159,856     187,727
+ size  │  7.5756    0.100080       7.3788      7.7723
+───────┴──────────────────────────────────────────────</pre>
+  </div>
+</section>

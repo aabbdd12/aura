@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DESYCO — AURA</title>
+<meta name="description" content="Demand systems of consumers: price and income elasticities with their standard errors.">
+<link rel="icon" type="image/svg+xml" href="../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../features.html">Features</a>
+          <div class="drop">
+            <a href="../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link" href="../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../download.html">Download</a></li>
+        <li><a class="top-link" href="../about.html">About</a>
+          <div class="drop">
+            <a href="../about.html">The project</a>
+            <a href="../about.html#cite">How to cite</a>
+            <a href="../about.html#licence">Licence</a>
+            <a href="../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" aria-label="Pages"><div class="wrap"><a href="../packages/daap.html">DAAP</a><a href="../packages/subsim.html">SUBSIM</a><a href="../packages/desyco.html" class=on aria-current=page>DESYCO</a><a href="../packages/more.html">More packages</a></div></nav>
+<section class="block">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">DESYCO · Demand systems of consumers</p>
+        <h1>How demand responds to prices and income</h1>
+        <p>DESYCO estimates the demand of households for goods — from a single equation to complete demand systems — and their price and income elasticities, the inputs of SUBSIM's simulations. Every model gives the standard errors of its elasticities, clustered, from the design of the survey, or by a bootstrap of the whole procedure. The single equations, AIDS and QUAIDS, EASI and the unit values also take account of the households that do not buy a good. <b>Statistics → DESYCO</b> opens a dialog box for every command; <span class="k">desycomanual</span> opens its user manual.</p>
+        <p><a class="more" href="../commands.html#desyco">All its commands &rarr;</a> &emsp; <a class="more" href="../manuals/desyco/desyco_manual.html">Read the manual &rarr;</a></p>
+      </div>
+      <img src="../images/desyco-box.png" alt="The dialog box of equaids: budget shares, prices, total expenditure and the model." loading="lazy">
+    </div>
+    <div class="tiles" style="margin-top:40px">
+      <div class="tile"><h3>Single equation</h3><p>Log-log, Working-Leser, two-part (to buy, then how much) and the unit-value model of one good; quantity, value or budget share; the elasticities by group, with their graph.</p>
+        <div class="chips"><span class="chip">sedemand</span></div></div>
+      <div class="tile"><h3>LES and translog</h3><p>The linear expenditure system and the Cobb-Douglas system; the translog and the generalized translog.</p>
+        <div class="chips"><span class="chip">eles</span><span class="chip">etranslog</span></div></div>
+      <div class="tile"><h3>AIDS and QUAIDS</h3><p>With the demographic scaling; the households that do not buy: their prices filled in, a correction for the selection.</p>
+        <div class="chips"><span class="chip">equaids</span><span class="chip">equaidsdiag</span></div></div>
+      <div class="tile"><h3>EASI</h3><p>The Exact Affine Stone Index demand system: Engel curves of any shape, demographics in the shares.</p>
+        <div class="chips"><span class="chip">easi</span><span class="chip">easidiag</span></div></div>
+      <div class="tile"><h3>Unit values</h3><p>The unit-value model of several goods: the quality of what is bought, measurement error, the prices of the cluster.</p>
+        <div class="chips"><span class="chip">duvm</span><span class="chip">duvmdiag</span></div></div>
+      <div class="tile"><h3>After the estimation</h3><p>The elasticities of households, individuals or the market; each household's shares and elasticities; the Engel curves; tables with stars to Word, LaTeX, HTML or Excel.</p>
+        <div class="chips"><span class="chip">predict</span><span class="chip">estat engel</span><span class="chip">desycomanual</span></div></div>
+    </div>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <img src="../images/desyco-engel.png" alt="Engel curves of five goods estimated by QUAIDS, with their 95% confidence bands." loading="lazy">
+        <h3>Engel curves</h3>
+        <p><span class="k">estat engel</span> draws the budget share of each good along total expenditure, with its confidence band; <span class="k">addobserved</span> adds the observed shares, smoothed.</p>
+      </div>
+      <div class="card">
+        <img src="../images/desyco-elasticities.png" alt="Price and expenditure elasticities of the demand for corn by area and income quintile, with their bands." loading="lazy">
+        <h3>Elasticities by group</h3>
+        <p><span class="k">sedemand</span> gives the price and expenditure elasticities of each group — areas, income quintiles — beside those of the whole population, with their confidence bands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(function (t) { var a = t.querySelector(".on"); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })(document.querySelector(".tabs .wrap"));</script>
+<nav class="around" aria-label="Before and after"><div class="wrap"><a href="../packages/subsim.html">&larr; SUBSIM</a><a href="../packages.html">All packages</a><a href="../packages/more.html">More packages &rarr;</a></div></nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../features.html">Features</a><a href="../packages.html">Packages</a><a href="../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../commands.html">Command reference</a><a href="../learn.html#guides">Guides</a><a href="../learn.html#manuals">Manuals</a><a href="../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../about.html">About</a><a href="../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

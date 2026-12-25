@@ -1,0 +1,481 @@
+<!-- title: 6. AURADB and the Dialog Files of Stata — AURADB Reference — AURA | description: The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them. | nav: learn | out: docs/auradb-reference/06_auradb_and_the_dialog_files_of_stata.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l2" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l2" href="03_the_language.html">3. The Language</a>
+<a class="l2" href="04_versions.html">4. Versions</a>
+<a class="l2" href="05_more_examples.html">5. More Examples</a>
+<a class="l2 on" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l3" href="#the-same-dialog-in-both-languages">The same dialog in both languages</a>
+<a class="l3" href="#a-real-dialog-the-box-of-imdpov-in-dasp">A real dialog: the box of imdpov in DASP</a>
+<a class="l3" href="#what-auradb-adds">What AURADB adds</a>
+<a class="l3" href="#where-a-dlg-file-goes-further">Where a .dlg file goes further</a>
+<a class="l3" href="#moving-a-dlg-file-to-auradb">Moving a .dlg file to AURADB</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="6-auradb-and-the-dialog-files-of-stata">6. AURADB and the Dialog Files of Stata</h2>
+<p>Many users of AURA have written, or read, the dialog boxes of Stata: files <code>.dlg</code> in a
+language of their own. AURADB was designed after a study of these files — the 2,408 dialog
+files of StataNow 19 — and keeps what they do well: a dialog is a text file, its components
+have a kind, a name and a place, its pages are written in it, and a few pages (<em>if/in</em>,
+<em>weights</em>) are shared. It writes differently what the dialog writes and how it reacts. This
+part shows a small dialog in both languages, then a real one — the box of <code>imdpov</code> in DASP —
+written again in AURADB 2.0 to the pixel, then what each language does better, and how to move
+a <code>.dlg</code> file to AURADB.</p>
+<h3 id="the-same-dialog-in-both-languages">The same dialog in both languages</h3>
+<p>A regression: a dependent variable, independent variables, and the standard errors — OLS,
+robust, or clustered, with a cluster variable that can be used only with <em>Cluster</em>. Here it
+is as a <code>.dlg</code> file, written for this comparison:</p>
+<pre><code>VERSION 14.0
+POSITION . . 410 230
+DIALOG main, label(&quot;Linear regression&quot;) tabtitle(&quot;Model&quot;)
+BEGIN
+  TEXT     tx_y    _lft    _top  _vnwd  ., label(&quot;Dependent variable:&quot;)
+  VARNAME  vn_y    @       _ss   @      ., numeric label(&quot;Dependent variable&quot;)
+  TEXT     tx_x    _lft    _ls   _iwd   ., label(&quot;Independent variables:&quot;)
+  VARLIST  vl_x    @       _ss   @      ., numeric label(&quot;Independent variables&quot;)
+  RADIO    rb_ols  _lft    _ls   _iwd   ., first label(&quot;OLS&quot;)       ///
+           onclickon(script cl_off)
+  RADIO    rb_rob  @       _ss   @      ., label(&quot;Robust&quot;)          ///
+           onclickon(script cl_off)
+  RADIO    rb_cl   @       _ss   @      ., last label(&quot;Cluster&quot;)    ///
+           onclickon(script cl_on)
+  VARNAME  vn_cl   _indent _ss   _vnwd  ., label(&quot;Cluster variable&quot;)
+END
+
+SCRIPT cl_on
+BEGIN
+  main.vn_cl.enable
+END
+
+SCRIPT cl_off
+BEGIN
+  main.vn_cl.disable
+END
+
+PROGRAM command
+BEGIN
+  put &quot;regress &quot;
+  varlist main.vn_y main.vl_x
+  beginoptions
+    if main.rb_rob {
+      put &quot;vce(robust)&quot;
+    }
+    if main.rb_cl {
+      require main.vn_cl
+      put &quot;vce(cluster &quot; main.vn_cl &quot;)&quot;
+    }
+  endoptions
+END
+</code></pre>
+<p>The same dialog in AURADB:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|225
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC
+# each choice says what it writes
+CHOICE vce 10 130 395 25 STYLE radio
+{
+   &quot;OLS&quot;
+   &quot;Robust&quot;   EMIT &quot;vce(robust)&quot;
+   &quot;Cluster&quot;  EMIT &quot;vce(cluster {cv})&quot;
+}
+TEXT t_cv 10 166 200 20 LABEL &quot;Cluster variable&quot;
+VARNAME cv 10 190 200 25 EMIT &quot;&quot; REQUIRED
+# a rule: true at every moment, whatever was clicked before
+ENABLE cv WHEN vce == &quot;Cluster&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 6_01_regress</em></p>
+<p><img alt="The dialog of Example 1 in the Preview: OLS, Robust or Cluster, and the cluster variable used with Cluster only; the command under it" src="../images/auradb/p6_ex1.png" /></p>
+<p>Both write <code>regress exppc size</code>, <code>regress exppc size, vce(robust)</code> and
+<code>regress exppc size, vce(cluster psu)</code>, and both refuse OK when <em>Cluster</em> is chosen without a
+variable. What differs is where each thing is said:</p>
+<ul>
+<li><strong>What it writes.</strong> In the <code>.dlg</code> file, the controls are in one block and the command is
+  built in another, <code>PROGRAM command</code>, step by step: <code>put</code>, <code>varlist</code>, <code>if</code>, <code>put</code> again. A
+  new option is written twice — its control, then its line in the program. In AURADB, each
+  component says what it writes, on its own line: <code>EMIT "vce(robust)"</code> on the choice.</li>
+<li><strong>What is enabled.</strong> In the <code>.dlg</code> file, two scripts enable and disable the cluster
+  variable, and each button must call the right one: forgetting <code>onclickon</code> on <em>Robust</em>
+  leaves the field on. In AURADB, one rule says when the field is on; it holds whatever was
+  clicked, at the opening and after ⟳.</li>
+<li><strong>Reading back.</strong> The AURADB dialog also reads <code>regress exppc size, vce(cluster psu)</code> back:
+  <em>Cluster</em> chosen, <code>psu</code> in its field. A <code>.dlg</code> file only writes commands.</li>
+</ul>
+<h3 id="a-real-dialog-the-box-of-imdpov-in-dasp">A real dialog: the box of imdpov in DASP</h3>
+<p>DASP, the package of distributive analysis for Stata, has 121 dialog files, 58,790 lines in
+all. Its richest boxes show where the language of <code>.dlg</code> files reaches its limits. The box of
+<code>imdpov</code>, the multidimensional poverty indices, is one of them: 1,753 lines, 109 controls,
+22 scripts, 15 programs, 20 booleans set by the scripts, and 360 calls that show or hide a
+control. Here it is in StataNow 19:</p>
+<p><img alt="The box of imdpov in DASP, opened in Stata: the index, the variables of interest, the common
+parameters, and the dimensional info with one row a dimension" src="../images/auradb/p6_dasp_stata.png" /></p>
+<p>The same box written in AURADB 2.0, opened by AURA. Each component is at the place the <code>.dlg</code>
+file gives it: the relative places of Stata (<code>+25</code>, <code>@</code>) are written as numbers, and the rows
+of the dimensions are placed by a loop (<code>`=220+30*`i''</code>). Two things were adjusted: the
+fields have the height of Stata's fields, 21 points (AURA's usual height is 25), and the label
+<em>Initialise information with:</em>, cut in the <code>.dlg</code> file, is given room to show whole — the list
+beside it moved 60 points to the right:</p>
+<p><img alt="The same box written in AURADB 2.0 and opened by AURA: the same frames, fields and places,
+in AURA's colours, with the command under the box" src="../images/auradb/p6_dasp_auradb.png" /></p>
+<p>The two boxes collect the same information and write the same options (<code>index()</code>, <code>pinfo()</code>,
+<code>ndims()</code>, <code>pl1()</code>, <code>a1()</code> …). The only differences are of look: AURA's colours, the command
+shown under the box, and two typing slips of the <code>.dlg</code> file corrected ("Paramater values",
+"Atribut weight(s)"). The whole box is this file of 127 lines:</p>
+<pre><code>AURADB 2.0
+TITLE DASP 3.0 | Multidimensional poverty index --&gt; imdpov command
+COMMAND imdpov
+SIZE: 890|590
+TEXT t_index 20 20 200 . LABEL &quot;Multidimensional poverty index:&quot;
+CHOICE index 220 20 300 21
+{
+   &quot;Chakravarty et al (1998) index&quot;            EMIT &quot;index(1)&quot;
+   &quot;Extended Watts index&quot;                      EMIT &quot;index(2)&quot;
+   &quot;Multiplicative FGT index&quot;                  EMIT &quot;index(3)&quot;
+   &quot;Tsui (2002) index&quot;                         EMIT &quot;index(4)&quot;
+   &quot;Intersection headcount index&quot;              EMIT &quot;index(5)&quot;
+   &quot;Union headcount index&quot;                     EMIT &quot;index(6)&quot;
+   &quot;Bourguignon and Chakravarty (2003) index&quot;  EMIT &quot;index(7)&quot;
+   &quot;Alkire and Foster (2011) index&quot;            EMIT &quot;index(8)&quot;
+}
+GROUP &quot;Variables of interest: &quot; 10 50 430 90
+TEXT t_hs 20 75 150 . LABEL &quot;Size  variable:   &quot;
+VARNAME hs 150 75 280 21 OPTION hsize
+TEXT t_hg 20 100 150 . LABEL &quot;Group  variable:   &quot;
+VARNAME hg 150 100 280 21 OPTION hgroup
+GROUP &quot;Common parameters: &quot; 450 50 430 90
+TEXT t_alpha 460 75 40 . LABEL &quot;Alpha:&quot;
+EDIT alpha 510 75 40 21 DEFAULT &quot;0&quot; OPTION alpha
+TEXT t_dcut 460 75 130 . LABEL &quot;Dimensional cut-off:&quot;
+EDIT dcut 600 75 40 21 DEFAULT &quot;0.5&quot; OPTION dcut
+TEXT t_gamma 690 75 50 . LABEL &quot;Gamma:&quot;
+EDIT gamma 750 75 40 21 DEFAULT &quot;1&quot; OPTION gamma
+GROUP &quot;Dimensional info: &quot; 50 155 800 420
+TEXT t_ini 60 180 175 . LABEL &quot;Initialise information with:&quot;
+CHOICE ini 240 180 140 21
+{
+   &quot;Parameter values&quot;   EMIT &quot;pinfo(values)&quot;
+   &quot;Variables&quot;          EMIT &quot;pinfo(vars)&quot;
+}
+TEXT t_nd 480 180 160 . LABEL &quot;Number of dimensions:&quot;
+# a list with parameter values, a field with variables
+CHOICE nd 630 180 100 21 OPTION ndims
+{
+   &quot;1&quot;
+   &quot;2&quot;
+   &quot;3&quot;
+   &quot;4&quot;
+   &quot;5&quot;
+   &quot;6&quot;
+   &quot;7&quot;
+   &quot;8&quot;
+   &quot;9&quot;
+   &quot;10&quot;
+}
+EDIT ndv 630 180 100 21 DEFAULT &quot;1&quot; OPTION ndims
+TEXT t_var 310 230 120 . LABEL &quot;Variable(s) of interest&quot;
+TEXT t_pl 450 230 100 . LABEL &quot;Poverty line(s)&quot;
+# one title for the parameters: its text follows the index
+TEXT t_par 570 230 100 . LABEL &quot;Parameter(s): a_j&quot;
+# a row a dimension (the parameter values)
+forvalues i = 1/9 {
+  TEXT t_v`i' 220 `=220+30*`i'' 70 . LABEL &quot;Dimension_`i'&quot; STYLE right
+}
+TEXT t_v10 220 520 75 . LABEL &quot;Dimension_10&quot; STYLE right
+forvalues i = 1/10 {
+  VARNAME v`i' 310 `=220+30*`i'' 100 21 REQUIRED
+  EDIT pl`i' 450 `=220+30*`i'' 100 21 DEFAULT &quot;10000&quot; OPTION pl`i'
+  EDIT a`i' 570 `=220+30*`i'' 100 21 DEFAULT &quot;1&quot; OPTION a`i'
+  EDIT al`i' 570 `=220+30*`i'' 100 21 DEFAULT &quot;0&quot; OPTION al`i'
+  EDIT b`i' 570 `=220+30*`i'' 100 21 DEFAULT &quot;1&quot; OPTION b`i'
+  EDIT w`i' 570 `=220+30*`i'' 100 21 DEFAULT &quot;1&quot; OPTION w`i'
+  GRCOMP row`i' t_v`i' v`i' pl`i' a`i' al`i' b`i' w`i'
+  SHOW row`i' WHEN values AND nd &gt;= `i'
+  SHOW a`i' WHEN pa
+  SHOW al`i' WHEN pal
+  SHOW b`i' WHEN pb
+  SHOW w`i' WHEN pw
+}
+# the variables that hold the parameters, one line a dimension
+VARNAME vdim 310 250 100 21 REQUIRED
+VARNAME vpl 450 250 100 21 OPTION plv
+VARNAME va 570 250 100 21 OPTION av
+VARNAME val 570 250 100 21 OPTION alv
+VARNAME vb 570 250 100 21 OPTION bv
+VARNAME vw 570 250 100 21 OPTION wv
+TAB &quot;Confidence Interval&quot;
+TEXT t_level 10 25 120 . LABEL &quot;Confidence level in (%) : &quot;
+SPIN lv 140 25 50 21 MIN 10 MAX 99 DEFAULT &quot;95&quot; OPTION level HIDEDEFAULT
+TEXT t_conf 10 50 120 . LABEL &quot;Confidence interval      : &quot;
+CHOICE conf 140 50 200 21
+{
+   &quot;Two-sided&quot;
+   &quot;Lower-bounded&quot;   EMIT &quot;conf(lb)&quot;
+   &quot;Upper-bounded&quot;   EMIT &quot;conf(ub)&quot;
+}
+TAB &quot;Results&quot;
+SPIN dec 10 25 50 21 MIN 0 MAX 12 DEFAULT &quot;3&quot; OPTION dec HIDEDEFAULT
+TEXT t_dec 70 25 200 . LABEL &quot;Number of decimals&quot;
+# what each index uses
+CONDITION values = ini == &quot;Parameter values&quot;
+CONDITION i1 = index == &quot;Chakravarty et al (1998) index&quot;
+CONDITION i2 = index == &quot;Extended Watts index&quot;
+CONDITION i3 = index == &quot;Multiplicative FGT index&quot;
+CONDITION i4 = index == &quot;Tsui (2002) index&quot;
+CONDITION i7 = index == &quot;Bourguignon and Chakravarty (2003) index&quot;
+CONDITION i8 = index == &quot;Alkire and Foster (2011) index&quot;
+CONDITION pa = i1 OR i2
+CONDITION pal = i3
+CONDITION pb = i4 OR i7
+CONDITION pw = i8
+SHOW &quot;Common parameters: &quot; WHEN i1 OR i2 OR i7 OR i8
+GRCOMP galpha t_alpha alpha
+GRCOMP ggamma t_gamma gamma
+GRCOMP gdcut t_dcut dcut
+SHOW galpha WHEN i1 OR i2 OR i7
+SHOW ggamma WHEN i7
+SHOW gdcut WHEN i8
+SHOW nd WHEN values
+SHOW ndv WHEN NOT values
+GRCOMP vars vdim vpl va val vb vw
+SHOW vars WHEN NOT values
+SHOW va WHEN pa
+SHOW val WHEN pal
+SHOW vb WHEN pb
+SHOW vw WHEN pw
+SHOW t_par WHEN pa OR pal OR pb OR pw
+LABEL t_par &quot;Parameter(s): al_j&quot; WHEN pal
+LABEL t_par &quot;Parameter(s): b_j&quot; WHEN i4
+LABEL t_par &quot;Beta : Exp. share&quot; WHEN i7
+LABEL t_par &quot;Attribute weight(s)&quot; WHEN pw
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 6_02_imdpov</em></p>
+<p>The table puts each task of the box beside the way each file does it:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th><code>imdpov.dlg</code> (DASP)</th>
+<th>The AURADB file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The ten rows of the dimensions</td>
+<td>70 controls, each written on its own lines</td>
+<td>a loop of twelve lines (<code>forvalues i = 1/10</code>), and the labels of the rows in three lines</td>
+</tr>
+<tr>
+<td>The rows shown for the number of dimensions</td>
+<td>ten scripts <code>dim1</code> … <code>dim10</code>, each setting ten booleans, then a program that shows or hides each control of each row</td>
+<td>one rule a row: <code>SHOW row`i' WHEN values AND nd &gt;= `i'</code></td>
+</tr>
+<tr>
+<td>The parameters each index uses</td>
+<td>eight scripts <code>ind1</code> … <code>ind8</code>, each setting eight booleans, then programs that show and hide the columns, their titles and the common parameters</td>
+<td>four conditions (<code>pa</code>, <code>pal</code>, <code>pb</code>, <code>pw</code>) and one rule a column</td>
+</tr>
+<tr>
+<td>The title of the column of parameters</td>
+<td>five <code>TEXT</code> controls at the same place, shown one at a time</td>
+<td>one <code>TEXT</code>, its text written by <code>LABEL … WHEN</code></td>
+</tr>
+<tr>
+<td>Parameter values, or variables that hold them</td>
+<td>two scripts and two programs that show one set of fields and hide the other</td>
+<td>two rules on the values: <code>SHOW row… WHEN values</code>, <code>SHOW vars WHEN NOT values</code></td>
+</tr>
+<tr>
+<td>What it writes</td>
+<td><code>PROGRAM command</code> and ten programs <code>dim1_output</code> … <code>dim10_output</code></td>
+<td><code>OPTION</code> on each field; a hidden field writes nothing</td>
+</tr>
+<tr>
+<td>Checks before OK</td>
+<td><code>require</code> for each dimension, in the program</td>
+<td><code>REQUIRED</code> on the variable of each row: "Fill in Dimension_2."</td>
+</tr>
+<tr>
+<td>Reading a command back</td>
+<td>none</td>
+<td><code>imdpov … , index(3) … al2(2)</code> opens the box on the multiplicative FGT index, three rows, <code>al2</code> at 2</td>
+</tr>
+</tbody>
+</table>
+<p>With scripts, each gesture must show and hide every control it concerns, and keep the booleans
+in step: a call forgotten leaves the box wrong until another gesture puts it right. A rule
+cannot be forgotten in that way: the look is computed from the values after each gesture, at
+the opening, and after ⟳.</p>
+<h3 id="what-auradb-adds">What AURADB adds</h3>
+<p>The table compares the two languages topic by topic.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>A <code>.dlg</code> file</th>
+<th>AURADB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the dialog writes</td>
+<td>a program builds the command step by step (<code>put</code>, <code>varlist</code>, <code>beginoptions</code>, <code>if</code>)</td>
+<td>each component says what it writes (<code>OPTION</code>, <code>EMIT</code>, <code>PART</code>); the dialog puts the parts of the command in their places</td>
+</tr>
+<tr>
+<td>Reading a command back</td>
+<td>none: a dialog opens empty, or as it was last left</td>
+<td>a command read back into the dialog — the <em>run in dialog box</em> of the help pages, a child dialog reopened from its field</td>
+</tr>
+<tr>
+<td>Showing, hiding, enabling</td>
+<td>scripts called by gestures (<code>onclickon</code>, <code>onclickoff</code>, <code>onselchange</code>); the 2,408 files of StataNow 19 hold 70,087 such calls</td>
+<td>rules: the look is a function of the values (<code>SHOW</code>, <code>ENABLE</code>, <code>LABEL</code>, <code>ITEMS</code>, <code>PLACE</code>, <code>SIZE</code> … <code>WHEN</code>); events only for what a gesture does</td>
+</tr>
+<tr>
+<td>Checks before OK</td>
+<td><code>require</code> and <code>stopbox</code> in the program</td>
+<td><code>REQUIRED</code>, <code>NUMBER</code> with <code>MIN</code> and <code>MAX</code>, <code>REQUIRE</code> over several fields, the line of variables checked term by term</td>
+</tr>
+<tr>
+<td>Finding mistakes</td>
+<td>an error of syntax when the dialog loads; a wrong name when its control is used</td>
+<td>Problems reads the code as it is typed: unknown names, events that contradict each other, a condition never true, a child dialog not found</td>
+</tr>
+<tr>
+<td>Seeing the command</td>
+<td>after OK, or by the button that copies it</td>
+<td>at each change, under the dialog; the panel State shows each value, shown, enabled</td>
+</tr>
+<tr>
+<td>Placing</td>
+<td>text, with layout macros (<code>_lft</code>, <code>_ss</code>, <code>@</code>)</td>
+<td>numbers in points, and Design to place, size and colour with the mouse</td>
+</tr>
+<tr>
+<td>Repeated fields</td>
+<td>each control written on its own lines: ten brackets, ten groups of lines</td>
+<td>loops (<code>forvalues</code>, <code>foreach</code>) and <code>TABLE</code>, with as many rows as a field says</td>
+</tr>
+<tr>
+<td>Lists from the session</td>
+<td><code>contents()</code> and scripts that fill a list again</td>
+<td><code>FROM datasets</code>, <code>groupings</code>, <code>schedules</code>, <code>variables</code> of a field: kept up to date</td>
+</tr>
+<tr>
+<td>Child dialogs</td>
+<td>created by a script, their values passed by scripts</td>
+<td><code>CHILD name INTO field</code>: the child writes its options into a field, and reads them back</td>
+</tr>
+<tr>
+<td>Writing it</td>
+<td>a text editor, then <code>db</code> to see it</td>
+<td>the Studio: Preview, Design, Insert, Inject, the Events window, Launch</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-a-dlg-file-goes-further">Where a .dlg file goes further</h3>
+<p>AURADB is younger and smaller. A <code>.dlg</code> file can do some things AURADB does not:</p>
+<ul>
+<li><strong>Relative places.</strong> <code>@</code>, <code>+35</code>, <code>_ss</code> place a control from the one before it: a column
+  moves by changing one line. AURADB writes each place in numbers; Design moves them, but
+  the code does not say "under the one before".</li>
+<li><strong>Translations.</strong> A <code>.dlg</code> file can read its labels from resource files
+  (<code>label(resource LBL_DEPVAR)</code>, 39,756 times in StataNow 19): one dialog, several
+  languages. AURADB writes its labels in the file, in one language.</li>
+<li><strong>Programs.</strong> A <code>.dlg</code> program may hold any logic: <code>if</code>, <code>while</code>, <code>for</code>, calls to other
+  programs. AURADB keeps the logic of a dialog to conditions, rules and events, which can be
+  read and checked; a computation belongs in the module the dialog runs.</li>
+<li><strong>A large body.</strong> StataNow 19 has a dialog for almost every command. AURA's own boxes are
+  written in Python; AURADB 2.0 can write boxes as rich, as the box of <code>imdpov</code> shows.</li>
+</ul>
+<h3 id="moving-a-dlg-file-to-auradb">Moving a .dlg file to AURADB</h3>
+<p>A <code>.dlg</code> file is not read by AURA; it is written again. The table gives what each part
+becomes:</p>
+<table>
+<thead>
+<tr>
+<th>In the <code>.dlg</code> file</th>
+<th>In AURADB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VERSION</code>, <code>POSITION . . 410 230</code></td>
+<td><code>AURADB 2.0</code>, and <code>SIZE:</code> with the same width and height (410 and 230)</td>
+</tr>
+<tr>
+<td><code>DIALOG main, tabtitle("Model")</code> … <code>BEGIN</code> … <code>END</code></td>
+<td>the components of the first page; <code>TAB "Model"</code> for a page after it</td>
+</tr>
+<tr>
+<td><code>TEXT</code>, <code>EDIT</code>, <code>VARNAME</code>, <code>VARLIST</code>, <code>FILE</code>, <code>COLOR</code>, <code>LISTBOX</code>, <code>TEXTBOX</code></td>
+<td>the same words</td>
+</tr>
+<tr>
+<td><code>CHECKBOX</code>, <code>SPINNER</code>, <code>EXP</code>, <code>HLINK</code>, <code>GROUPBOX</code></td>
+<td><code>CHECK</code>, <code>SPIN</code>, <code>EXPR</code>, <code>HYPERLINK</code>, <code>GROUP</code></td>
+</tr>
+<tr>
+<td><code>COMBOBOX</code>; a series of <code>RADIO … first</code> … <code>last</code></td>
+<td>one <code>CHOICE</code>, its choices between braces (<code>STYLE radio</code> for the radio buttons)</td>
+</tr>
+<tr>
+<td>the places <code>_lft _top _iwd .</code>, or <code>+25</code> and <code>@</code></td>
+<td>four numbers: <code>10 10 395 25</code>; in a loop, a place computed: <code>`=220+30*`i''</code></td>
+</tr>
+<tr>
+<td><code>TEXT … right</code></td>
+<td><code>TEXT … STYLE right</code> (<code>center</code>, <code>left</code>)</td>
+</tr>
+<tr>
+<td>a control written once a row, ten times</td>
+<td>a loop: <code>forvalues i = 1/10 { … }</code></td>
+</tr>
+<tr>
+<td><code>INCLUDE ifin</code>, <code>INCLUDE weights</code></td>
+<td><code>INCLUDE ifin</code>, <code>INCLUDE weights</code> (AURA's references)</td>
+</tr>
+<tr>
+<td>a script that enables or shows a control after a click</td>
+<td>a rule: <code>ENABLE x WHEN …</code>, <code>SHOW x WHEN …</code></td>
+</tr>
+<tr>
+<td><code>create BOOLEAN</code>, set by scripts, then read by programs</td>
+<td>a condition on the values: <code>CONDITION name = …</code></td>
+</tr>
+<tr>
+<td>several <code>TEXT</code> controls at one place, shown one at a time</td>
+<td>one <code>TEXT</code> and <code>LABEL t "…" WHEN …</code></td>
+</tr>
+<tr>
+<td>a script that sets a value, or shows a message, after a click</td>
+<td>an event: <code>ON CLICK b: set x = …</code>, <code>ON CHECK c: message "…"</code></td>
+</tr>
+<tr>
+<td><code>PROGRAM command</code>: <code>put</code>, <code>varlist</code>, <code>option</code>, <code>optionarg</code></td>
+<td>on each component: nothing (a variable in the main part), <code>OPTION word</code>, <code>EMIT "…"</code>, <code>PART …</code></td>
+</tr>
+<tr>
+<td><code>require</code>, <code>stopbox stop "…"</code></td>
+<td><code>REQUIRED "…"</code>, <code>REQUIRE &lt;condition&gt; "…"</code></td>
+</tr>
+<tr>
+<td>a child dialog created by a script</td>
+<td><code>BUTTON … CHILD name INTO field</code>, and the file <code>name.caudb</code></td>
+</tr>
+</tbody>
+</table>
+<p>Write the components first, page by page, and try them in Preview: the command appears under
+the dialog as soon as each component says what it writes. Then write the rules, then the
+events — usually few: most scripts of a <code>.dlg</code> file become rules.</p>
+</article>
+</div>

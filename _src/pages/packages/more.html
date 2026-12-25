@@ -1,0 +1,18 @@
+<!-- title: More packages — AURA | description: Install, update and publish packages of AURA. | nav: packages | tabs: packages | tab: more | out: packages/more.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">More packages</p>
+      <h1>Install, update — or publish your own</h1>
+      <p>A package is a set of commands with their help, dialog boxes and menu entries. Point AURA to a repository, install, and the commands are there at once, with their entries in the menus. AURA keeps their versions and fetches the updates; <b>Tools → Manage Packages</b> lists them, turns them on or off, and browses a repository.</p>
+      <p>Publishing is as simple: put the package's files in a folder of a web repository, with its index, and share the address.</p>
+    </div>
+    <pre class="code">pkg from "https://…/my-repository"
+pkg list
+pkg install mypackage
+pkg check
+pkg update _all
+pkg uninstall mypackage</pre>
+  </div>
+</section>

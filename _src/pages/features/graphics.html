@@ -1,0 +1,16 @@
+<!-- title: Graphics — AURA | description: Publication graphs edited with the mouse, merged into figures; 3-D surfaces that you turn and cut. | nav: features | tabs: features | tab: graphics | out: features/graphics.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Graphics</p>
+      <h1>Publication graphs, edited with the mouse</h1>
+      <p>Two-way plots in layers, histograms, densities, bars, pies and interactive 3-D surfaces, which you turn, cut at a level and save as you see them. In the Graph Editor, click a part of the graph — a title, the legend, an axis, a curve — to move it or open its own window of options; add texts, lines and arrows. <span class="k">graphmerge</span> joins graphs into one figure sized for a page; a right click copies a graph to Word as a vector drawing.</p>
+      <pre class="code">histogram exppc if exppc &lt; 300000
+twoway (scatter lexp size) (lfit lexp size)
+graphmerge -2 -1, cols(2)
+graph export "figure.emf"</pre>
+    </div>
+    <div class="stackimg"><img src="{{root}}images/graph-editor.png" alt="The Graph Editor with its Objects tree." loading="lazy"><img src="{{root}}images/graph-3d.png" alt="A 3-D surface in the AURA Viewer, cut at a level, with the bar that chooses what is shown and saves the picture." loading="lazy"></div>
+  </div>
+</section>

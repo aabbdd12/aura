@@ -1,0 +1,67 @@
+<!-- title: DAAP — AURA | description: Distributive Analysis AURA Package: poverty and its dynamics, inequality, curves, dominance and decompositions, with their standard errors. | nav: packages | tabs: packages | tab: daap | out: packages/daap.html -->
+
+<section class="block">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">DAAP · Distributive Analysis AURA Package</p>
+        <h1>Poverty and inequality, with their standard errors</h1>
+        <p>DAAP measures poverty and inequality, compares distributions, draws curves and decomposes changes — with design-based standard errors and tests throughout. It carries the methods of the DASP package into an open, Python-native tool, with no licence to buy. <b>Statistics → DAAP</b> opens a dialog box for every command; <span class="k">daapmanual</span> opens its user manual.</p>
+        <p><a class="more" href="{{root}}commands.html#daap">All its commands &rarr;</a> &emsp; <a class="more" href="{{root}}manuals/daap/daap_manual.html">Read the manual &rarr;</a></p>
+      </div>
+      <img src="{{root}}images/lorenz.jpg" alt="Lorenz curves for rural and urban households with 95% confidence bands, against the line of equality." loading="lazy">
+    </div>
+    <div class="tiles" style="margin-top:40px">
+      <div class="tile"><h3>Poverty</h3><p>FGT and EDE-FGT, Watts and Sen-Shorrocks-Thon indices, with fixed or relative lines; changes between two distributions; multidimensional poverty.</p>
+        <div class="chips"><span class="chip">ipov</span><span class="chip">dipov</span><span class="chip">imdpov</span></div></div>
+      <div class="tile"><h3>Poverty dynamics</h3><p>Spells of poverty in a panel, chronic and transient poverty, and vulnerability to poverty from one survey.</p>
+        <div class="chips"><span class="chip">povsp</span><span class="chip">dtcpov</span><span class="chip">povul</span></div></div>
+      <div class="tile"><h3>Inequality</h3><p>Gini and concentration, Atkinson and generalized entropy (Theil, mean log deviation); differences between distributions; Shapley decompositions by groups and by sources, and by regression.</p>
+        <div class="chips"><span class="chip">ineq</span><span class="chip">dineq</span><span class="chip">dsineqg</span><span class="chip">rbdineq</span></div></div>
+      <div class="tile"><h3>Curves</h3><p>Lorenz and concentration curves, FGT and poverty curves, densities, quantiles, non-parametric regression and growth incidence — with confidence bands.</p>
+        <div class="chips"><span class="chip">clorenz</span><span class="chip">cfgt</span><span class="chip">cnpe</span><span class="chip">gicur</span></div></div>
+      <div class="tile"><h3>Dominance</h3><p>Poverty and inequality dominance between two distributions, range by range, and consumption-dominance curves for marginal tax and subsidy reforms.</p>
+        <div class="chips"><span class="chip">dompov</span><span class="chip">domineq</span><span class="chip">cdomc</span></div></div>
+      <div class="tile"><h3>Polarization</h3><p>Duclos-Esteban-Ray, Foster-Wolfson and bipolarization indices, and their differences between distributions.</p>
+        <div class="chips"><span class="chip">ipola</span><span class="chip">dipola</span></div></div>
+      <div class="tile"><h3>Pro-poor growth and progressivity</h3><p>Was growth pro-poor? Are taxes and transfers progressive? Indices and curves.</p>
+        <div class="chips"><span class="chip">ipropoor</span><span class="chip">iprog</span><span class="chip">cprog</span><span class="chip">dprogress</span></div></div>
+      <div class="tile"><h3>Targeting and incidence</h3><p>The impact of targeted transfers on poverty, and who benefits from public spending.</p>
+        <div class="chips"><span class="chip">itargetg</span><span class="chip">bian</span><span class="chip">imbi</span></div></div>
+      <div class="tile"><h3>Decompositions</h3><p>Poverty and inequality split by groups of the population or by sources of income; the change of poverty split into growth and redistribution.</p>
+        <div class="chips"><span class="chip">dfgtpg</span><span class="chip">dfgts</span><span class="chip">dfgtgr</span><span class="chip">dentropyg</span></div></div>
+      <div class="tile"><h3>Elasticities of poverty</h3><p>How much poverty changes when incomes grow by 1%, or when inequality does: for the country, a group or a source of income.</p>
+        <div class="chips"><span class="chip">efgtgr</span><span class="chip">efgtineq</span><span class="chip">efgtc</span></div></div>
+      <div class="tile"><h3>Two dimensions at once</h3><p>Joint densities and distributions, and dominance in two dimensions of well-being, as surfaces that you turn and cut.</p>
+        <div class="chips"><span class="chip">sjdensity</span><span class="chip">sjdistrub</span><span class="chip">dombdpov</span></div></div>
+      <div class="tile"><h3>Means and shares</h3><p>Means, proportions and income shares by group, and their differences between distributions.</p>
+        <div class="chips"><span class="chip">imean</span><span class="chip">dimean</span><span class="chip">quinsh</span></div></div>
+    </div>
+    <figure style="margin:44px 0 0">
+      <img src="{{root}}images/dipov-results.jpg" alt="The output of dipov in AURA: the change in the poverty headcount from 1994 to 1998 in Burkina Faso, by area and socio-economic group." loading="lazy" style="border-radius:6px;box-shadow:var(--shadow);border:1px solid var(--line)">
+      <figcaption style="color:var(--muted);margin-top:.8rem;font-size:15.5px">A real result: the change in the poverty headcount from 1994 to 1998 in Burkina Faso, at constant prices, by area and socio-economic group. Every difference carries its design-based standard error, its <i>t</i> statistic, p-value and 95% interval; underneath, the test and its conclusion in words.</figcaption>
+    </figure>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <img src="{{root}}images/daap-two-years.png" alt="The poverty headcount of each socio-economic group in 1994 and in 1998, with its 95% interval." loading="lazy">
+        <h3>A figure for every table</h3>
+        <p>The option <span class="k">dgra()</span> draws the table of a command: points and their intervals, bars, squares, pies, rings, waterfalls. The Graph Editor opens them all.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/daap-incidence.png" alt="The average and the marginal incidence of public spending, by quintile, with their 95% intervals." loading="lazy">
+        <h3>Who benefits from public spending</h3>
+        <p>The share of each quintile today, and in an expansion of the service, with standard errors that count the estimated limits of the quintiles.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/daap-waterfall.png" alt="A waterfall: how much each source of income lowers the poverty headcount." loading="lazy">
+        <h3>Decompositions at a glance</h3>
+        <p>How much each group, each source of income or each factor brings to poverty, to inequality or to their change.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/daap-vulnerable.png" alt="The persons by poverty today and vulnerability tomorrow." loading="lazy">
+        <h3>Poverty dynamics</h3>
+        <p>Who stays poor, who leaves poverty and who comes back; and, from a single survey, who is not poor but could be.</p>
+      </div>
+    </div>
+  </div>
+</section>

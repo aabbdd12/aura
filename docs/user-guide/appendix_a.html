@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appendix A. Command Reference — User Guide — AURA</title>
 <meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -110,7 +112,7 @@
 </tr>
 <tr>
 <td><code>area</code></td>
-<td>twoway layer</td>
+<td>Area under a line (twoway)</td>
 </tr>
 <tr>
 <td><code>assert</code></td>
@@ -126,7 +128,7 @@
 </tr>
 <tr>
 <td><code>bootstrap</code></td>
-<td>bootstrap a command's coefficients</td>
+<td>Standard errors by the bootstrap</td>
 </tr>
 <tr>
 <td><code>box</code></td>
@@ -158,7 +160,7 @@
 </tr>
 <tr>
 <td><code>cf</code></td>
-<td>Compare the active dataset with another workspace alias</td>
+<td>Compare the active dataset with another dataset of the Workspace</td>
 </tr>
 <tr>
 <td><code>ci</code></td>
@@ -206,7 +208,7 @@
 </tr>
 <tr>
 <td><code>correlate</code></td>
-<td>Pairwise correlations (or covariances) of numeric variables</td>
+<td>Correlations (or covariances), on the observations complete for every variable</td>
 </tr>
 <tr>
 <td><code>count</code></td>
@@ -318,11 +320,11 @@
 </tr>
 <tr>
 <td><code>expand</code></td>
-<td>Duplicate observations</td>
+<td>Repeat each observation a given number of times</td>
 </tr>
 <tr>
 <td><code>export</code></td>
-<td>Write the active dataset to a foreign format</td>
+<td>Write the dataset in the format of another program</td>
 </tr>
 <tr>
 <td><code>fedit</code></td>
@@ -402,7 +404,7 @@
 </tr>
 <tr>
 <td><code>import</code></td>
-<td>Import foreign-format data</td>
+<td>Read a text file, an Excel file, or the file of another program</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -414,7 +416,7 @@
 </tr>
 <tr>
 <td><code>isid</code></td>
-<td>Check that varlist uniquely identifies the observations</td>
+<td>Check that variables identify each observation</td>
 </tr>
 <tr>
 <td><code>ivregress</code></td>
@@ -506,7 +508,7 @@
 </tr>
 <tr>
 <td><code>matrix</code></td>
-<td>Mata-style matrix algebra (numpy-backed)</td>
+<td>Matrix algebra: make, compute and list matrices</td>
 </tr>
 <tr>
 <td><code>mean</code></td>
@@ -546,11 +548,11 @@
 </tr>
 <tr>
 <td><code>note</code></td>
-<td>Dataset and per-variable annotations</td>
+<td>Notes on the dataset and on its variables</td>
 </tr>
 <tr>
 <td><code>numlabel</code></td>
-<td>The code written before each label</td>
+<td>Write the code in front of each value label</td>
 </tr>
 <tr>
 <td><code>numlist</code></td>
@@ -558,7 +560,7 @@
 </tr>
 <tr>
 <td><code>omatrix</code></td>
-<td>bi-indexed, mixed (values or strings) container</td>
+<td>A table of numbers and texts, its rows and columns named</td>
 </tr>
 <tr>
 <td><code>order</code></td>
@@ -594,7 +596,7 @@
 </tr>
 <tr>
 <td><code>pwcorr</code></td>
-<td>Pairwise correlations</td>
+<td>Correlations pair by pair, each on the observations complete for the pair</td>
 </tr>
 <tr>
 <td><code>py</code></td>
@@ -614,15 +616,19 @@
 </tr>
 <tr>
 <td><code>range</code></td>
-<td>Range / dispersion report for numeric variables</td>
+<td>Range and dispersion of numeric variables</td>
 </tr>
 <tr>
 <td><code>rarea</code></td>
-<td>twoway layer</td>
+<td>Area between two lines: a band, an interval (twoway)</td>
+</tr>
+<tr>
+<td><code>rbar</code></td>
+<td>Bars between two values (twoway)</td>
 </tr>
 <tr>
 <td><code>rcap</code></td>
-<td>twoway layer</td>
+<td>Intervals with a cap at each end (twoway)</td>
 </tr>
 <tr>
 <td><code>recast</code></td>
@@ -658,7 +664,7 @@
 </tr>
 <tr>
 <td><code>rline</code></td>
-<td>twoway layer</td>
+<td>Two lines, the lower and the upper bound (twoway)</td>
 </tr>
 <tr>
 <td><code>rmdir</code></td>
@@ -666,7 +672,7 @@
 </tr>
 <tr>
 <td><code>rspike</code></td>
-<td>twoway layer</td>
+<td>Vertical lines between two values (twoway)</td>
 </tr>
 <tr>
 <td><code>rvfplot</code></td>
@@ -678,7 +684,7 @@
 </tr>
 <tr>
 <td><code>save</code></td>
-<td>Save the active dataset as a .aura archive</td>
+<td>Save the active dataset in a file (.aura)</td>
 </tr>
 <tr>
 <td><code>scalar</code></td>
@@ -722,7 +728,7 @@
 </tr>
 <tr>
 <td><code>svy</code></td>
-<td>Survey-weighted estimation</td>
+<td>Estimation under the survey design: means, totals, ratios, proportions, regressions</td>
 </tr>
 <tr>
 <td><code>svydes</code></td>
@@ -790,11 +796,11 @@
 </tr>
 <tr>
 <td><code>unicode</code></td>
-<td>Encodings in a do-file</td>
+<td>Convert a text file from one encoding to another</td>
 </tr>
 <tr>
 <td><code>use</code></td>
-<td>Load a dataset</td>
+<td>Open a dataset</td>
 </tr>
 <tr>
 <td><code>varlist</code></td>
@@ -817,8 +823,12 @@
 <td>Repeat commands as long as a condition holds</td>
 </tr>
 <tr>
+<td><code>window</code></td>
+<td>The panels of the main window: move, fold, detach, hide</td>
+</tr>
+<tr>
 <td><code>workspace</code></td>
-<td>Manage the multi-dataset workspace</td>
+<td>The datasets open in the Workspace: list, change, remove</td>
 </tr>
 <tr>
 <td><code>xtreg</code></td>
@@ -838,7 +848,7 @@
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -847,7 +857,7 @@
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -855,10 +865,10 @@
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

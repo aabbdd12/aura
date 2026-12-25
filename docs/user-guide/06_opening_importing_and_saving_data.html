@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>6. Opening, Importing and Saving Data — User Guide — AURA</title>
 <meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -336,10 +338,10 @@ export &quot;prices.csv&quot;, replace
 <li>A Stata file is written in format 118: Stata 14 to 19 open it, whatever their edition.</li>
 <li><code>export</code> says what the file cannot hold:</li>
 </ul>
-<pre><code>. export &quot;bkf.dta&quot;
-Exported: C:\Users\Public\Documents\bkf.dta
+<pre><code>. export &quot;bkf.sav&quot;
+Exported: C:\Users\Public\Documents\bkf.sav
 (8478 observations, 15 variables)
-(not kept in a .dta file: survey design)
+(not kept in a .sav file: survey design)
 (a .aura file keeps them)
 (after opening the file, declare the design again: svyset psu [pw=weight], strata(strata))
 </code></pre>
@@ -368,12 +370,21 @@ Exported: C:\Users\Public\Documents\bkf.dta
 <td>yes</td>
 </tr>
 <tr>
-<td><code>.dta</code> (Stata), <code>.sav</code> (SPSS)</td>
+<td><code>.dta</code> (Stata)</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>.sav</code> (SPSS)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
 <td>no</td>
 </tr>
 <tr>
@@ -402,10 +413,11 @@ units) and its weights — is declared once with <code>svyset</code>, and <code>
 What happens to it from file to file:</p>
 <ul>
 <li><strong>A <code>.aura</code> file keeps it.</strong> Open the file again and the design is there.</li>
-<li><strong>A Stata file brings it</strong> when it was declared in Stata. AURA reads it and says so:
+<li><strong>A <code>.dta</code> file keeps it</strong>, in both directions. AURA writes it where Stata looks for it, so
+  <code>svyset</code> in Stata shows it at once; and AURA reads the design declared in Stata, and says so:
   <code>(survey design imported from .dta: weight=weight, psu=psu, strata=strata)</code>.</li>
-<li><strong>An exported file leaves it out</strong>, a <code>.dta</code> file too. The message of <code>export</code> gives the
-  <code>svyset</code> command to type after opening the file, in AURA or in Stata (example above).</li>
+<li><strong>The other files leave it out.</strong> The message of <code>export</code> gives the <code>svyset</code> command to type
+  after opening the file (example above).</li>
 </ul>
 <p>A grouping made by <code>xtile …, proportions</code> (chapter 10) is kept in a <code>.aura</code> file only, like the
 design.</p>
@@ -461,7 +473,7 @@ design.</p>
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -470,7 +482,7 @@ design.</p>
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -478,10 +490,10 @@ design.</p>
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

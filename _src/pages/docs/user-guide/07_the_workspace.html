@@ -43,7 +43,7 @@ a new dataset, how to reach a dataset that is not active, and how to remove and 
 <p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch07</code>:
 <strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
 <h3 id="several-datasets-in-memory">Several datasets in memory</h3>
-<p>The Workspace Data panel, on the left, lists the datasets in memory; ★ marks the active one.</p>
+<p>The Workspace panel, on the left, lists the datasets in memory; a green dot marks the active one.</p>
 <p><img alt="The Workspace: three datasets in memory, bkf98I active" src="../images/guide/workspace.png" /></p>
 <ul>
 <li><strong>One dataset is active.</strong> <code>summarize</code>, <code>generate</code>, <code>regress</code>… work on it. The title of the
@@ -100,7 +100,7 @@ a new dataset, how to reach a dataset that is not active, and how to remove and 
 <h3 id="changing-the-active-dataset">Changing the active dataset</h3>
 <p>To work on another dataset, make it active.</p>
 <ul>
-<li><strong>Double-click</strong> its name in the Workspace Data panel. AURA runs <code>workspace use bkf94I</code>, which
+<li><strong>Double-click</strong> its name in the Workspace panel. AURA runs <code>workspace use bkf94I</code>, which
   goes to Review like a typed command.</li>
 <li><strong>Type</strong> <code>workspace use bkf94I</code>, or <code>ws use bkf94I</code> for short.</li>
 <li><strong>Data &gt; Dataset Workspace...</strong> opens a window with the same list and the buttons <strong>Load
@@ -210,6 +210,7 @@ save zones
   or stay. A copy kept by <code>preserve</code> is not one of them.</li>
 </ul>
 <h3 id="the-workspace-command">The workspace command</h3>
+<p>What the Workspace panel does with the mouse, <code>workspace</code> does in a command or a script.</p>
 <table>
 <thead>
 <tr>

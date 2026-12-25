@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Developer Guide — AURA</title>
 <meta name="description" content="The AURA Developer Guide: write your own commands as Python modules, with their results, tables, graphs, help pages, demos, dialog boxes and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -95,7 +97,7 @@
 </nav>
 <article class="doc">
 <h1 id="aura-developer-guide">AURA Developer Guide</h1>
-<h2 id="version-18-building-modules-for-aura">Version 1.8 — Building Modules for AURA</h2>
+<h2 id="version-20-building-modules-for-aura">Version 2.0 — Building Modules for AURA</h2>
 <hr />
 <h2 id="1-aura-for-developers">1. AURA for Developers</h2>
 <p>AURA grows without changing its own code. A new command is a Python file that AURA finds and
@@ -4952,7 +4954,7 @@ histogram of a variable) is drawn from the columns the module has, <code>a.df[["
 </tr>
 <tr>
 <td>axes</td>
-<td><code>xscale()</code> <code>yscale()</code> <code>xrange()</code> <code>yrange()</code> <code>xlabel()</code> <code>ylabel()</code> <code>xgrid()</code> <code>ygrid()</code> <code>xticks()</code> <code>yticks()</code> <code>xmtick()</code> <code>ymtick()</code> <code>y2scale()</code> <code>y2range()</code></td>
+<td><code>xscale()</code> <code>yscale()</code> <code>xrange()</code> <code>yrange()</code> <code>xlabel()</code> <code>ylabel()</code> <code>xlabangle()</code> <code>ylabangle()</code> <code>xlabformat()</code> <code>ylabformat()</code> <code>xgrid()</code> <code>ygrid()</code> <code>xticks()</code> <code>yticks()</code> <code>xmtick()</code> <code>ymtick()</code> <code>y2scale()</code> <code>y2range()</code></td>
 </tr>
 <tr>
 <td>lines and objects</td>
@@ -6276,7 +6278,7 @@ Dialog</strong>.</p>
   beside it.</li>
 </ul>
 <p>For <code>povstatus</code>, the Module Editor writes:</p>
-<pre><code>AURADB 1.2
+<pre><code>AURADB 2.0
 TITLE povstatus – mark the poor: 1 below a poverty line, 0 above it
 COMMAND povstatus
 SIZE: 460|300
@@ -6372,7 +6374,7 @@ and the rules (below). The places are arranged in <strong>Design</strong>, with 
 <p>This is the box of <code>povstatus</code>, as the chapter leaves it. Each line has its comment, above it:</p>
 <pre><code># povstatus.auradb — the dialog box of povstatus (Developer Guide, 14)
 # the version of the language this file is written in
-AURADB 1.2
+AURADB 2.0
 # the title of the window
 TITLE povstatus – Mark the poor
 # the command: the dialog writes it first, then what the fields write
@@ -6416,7 +6418,7 @@ INCLUDE ifin
 </thead>
 <tbody>
 <tr>
-<td><code>AURADB 1.2</code>, <code>TITLE</code>, <code>COMMAND</code>, <code>SIZE:</code></td>
+<td><code>AURADB 2.0</code>, <code>TITLE</code>, <code>COMMAND</code>, <code>SIZE:</code></td>
 <td>the version, the title of the window, the command written first, the size of a page in points</td>
 </tr>
 <tr>
@@ -6654,7 +6656,7 @@ the box filled with the example.</p>
 </tr>
 <tr>
 <td>4. Versions</td>
-<td>the files written before 1.2</td>
+<td>the files written for AURA 1.0 to 1.8</td>
 </tr>
 <tr>
 <td>5. More Examples</td>
@@ -6680,7 +6682,7 @@ files into the project once the checks pass.</p>
 <li><strong>The model is yours</strong>: Claude, Gemini, OpenAI, a free service, or a model on your own
   computer. Nothing is sent before you choose it and give its key.</li>
 <li><strong>What it writes follows this guide</strong>: <code>args()</code>, <code>result()</code>, AURA's statistics, the test
-  block, the help page and the dialog box in AURADB 1.2. The rules it reads are AURA's own
+  block, the help page and the dialog box in AURADB 2.0. The rules it reads are AURA's own
   (<em>The rules the model reads</em>).</li>
 </ul>
 <h3 id="dstats-written-by-a-model">dstats, written by a model</h3>
@@ -6821,7 +6823,7 @@ and fweight, if and in; for each variable a table of N, mean, sd, min, p25,
 median, p75 and max (weighted when a weight is given); the results of the
 last variable in r(); errors through error(). End the module with its test
 block on the loaded data. Also write the help page, the dialog box (AURADB
-1.2) and the test file.
+2.0) and the test file.
 </code></pre>
 <p>Each part asks for something the model would otherwise choose by itself:</p>
 <table>
@@ -6853,7 +6855,7 @@ block on the loaded data. Also write the help page, the dialog box (AURADB
 <td>the lines AURA runs to check the module, on <code>bkf98I</code></td>
 </tr>
 <tr>
-<td><code>the help page, the dialog box (AURADB 1.2) and the test file</code></td>
+<td><code>the help page, the dialog box (AURADB 2.0) and the test file</code></td>
 <td>the files around the module</td>
 </tr>
 </tbody>
@@ -6888,7 +6890,7 @@ dstats exppc size
 <td>always</td>
 </tr>
 <tr>
-<td>the rules of a dialog box (AURADB 1.2)</td>
+<td>the rules of a dialog box (AURADB 2.0)</td>
 <td>always: a command of AURA has its box</td>
 </tr>
 <tr>
@@ -7074,7 +7076,7 @@ its file:</p>
 </tr>
 <tr>
 <td><code>AUTHORING_auradb.md</code></td>
-<td>the dialog box in AURADB 1.2: places, labels, attributes, what it writes, rules, the weights</td>
+<td>the dialog box in AURADB 2.0: places, labels, attributes, what it writes, rules, the weights</td>
 </tr>
 <tr>
 <td><code>AUTHORING_tests.md</code></td>
@@ -8036,8 +8038,8 @@ does.</p>
 </tbody>
 </table>
 <p><code>main.py</code> is short on purpose. <code>AURAApp</code> is the main window and its commands; what it shows is
-written in six mixins of <code>gui/</code>, one per part of the window.</p>
-<pre><code class="language-python">class AURAApp(ThemeMixin, StatusBarMixin, LayoutMixin, StartupProfileMixin,
+written in seven mixins of <code>gui/</code>, one per part of the window.</p>
+<pre><code class="language-python">class AURAApp(WindowMixin, ThemeMixin, StatusBarMixin, LayoutMixin, StartupProfileMixin,
               ConsolePanelMixin, WorkspaceMixin):
 </code></pre>
 <p>They share the same <code>self</code>: a mixin is a file of methods, not a separate object. A method of
@@ -8305,9 +8307,40 @@ hint. The codes are named in the class <code>Codes</code>: <code>Codes.UNKNOWN_V
 <p><code>tests/test_errors_help.py</code> fails when one of the three is not true. Code 999 is kept for an
 error of AURA's own code: a command never raises it on purpose.</p>
 <h3 id="the-windows">The windows</h3>
-<p>The main window is <code>AURAApp</code> and its mixins (section <em>The files of AURA</em>). It creates its widgets
-in <code>setup_main_ui</code>; the menus are built by <code>MenuBuilder</code> in <code>gui/menu.py</code>, which also reads the
-menus of the packages (<code>aurap.menu</code>, chapter 17).</p>
+<p>The main window is <code>AURAApp</code> and its mixins (section <em>The files of AURA</em>). <code>gui/app_window.py</code>
+creates its widgets, in <code>setup_main_ui</code>; their colours, icons and lists come from
+<code>gui/main_look.py</code>, where each widget names a colour of the palette
+(<code>look.skin(frame, bg="surf")</code>) and takes the one of the theme. The menus are built by
+<code>MenuBuilder</code> in <code>gui/menu.py</code>, which also reads the menus of the packages (<code>aurap.menu</code>,
+chapter 17).</p>
+<p>The panels around Results are moved by the user: <code>gui/dock.py</code>. A panel is a frame, and it stays
+the same frame wherever it goes; Tk itself makes a window of it (<code>wm manage</code>) and takes it back
+(<code>wm forget</code>), so the code that fills a panel knows nothing of its place.</p>
+<table>
+<thead>
+<tr>
+<th>Part of <code>gui/dock.py</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Layout</code></td>
+<td>the plan: rows, columns and tabs, without Tk; it gives each panel its rectangle</td>
+</tr>
+<tr>
+<td><code>Panel</code></td>
+<td>a panel: its title, its icons, the inside where the widgets go (<code>panel.body</code>)</td>
+</tr>
+<tr>
+<td><code>DockArea</code></td>
+<td>the area: <code>add</code>, <code>dock</code>, <code>fold</code>, <code>float</code>, <code>hide</code>, <code>show</code>, and <code>state()</code> / <code>restore()</code> for the file</td>
+</tr>
+</tbody>
+</table>
+<p><code>_first_panels</code> of <code>gui/app_window.py</code> adds the five panels. <code>session.panels</code> gives them to the
+command <code>window</code> (<code>commands/window.py</code>); a session without AURA's window has none, and the
+command says so.</p>
 <p>The parts of AURA do not call the window: they say what happened, and the window listens. A
 command that changes the data emits an event on <code>session.events</code>; <code>main.py</code> refreshes what shows
 the data.</p>
@@ -8356,8 +8389,28 @@ AURA.</p>
 </ul>
 <p>A new box is then registered under its command in <code>gui/command_dialogs.py</code>, <code>_BUILDERS</code>, for
 <code>db cmd</code>, and given an entry in <code>gui/menu.py</code>. The fields follow the rules of <code>gui/stata_pages.py</code>
-(<code>form</code>, <code>row</code>, <code>ByIfInPage</code>, <code>WeightsPage</code>), so every box of AURA looks alike. The settings
-boxes (Edit &gt; Preferences) use <code>gui/modern_box.py</code>.</p>
+(<code>form</code>, <code>row</code>, <code>ByIfInPage</code>, <code>WeightsPage</code>), so every box of AURA looks alike.</p>
+<p>The look of the boxes — light or dark as the main window, or on the colour chosen in the
+Preferences — is in <code>gui/box_look.py</code>. A file of boxes
+or of windows takes it with two lines: <code>box_tk</code> in the place of tkinter's <code>tk</code>, and <code>LOOK</code>.</p>
+<pre><code class="language-python">from gui import box_tk as tk
+
+
+class DemoBrowserDialog(tk.Toplevel):
+    LOOK = &quot;modern&quot;                      # the look of the dialog boxes (gui.box_look)
+</code></pre>
+<ul>
+<li><strong>The widgets are written as before</strong>: <code>tk.Entry</code>, <code>tk.Checkbutton</code>, <code>tk.LabelFrame</code> take the
+  options you know, and give the widget of the look. A box built on <code>BaseStatDialog</code> or
+  <code>StataDialogBase</code> has <code>LOOK</code> already.</li>
+<li><strong>A colour written in the code</strong> is read by its meaning: <code>#666</code> is the gray of the notes in
+  every theme. A colour to show as it is, that of a curve, uses <code>tk.Swatch</code>.</li>
+<li><strong>The buttons of a window's foot</strong>: <code>box_look.dress_foot(frame, "OK")</code> draws them, the one named
+  in blue.</li>
+<li><strong>A dialog made with AURADB</strong> has this look without a line.</li>
+<li><strong><code>tests/test_box_look.py</code></strong> opens every box, at two scales of the screen, and says what it cuts.</li>
+</ul>
+<p>The settings boxes (<strong>Edit &gt; Preferences</strong>) have a look of their own, in <code>gui/modern_box.py</code>.</p>
 <h3 id="what-aura-keeps-between-sessions">What AURA keeps between sessions</h3>
 <p>AURA keeps the user's choices in <code>~/AURA/config/</code>, one JSON file per kind of choice.</p>
 <table>
@@ -8369,8 +8422,8 @@ boxes (Edit &gt; Preferences) use <code>gui/modern_box.py</code>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>layout.json</code></td>
-<td>the size and place of the main window, its panels, the working folder</td>
+<td><code>layout.json</code>, <code>arrangements.json</code></td>
+<td>the size and place of the main window, its panels, the working folder; the arrangements kept under a name</td>
 </tr>
 <tr>
 <td><code>appearance.json</code></td>
@@ -9405,7 +9458,7 @@ purpose.</p>
 </tbody>
 </table>
 <hr />
-<p><em>AURA v1.8 — Developer Guide</em>
+<p><em>AURA v2.0 — Developer Guide</em>
 <em>For using AURA, see the AURA User Guide.</em></p>
 </article>
 </div>
@@ -9415,7 +9468,7 @@ purpose.</p>
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -9424,7 +9477,7 @@ purpose.</p>
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -9432,10 +9485,10 @@ purpose.</p>
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

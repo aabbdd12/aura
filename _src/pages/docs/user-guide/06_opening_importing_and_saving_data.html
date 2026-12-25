@@ -267,10 +267,10 @@ export &quot;prices.csv&quot;, replace
 <li>A Stata file is written in format 118: Stata 14 to 19 open it, whatever their edition.</li>
 <li><code>export</code> says what the file cannot hold:</li>
 </ul>
-<pre><code>. export &quot;bkf.dta&quot;
-Exported: C:\Users\Public\Documents\bkf.dta
+<pre><code>. export &quot;bkf.sav&quot;
+Exported: C:\Users\Public\Documents\bkf.sav
 (8478 observations, 15 variables)
-(not kept in a .dta file: survey design)
+(not kept in a .sav file: survey design)
 (a .aura file keeps them)
 (after opening the file, declare the design again: svyset psu [pw=weight], strata(strata))
 </code></pre>
@@ -299,12 +299,21 @@ Exported: C:\Users\Public\Documents\bkf.dta
 <td>yes</td>
 </tr>
 <tr>
-<td><code>.dta</code> (Stata), <code>.sav</code> (SPSS)</td>
+<td><code>.dta</code> (Stata)</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>.sav</code> (SPSS)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
 <td>no</td>
 </tr>
 <tr>
@@ -333,10 +342,11 @@ units) and its weights — is declared once with <code>svyset</code>, and <code>
 What happens to it from file to file:</p>
 <ul>
 <li><strong>A <code>.aura</code> file keeps it.</strong> Open the file again and the design is there.</li>
-<li><strong>A Stata file brings it</strong> when it was declared in Stata. AURA reads it and says so:
+<li><strong>A <code>.dta</code> file keeps it</strong>, in both directions. AURA writes it where Stata looks for it, so
+  <code>svyset</code> in Stata shows it at once; and AURA reads the design declared in Stata, and says so:
   <code>(survey design imported from .dta: weight=weight, psu=psu, strata=strata)</code>.</li>
-<li><strong>An exported file leaves it out</strong>, a <code>.dta</code> file too. The message of <code>export</code> gives the
-  <code>svyset</code> command to type after opening the file, in AURA or in Stata (example above).</li>
+<li><strong>The other files leave it out.</strong> The message of <code>export</code> gives the <code>svyset</code> command to type
+  after opening the file (example above).</li>
 </ul>
 <p>A grouping made by <code>xtile …, proportions</code> (chapter 10) is kept in a <code>.aura</code> file only, like the
 design.</p>

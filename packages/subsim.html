@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUBSIM — AURA</title>
+<meta name="description" content="Price and subsidy reforms: their effects on well-being, poverty, inequality, quantities and public revenue.">
+<link rel="icon" type="image/svg+xml" href="../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../features.html">Features</a>
+          <div class="drop">
+            <a href="../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link" href="../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../download.html">Download</a></li>
+        <li><a class="top-link" href="../about.html">About</a>
+          <div class="drop">
+            <a href="../about.html">The project</a>
+            <a href="../about.html#cite">How to cite</a>
+            <a href="../about.html#licence">Licence</a>
+            <a href="../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" aria-label="Pages"><div class="wrap"><a href="../packages/daap.html">DAAP</a><a href="../packages/subsim.html" class=on aria-current=page>SUBSIM</a><a href="../packages/desyco.html">DESYCO</a><a href="../packages/more.html">More packages</a></div></nav>
+<section class="block">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">SUBSIM · Simulating subsidy reforms</p>
+        <h1>What a reform of prices and subsidies does to households</h1>
+        <p>Declare the price schedules — blocks with increasing or volume-differentiated tariffs, a structure per block, a fixed fee, a schedule per group — set the items and the scenarios of the reform, and SUBSIM reports, for each item and scenario, the change in well-being, poverty, inequality, quantities and public revenue, by group. <b>Statistics → SUBSIM</b> opens its dialog boxes; <span class="k">subsimmanual</span> its user manual.</p>
+        <p><a class="more" href="../commands.html#subsim">All its commands &rarr;</a> &emsp; <a class="more" href="../manuals/subsim/subsim_manual.html">Read the manual &rarr;</a></p>
+      </div>
+      <img src="../images/subsim-box.png" alt="The SUBSIM dialog box: items, prices and scenarios." loading="lazy">
+    </div>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <img src="../images/subsim-tariffs.png" alt="Price schedules drawn by pschdes: the tariff of each block." loading="lazy">
+        <h3>Price schedules</h3>
+        <p><span class="k">pschset</span> declares a schedule, from values or from variables of the data; <span class="k">pschdes</span> describes it and draws its tariffs, the cost of a quantity and the average price.</p>
+      </div>
+      <div class="card">
+        <img src="../images/subsim-fig9.png" alt="SUBSIM: the poverty headcount and the transfer that compensates the reform." loading="lazy">
+        <h3>Direct effects and compensation</h3>
+        <p><span class="k">subsim</span> gives the tables of the reform, a summary with the transfer that keeps poverty at its level — to everyone or to a group —, ten figures, and an Excel workbook.</p>
+      </div>
+      <div class="card">
+        <img src="../images/subsim-pciom.png" alt="pciom: how a price shock spreads to the prices of the other sectors." loading="lazy">
+        <h3>Indirect effects</h3>
+        <p>A price shock spreads through an input-output table to every sector (<span class="k">pciom</span>), in the short or the long run; <span class="k">subsim</span> adds these indirect effects to the direct ones.</p>
+      </div>
+      <div class="card">
+        <img src="../images/subsim-measures.png" alt="The change of well-being with the rise of a price, by measure: first order, second order, equivalent and compensating variations." loading="lazy">
+        <h3>Measures of well-being</h3>
+        <p>First order; second order — consumer surplus, equivalent and compensating variations, with matrices of price and income elasticities —; or the exact equivalent and compensating variations of a Cobb-Douglas or CES model.</p>
+        <div class="chips"><span class="chip">pschset</span><span class="chip">pschdes</span><span class="chip">subsim</span><span class="chip">pciom</span><span class="chip">subsimmanual</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>(function (t) { var a = t.querySelector(".on"); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })(document.querySelector(".tabs .wrap"));</script>
+<nav class="around" aria-label="Before and after"><div class="wrap"><a href="../packages/daap.html">&larr; DAAP</a><a href="../packages.html">All packages</a><a href="../packages/desyco.html">DESYCO &rarr;</a></div></nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../features.html">Features</a><a href="../packages.html">Packages</a><a href="../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../commands.html">Command reference</a><a href="../learn.html#guides">Guides</a><a href="../learn.html#manuals">Manuals</a><a href="../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../about.html">About</a><a href="../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

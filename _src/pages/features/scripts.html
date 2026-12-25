@@ -1,0 +1,18 @@
+<!-- title: Scripts — AURA | description: Loops, macros and matrices in scripts that run again tomorrow; logs that keep the graphs. | nav: features | tabs: features | tab: scripts | out: features/scripts.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Scripts and reproducibility</p>
+      <h1>Run it once, run it again tomorrow</h1>
+      <p><span class="k">.aur</span> scripts with loops, conditions, macros and matrices, in an editor that flags problems as you type. Every action of a menu or a dialog box is written as a command in the Review panel. A log keeps the session; an html log keeps its graphs too.</p>
+      <pre class="code">log using "session.hlog", replace
+foreach v of varlist exppc size {
+    quietly summarize `v'
+    display "`v': mean " %9.2f r(mean)
+}
+log close</pre>
+    </div>
+    <img src="{{root}}images/script-editor.png" alt="The AURA script editor." loading="lazy">
+  </div>
+</section>

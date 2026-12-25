@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
+<link rel="icon" type="image/svg+xml" href="{{root}}images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
@@ -24,31 +25,32 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{{root}}index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="{{root}}index.html"><img class="mark" src="{{root}}images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link{{on:features}}" href="{{root}}features.html">Features</a>
           <div class="drop">
-            <a href="{{root}}features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="{{root}}features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="{{root}}features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="{{root}}features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="{{root}}features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="{{root}}features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="{{root}}features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="{{root}}features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="{{root}}features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="{{root}}features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="{{root}}features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="{{root}}features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="{{root}}features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="{{root}}features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="{{root}}features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link{{on:packages}}" href="{{root}}packages.html">Packages</a>
           <div class="drop">
-            <a href="{{root}}packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="{{root}}packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="{{root}}packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="{{root}}packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="{{root}}packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="{{root}}packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="{{root}}packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="{{root}}packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link{{on:learn}}" href="{{root}}learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="{{root}}commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="{{root}}learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="{{root}}learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="{{root}}learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="{{root}}release-notes.html">Release notes</a>
           </div></li>
@@ -76,7 +78,7 @@
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="{{root}}index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="{{root}}index.html"><img class="mark" src="{{root}}images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="{{root}}features.html">Features</a><a href="{{root}}packages.html">Packages</a><a href="{{root}}download.html">Download</a></div>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA 1.01 — release notes</title>
+<meta name="description" content="What each AURA release added and corrected.">
+<link rel="icon" type="image/svg+xml" href="../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../features.html">Features</a>
+          <div class="drop">
+            <a href="../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../download.html">Download</a></li>
+        <li><a class="top-link" href="../about.html">About</a>
+          <div class="drop">
+            <a href="../about.html">The project</a>
+            <a href="../about.html#cite">How to cite</a>
+            <a href="../about.html#licence">Licence</a>
+            <a href="../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" aria-label="Pages"><div class="wrap"><a href="../release-notes.html">2.0</a><a href="../releases/1.8.html">1.8</a><a href="../releases/1.7.html">1.7</a><a href="../releases/1.6.html">1.6</a><a href="../releases/1.5.html">1.5</a><a href="../releases/1.41.html">1.41</a><a href="../releases/1.4.html">1.4</a><a href="../releases/1.3.html">1.3</a><a href="../releases/1.2.html">1.2</a><a href="../releases/1.1.html">1.1</a><a href="../releases/1.02.html">1.02</a><a href="../releases/1.01.html" class=on aria-current=page>1.01</a><a href="../releases/1.0.html">1.0</a></div></nav>
+<section class="block">
+  <div class="wrap" style="max-width:960px">
+<article class="release" id="v1.01">
+    <div class="rel-head">
+      <h2>AURA 1.01</h2>
+      <span class="rel-date">Released 20/10/2026</span>
+      <a class="rel-dl" href="https://github.com/aabbdd12/aura/releases/tag/v1.01">Download 1.01 &rarr;</a>
+    </div>
+
+    <h3>New</h3>
+    <ul>
+      <li><b>Survey bootstrap.</b> <code>bootstrap</code> gains <code>method(raowu|naive|bayes)</code> and a <code>svy</code> option: PSUs are drawn within the strata of <code>svyset</code> and each replicate is carried by the sampling weight. Rao&ndash;Wu is the default, so standard errors stay right even with few PSUs per stratum; a calibrated Bayesian bootstrap is also available. A command that ignores the sampling weight is refused instead of giving a wrong standard error.</li>
+      <li><b>Easier reading in the help and the guides:</b> spaced paragraphs, a comfortable line width and aligned lists. Commands in the guides are clickable and open their help in a new tab.</li>
+      <li><b>Help &rarr; About</b> now shows the release date.</li>
+    </ul>
+
+    <h3>Faster</h3>
+    <ul>
+      <li><code>hidja</code> bootstrap standard errors: about 30&times; faster (200 replications on 8,478 households: 2 min 40 s &rarr; about 5 s).</li>
+      <li>Exact kernel density (<code>ipola</code> der/ip, <code>dpolas</code>, <code>dpolag</code>, <code>dipola</code>): 15&ndash;27&times; faster, and no longer slows down quadratically with the sample size.</li>
+      <li>3-D graphs open much faster, and the viewer comes to the front for each new graph.</li>
+    </ul>
+
+    <h3>Corrected</h3>
+    <ul>
+      <li><code>hidja</code> and <code>ipola egr</code>: the design bootstrap now uses Rao&ndash;Wu. The previous scheme understated standard errors when strata have few PSUs (by up to 29% with 2 PSUs per stratum). <code>ipola egr</code> follows <code>set seed</code>.</li>
+      <li><code>dtcpov</code> (Jalan&ndash;Ravallion): the bootstrap bias correction now reports standard errors; the standard error of the analytically corrected chronic component uses its own household values; the Bias row has one sign convention (naive &minus; corrected).</li>
+      <li><code>hidja</code>: <em>t</em> and <em>P&gt;|t|</em> are shown for the decomposition components only.</li>
+      <li><code>bootstrap</code> errors now reach the script editor&rsquo;s Problems panel and the log.</li>
+      <li><code>cprogtb</code> help, example 3: it drew one curve per value of net income.</li>
+      <li>Help window: the redundant Help menu was removed and the menu shortcuts are aligned.</li>
+      <li>Installing over an earlier version now removes the program files that version no longer ships (a retired command stayed usable). Your settings, scripts and packages in <code>~/AURA</code> are kept.</li>
+    </ul>
+
+    <p class="change"><b>Behaviour change:</b> the default bootstrap method is now Rao&ndash;Wu. Use <code>method(naive)</code> to reproduce results from AURA 1.00.</p>
+  </article>
+  </div>
+</section>
+<script>(function (t) { var a = t.querySelector(".on"); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })(document.querySelector(".tabs .wrap"));</script>
+<nav class="around" aria-label="Before and after"><div class="wrap"><a href="../releases/1.02.html">&larr; 1.02</a><span></span><a href="../releases/1.0.html">1.0 &rarr;</a></div></nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../features.html">Features</a><a href="../packages.html">Packages</a><a href="../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../commands.html">Command reference</a><a href="../learn.html#guides">Guides</a><a href="../learn.html#manuals">Manuals</a><a href="../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../about.html">About</a><a href="../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

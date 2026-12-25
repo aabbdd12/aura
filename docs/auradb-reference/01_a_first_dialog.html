@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. A First Dialog — AURADB Reference — AURA</title>
+<meta name="description" content="The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2 on" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l3" href="#open-the-studio">Open the Studio</a>
+<a class="l3" href="#the-starting-dialog">The starting dialog</a>
+<a class="l3" href="#try-it-preview">Try it: Preview</a>
+<a class="l3" href="#example-1-an-event">Example 1 — An event</a>
+<a class="l3" href="#example-2-a-second-page">Example 2 — A second page</a>
+<a class="l3" href="#example-3-a-child-dialog">Example 3 — A child dialog</a>
+<a class="l3" href="#example-4-another-field">Example 4 — Another field</a>
+<a class="l3" href="#example-5-a-rule">Example 5 — A rule</a>
+<a class="l3" href="#example-6-the-ifin-page">Example 6 — The if/in page</a>
+<a class="l3" href="#example-7-a-table">Example 7 — A table</a>
+<a class="l3" href="#arrange-it-design">Arrange it: Design</a>
+<a class="l3" href="#give-it-to-your-command">Give it to your command</a>
+<a class="l3" href="#a-dialog-from-a-module">A dialog from a module</a>
+<a class="l3" href="#where-next">Where next</a>
+<a class="l2" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l2" href="03_the_language.html">3. The Language</a>
+<a class="l2" href="04_versions.html">4. Versions</a>
+<a class="l2" href="05_more_examples.html">5. More Examples</a>
+<a class="l2" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="1-a-first-dialog">1. A First Dialog</h2>
+<p>A dialog is learned one piece at a time. This part opens the Studio on a starting dialog for
+<code>summarize</code> and tries it; then seven small examples each add one thing to that same dialog —
+an event, a second page, a child dialog, another field, a rule, the <em>if/in</em> page, a table.
+Each one is shipped with AURA, as a file named by its part and its number — <code>1_03_child.auradb</code>
+is Example 3 of Part 1. In AURA, the link under each example (<strong>▶ Open Example 3 in the Dialog
+Studio</strong>) opens it in the Studio, as <strong>File → Open Example → The AURADB Reference</strong> does: a
+copy, to try in Preview and to change. The part ends with arranging a dialog in Design and giving it to your
+own command.</p>
+<h3 id="open-the-studio">Open the Studio</h3>
+<p>The Studio opens from AURA's menus, from a command typed, or from the Module Editor:</p>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>What opens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tools → Dialog Studio</strong>, or the dialog icon of the toolbar</td>
+<td>the Studio, with a starting dialog for <code>summarize</code></td>
+</tr>
+<tr>
+<td><code>fedit mystat.auradb</code></td>
+<td>the dialog <code>mystat.auradb</code>; a new one for the command <code>mystat</code> when the file does not exist yet (the first Save writes it)</td>
+</tr>
+<tr>
+<td>The Module Editor: <strong>Module → Generate .auradb Dialog</strong></td>
+<td>a first dialog made from the module's <code>args()</code> (see <em>A dialog from a module</em>, below)</td>
+</tr>
+<tr>
+<td><strong>File → Open Example</strong>, in the Studio</td>
+<td>a dialog shipped with AURA, opened as a copy — <strong>The AURADB Reference</strong> holds the examples of this reference, by part</td>
+</tr>
+</tbody>
+</table>
+<p>The window shows the dialog above and its code below. Part 2 describes each part of it.</p>
+<h3 id="the-starting-dialog">The starting dialog</h3>
+<p>When the Studio opens, it shows a starting dialog: a complete dialog for <code>summarize</code>, with a
+line of variables and one option. The dialog is in Preview; its code is below it, or beside it
+as in the picture (the icons of the top bar choose).</p>
+<p><img alt="The Studio with the starting dialog: Preview, and the code beside it" src="../images/auradb/part1_preview.png" /></p>
+<p>Its code is a complete dialog:</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|300
+# each component: its name, then its place, x y width height
+# (in points, from the top left corner of the page)
+# a label is a TEXT, then its field
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+# an option of the command, written when it is checked
+CHECK detail 10 70 395 25 LABEL &quot;Show details&quot; OPTION detail
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURADB 2.0</code></td>
+<td>the version of the language: the first line of every dialog</td>
+</tr>
+<tr>
+<td><code>TITLE Describe the variables</code></td>
+<td>the title of the window</td>
+</tr>
+<tr>
+<td><code>COMMAND summarize</code></td>
+<td>the command the dialog writes</td>
+</tr>
+<tr>
+<td><code>SIZE: …</code></td>
+<td>the size of the dialog, in points: its width (420), then its height (300)</td>
+</tr>
+<tr>
+<td><code>TEXT t_vars 10 10 395 20 LABEL "Variables"</code></td>
+<td>a text: the label of the list under it</td>
+</tr>
+<tr>
+<td><code>VARLIST vars 10 34 395 25</code></td>
+<td>a line of variables: it writes the variables chosen after the command</td>
+</tr>
+<tr>
+<td><code>CHECK detail 10 70 395 25 LABEL "Show details" OPTION detail</code></td>
+<td>a check box: checked, it writes the option <code>detail</code></td>
+</tr>
+<tr>
+<td><code># …</code></td>
+<td>a comment</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The four numbers after a name</strong> place the component:</p>
+<ul>
+<li><code>x y</code> — where its top left corner is, from the top left corner of the page;</li>
+<li><code>width height</code> — its size;</li>
+<li>all in points. A point is a pixel at a screen scale of 100 %; AURA scales the dialog with
+  the screen, so it looks the same everywhere.</li>
+</ul>
+<p>Every component has its four numbers. The label of a field is a component of its own — a
+<code>TEXT</code>, named <code>t_</code> and the name of its field — placed above it.</p>
+<h3 id="try-it-preview">Try it: Preview</h3>
+<p>Preview is where a dialog is tried, before it is given to a command: it works as in AURA,
+and shows the command it writes.</p>
+<ul>
+<li><strong>Preview</strong> shows the dialog as AURA will open it, and it works: pick <code>exppc</code> and <code>size</code> in
+  the line of variables (the arrow drops the variables down; each click writes one at the
+  cursor), then check <strong>Show details</strong>.</li>
+<li>Under the dialog, the command it writes, written again at each change (below).</li>
+<li>The lists show the variables of the data in memory; with no data, <code>var1</code> to <code>var20</code>.</li>
+<li><strong>OK</strong> and <strong>Submit</strong> run nothing in Preview: they check the dialog (a field that must be
+  filled says so). <strong>Launch</strong> runs it in AURA (<em>Give it to your command</em>, below).</li>
+<li><strong>State of the components</strong>, under the command, lists each component: its value, whether
+  it is shown and enabled, the items it offers.</li>
+</ul>
+<p>The command written under the dialog:</p>
+<pre><code>summarize exppc size, detail
+</code></pre>
+<h3 id="example-1-an-event">Example 1 — An event</h3>
+<p>An <strong>event</strong> says what happens when the user makes a gesture: checks a box, chooses a value,
+clicks a button. This first example keeps the starting dialog — without its comments, and
+with only the height it needs, <code>SIZE: 420|120</code> — and adds one event: when <strong>Show details</strong> is
+checked, a message says what the details are. (File → Open Example → The AURADB
+Reference → <code>1_01_event</code>.)</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|120
+# a label, then its field: a line of variables
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+# an option, written when the box is checked
+CHECK detail 10 70 395 25 LABEL &quot;Show details&quot; OPTION detail
+# one event: when the box is checked, a message
+ON CHECK detail: message &quot;Details: percentiles, skewness, kurtosis.&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_01_event</em></p>
+<p>What is new is the last line:</p>
+<ul>
+<li><code>ON CHECK detail</code> — the gesture: the box <code>detail</code> is checked;</li>
+<li>after the colon, what happens: <code>message "…"</code> shows a message.</li>
+</ul>
+<p><strong>Try it.</strong> In Preview, choose <code>exppc</code> and check <strong>Show details</strong>: the message opens, and the
+command becomes <code>summarize exppc, detail</code>. Uncheck the box: no message — the event is the
+checking.</p>
+<p><img alt="Example 1 in Preview: the box checked, the command written" src="../images/auradb/fs_ex1.png" /></p>
+<h3 id="example-2-a-second-page">Example 2 — A second page</h3>
+<p>A dialog with many fields puts them on pages, as tabs. This example takes the starting
+dialog and puts the option on a page of its own, <strong>Options</strong>. Nothing else changes.</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|120
+# the first page, Main: what comes before the first TAB
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+# a second page: the components written after it go on it
+TAB &quot;Options&quot;
+CHECK detail 10 10 395 25 LABEL &quot;Show details&quot; OPTION detail
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_02_tab</em></p>
+<p>What is new:</p>
+<ul>
+<li><code>TAB "Options"</code> starts a page; the components written after it are on that page;</li>
+<li>the components written before the first <code>TAB</code> are on the page <strong>Main</strong>;</li>
+<li>the numbers of a component on a page start again from the top left corner of that page:
+  the box is at <code>10 10</code>.</li>
+</ul>
+<p><strong>Try it.</strong> In Preview, choose <code>exppc size</code> on <strong>Main</strong>, then open <strong>Options</strong> and check the
+box: the command is <code>summarize exppc size, detail</code>. A page changes where a field is, not what
+the command says.</p>
+<p><img alt="Example 2 in Preview: the page Options" src="../images/auradb/fs_ex2.png" /></p>
+<h3 id="example-3-a-child-dialog">Example 3 — A child dialog</h3>
+<p>A <strong>child dialog</strong> is a small dialog opened by a button of the dialog. Its OK writes options
+into a field of the dialog, and the dialog writes that field in the command. This example has
+two files: the dialog, <code>1_03_child.auradb</code>, and its child, <code>sum_opts.caudb</code>, beside it.</p>
+<p>The dialog:</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|120
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+# opens the child dialog sum_opts; its OK writes into opts
+BUTTON more 10 75 120 25 LABEL &quot;Options…&quot; CHILD sum_opts INTO opts
+# the field that receives it, written in the options
+EDIT opts 140 75 265 25 PART options
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_03_child</em></p>
+<p>The child dialog, <code>sum_opts.caudb</code>:</p>
+<pre><code>AURADB 2.0
+TITLE Options of summarize
+# a child dialog: CHILD instead of COMMAND
+CHILD
+SIZE: 300|60
+CHECK detail 10 10 275 25 LABEL &quot;Show details&quot; OPTION detail
+</code></pre>
+<p>What is new:</p>
+<ul>
+<li><code>BUTTON more … CHILD sum_opts INTO opts</code> — the button opens the child dialog <code>sum_opts</code>,
+  and what it writes goes into the field <code>opts</code>;</li>
+<li><code>EDIT opts … PART options</code> — the field, written in the options of the command;</li>
+<li>the child dialog has <code>CHILD</code> instead of <code>COMMAND</code>: it writes options only, here <code>detail</code>.</li>
+</ul>
+<p><strong>Try it.</strong> At the top of the Studio, two tabs: <code>1_03_child</code> and <code>sum_opts  child</code> — a click
+shows either. In Preview, click <strong>Options…</strong>: the child dialog opens.</p>
+<p><img alt="The child dialog, opened by the button Options…" src="../images/auradb/fs_ex3_child.png" /></p>
+<p>Check <strong>Show details</strong> and press its <strong>OK</strong>: it closes, the field <code>opts</code> receives <code>detail</code>,
+and the command becomes <code>summarize exppc, detail</code>.</p>
+<p><img alt="Example 3: the field filled by the child dialog, and the command" src="../images/auradb/fs_ex3_ok.png" /></p>
+<h3 id="example-4-another-field">Example 4 — Another field</h3>
+<p>This example adds a field to the starting dialog with the <strong>Insert</strong> menu: a variable for
+<code>over()</code>, to summarize over the groups of a variable.</p>
+<p><strong>Step 1 — Insert → One Variable.</strong> In Design, the Studio waits for a click: click under
+<strong>Show details</strong>. A red line shows where the field goes: after the component above the point
+(Escape: nothing is inserted). In Preview, Insert writes it at the cursor of the code. The
+Studio writes two lines, a label and its field:</p>
+<pre><code>TEXT t_var 10 105 200 20 LABEL &quot;Variable&quot;
+VARNAME var 10 130 200 25
+</code></pre>
+<p><strong>Step 2 — Change them in the code</strong>: what the field is, and what it writes. The two lines
+become:</p>
+<pre><code>TEXT t_over 10 105 200 20 LABEL &quot;Over the groups of:&quot;
+VARNAME over 10 130 200 25 OPTION over
+</code></pre>
+<p><code>OPTION over</code> writes <code>over(zone)</code> when a variable is chosen, nothing when the field is empty.</p>
+<p><strong>Step 3 — Try it.</strong> The dialog follows the code half a second after the typing stops
+(<strong>Update dialog</strong> does it at once). In Preview, choose <code>zone</code>; the command becomes:</p>
+<pre><code>summarize exppc size, detail over(zone)
+</code></pre>
+<p><img alt="Example 4: the field over() added" src="../images/auradb/fs_ex4.png" /></p>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_04_field</em></p>
+<p>What a component writes is said by a few words after its place — <code>OPTION</code>, <code>EMIT</code>, <code>PART</code>,
+<code>DEFAULT</code>… (Part 3, <em>What a dialog writes</em>). In Design, the panel <strong>What It Writes</strong> changes
+them too, in the component's line.</p>
+<h3 id="example-5-a-rule">Example 5 — A rule</h3>
+<p>A <strong>rule</strong> says how the dialog looks for the values it holds: a field shown or hidden, on or
+off. This example adds one rule to the starting dialog: <strong>Show details</strong> can be checked only
+when a variable is chosen.</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|120
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+CHECK detail 10 70 395 25 LABEL &quot;Show details&quot; OPTION detail
+# a rule: the box is on only when a variable is chosen
+ENABLE detail WHEN NOT empty(vars)
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_05_rule</em></p>
+<p>What is new is the last line:</p>
+<ul>
+<li><code>ENABLE detail</code> — the component the rule decides;</li>
+<li><code>WHEN NOT empty(vars)</code> — when it is on: when the line of variables is not empty. Off, it is
+  grey and writes nothing.</li>
+</ul>
+<p><strong>Try it.</strong> In Preview, with no variable the box is grey; choose <code>exppc</code> and it can be
+checked.</p>
+<p><img alt="Example 5: no variable chosen, the box is grey" src="../images/auradb/fs_ex5.png" /></p>
+<p><strong>A rule or an event?</strong> A rule is true at every moment: whatever happened before, the box is
+on when a variable is chosen. An event happens once, at a gesture (Example 1). What follows a
+value is a rule; an event is for what a gesture does.</p>
+<h3 id="example-6-the-ifin-page">Example 6 — The if/in page</h3>
+<p>Most commands take <code>if</code> and <code>in</code>. AURA keeps the page that writes them, <em>if/in</em>, as a
+reference: one line puts it in a dialog. This example adds it to the starting dialog.</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|120
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25
+CHECK detail 10 70 395 25 LABEL &quot;Show details&quot; OPTION detail
+# AURA's if/in page, as it is (the Inject menu)
+INCLUDE ifin
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_06_ifin</em></p>
+<p>What is new is the last line: <code>INCLUDE ifin</code> reads AURA's page <em>if/in</em> into the dialog. The
+<strong>Inject</strong> menu writes it (Part 2, <em>The Inject Menu</em>); it can also copy the page into the code,
+to change it.</p>
+<p><strong>Try it.</strong> In Preview, choose <code>exppc</code>, open the page <strong>if/in</strong> and type <code>zone == 1</code> in
+<strong>If</strong>: the command is <code>summarize exppc if zone == 1</code>.</p>
+<p><img alt="Example 6: the page if/in" src="../images/auradb/fs_ex6.png" /></p>
+<h3 id="example-7-a-table">Example 7 — A table</h3>
+<p>A <strong>table</strong> is rows of the same fields: the sectors of a study, the brackets of a price
+schedule. This example writes the variables in a table of two rows, one variable a row,
+instead of the line of variables.</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+SIZE: 420|150
+# two rows, one variable a row, written after the command
+TABLE vars 10 10 395 85 ROWS 2 ROWLABEL &quot;Variable {i}:&quot;
+{
+   COLUMN v VARNAME LABEL &quot;Variable&quot; PART main
+}
+CHECK detail 10 105 395 25 LABEL &quot;Show details&quot; OPTION detail
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 1_07_table</em></p>
+<p>What is new:</p>
+<ul>
+<li><code>TABLE vars 10 10 395 85</code> — the table and its place;</li>
+<li><code>ROWS 2</code> — two rows; <code>ROWLABEL "Variable {i}:"</code> — the text left of each row, <code>{i}</code> its
+  number;</li>
+<li>between <code>{</code> and <code>}</code>, its columns: here one, <code>COLUMN v VARNAME LABEL "Variable" PART main</code> —
+  a variable a row, its title <em>Variable</em>, each written after the command.</li>
+</ul>
+<p><strong>Try it.</strong> In Preview, choose <code>exppc</code> on the first row and <code>size</code> on the second: the command
+is <code>summarize exppc size, detail</code>.</p>
+<p><img alt="Example 7: a table of two rows" src="../images/auradb/fs_ex7.png" /></p>
+<h3 id="arrange-it-design">Arrange it: Design</h3>
+<p>Design is the same dialog, to arrange with the mouse: where each component goes, its size,
+its colours. The picture shows Example 4, its new field chosen.</p>
+<p><img alt="Design: the components on the left, the dialog in the middle, the code below" src="../images/auradb/part1_design.png" /></p>
+<ul>
+<li>
+<p><strong>Design</strong> shows the dialog to arrange with the mouse:</p>
+<ul>
+<li>drag the middle of a component to move it;</li>
+<li>drag an edge or a corner to size it;</li>
+<li>the grid (5 points) keeps the components aligned; red lines show the edges of the
+  component chosen.</li>
+<li><strong>On the left</strong>: the components of each page (a click chooses one); the place of the one
+  chosen (X, Y, Width, Height, which can also be typed); its colours (Fill, Line); what it
+  writes.</li>
+<li><strong>At the top</strong>: the title of the dialog, its size, the grid, the zoom.</li>
+<li><strong>What you move goes into the code</strong> by <strong>Update code</strong> — and by itself before Preview,
+  Save and Launch. Only the numbers of the lines moved change; comments and the rest of the
+  code stay as they are.</li>
+<li><strong>Undo, Redo</strong> (Ctrl+Z, Ctrl+Y) undo a move in Design, or a change in the code.</li>
+</ul>
+</li>
+</ul>
+<h3 id="give-it-to-your-command">Give it to your command</h3>
+<p>The starting dialog writes <code>summarize</code>. Three steps make it the dialog of your own command:</p>
+<ol>
+<li>Change <code>COMMAND summarize</code> into the name of your command: <code>COMMAND mystat</code>, and the fields
+   to those it needs.</li>
+<li><strong>File → Save As…</strong> <code>mystat.auradb</code>, in a folder where AURA finds it (the table below).</li>
+<li><strong>▶ Launch</strong> (F5) saves the dialog and opens it in AURA as its users will see it: OK
+   runs the command. Launch works when the Studio was opened from AURA. In AURA, <code>db mystat</code>
+   opens it too.</li>
+</ol>
+<p>Where to save it:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Who finds it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>beside <code>mystat.auru</code></td>
+<td>the module and its dialog go together: Execute copies the dialog with the module, for the session</td>
+</tr>
+<tr>
+<td>the personal folder (<code>~/AURA/modules/personal</code>)</td>
+<td><code>db mystat</code>, in every session</td>
+</tr>
+<tr>
+<td>a mounted folder (<code>mount</code>), a package</td>
+<td>the same, for those who have it</td>
+</tr>
+</tbody>
+</table>
+<p>The buttons of the dialog, in AURA:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OK</strong></td>
+<td>runs the command and closes the dialog</td>
+</tr>
+<tr>
+<td><strong>Submit</strong></td>
+<td>runs the command; the dialog stays open</td>
+</tr>
+<tr>
+<td><strong>Cancel</strong></td>
+<td>closes the dialog</td>
+</tr>
+<tr>
+<td><strong>?</strong></td>
+<td>opens the help page of the command (<code>help mystat</code>)</td>
+</tr>
+<tr>
+<td><strong>⟳</strong></td>
+<td>puts the starting values back</td>
+</tr>
+<tr>
+<td><strong>⧉</strong></td>
+<td>copies the command</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A command AURA gives a dialog of its own</strong> (<code>summarize</code>, <code>regress</code>…): <code>db</code> opens that
+  dialog, not a <code>.auradb</code> file of the same name. A <code>.auradb</code> file is for the commands of
+  modules and packages. One exception, to try a dialog: after Launch, the dialog launched is
+  the one <code>db</code> opens, for the rest of the session.</li>
+<li><strong>A menu entry</strong> of a package opens the dialog with <code>dialog mystat</code> in its <code>aurap.menu</code>
+  (the entry runs <code>db mystat</code>).</li>
+</ul>
+<h3 id="a-dialog-from-a-module">A dialog from a module</h3>
+<p>In the Module Editor, <strong>Module → Generate .auradb Dialog</strong> writes a first dialog from the
+module's <code>args()</code>, ready to arrange:</p>
+<ul>
+<li>its variable (<code>VARNAME</code>) or its list of variables (<code>VARLIST</code>), with the message shown when
+  it is left empty;</li>
+<li>each option by its type: a number or a text field, an expression with its <strong>Create…</strong>
+  button, a check box for a word alone, a line of variables;</li>
+<li>its default values;</li>
+<li>an <em>if/in</em> page when the module takes <code>if</code> and <code>in</code>, a <em>Weights</em> page when it takes
+  weights.</li>
+</ul>
+<p>For the module <code>povstatus</code> of the Developer Guide, the first lines it writes:</p>
+<pre><code>AURADB 2.0
+TITLE povstatus – mark the poor: 1 below a poverty line, 0 above it
+COMMAND povstatus
+SIZE: 460|300
+
+TAB &quot;Main&quot;
+TEXT t_var 10 10 435 20 LABEL &quot;Variable:&quot;
+VARNAME var 10 34 435 25 NUMERIC REQUIRED &quot;Choose the variable.&quot;
+TEXT t_pline 10 70 435 20 LABEL &quot;Pline (pline):&quot;
+EXPR pline 10 91 435 25 OPTION pline REQUIRED &quot;Fill in pline().&quot;
+</code></pre>
+<p>Then change its labels into words its users will read, arrange it in Design, and save it
+beside the module.</p>
+<h3 id="where-next">Where next</h3>
+<p>The seven examples each showed one thing; a real dialog puts several together. The rest of
+the reference goes further on each:</p>
+<ul>
+<li><strong>Part 2</strong>: each part of the Studio window.</li>
+<li><strong>Part 3</strong>: the language — what a dialog writes, its checks, rules, events, child dialogs,
+  pages, tables, reading a command back.</li>
+<li><strong>Part 5, More Examples</strong>: dialogs that put them together — the
+  boxes of <code>svy:</code>, <code>tabstat</code>, <code>dipov</code>, <code>bian</code>, <code>pschset</code>, events and a child dialog — each
+  with a link that opens it in the Studio.</li>
+</ul>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!-- title: SUBSIM — AURA | description: Price and subsidy reforms: their effects on well-being, poverty, inequality, quantities and public revenue. | nav: packages | tabs: packages | tab: subsim | out: packages/subsim.html -->
+
+<section class="block">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">SUBSIM · Simulating subsidy reforms</p>
+        <h1>What a reform of prices and subsidies does to households</h1>
+        <p>Declare the price schedules — blocks with increasing or volume-differentiated tariffs, a structure per block, a fixed fee, a schedule per group — set the items and the scenarios of the reform, and SUBSIM reports, for each item and scenario, the change in well-being, poverty, inequality, quantities and public revenue, by group. <b>Statistics → SUBSIM</b> opens its dialog boxes; <span class="k">subsimmanual</span> its user manual.</p>
+        <p><a class="more" href="{{root}}commands.html#subsim">All its commands &rarr;</a> &emsp; <a class="more" href="{{root}}manuals/subsim/subsim_manual.html">Read the manual &rarr;</a></p>
+      </div>
+      <img src="{{root}}images/subsim-box.png" alt="The SUBSIM dialog box: items, prices and scenarios." loading="lazy">
+    </div>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <img src="{{root}}images/subsim-tariffs.png" alt="Price schedules drawn by pschdes: the tariff of each block." loading="lazy">
+        <h3>Price schedules</h3>
+        <p><span class="k">pschset</span> declares a schedule, from values or from variables of the data; <span class="k">pschdes</span> describes it and draws its tariffs, the cost of a quantity and the average price.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/subsim-fig9.png" alt="SUBSIM: the poverty headcount and the transfer that compensates the reform." loading="lazy">
+        <h3>Direct effects and compensation</h3>
+        <p><span class="k">subsim</span> gives the tables of the reform, a summary with the transfer that keeps poverty at its level — to everyone or to a group —, ten figures, and an Excel workbook.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/subsim-pciom.png" alt="pciom: how a price shock spreads to the prices of the other sectors." loading="lazy">
+        <h3>Indirect effects</h3>
+        <p>A price shock spreads through an input-output table to every sector (<span class="k">pciom</span>), in the short or the long run; <span class="k">subsim</span> adds these indirect effects to the direct ones.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/subsim-measures.png" alt="The change of well-being with the rise of a price, by measure: first order, second order, equivalent and compensating variations." loading="lazy">
+        <h3>Measures of well-being</h3>
+        <p>First order; second order — consumer surplus, equivalent and compensating variations, with matrices of price and income elasticities —; or the exact equivalent and compensating variations of a Cobb-Douglas or CES model.</p>
+        <div class="chips"><span class="chip">pschset</span><span class="chip">pschdes</span><span class="chip">subsim</span><span class="chip">pciom</span><span class="chip">subsimmanual</span></div>
+      </div>
+    </div>
+  </div>
+</section>

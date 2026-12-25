@@ -1,0 +1,41 @@
+<!-- title: DESYCO — AURA | description: Demand systems of consumers: price and income elasticities with their standard errors. | nav: packages | tabs: packages | tab: desyco | out: packages/desyco.html -->
+
+<section class="block">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <p class="eyebrow">DESYCO · Demand systems of consumers</p>
+        <h1>How demand responds to prices and income</h1>
+        <p>DESYCO estimates the demand of households for goods — from a single equation to complete demand systems — and their price and income elasticities, the inputs of SUBSIM's simulations. Every model gives the standard errors of its elasticities, clustered, from the design of the survey, or by a bootstrap of the whole procedure. The single equations, AIDS and QUAIDS, EASI and the unit values also take account of the households that do not buy a good. <b>Statistics → DESYCO</b> opens a dialog box for every command; <span class="k">desycomanual</span> opens its user manual.</p>
+        <p><a class="more" href="{{root}}commands.html#desyco">All its commands &rarr;</a> &emsp; <a class="more" href="{{root}}manuals/desyco/desyco_manual.html">Read the manual &rarr;</a></p>
+      </div>
+      <img src="{{root}}images/desyco-box.png" alt="The dialog box of equaids: budget shares, prices, total expenditure and the model." loading="lazy">
+    </div>
+    <div class="tiles" style="margin-top:40px">
+      <div class="tile"><h3>Single equation</h3><p>Log-log, Working-Leser, two-part (to buy, then how much) and the unit-value model of one good; quantity, value or budget share; the elasticities by group, with their graph.</p>
+        <div class="chips"><span class="chip">sedemand</span></div></div>
+      <div class="tile"><h3>LES and translog</h3><p>The linear expenditure system and the Cobb-Douglas system; the translog and the generalized translog.</p>
+        <div class="chips"><span class="chip">eles</span><span class="chip">etranslog</span></div></div>
+      <div class="tile"><h3>AIDS and QUAIDS</h3><p>With the demographic scaling; the households that do not buy: their prices filled in, a correction for the selection.</p>
+        <div class="chips"><span class="chip">equaids</span><span class="chip">equaidsdiag</span></div></div>
+      <div class="tile"><h3>EASI</h3><p>The Exact Affine Stone Index demand system: Engel curves of any shape, demographics in the shares.</p>
+        <div class="chips"><span class="chip">easi</span><span class="chip">easidiag</span></div></div>
+      <div class="tile"><h3>Unit values</h3><p>The unit-value model of several goods: the quality of what is bought, measurement error, the prices of the cluster.</p>
+        <div class="chips"><span class="chip">duvm</span><span class="chip">duvmdiag</span></div></div>
+      <div class="tile"><h3>After the estimation</h3><p>The elasticities of households, individuals or the market; each household's shares and elasticities; the Engel curves; tables with stars to Word, LaTeX, HTML or Excel.</p>
+        <div class="chips"><span class="chip">predict</span><span class="chip">estat engel</span><span class="chip">desycomanual</span></div></div>
+    </div>
+    <div class="cards" style="margin-top:40px">
+      <div class="card">
+        <img src="{{root}}images/desyco-engel.png" alt="Engel curves of five goods estimated by QUAIDS, with their 95% confidence bands." loading="lazy">
+        <h3>Engel curves</h3>
+        <p><span class="k">estat engel</span> draws the budget share of each good along total expenditure, with its confidence band; <span class="k">addobserved</span> adds the observed shares, smoothed.</p>
+      </div>
+      <div class="card">
+        <img src="{{root}}images/desyco-elasticities.png" alt="Price and expenditure elasticities of the demand for corn by area and income quintile, with their bands." loading="lazy">
+        <h3>Elasticities by group</h3>
+        <p><span class="k">sedemand</span> gives the price and expenditure elasticities of each group — areas, income quintiles — beside those of the whole population, with their confidence bands.</p>
+      </div>
+    </div>
+  </div>
+</section>

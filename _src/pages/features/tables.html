@@ -1,0 +1,17 @@
+<!-- title: Tables of results — AURA | description: Models side by side, on the screen or in LaTeX, Word, HTML and CSV. | nav: features | tabs: features | tab: tables | out: features/tables.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Tables of results</p>
+      <h1>Models side by side, ready for the paper</h1>
+      <p><span class="k">eststo</span> stores the models, <span class="k">esttab</span> writes them side by side: coefficients with stars, standard errors or t statistics, the statistics you choose, variable labels. To the screen, or to a file in LaTeX (a document that compiles as it is), HTML, RTF for Word, CSV or Markdown. <span class="k">estpost</span> turns summaries and tabulations into tables of the same kind.</p>
+      <pre class="code">eststo: regress lexp size
+eststo: regress lexp size i.zone
+eststo: regress lexp size i.zone i.sex, vce(cluster psu)
+esttab, se r2 star(* 0.10 ** 0.05 *** 0.01) label
+esttab using "models.rtf", replace</pre>
+    </div>
+    <img src="{{root}}images/results-tables.png" alt="esttab in AURA: three models side by side, with their stars and standard errors." loading="lazy">
+  </div>
+</section>

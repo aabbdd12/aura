@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>12. Graphics — User Guide — AURA</title>
 <meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -173,6 +175,7 @@ label variable lexp &quot;Log of spend. per cap.&quot;
   Histogram, Pie Chart, the density and distribution functions, and the 3-D graphs.</li>
 </ul>
 <h3 id="the-kinds-of-graphs">The kinds of graphs</h3>
+<p>The command says what the graph shows: a distribution, a relation, a statistic by group.</p>
 <table>
 <thead>
 <tr>
@@ -208,6 +211,10 @@ label variable lexp &quot;Log of spend. per cap.&quot;
 <tr>
 <td><code>rarea</code>, <code>rline</code>, <code>rcap</code>, <code>rspike</code></td>
 <td>a band, two lines, error bars between a lower and an upper value</td>
+</tr>
+<tr>
+<td><code>rbar</code></td>
+<td>bars between a lower and an upper value: the steps of a waterfall, periods, rectangles</td>
 </tr>
 <tr>
 <td><code>twoway</code></td>
@@ -379,6 +386,7 @@ twoway (scatter lexp size) (lfit lexp size), legend(off)
 </ul>
 <p><strong>Axes</strong></p>
 <pre><code>scatter exppc size, yscale(log) ylabel(#6, format(%9.0fc))
+graph bar (mean) exppc, over(gse) xlabel(, labwrap(12)) ylabformat(0c)
 scatter lexp size, xlabel(0(5)40) xrange(0 40)
 </code></pre>
 <table>
@@ -400,6 +408,14 @@ scatter lexp size, xlabel(0(5)40) xrange(0 40)
 <tr>
 <td><code>xlabel(…, format(%9.0fc) angle(45) nogrid)</code></td>
 <td>their format, their angle, no grid</td>
+</tr>
+<tr>
+<td><code>xlabel(…, labwrap(12) labcolor(navy,maroon))</code></td>
+<td>long labels on lines of about 12 letters; a color for each label (<code>labweight(bold)</code>: their weight)</td>
+</tr>
+<tr>
+<td><code>xlabformat(2)</code>, <code>xlabformat(0c)</code>, <code>xlabformat(%9.2f)</code></td>
+<td>the decimals of the numbers, <code>c</code> to separate the thousands (250,000), or a display format</td>
 </tr>
 <tr>
 <td><code>xrange(0 40)</code></td>
@@ -447,10 +463,14 @@ histogram lexp, fcolor(teal) fintensity(60) lcolor(white)
 </tr>
 <tr>
 <td><code>msymbol()</code></td>
-<td><code>O</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>+</code>, <code>X</code>; hollow <code>Oh</code>, <code>Sh</code>, <code>Th</code>, <code>Dh</code></td>
+<td><code>O</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>+</code>, <code>X</code>; hollow <code>Oh</code>, <code>Sh</code>, <code>Th</code>, <code>Dh</code>; <code>none</code> for the labels of the points alone</td>
 </tr>
 </tbody>
 </table>
+<p><strong><code>palette(Set2)</code></strong> gives the whole graph the colors of a palette of matplotlib, in the place of
+those of the scheme (<em>Schemes and preferences</em> below). <code>help twoway</code> lists the palettes; the page
+<em>Overall</em> of the dialog boxes and of the Graph Editor shows their colors. <code>okabe_ito</code> and
+<code>petroff10</code> are made for color-blind readers.</p>
 <p><strong>Regions and objects added</strong></p>
 <pre><code>scatter lexp size, graphregion(fcolor(gs15)) plotregion(lcolor(black))
 scatter lexp size, text(15.5 30 &quot;Large households&quot;, placement(e)) addline(7 20 17 20)
@@ -558,6 +578,8 @@ graphmerge -2 -1, ycommon xcommon
   <code>-2/-1</code> the last two), or <code>_all</code>.</li>
 <li><strong>The grid</strong>: about square by default; <code>rows()</code> or <code>cols()</code> set it, <code>holes()</code> leaves places empty.</li>
 <li><strong><code>ycommon</code></strong>, <strong><code>xcommon</code></strong> give the graphs the same scales, so that they compare at a glance.</li>
+<li><strong><code>onelegend</code></strong> puts one legend under the figure when all the graphs have the same one;
+  <code>onelegend(2)</code> writes it on two rows.</li>
 <li><strong>The size</strong> is that of a page's text, 6.5 inches wide, each graph keeping its proportions; text
   and markers shrink with the graphs.</li>
 <li><strong><code>title()</code></strong>, <strong><code>note()</code></strong>… belong to the whole figure; <code>saving("fig.aurg")</code> also saves it.</li>
@@ -573,8 +595,35 @@ set graphtextsize 11                  the size of the graphs' text, in points (1
 set graphsize 6 4                     the size of a new graph, in inches (8 by 5)
 set graphprefs default                every preference back to its default
 </code></pre>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Its look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stcolor</code></td>
+<td>colors, an open frame, a thin grid: the default</td>
+</tr>
+<tr>
+<td><code>monochrome</code></td>
+<td>greys, and a dash for each curve</td>
+</tr>
+<tr>
+<td><code>dasp</code>, <code>daspmono</code></td>
+<td>the look of the curves of DAAP, in colors or in black and white: a closed frame, no grid, the legend outside</td>
+</tr>
+<tr>
+<td><code>daspsoft</code>, <code>daspvivid</code>, <code>daspgray</code></td>
+<td>the look of the figures of DAAP's tables: soft colors, vivid ones, greys</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li><strong><code>scheme(monochrome)</code></strong> in a graph's options draws that graph alone in black and white.</li>
+<li><strong><code>palette()</code></strong> changes only the colors: the scheme keeps the frame, the grid and the dashes.</li>
 <li><strong><code>, permanently</code></strong> keeps a setting for the next sessions: <code>set scheme monochrome, permanently</code>.</li>
 <li><strong><code>set graphfont</code></strong> sets the font; <strong>Edit &gt; Preferences &gt; Graph Preferences...</strong> sets them all in
   one box, the tab Graphs of the box of <code>set</code>, a switch on each row keeping it for the next
@@ -584,7 +633,8 @@ set graphprefs default                every preference back to its default
 <h3 id="graphs-in-three-dimensions">Graphs in three dimensions</h3>
 <p>Five commands draw a surface over two variables, in the AURA Viewer, where the mouse turns it.</p>
 <pre><code>kdensity2d lexp size
-kcdf2d lexp size
+kdensity2d lexp size, cut(0.02) title(&quot;Spending and household size&quot;)
+kcdf2d lexp size, tgr(2)
 jhistogram2d lexp size
 </code></pre>
 <table>
@@ -617,10 +667,44 @@ jhistogram2d lexp size
 </tr>
 </tbody>
 </table>
+<p><img alt="The joint density of spending and household size, cut at 0.02: the bar of the page above it" src="../images/guide/surface.png" /></p>
+<p>The mouse turns the surface and the wheel zooms. A bar above the graph changes what it shows:</p>
+<table>
+<thead>
+<tr>
+<th>In the bar</th>
+<th>What it does</th>
+<th>The option to begin so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Surface</strong>, <strong>Surface + mesh</strong>, <strong>Wire-frame</strong></td>
+<td>the surface alone, with the lines of its grid, or these lines alone</td>
+<td><code>wire</code>; <code>mesh</code> in <code>surface</code> and <code>threeway</code></td>
+</tr>
+<tr>
+<td><strong>2-D map</strong></td>
+<td>the surface seen from above, its levels in colors</td>
+<td><code>tgr(2)</code></td>
+</tr>
+<tr>
+<td><strong>Cut at the level</strong></td>
+<td>a plane at a height you write, the line where the surface crosses it, two colors: above and below</td>
+<td><code>cut(#)</code></td>
+</tr>
+<tr>
+<td><strong>Save as</strong></td>
+<td>the picture as you have turned it: PNG, SVG, PDF, EPS (LaTeX, journals) or EMF (Word)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>In the AURA Viewer</strong>, the mouse turns the surface, the wheel zooms, and a button saves it as a
-  picture. Each graph opens in a tab of its own.</li>
-<li><strong>Graphics</strong> opens their dialog boxes: Threeway (3-D Surfaces)..., Joint Density Function, Joint
+<li><strong>The bars of <code>jhistogram2d</code></strong> are not a surface: their page has no such bar, only a button that
+  saves the picture.</li>
+<li><strong>Each graph</strong> opens in a tab of its own, and stays until you close it.</li>
+<li><strong>Graphics</strong> opens the dialog boxes: Threeway (3-D Surfaces)..., Joint Density Function, Joint
   Cumulative Distribution, Joint Histogram.</li>
 </ul>
 <h3 id="beyond-the-commands-graph-mpl">Beyond the commands — graph mpl</h3>
@@ -638,7 +722,7 @@ runs a script of several lines.</p>
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -647,7 +731,7 @@ runs a script of several lines.</p>
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -655,10 +739,10 @@ runs a script of several lines.</p>
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

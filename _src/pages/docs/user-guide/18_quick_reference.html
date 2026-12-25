@@ -36,6 +36,7 @@
 <a class="l3" href="#expressions">Expressions</a>
 <a class="l3" href="#results-and-special-names">Results and special names</a>
 <a class="l3" href="#keys">Keys</a>
+<a class="l3" href="#the-panels-of-the-window">The panels of the window</a>
 <a class="l3" href="#the-files-of-aura">The files of AURA</a>
 <a class="l2" href="appendix_a.html">Appendix A. Command Reference</a>
 <a class="l2" href="all.html">The whole guide in one page</a>
@@ -48,6 +49,7 @@ expressions and results, the keys of the windows, and the files of AURA. Each co
 page, with its options and examples: <code>help</code> and the name of the command. Appendix A lists every
 command of AURA.</p>
 <h3 id="the-shape-of-a-command">The shape of a command</h3>
+<p>Every command is written in the same order; only its name is always needed.</p>
 <pre><code>[prefix:] command [varlist] [= exp] [if exp] [in range] [weight] [, options]
 </code></pre>
 <table>
@@ -99,6 +101,7 @@ command of AURA.</p>
 <p>A few commands have a one-letter or short name of their own: <code>d</code> (describe), <code>l</code> (list), <code>tab</code>
 (tabulate), <code>di</code> (display).</p>
 <h3 id="data-opening-saving-the-workspace">Data: opening, saving, the Workspace</h3>
+<p>These commands bring data into AURA and write them on the disk.</p>
 <table>
 <thead>
 <tr>
@@ -151,6 +154,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="variables">Variables</h3>
+<p>These commands make variables, change them and describe them.</p>
 <table>
 <thead>
 <tr>
@@ -203,6 +207,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="datasets">Datasets</h3>
+<p>These commands change the rows of a dataset, or put several datasets together.</p>
 <table>
 <thead>
 <tr>
@@ -265,6 +270,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="describing-data">Describing data</h3>
+<p>These commands say what a dataset holds and how a variable is distributed.</p>
 <table>
 <thead>
 <tr>
@@ -317,6 +323,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="estimates-and-tests">Estimates and tests</h3>
+<p>These commands go from the sample to the population: intervals, tests, the bootstrap.</p>
 <table>
 <thead>
 <tr>
@@ -359,6 +366,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="estimation">Estimation</h3>
+<p>These commands fit a model, then use it.</p>
 <table>
 <thead>
 <tr>
@@ -411,6 +419,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="survey-data">Survey data</h3>
+<p>These commands take the design of the survey into account: <code>svyset</code> comes first.</p>
 <table>
 <thead>
 <tr>
@@ -441,6 +450,11 @@ command of AURA.</p>
 <td>13</td>
 </tr>
 <tr>
+<td><code>svy: logit</code>, <code>svy: probit</code>, <code>svy: poisson</code></td>
+<td>binary and count outcomes, with the design</td>
+<td>13</td>
+</tr>
+<tr>
 <td><code>, over(zone)</code>, <code>svy, subpop(…):</code></td>
 <td>groups; a subpopulation</td>
 <td>13</td>
@@ -458,6 +472,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="graphics">Graphics</h3>
+<p>These commands draw, save and merge graphs.</p>
 <table>
 <thead>
 <tr>
@@ -505,6 +520,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="matrices">Matrices</h3>
+<p>These commands make matrices and compute with them.</p>
 <table>
 <thead>
 <tr>
@@ -552,6 +568,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="scripts-and-programming">Scripts and programming</h3>
+<p>These commands and words are for scripts: macros, loops, conditions, logs.</p>
 <table>
 <thead>
 <tr>
@@ -614,6 +631,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="help-packages-and-the-rest">Help, packages and the rest</h3>
+<p>These commands explain AURA, extend it and set it.</p>
 <table>
 <thead>
 <tr>
@@ -666,6 +684,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="expressions">Expressions</h3>
+<p>An expression is what follows <code>=</code> in <code>generate</code>, or <code>if</code> in any command.</p>
 <table>
 <thead>
 <tr>
@@ -724,6 +743,7 @@ command of AURA.</p>
 </table>
 <p>The logical operators are <code>&amp;</code> (and), <code>|</code> (or) and <code>!</code> (not): <code>if zone == 2 &amp; !missing(size)</code> (chapter 5).</p>
 <h3 id="results-and-special-names">Results and special names</h3>
+<p>A command keeps its results under names the next command can read.</p>
 <table>
 <thead>
 <tr>
@@ -766,6 +786,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="keys">Keys</h3>
+<p>These keys work in the windows of AURA.</p>
 <table>
 <thead>
 <tr>
@@ -777,8 +798,8 @@ command of AURA.</p>
 <tbody>
 <tr>
 <td>Command</td>
-<td>Enter; ↑ ↓</td>
-<td>runs the command; the commands typed before</td>
+<td>Enter; Shift+Enter; ↑ ↓</td>
+<td>runs the command or the lines; begins a new line; the commands typed before</td>
 </tr>
 <tr>
 <td>Command</td>
@@ -832,7 +853,49 @@ command of AURA.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="the-panels-of-the-window">The panels of the window</h3>
+<p><em>panel</em> is <code>review</code>, <code>workspace</code>, <code>variables</code>, <code>properties</code> or <code>command</code>; the menu <strong>Window</strong> and
+the mouse do the same (chapter 3).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td>where each panel is, and the arrangements kept</td>
+</tr>
+<tr>
+<td><code>window dock variables, right</code></td>
+<td>on a side: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>; <code>right(results)</code> beside a panel; <code>tab(properties)</code> in the same place</td>
+</tr>
+<tr>
+<td><code>window fold review</code>, <code>window hide review</code></td>
+<td>folded on the edge; out of sight</td>
+</tr>
+<tr>
+<td><code>window float command</code></td>
+<td>in a window of its own</td>
+</tr>
+<tr>
+<td><code>window show review</code>, <code>window show _all</code></td>
+<td>back at its place; every panel</td>
+</tr>
+<tr>
+<td><code>window save "reading"</code>, <code>window load "reading"</code>, <code>window drop "reading"</code></td>
+<td>keeps an arrangement; takes it; forgets it</td>
+</tr>
+<tr>
+<td><code>window reset</code></td>
+<td>the first places and sizes</td>
+</tr>
+</tbody>
+</table>
 <h3 id="the-files-of-aura">The files of AURA</h3>
+<p>Each kind of work has a file of its own.</p>
 <table>
 <thead>
 <tr>

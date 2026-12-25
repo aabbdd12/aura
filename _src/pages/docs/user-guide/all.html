@@ -26,7 +26,7 @@
 </nav>
 <article class="doc">
 <h1 id="aura-user-guide">AURA User Guide</h1>
-<h2 id="version-18-applied-unified-research-analytics">Version 1.8 — Applied Unified Research Analytics</h2>
+<h2 id="version-20-applied-unified-research-analytics">Version 2.0 — Applied Unified Research Analytics</h2>
 <hr />
 <h2 id="1-what-is-aura">1. What is AURA?</h2>
 <p><strong>AURA</strong> — <em>Applied Unified Research Analytics</em> — is a workbench for applied quantitative
@@ -162,7 +162,7 @@ this guide does not cover their commands.</p>
 <tr>
 <td><strong>DAAP</strong> — Distributive Analysis AURA Package</td>
 <td><code>daapmanual</code></td>
-<td>poverty, inequality, social welfare, polarization, redistribution, targeting, pro-poor growth</td>
+<td>poverty, inequality, social welfare, polarization, redistribution, targeting, pro-poor growth, poverty dynamics, with a figure for each table</td>
 </tr>
 <tr>
 <td><strong>SUBSIM</strong></td>
@@ -256,6 +256,7 @@ update or remove it, and, for developers, how to run it from its source.</p>
 <p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch02</code>:
 <strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
 <h3 id="what-you-need">What you need</h3>
+<p>AURA installs as one program, on a computer that has nothing else for it.</p>
 <ul>
 <li><strong>Windows 10 or 11, 64-bit.</strong></li>
 <li>About 250 MB to download, about 900 MB on the disk once installed.</li>
@@ -263,8 +264,9 @@ update or remove it, and, for developers, how to run it from its source.</p>
   no package to install first.</li>
 </ul>
 <h3 id="install-aura">Install AURA</h3>
+<p>The installer is one file. It takes a few minutes and asks two questions.</p>
 <ol>
-<li><strong>Download</strong> <code>AURA-1.8-Setup.exe</code>: the <strong>Download</strong> page of the AURA website, or the
+<li><strong>Download</strong> <code>AURA-2.0-Setup.exe</code>: the <strong>Download</strong> page of the AURA website, or the
    <strong>Releases</strong> page of <code>github.com/aabbdd12/aura</code>.</li>
 <li><strong>Run it.</strong> Windows may show a SmartScreen notice, as for any new program that is not signed:
    click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
@@ -285,6 +287,7 @@ update or remove it, and, for developers, how to run it from its source.</p>
 <p>The installer also tells Windows to open the HTML logs of AURA (<code>.hlog</code>) in AURA when you
 double-click them.</p>
 <h3 id="start-aura">Start AURA</h3>
+<p>AURA starts as any program of Windows.</p>
 <ul>
 <li>Open <strong>AURA</strong> from the Start menu, or from the desktop shortcut.</li>
 <li>A small window names the libraries as they load ("Loading statsmodels...", "Loading
@@ -303,7 +306,7 @@ double-click them.</p>
 <h3 id="what-aura-remembers">What AURA remembers</h3>
 <p>From one session to the next, AURA keeps:</p>
 <ul>
-<li>the size and place of its window, the sizes of its panels, the light or dark theme;</li>
+<li>the size and place of its window, the arrangement of its panels, the light or dark theme;</li>
 <li>the <strong>working folder</strong>: AURA starts in the folder you were in when you closed it, unless
   <strong>Edit &gt; Preferences &gt; General Preferences...</strong>, tab Data, names another one;</li>
 <li>your preferences: the look and the fonts of the windows, the graphs, the zoom of the help window
@@ -344,6 +347,7 @@ AURA does not touch it.</p>
 <pre><code>sysdir
 </code></pre>
 <h3 id="updating-aura">Updating AURA</h3>
+<p>A new version installs over the old one: your data, your scripts and your settings stay.</p>
 <ul>
 <li><strong>Help &gt; Check for Updates…</strong> asks the AURA site on GitHub whether a newer version exists.
   Nothing is downloaded or installed without you.</li>
@@ -353,6 +357,7 @@ AURA does not touch it.</p>
   for all users); otherwise Windows keeps two copies of AURA.</li>
 </ul>
 <h3 id="uninstalling-aura">Uninstalling AURA</h3>
+<p>Windows removes AURA; your own files are not touched.</p>
 <ul>
 <li><strong>Windows Settings &gt; Apps &gt; Installed apps &gt; AURA &gt; Uninstall.</strong></li>
 <li>Your AURA folder stays, with your settings, your commands and your packages. Delete
@@ -372,7 +377,7 @@ active dataset, and the details of one of them (Properties). On the right is the
 AURA: you write a command at the bottom, in the Command window, and its answer appears above it,
 in the Results window. The menus and the toolbar at the top reach every action; the status bar at
 the bottom tells which dataset is active and in which folder you work. This chapter goes through
-these parts one by one, then shows how to change their look.</p>
+these parts one by one, then shows how to move the panels and how to change their look.</p>
 <p><img alt="The window of AURA, its parts numbered" src="../images/guide/interface.png" /></p>
 <table>
 <thead>
@@ -405,8 +410,8 @@ these parts one by one, then shows how to change their look.</p>
 </tr>
 <tr>
 <td>5</td>
-<td>Workspace Data</td>
-<td>the datasets in memory; ★ marks the active one</td>
+<td>Workspace</td>
+<td>the datasets in memory; a green dot marks the active one</td>
 </tr>
 <tr>
 <td>6</td>
@@ -431,11 +436,12 @@ these parts one by one, then shows how to change their look.</p>
 <tr>
 <td>10</td>
 <td>Status bar</td>
-<td>the active dataset, the working folder, the log</td>
+<td>the active dataset, its survey design, the working folder, the log</td>
 </tr>
 </tbody>
 </table>
 <h3 id="the-menus">The menus</h3>
+<p>The menus follow the work: open the data, change them, analyse them, draw them.</p>
 <table>
 <thead>
 <tr>
@@ -469,6 +475,14 @@ these parts one by one, then shows how to change their look.</p>
 <td>the Script and Module Editors, the Dialog Studio, the AURA Viewer, module projects, packages, the startup script, the commands of the session as a script</td>
 </tr>
 <tr>
+<td><strong>User</strong></td>
+<td>the menus of the packages you installed (not there when you have none)</td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>the panels: show or hide each one, their first places, the arrangements kept under a name</td>
+</tr>
+<tr>
 <td><strong>Help</strong></td>
 <td>the User and Developer Guides and their examples, the AURADB Reference, Getting Started, command help, the modules installed, Check for Updates, About</td>
 </tr>
@@ -477,6 +491,7 @@ these parts one by one, then shows how to change their look.</p>
 <p>A menu item opens a dialog box. The box writes the command, runs it and shows it in Results and
 Review, as if you had typed it.</p>
 <h3 id="the-toolbar">The toolbar</h3>
+<p>The toolbar holds the actions of every day, in groups: files, data, editors, outputs.</p>
 <table>
 <thead>
 <tr>
@@ -534,22 +549,32 @@ or a loop.</p>
 <ul>
 <li>A click puts the command back in the Command window, to change it.</li>
 <li>A double click runs it again.</li>
-<li>Ctrl + click or Shift + click selects several lines. A right click copies them or saves them
-  in a file.</li>
+<li>Ctrl + click or Shift + click selects several lines: they go together to the Command window. A
+  right click, or the icon <code>…</code>, copies them or saves them in a file.</li>
+<li>The magnifying glass finds a command: those that hold the words stand out, and Enter goes to
+  the one before.</li>
 </ul>
-<p><strong>Workspace Data</strong> — the datasets in memory: name, observations, variables.</p>
+<p><strong>Workspace</strong> — the datasets in memory: name, observations × variables.</p>
 <ul>
-<li>The ★ marks the active dataset, the one the commands work on.</li>
+<li>The green dot marks the active dataset, the one the commands work on.</li>
 <li>A double click on another dataset makes it active. AURA writes the command it runs
   (<code>workspace use</code>), so the change is kept in Review.</li>
 </ul>
-<p><strong>Variables</strong> — the variables of the active dataset: name, storage type, label.</p>
+<p><strong>Variables</strong> — the variables of the active dataset: name and label. The sign before the name says
+what the variable holds: <code>#</code> a number, <code>A</code> a text, <code>D</code> a date.</p>
 <ul>
-<li>A click writes the name of the variable in the Command window.</li>
+<li>A click writes the name of the variable in the Command window, at the cursor.</li>
+<li>The field above the list keeps the variables whose name or label holds what you write:
+  <code>educ</code> finds <code>educ</code>, and <code>years</code> finds it too if its label is <em>Years of education</em>. With a star,
+  only the name counts: <code>exp*</code>. The title says how many are shown, <code>6 of 15</code>; Esc shows them all.</li>
+<li>A right click, or the icon <code>…</code>, runs <code>summarize</code> or <code>codebook</code> on the variable, or opens the
+  Variables Manager.</li>
 </ul>
-<p><strong>Properties</strong> — the details of the variable chosen in Variables: its name, label, type, display
+<p><strong>Properties</strong> — the details of the variable chosen in Variables: its label, storage type, display
 format and value labels.</p>
-<p>Drag the line between two panels to change their sizes.</p>
+<p>Drag the gray strip between two panels to change their sizes. The title of the panel you are
+working in is on a blue bar. The pin and the cross at the right of a title fold the panel and
+hide it: see <em>Moving the panels</em>, below.</p>
 <h3 id="the-results-window">The Results window</h3>
 <p>It shows each command, then its answer: tables, notes, messages.</p>
 <ul>
@@ -619,6 +644,9 @@ Command window, the only one where you write.</p>
 <h3 id="the-command-window">The Command window</h3>
 <p>Type a command and press <strong>Enter</strong>. A long command wraps onto the next line; it stays one
 command.</p>
+<p>The window also takes several commands, one per line. Paste them, or begin a new line with
+<strong>Shift+Enter</strong>: they stay there while you read and correct them, then <strong>Enter</strong> runs them all, in
+order. A block (<code>foreach … { … }</code>) and a command cut by <code>///</code> are written as in a script.</p>
 <table>
 <thead>
 <tr>
@@ -629,7 +657,11 @@ command.</p>
 <tbody>
 <tr>
 <td>Enter</td>
-<td>runs the command</td>
+<td>runs the command, or all the lines of the window</td>
+</tr>
+<tr>
+<td>Shift+Enter</td>
+<td>begins a new line</td>
 </tr>
 <tr>
 <td>↑ / ↓</td>
@@ -649,14 +681,15 @@ command.</p>
 </tr>
 <tr>
 <td>Ctrl+V</td>
-<td>pastes; with several lines, each complete line runs in order</td>
+<td>pastes; several lines stay in the window until Enter</td>
 </tr>
 </tbody>
 </table>
 <p>While you type:</p>
 <ul>
 <li>the parts of the command take colors: the command in blue, the options in green, <code>if</code>, <code>in</code>,
-  <code>by</code> and the weights in purple, the texts in red, the macros in orange;</li>
+  <code>by</code> and the weights in plain blue, the texts between quotes in purple, the macros in
+  orange; red is only for errors;</li>
 <li>the rest of the word is <strong>suggested in gray</strong> — a command, a variable, an option, a function.
   Tab takes it; anything else goes on as if nothing had been suggested.</li>
 </ul>
@@ -666,16 +699,89 @@ command.</p>
 <li>an option that stays black is not an option of this command, or the comma before the options
   is missing: in <code>summarize income detail</code>, <code>detail</code> stays black.</li>
 </ul>
-<p>To make the box taller, drag the line above it.</p>
+<p>To make the box taller, drag the gray strip above it.</p>
+<h3 id="moving-the-panels">Moving the panels</h3>
+<p>Results stays in the middle of the window. The five other panels — Review, Workspace, Variables,
+Properties, Command — go where they serve you best: on another side, in one place with tabs, in a
+window of their own on a second screen, or folded on the edge to leave more room to Results.</p>
+<p><img alt="Variables moved to the right, Properties in a tab with it, Review and Workspace folded on the left edge" src="../images/guide/panels_moved.png" /></p>
+<p><strong>To move a panel</strong>, drag its title. Guides appear: one on each side of the window, and a cross
+of them on the panel under the mouse. Bring the mouse on a guide: a blue box shows where the panel will
+land. Release the button, and it is there.</p>
+<p><img alt="Variables being dragged: the guides, and the blue box that shows where it will land" src="../images/guide/panels_guides.png" /></p>
+<table>
+<thead>
+<tr>
+<th>You release the mouse</th>
+<th>The panel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>on a guide of a side</td>
+<td>goes along that side of the window, or of the panel under the mouse</td>
+</tr>
+<tr>
+<td>on the guide in the middle of the cross (not on Results)</td>
+<td>shares the place of that panel: each one has a tab</td>
+</tr>
+<tr>
+<td>anywhere else</td>
+<td>becomes a window, which you can take to another screen</td>
+</tr>
+</tbody>
+</table>
+<p>Escape, before you release the button, leaves the panel where it was.</p>
+<p><strong>In its title</strong>, each panel has its own icons first, then these two (Command has only the pin,
+so that no slip of the mouse hides the place where you write):</p>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the pin</td>
+<td>folds the panel: only a tab stays on the edge. The mouse on the tab makes the panel slide out over the window; it goes back when the mouse leaves, or stays while you work in it. The pin again keeps it open</td>
+</tr>
+<tr>
+<td>the cross</td>
+<td>hides the panel. Its neighbours take the room. The menu <strong>Window</strong> shows it again, where it was</td>
+</tr>
+</tbody>
+</table>
+<p>Two gestures are quicker than the guides. A double click on a title detaches the panel, and a
+second one puts it back. A right click on it gives every choice in a menu.</p>
+<p><strong>The menu Window</strong> lists the panels, with a check mark before those in sight. A click hides one
+or shows it again. <strong>Reset Panels</strong> gives every panel its first place and size: whatever you
+moved, the window of this chapter comes back.</p>
+<p><strong>Keep an arrangement</strong> when you work in two ways: one for writing, say, and one for reading long
+tables. <strong>Window &gt; Save Arrangement...</strong> asks for its name, <strong>Window &gt; Load Arrangement</strong> takes it
+again.</p>
+<p>Each choice of the menu is a command, <code>window</code>, that you can also type or write in a script:</p>
+<pre><code class="language-aura">window                                  // where each panel is
+window dock variables, right            // on the right side
+window dock properties, tab(variables)  // in the same place, with a tab
+window fold review workspace            // folded on the edge
+window float command                    // in a window of its own
+window show _all                        // every panel in sight
+window save &quot;reading&quot;, replace          // keep this arrangement
+window reset                            // the first places
+window load &quot;reading&quot;                   // take it again
+</code></pre>
+<p>AURA opens as you left it, the detached panels included. To always begin with the same
+arrangement, write <code>window load "reading"</code> in <code>start.aur</code> (chapter 2).</p>
 <h3 id="the-status-bar">The status bar</h3>
+<p>The line at the foot of the window says what the next command works on. From left to right:</p>
 <ul>
-<li><strong>Active</strong> — the name of the active dataset.</li>
-<li><strong>Path</strong> — the working folder, where AURA reads and writes files given without a folder; the
-  Script Editor's Folder panel shows it, and <strong>File &gt; Open Working Folder...</strong> changes it (chapter
-  16).</li>
+<li><strong>The active dataset</strong>, then its <strong>survey design</strong> when it has one (<code>svyset: psu, strata, weight</code>).</li>
+<li><strong>The working folder</strong>, where AURA reads and writes files given without a folder; the Script
+  Editor's Folder panel shows it, and <strong>File &gt; Open Working Folder...</strong> changes it (chapter 16).</li>
 <li><strong>Log</strong> — the file of the log, while a log is open.</li>
+<li><strong>Obs</strong> and <strong>Vars</strong> — the number of observations and variables of the active dataset.</li>
 <li><strong>Data</strong> and <strong>Mem</strong> — the memory used by the data and by AURA, in MB.</li>
-<li><strong>Vars</strong> and <strong>Obs</strong> — the number of variables and observations of the active dataset.</li>
 </ul>
 <h3 id="preferences-and-settings">Preferences and settings</h3>
 <p><strong>Edit &gt; Preferences</strong> gathers what changes how AURA looks and works, in four entries:</p>
@@ -706,14 +812,19 @@ command.</p>
 </tbody>
 </table>
 <p><strong>General Preferences...</strong> has three tabs.</p>
-<p><img alt="General Preferences: the windows of AURA at the left, the skin, font and layout of the one chosen" src="../images/guide/preferences.png" /></p>
+<p><img alt="General Preferences: the windows of AURA at the left, the look of the one chosen" src="../images/guide/preferences.png" /></p>
 <ul>
-<li><strong>Windows</strong> — a list of AURA's windows at the left (the AURA window, the Script Editor, the
-  Module Editor, the Dialog Studio, the Help window, the Viewer and Guide); for the one chosen,
-  its <strong>Skin</strong> (the theme, the background of a window, the colours of the commands, the
-  suggestions in gray), its <strong>Font</strong> (the Results window, the Command window, the code of an
-  editor, the zoom of the help) and its <strong>Layout</strong> (Reset Panels, the panels of an editor, long
-  lines wrapped).</li>
+<li><strong>Windows</strong> — a list of AURA's windows at the left (the AURA window, the dialog boxes, the
+  Script Editor, the Module Editor, the Graph Editor, the Dialog Studio, the Help window, the
+  Viewer and Guide). For the AURA window:
+  the theme, the colours of the commands, the suggestions in gray; then one line for each of its
+  parts (Results, Command, Review, Workspace, Variables, Properties), with its background, its
+  font and its size; and <strong>Reset Panels</strong>, as in the menu <strong>Window</strong>. For the
+  dialog boxes: their background — that of the window, light, dark, a pale colour of the list,
+  or any other (<strong>Choose a Colour...</strong>) — with a small box that shows it; the fields stay clear
+  on it. For the others: their theme, the font of their code, the zoom of the help, their panels,
+  long lines wrapped. The page of the Graph Editor also opens <strong>Graph Preferences</strong> (chapter 12): the
+  scheme, the font and the size of the graphs.</li>
 <li><strong>Data</strong> — the working folder (<strong>Change...</strong> runs <code>cd</code>), the folder AURA opens in (that of the
   last session, a folder chosen, or AURA's folder), the list of the files opened lately.</li>
 <li><strong>Developer</strong> — the folders mounted for commands in development (<strong>Add...</strong> and <strong>Remove</strong>
@@ -738,8 +849,8 @@ something, shown in Results and kept in Review. The switch at the right of a row
 <li><strong>The editors</strong> keep their own menus too: <strong>View &gt; Dark Theme / Light Theme</strong> in the Module
   Editor, <strong>View &gt; Font and Size...</strong> and <strong>View &gt; Wrap Long Lines</strong> in both editors (chapter 16).</li>
 </ul>
-<p>AURA keeps these choices, the size and place of its window and the sizes of its panels from one
-session to the next (chapter 2).</p>
+<p>AURA keeps these choices, the size and place of its window and the arrangement of its panels
+from one session to the next (chapter 2).</p>
 <hr />
 <h2 id="4-getting-help">4. Getting Help</h2>
 <p>AURA explains itself in three places. Every command has a help page: what it does, how it is
@@ -1794,10 +1905,10 @@ export &quot;prices.csv&quot;, replace
 <li>A Stata file is written in format 118: Stata 14 to 19 open it, whatever their edition.</li>
 <li><code>export</code> says what the file cannot hold:</li>
 </ul>
-<pre><code>. export &quot;bkf.dta&quot;
-Exported: C:\Users\Public\Documents\bkf.dta
+<pre><code>. export &quot;bkf.sav&quot;
+Exported: C:\Users\Public\Documents\bkf.sav
 (8478 observations, 15 variables)
-(not kept in a .dta file: survey design)
+(not kept in a .sav file: survey design)
 (a .aura file keeps them)
 (after opening the file, declare the design again: svyset psu [pw=weight], strata(strata))
 </code></pre>
@@ -1826,12 +1937,21 @@ Exported: C:\Users\Public\Documents\bkf.dta
 <td>yes</td>
 </tr>
 <tr>
-<td><code>.dta</code> (Stata), <code>.sav</code> (SPSS)</td>
+<td><code>.dta</code> (Stata)</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
 <td>yes</td>
-<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>.sav</code> (SPSS)</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
 <td>no</td>
 </tr>
 <tr>
@@ -1860,10 +1980,11 @@ units) and its weights — is declared once with <code>svyset</code>, and <code>
 What happens to it from file to file:</p>
 <ul>
 <li><strong>A <code>.aura</code> file keeps it.</strong> Open the file again and the design is there.</li>
-<li><strong>A Stata file brings it</strong> when it was declared in Stata. AURA reads it and says so:
+<li><strong>A <code>.dta</code> file keeps it</strong>, in both directions. AURA writes it where Stata looks for it, so
+  <code>svyset</code> in Stata shows it at once; and AURA reads the design declared in Stata, and says so:
   <code>(survey design imported from .dta: weight=weight, psu=psu, strata=strata)</code>.</li>
-<li><strong>An exported file leaves it out</strong>, a <code>.dta</code> file too. The message of <code>export</code> gives the
-  <code>svyset</code> command to type after opening the file, in AURA or in Stata (example above).</li>
+<li><strong>The other files leave it out.</strong> The message of <code>export</code> gives the <code>svyset</code> command to type
+  after opening the file (example above).</li>
 </ul>
 <p>A grouping made by <code>xtile …, proportions</code> (chapter 10) is kept in a <code>.aura</code> file only, like the
 design.</p>
@@ -1922,7 +2043,7 @@ a new dataset, how to reach a dataset that is not active, and how to remove and 
 <p>The examples of this chapter are shipped with AURA, in <code>examples/user_guide/ch07</code>:
 <strong>Help &gt; Examples of the User Guide</strong> copies them into your AURA folder (<code>AURA/examples/user_guide</code>) and makes that copy the working folder.</p>
 <h3 id="several-datasets-in-memory">Several datasets in memory</h3>
-<p>The Workspace Data panel, on the left, lists the datasets in memory; ★ marks the active one.</p>
+<p>The Workspace panel, on the left, lists the datasets in memory; a green dot marks the active one.</p>
 <p><img alt="The Workspace: three datasets in memory, bkf98I active" src="../images/guide/workspace.png" /></p>
 <ul>
 <li><strong>One dataset is active.</strong> <code>summarize</code>, <code>generate</code>, <code>regress</code>… work on it. The title of the
@@ -1979,7 +2100,7 @@ a new dataset, how to reach a dataset that is not active, and how to remove and 
 <h3 id="changing-the-active-dataset">Changing the active dataset</h3>
 <p>To work on another dataset, make it active.</p>
 <ul>
-<li><strong>Double-click</strong> its name in the Workspace Data panel. AURA runs <code>workspace use bkf94I</code>, which
+<li><strong>Double-click</strong> its name in the Workspace panel. AURA runs <code>workspace use bkf94I</code>, which
   goes to Review like a typed command.</li>
 <li><strong>Type</strong> <code>workspace use bkf94I</code>, or <code>ws use bkf94I</code> for short.</li>
 <li><strong>Data &gt; Dataset Workspace...</strong> opens a window with the same list and the buttons <strong>Load
@@ -2089,6 +2210,7 @@ save zones
   or stay. A copy kept by <code>preserve</code> is not one of them.</li>
 </ul>
 <h3 id="the-workspace-command">The workspace command</h3>
+<p>What the Workspace panel does with the mouse, <code>workspace</code> does in a command or a script.</p>
 <table>
 <thead>
 <tr>
@@ -3585,6 +3707,7 @@ label variable lexp &quot;Log of spend. per cap.&quot;
   Histogram, Pie Chart, the density and distribution functions, and the 3-D graphs.</li>
 </ul>
 <h3 id="the-kinds-of-graphs">The kinds of graphs</h3>
+<p>The command says what the graph shows: a distribution, a relation, a statistic by group.</p>
 <table>
 <thead>
 <tr>
@@ -3620,6 +3743,10 @@ label variable lexp &quot;Log of spend. per cap.&quot;
 <tr>
 <td><code>rarea</code>, <code>rline</code>, <code>rcap</code>, <code>rspike</code></td>
 <td>a band, two lines, error bars between a lower and an upper value</td>
+</tr>
+<tr>
+<td><code>rbar</code></td>
+<td>bars between a lower and an upper value: the steps of a waterfall, periods, rectangles</td>
 </tr>
 <tr>
 <td><code>twoway</code></td>
@@ -3791,6 +3918,7 @@ twoway (scatter lexp size) (lfit lexp size), legend(off)
 </ul>
 <p><strong>Axes</strong></p>
 <pre><code>scatter exppc size, yscale(log) ylabel(#6, format(%9.0fc))
+graph bar (mean) exppc, over(gse) xlabel(, labwrap(12)) ylabformat(0c)
 scatter lexp size, xlabel(0(5)40) xrange(0 40)
 </code></pre>
 <table>
@@ -3812,6 +3940,14 @@ scatter lexp size, xlabel(0(5)40) xrange(0 40)
 <tr>
 <td><code>xlabel(…, format(%9.0fc) angle(45) nogrid)</code></td>
 <td>their format, their angle, no grid</td>
+</tr>
+<tr>
+<td><code>xlabel(…, labwrap(12) labcolor(navy,maroon))</code></td>
+<td>long labels on lines of about 12 letters; a color for each label (<code>labweight(bold)</code>: their weight)</td>
+</tr>
+<tr>
+<td><code>xlabformat(2)</code>, <code>xlabformat(0c)</code>, <code>xlabformat(%9.2f)</code></td>
+<td>the decimals of the numbers, <code>c</code> to separate the thousands (250,000), or a display format</td>
 </tr>
 <tr>
 <td><code>xrange(0 40)</code></td>
@@ -3859,10 +3995,14 @@ histogram lexp, fcolor(teal) fintensity(60) lcolor(white)
 </tr>
 <tr>
 <td><code>msymbol()</code></td>
-<td><code>O</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>+</code>, <code>X</code>; hollow <code>Oh</code>, <code>Sh</code>, <code>Th</code>, <code>Dh</code></td>
+<td><code>O</code>, <code>S</code>, <code>T</code>, <code>D</code>, <code>+</code>, <code>X</code>; hollow <code>Oh</code>, <code>Sh</code>, <code>Th</code>, <code>Dh</code>; <code>none</code> for the labels of the points alone</td>
 </tr>
 </tbody>
 </table>
+<p><strong><code>palette(Set2)</code></strong> gives the whole graph the colors of a palette of matplotlib, in the place of
+those of the scheme (<em>Schemes and preferences</em> below). <code>help twoway</code> lists the palettes; the page
+<em>Overall</em> of the dialog boxes and of the Graph Editor shows their colors. <code>okabe_ito</code> and
+<code>petroff10</code> are made for color-blind readers.</p>
 <p><strong>Regions and objects added</strong></p>
 <pre><code>scatter lexp size, graphregion(fcolor(gs15)) plotregion(lcolor(black))
 scatter lexp size, text(15.5 30 &quot;Large households&quot;, placement(e)) addline(7 20 17 20)
@@ -3970,6 +4110,8 @@ graphmerge -2 -1, ycommon xcommon
   <code>-2/-1</code> the last two), or <code>_all</code>.</li>
 <li><strong>The grid</strong>: about square by default; <code>rows()</code> or <code>cols()</code> set it, <code>holes()</code> leaves places empty.</li>
 <li><strong><code>ycommon</code></strong>, <strong><code>xcommon</code></strong> give the graphs the same scales, so that they compare at a glance.</li>
+<li><strong><code>onelegend</code></strong> puts one legend under the figure when all the graphs have the same one;
+  <code>onelegend(2)</code> writes it on two rows.</li>
 <li><strong>The size</strong> is that of a page's text, 6.5 inches wide, each graph keeping its proportions; text
   and markers shrink with the graphs.</li>
 <li><strong><code>title()</code></strong>, <strong><code>note()</code></strong>… belong to the whole figure; <code>saving("fig.aurg")</code> also saves it.</li>
@@ -3985,8 +4127,35 @@ set graphtextsize 11                  the size of the graphs' text, in points (1
 set graphsize 6 4                     the size of a new graph, in inches (8 by 5)
 set graphprefs default                every preference back to its default
 </code></pre>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Its look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stcolor</code></td>
+<td>colors, an open frame, a thin grid: the default</td>
+</tr>
+<tr>
+<td><code>monochrome</code></td>
+<td>greys, and a dash for each curve</td>
+</tr>
+<tr>
+<td><code>dasp</code>, <code>daspmono</code></td>
+<td>the look of the curves of DAAP, in colors or in black and white: a closed frame, no grid, the legend outside</td>
+</tr>
+<tr>
+<td><code>daspsoft</code>, <code>daspvivid</code>, <code>daspgray</code></td>
+<td>the look of the figures of DAAP's tables: soft colors, vivid ones, greys</td>
+</tr>
+</tbody>
+</table>
 <ul>
 <li><strong><code>scheme(monochrome)</code></strong> in a graph's options draws that graph alone in black and white.</li>
+<li><strong><code>palette()</code></strong> changes only the colors: the scheme keeps the frame, the grid and the dashes.</li>
 <li><strong><code>, permanently</code></strong> keeps a setting for the next sessions: <code>set scheme monochrome, permanently</code>.</li>
 <li><strong><code>set graphfont</code></strong> sets the font; <strong>Edit &gt; Preferences &gt; Graph Preferences...</strong> sets them all in
   one box, the tab Graphs of the box of <code>set</code>, a switch on each row keeping it for the next
@@ -3996,7 +4165,8 @@ set graphprefs default                every preference back to its default
 <h3 id="graphs-in-three-dimensions">Graphs in three dimensions</h3>
 <p>Five commands draw a surface over two variables, in the AURA Viewer, where the mouse turns it.</p>
 <pre><code>kdensity2d lexp size
-kcdf2d lexp size
+kdensity2d lexp size, cut(0.02) title(&quot;Spending and household size&quot;)
+kcdf2d lexp size, tgr(2)
 jhistogram2d lexp size
 </code></pre>
 <table>
@@ -4029,10 +4199,44 @@ jhistogram2d lexp size
 </tr>
 </tbody>
 </table>
+<p><img alt="The joint density of spending and household size, cut at 0.02: the bar of the page above it" src="../images/guide/surface.png" /></p>
+<p>The mouse turns the surface and the wheel zooms. A bar above the graph changes what it shows:</p>
+<table>
+<thead>
+<tr>
+<th>In the bar</th>
+<th>What it does</th>
+<th>The option to begin so</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Surface</strong>, <strong>Surface + mesh</strong>, <strong>Wire-frame</strong></td>
+<td>the surface alone, with the lines of its grid, or these lines alone</td>
+<td><code>wire</code>; <code>mesh</code> in <code>surface</code> and <code>threeway</code></td>
+</tr>
+<tr>
+<td><strong>2-D map</strong></td>
+<td>the surface seen from above, its levels in colors</td>
+<td><code>tgr(2)</code></td>
+</tr>
+<tr>
+<td><strong>Cut at the level</strong></td>
+<td>a plane at a height you write, the line where the surface crosses it, two colors: above and below</td>
+<td><code>cut(#)</code></td>
+</tr>
+<tr>
+<td><strong>Save as</strong></td>
+<td>the picture as you have turned it: PNG, SVG, PDF, EPS (LaTeX, journals) or EMF (Word)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>In the AURA Viewer</strong>, the mouse turns the surface, the wheel zooms, and a button saves it as a
-  picture. Each graph opens in a tab of its own.</li>
-<li><strong>Graphics</strong> opens their dialog boxes: Threeway (3-D Surfaces)..., Joint Density Function, Joint
+<li><strong>The bars of <code>jhistogram2d</code></strong> are not a surface: their page has no such bar, only a button that
+  saves the picture.</li>
+<li><strong>Each graph</strong> opens in a tab of its own, and stays until you close it.</li>
+<li><strong>Graphics</strong> opens the dialog boxes: Threeway (3-D Surfaces)..., Joint Density Function, Joint
   Cumulative Distribution, Joint Histogram.</li>
 </ul>
 <h3 id="beyond-the-commands-graph-mpl">Beyond the commands — graph mpl</h3>
@@ -4185,8 +4389,7 @@ svy: mean exppc, units(size)      the mean over the persons: 123,456
 <li><strong>The weight of the design is multiplied</strong> by <code>size</code> for this estimation alone, and a note says
   it under the table: <em>Weights: weight × size</em>.</li>
 <li><strong>Large households spend less per person</strong>: counted by their members, they pull the mean down.</li>
-<li><code>units()</code> goes with <code>svy: mean</code>, <code>total</code>, <code>ratio</code>, <code>proportion</code>, <code>tabstat</code>, <code>regress</code> and
-  <code>nlexp</code>. It can be any count: adult equivalents, hectares.</li>
+<li><code>units()</code> goes with every estimator of <code>svy:</code>, and with <code>svy: nlexp</code>. It can be any count: adult equivalents, hectares.</li>
 <li><strong>Keep in <code>svyset</code> the weight of the unit drawn</strong>, the household. With the size in the weight of
   the design, a statistic per person comes out the same, but every later estimate counts persons:
   <code>svy: total totexp</code> would count the spending of each household as many times as it has members.</li>
@@ -4283,6 +4486,25 @@ Number of PSUs   = 425                             Population size = 1,398,888
 <li><strong>After <code>svy: regress</code></strong>, <code>test</code>, <code>testparm</code>, <code>lincom</code>, <code>contrast</code>, <code>predict</code> and <code>margins</code> read
   its estimates (chapter 14).</li>
 </ul>
+<h3 id="binary-and-count-outcomes-svy-logit-probit-poisson">Binary and count outcomes — svy: logit, probit, poisson</h3>
+<p>These three models take the design in the same way as the regression.</p>
+<pre><code>generate poor = exppc &lt; pline
+svy: logit poor size i.zone, units(size)
+svy: logit poor size i.zone, units(size) or
+margins, dydx(size)
+margins zone
+svy: poisson size exppc i.zone, irr
+</code></pre>
+<ul>
+<li><strong><code>logit</code> and <code>probit</code></strong> model the probability of an outcome equal to 0 or 1, here to live in a poor
+  household; <strong><code>poisson</code></strong> models a count.</li>
+<li><strong><code>or</code></strong> gives the odds ratios: one more member multiplies the odds of being poor by 1.086, and
+  living in a town divides them by 4.3 (0.233). <strong><code>irr</code></strong> does the same for the count of <code>poisson</code>.</li>
+<li><strong><code>margins</code></strong> gives probabilities, easier to read: 0.570 in rural areas and 0.252 in towns for
+  households of the same size, and 1.8 points more for each additional member.</li>
+<li><strong>The tests</strong> use the degrees of freedom of the design, and the overall test is adjusted for it.
+  There is no likelihood ratio: the households of a cluster are not independent.</li>
+</ul>
 <h3 id="what-the-design-costs-estat-effects">What the design costs — estat effects</h3>
 <p>After any <code>svy:</code> estimate, <code>estat effects</code> compares its variance with that of a simple random sample
 of the same size.</p>
@@ -4319,7 +4541,6 @@ estat effects
 command.</p>
 <pre><code>svy: mean exppc totexp
 nlcom (share: exppc/totexp)
-generate poor = exppc &lt; pline
 svy: nlexp mean(size*poor)/mean(size), expname(headcount)
 </code></pre>
 <ul>
@@ -4331,6 +4552,7 @@ svy: nlexp mean(size*poor)/mean(size), expname(headcount)
 </ul>
 <p>The bootstrap of a survey — <code>bootstrap, svy</code> — draws whole clusters in each stratum: chapter 11.</p>
 <h3 id="the-dialog-boxes">The dialog boxes</h3>
+<p>The design and the estimates have their dialog boxes, in two menus.</p>
 <ul>
 <li><strong>Statistics &gt; Survey Data Analysis</strong>: Mean, Total, Ratio, Proportion; Summary Statistics
   (svy: tabstat); Linear Regression; Nonlinear Combination; Nonlinear Expression.</li>
@@ -4676,12 +4898,18 @@ Log likelihood = -4718.7548                            Pseudo R2     =  0.1601
 <li><strong><code>margins</code></strong> turns them into probabilities: <code>margins, dydx(size)</code> gives 0.0266, each additional
   member raising the probability of being poor by 2.7 points on average; <code>margins zone</code> gives 0.458 in
   rural areas and 0.174 in towns.</li>
+<li><strong><code>or</code></strong> after <code>logit</code> shows the odds ratios in place of the coefficients, and <strong><code>irr</code></strong> after
+  <code>poisson</code> the incidence rate ratios; <code>level(90)</code> changes the confidence level.</li>
+<li><strong>A variable that predicts the outcome perfectly</strong> is left out, with a note: for one of its two
+  values, all the households are poor, or none is, and its coefficient would be infinite. The
+  observations of this value leave the estimation too.</li>
 <li><strong><code>probit</code></strong> gives other coefficients but nearly the same margins: 0.0256 for the size, 0.457
   and 0.172 for the zones.</li>
 <li><strong><code>poisson</code></strong> models a count — here the household size — whose logarithm is linear in the
   regressors.</li>
 <li><strong><code>predict</code></strong> gives the probability (<code>pr</code>) after <code>logit</code> and <code>probit</code>, the count (<code>n</code>) after
-  <code>poisson</code>; <code>vce(robust)</code>, <code>vce(cluster psu)</code> and the weights <code>fw</code>, <code>iw</code>, <code>pw</code> are taken.</li>
+  <code>poisson</code>; <code>vce(robust)</code>, <code>vce(cluster psu)</code> and the weights <code>fw</code>, <code>iw</code>, <code>pw</code> are taken.
+  For the design of a survey, write <code>svy: logit</code> (chapter 13).</li>
 </ul>
 <h3 id="panel-data-xtset-and-xtreg">Panel data — xtset and xtreg</h3>
 <p>A panel follows the same units over several periods: here 11 firms each year from 1935 to 1954.</p>
@@ -4744,6 +4972,8 @@ ivregress 2sls lwage exper black south (educ = nearc4)
 </code></pre>
 <ul>
 <li><strong>Weak identification</strong>: an F far above 10 says the instrument moves schooling strongly.</li>
+<li><strong>The first stage</strong> itself is shown by the option <code>first</code>: the regression of schooling on the
+  instrument and the other regressors, before the results, with the test of the instruments alone.</li>
 <li><strong>Endogeneity</strong>: the test of Durbin rejects that schooling is exogenous, so the instrument was
   needed.</li>
 <li><strong>With more instruments than endogenous regressors</strong>, the test of Sargan (Hansen's J after <code>gmm</code>)
@@ -4797,13 +5027,18 @@ esttab using table1.rtf, replace
 <h3 id="the-dialog-boxes_1">The dialog boxes</h3>
 <p>The menu <strong>Statistics</strong> opens the dialog boxes of the estimations:</p>
 <ul>
-<li><strong>Linear Models &gt; Linear Regression</strong> — <code>regress</code>, with a list of continuous variables and a list
-  of factors;</li>
+<li><strong>Linear Models &gt; Linear Regression</strong> — <code>regress</code>: the dependent variable, then the others in one
+  field, where a factor is written <code>i.zone</code>;</li>
 <li><strong>Panel Data &gt; Linear Regression (FE / RE)...</strong> — <code>xtreg</code>;</li>
 <li><strong>Endogenous Covariates &gt; Instrumental Variables (2SLS / GMM)...</strong> — <code>ivregress</code>;</li>
 <li><strong>Limited Dependent Variable Models &gt; Binary Choice (Logit / Probit)</strong>, <strong>Count Model
-  (Poisson)</strong>.</li>
+  (Poisson)</strong>;</li>
+<li><strong>Survey Data Analysis</strong> — the same models under the survey design (chapter 13).</li>
 </ul>
+<p>In these boxes the arrow of a field lists the variables: each click writes one at the cursor. The
+page <strong>Reporting</strong> holds the confidence level and what the table shows: <code>first</code> for <code>ivregress</code>,
+odds ratios for <code>logit</code>, the base levels. The command is written at the foot of the box while you
+fill it.</p>
 <p>The commands after an estimation (<code>predict</code>, <code>test</code>, <code>margins</code>…) have no menu entry: they belong to
 the flow of an analysis, written after the estimation.</p>
 <hr />
@@ -5392,6 +5627,9 @@ of the panel below the code, RESULTS (the console) and PROBLEMS (the triangle).<
   never changes the working folder. The name of the folder heads the panel; the status bar, at
   the bottom of the window, gives its whole path.</li>
 <li><strong>Show or hide it</strong>: the first button of the toolbar, <strong>View &gt; Folder Panel</strong> or Ctrl+B.</li>
+<li><strong>Only the scripts</strong>: the funnel at the right of its title, or <strong>View &gt; Only the Scripts
+  (*.aur)</strong>. The panel then shows the <code>.aur</code> files and the folders; its title says <code>*.aur</code>. A
+  second click brings every file back. The choice is kept for the next sessions.</li>
 <li><strong>Double-click</strong>: a script or a text opens in a tab; a help page or a log opens in AURA's viewer;
   a data file (<code>.dta</code>, <code>.aura</code>, <code>.xlsx</code>…) is opened in AURA (<code>use</code>); a module goes to the Module
   Editor. A folder opens or closes; its files are read only then, so a large folder costs nothing.</li>
@@ -5532,7 +5770,7 @@ r(111);  broken.aur stopped at line 2
 <li><strong><code>capture</code></strong> before a command lets the script go on after an error of that command; <code>_rc</code> then
   holds the error's code (0 if all went well). With <code>capture noisily</code>, the error is shown, and
   the script still goes on; the Problems panel does not count it, the script having no fault.</li>
-<li><strong>Lines pasted</strong> into the Command window go on after an error: they are typed lines, not a
+<li><strong>Several lines</strong> run from the Command window go on after an error: they are typed lines, not a
   script.</li>
 <li><strong>A line with macros</strong> is shown as it ran, its macros replaced, when the line written differs:
   <code>loop.aur stopped at line 2, as it ran: generate l_code = ln(code)</code>.</li>
@@ -6034,7 +6272,7 @@ manual.</p>
 <tbody>
 <tr>
 <td>DAAP</td>
-<td>distributive analysis: poverty, inequality, dominance, targeting</td>
+<td>distributive analysis: poverty, inequality, dominance, targeting, poverty dynamics</td>
 <td><code>daapmanual</code></td>
 </tr>
 <tr>
@@ -6050,7 +6288,7 @@ manual.</p>
 </tbody>
 </table>
 <ul>
-<li><strong>Their commands</strong> work as AURA's own: <code>help ifgt</code>, the examples of their help pages, their dialog
+<li><strong>Their commands</strong> work as AURA's own: <code>help ipov</code>, the examples of their help pages, their dialog
   boxes from the menus.</li>
 <li><strong>This guide does not cover them</strong>: each manual opens in the AURA Guide window (chapter 4).</li>
 </ul>
@@ -6085,6 +6323,7 @@ files: 7
   connection to the internet, or a wrong address.</li>
 </ul>
 <h3 id="updating-hiding-and-removing">Updating, hiding and removing</h3>
+<p><code>pkg</code> also looks after the packages already installed.</p>
 <table>
 <thead>
 <tr>
@@ -6207,7 +6446,7 @@ r(999);  povrate stopped on an error of its own code, not of what you typed
 <h3 id="a-dialog-box-for-a-command-the-dialog-studio">A dialog box for a command — the Dialog Studio</h3>
 <p>A dialog box runs a command without typing it: its fields write the command. It is a text file,
 <code>name.auradb</code>, written in AURADB in the Dialog Studio; here, the box of <code>above</code> (chapter 16).</p>
-<pre><code>AURADB 1.2
+<pre><code>AURADB 2.0
 TITLE Observations above the mean
 COMMAND above
 SIZE: 420|80
@@ -6227,7 +6466,7 @@ INCLUDE byifin
 </thead>
 <tbody>
 <tr>
-<td><code>AURADB 1.2</code></td>
+<td><code>AURADB 2.0</code></td>
 <td>the version of the language</td>
 </tr>
 <tr>
@@ -6369,6 +6608,7 @@ expressions and results, the keys of the windows, and the files of AURA. Each co
 page, with its options and examples: <code>help</code> and the name of the command. Appendix A lists every
 command of AURA.</p>
 <h3 id="the-shape-of-a-command_1">The shape of a command</h3>
+<p>Every command is written in the same order; only its name is always needed.</p>
 <pre><code>[prefix:] command [varlist] [= exp] [if exp] [in range] [weight] [, options]
 </code></pre>
 <table>
@@ -6420,6 +6660,7 @@ command of AURA.</p>
 <p>A few commands have a one-letter or short name of their own: <code>d</code> (describe), <code>l</code> (list), <code>tab</code>
 (tabulate), <code>di</code> (display).</p>
 <h3 id="data-opening-saving-the-workspace">Data: opening, saving, the Workspace</h3>
+<p>These commands bring data into AURA and write them on the disk.</p>
 <table>
 <thead>
 <tr>
@@ -6472,6 +6713,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="variables">Variables</h3>
+<p>These commands make variables, change them and describe them.</p>
 <table>
 <thead>
 <tr>
@@ -6524,6 +6766,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="datasets">Datasets</h3>
+<p>These commands change the rows of a dataset, or put several datasets together.</p>
 <table>
 <thead>
 <tr>
@@ -6586,6 +6829,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="describing-data">Describing data</h3>
+<p>These commands say what a dataset holds and how a variable is distributed.</p>
 <table>
 <thead>
 <tr>
@@ -6638,6 +6882,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="estimates-and-tests">Estimates and tests</h3>
+<p>These commands go from the sample to the population: intervals, tests, the bootstrap.</p>
 <table>
 <thead>
 <tr>
@@ -6680,6 +6925,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="estimation">Estimation</h3>
+<p>These commands fit a model, then use it.</p>
 <table>
 <thead>
 <tr>
@@ -6732,6 +6978,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="survey-data">Survey data</h3>
+<p>These commands take the design of the survey into account: <code>svyset</code> comes first.</p>
 <table>
 <thead>
 <tr>
@@ -6762,6 +7009,11 @@ command of AURA.</p>
 <td>13</td>
 </tr>
 <tr>
+<td><code>svy: logit</code>, <code>svy: probit</code>, <code>svy: poisson</code></td>
+<td>binary and count outcomes, with the design</td>
+<td>13</td>
+</tr>
+<tr>
 <td><code>, over(zone)</code>, <code>svy, subpop(…):</code></td>
 <td>groups; a subpopulation</td>
 <td>13</td>
@@ -6779,6 +7031,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="graphics">Graphics</h3>
+<p>These commands draw, save and merge graphs.</p>
 <table>
 <thead>
 <tr>
@@ -6826,6 +7079,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="matrices">Matrices</h3>
+<p>These commands make matrices and compute with them.</p>
 <table>
 <thead>
 <tr>
@@ -6873,6 +7127,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="scripts-and-programming">Scripts and programming</h3>
+<p>These commands and words are for scripts: macros, loops, conditions, logs.</p>
 <table>
 <thead>
 <tr>
@@ -6935,6 +7190,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="help-packages-and-the-rest">Help, packages and the rest</h3>
+<p>These commands explain AURA, extend it and set it.</p>
 <table>
 <thead>
 <tr>
@@ -6987,6 +7243,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="expressions_1">Expressions</h3>
+<p>An expression is what follows <code>=</code> in <code>generate</code>, or <code>if</code> in any command.</p>
 <table>
 <thead>
 <tr>
@@ -7045,6 +7302,7 @@ command of AURA.</p>
 </table>
 <p>The logical operators are <code>&amp;</code> (and), <code>|</code> (or) and <code>!</code> (not): <code>if zone == 2 &amp; !missing(size)</code> (chapter 5).</p>
 <h3 id="results-and-special-names">Results and special names</h3>
+<p>A command keeps its results under names the next command can read.</p>
 <table>
 <thead>
 <tr>
@@ -7087,6 +7345,7 @@ command of AURA.</p>
 </tbody>
 </table>
 <h3 id="keys">Keys</h3>
+<p>These keys work in the windows of AURA.</p>
 <table>
 <thead>
 <tr>
@@ -7098,8 +7357,8 @@ command of AURA.</p>
 <tbody>
 <tr>
 <td>Command</td>
-<td>Enter; ↑ ↓</td>
-<td>runs the command; the commands typed before</td>
+<td>Enter; Shift+Enter; ↑ ↓</td>
+<td>runs the command or the lines; begins a new line; the commands typed before</td>
 </tr>
 <tr>
 <td>Command</td>
@@ -7153,7 +7412,49 @@ command of AURA.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="the-panels-of-the-window">The panels of the window</h3>
+<p><em>panel</em> is <code>review</code>, <code>workspace</code>, <code>variables</code>, <code>properties</code> or <code>command</code>; the menu <strong>Window</strong> and
+the mouse do the same (chapter 3).</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td>where each panel is, and the arrangements kept</td>
+</tr>
+<tr>
+<td><code>window dock variables, right</code></td>
+<td>on a side: <code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>; <code>right(results)</code> beside a panel; <code>tab(properties)</code> in the same place</td>
+</tr>
+<tr>
+<td><code>window fold review</code>, <code>window hide review</code></td>
+<td>folded on the edge; out of sight</td>
+</tr>
+<tr>
+<td><code>window float command</code></td>
+<td>in a window of its own</td>
+</tr>
+<tr>
+<td><code>window show review</code>, <code>window show _all</code></td>
+<td>back at its place; every panel</td>
+</tr>
+<tr>
+<td><code>window save "reading"</code>, <code>window load "reading"</code>, <code>window drop "reading"</code></td>
+<td>keeps an arrangement; takes it; forgets it</td>
+</tr>
+<tr>
+<td><code>window reset</code></td>
+<td>the first places and sizes</td>
+</tr>
+</tbody>
+</table>
 <h3 id="the-files-of-aura">The files of AURA</h3>
+<p>Each kind of work has a file of its own.</p>
 <table>
 <thead>
 <tr>
@@ -7224,7 +7525,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>area</code></td>
-<td>twoway layer</td>
+<td>Area under a line (twoway)</td>
 </tr>
 <tr>
 <td><code>assert</code></td>
@@ -7240,7 +7541,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>bootstrap</code></td>
-<td>bootstrap a command's coefficients</td>
+<td>Standard errors by the bootstrap</td>
 </tr>
 <tr>
 <td><code>box</code></td>
@@ -7272,7 +7573,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>cf</code></td>
-<td>Compare the active dataset with another workspace alias</td>
+<td>Compare the active dataset with another dataset of the Workspace</td>
 </tr>
 <tr>
 <td><code>ci</code></td>
@@ -7320,7 +7621,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>correlate</code></td>
-<td>Pairwise correlations (or covariances) of numeric variables</td>
+<td>Correlations (or covariances), on the observations complete for every variable</td>
 </tr>
 <tr>
 <td><code>count</code></td>
@@ -7432,11 +7733,11 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>expand</code></td>
-<td>Duplicate observations</td>
+<td>Repeat each observation a given number of times</td>
 </tr>
 <tr>
 <td><code>export</code></td>
-<td>Write the active dataset to a foreign format</td>
+<td>Write the dataset in the format of another program</td>
 </tr>
 <tr>
 <td><code>fedit</code></td>
@@ -7516,7 +7817,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>import</code></td>
-<td>Import foreign-format data</td>
+<td>Read a text file, an Excel file, or the file of another program</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -7528,7 +7829,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>isid</code></td>
-<td>Check that varlist uniquely identifies the observations</td>
+<td>Check that variables identify each observation</td>
 </tr>
 <tr>
 <td><code>ivregress</code></td>
@@ -7620,7 +7921,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>matrix</code></td>
-<td>Mata-style matrix algebra (numpy-backed)</td>
+<td>Matrix algebra: make, compute and list matrices</td>
 </tr>
 <tr>
 <td><code>mean</code></td>
@@ -7660,11 +7961,11 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>note</code></td>
-<td>Dataset and per-variable annotations</td>
+<td>Notes on the dataset and on its variables</td>
 </tr>
 <tr>
 <td><code>numlabel</code></td>
-<td>The code written before each label</td>
+<td>Write the code in front of each value label</td>
 </tr>
 <tr>
 <td><code>numlist</code></td>
@@ -7672,7 +7973,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>omatrix</code></td>
-<td>bi-indexed, mixed (values or strings) container</td>
+<td>A table of numbers and texts, its rows and columns named</td>
 </tr>
 <tr>
 <td><code>order</code></td>
@@ -7708,7 +8009,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>pwcorr</code></td>
-<td>Pairwise correlations</td>
+<td>Correlations pair by pair, each on the observations complete for the pair</td>
 </tr>
 <tr>
 <td><code>py</code></td>
@@ -7728,15 +8029,19 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>range</code></td>
-<td>Range / dispersion report for numeric variables</td>
+<td>Range and dispersion of numeric variables</td>
 </tr>
 <tr>
 <td><code>rarea</code></td>
-<td>twoway layer</td>
+<td>Area between two lines: a band, an interval (twoway)</td>
+</tr>
+<tr>
+<td><code>rbar</code></td>
+<td>Bars between two values (twoway)</td>
 </tr>
 <tr>
 <td><code>rcap</code></td>
-<td>twoway layer</td>
+<td>Intervals with a cap at each end (twoway)</td>
 </tr>
 <tr>
 <td><code>recast</code></td>
@@ -7772,7 +8077,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>rline</code></td>
-<td>twoway layer</td>
+<td>Two lines, the lower and the upper bound (twoway)</td>
 </tr>
 <tr>
 <td><code>rmdir</code></td>
@@ -7780,7 +8085,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>rspike</code></td>
-<td>twoway layer</td>
+<td>Vertical lines between two values (twoway)</td>
 </tr>
 <tr>
 <td><code>rvfplot</code></td>
@@ -7792,7 +8097,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>save</code></td>
-<td>Save the active dataset as a .aura archive</td>
+<td>Save the active dataset in a file (.aura)</td>
 </tr>
 <tr>
 <td><code>scalar</code></td>
@@ -7836,7 +8141,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>svy</code></td>
-<td>Survey-weighted estimation</td>
+<td>Estimation under the survey design: means, totals, ratios, proportions, regressions</td>
 </tr>
 <tr>
 <td><code>svydes</code></td>
@@ -7904,11 +8209,11 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tr>
 <tr>
 <td><code>unicode</code></td>
-<td>Encodings in a do-file</td>
+<td>Convert a text file from one encoding to another</td>
 </tr>
 <tr>
 <td><code>use</code></td>
-<td>Load a dataset</td>
+<td>Open a dataset</td>
 </tr>
 <tr>
 <td><code>varlist</code></td>
@@ -7931,8 +8236,12 @@ the packages installed, <code>config</code> the settings kept between sessions (
 <td>Repeat commands as long as a condition holds</td>
 </tr>
 <tr>
+<td><code>window</code></td>
+<td>The panels of the main window: move, fold, detach, hide</td>
+</tr>
+<tr>
 <td><code>workspace</code></td>
-<td>Manage the multi-dataset workspace</td>
+<td>The datasets open in the Workspace: list, change, remove</td>
 </tr>
 <tr>
 <td><code>xtreg</code></td>
@@ -7945,7 +8254,7 @@ the packages installed, <code>config</code> the settings kept between sessions (
 </tbody>
 </table>
 <hr />
-<p><em>AURA v1.8 — User Guide</em>
+<p><em>AURA v2.0 — User Guide</em>
 <em>For module development, see the AURA Developer Guide.</em></p>
 </article>
 </div>

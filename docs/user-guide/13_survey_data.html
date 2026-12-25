@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13. Survey Data — User Guide — AURA</title>
 <meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -93,6 +95,7 @@
 <a class="l3" href="#persons-or-households-units">Persons or households — units()</a>
 <a class="l3" href="#quantile-groups-nquantiles-and-wover">Quantile groups — nquantiles() and wover()</a>
 <a class="l3" href="#regression-svy-regress">Regression — svy: regress</a>
+<a class="l3" href="#binary-and-count-outcomes-svy-logit-probit-poisson">Binary and count outcomes — svy: logit, probit, poisson</a>
 <a class="l3" href="#what-the-design-costs-estat-effects">What the design costs — estat effects</a>
 <a class="l3" href="#functions-of-the-estimates-nlcom-and-nlexp">Functions of the estimates — nlcom and nlexp</a>
 <a class="l3" href="#the-dialog-boxes">The dialog boxes</a>
@@ -247,8 +250,7 @@ svy: mean exppc, units(size)      the mean over the persons: 123,456
 <li><strong>The weight of the design is multiplied</strong> by <code>size</code> for this estimation alone, and a note says
   it under the table: <em>Weights: weight × size</em>.</li>
 <li><strong>Large households spend less per person</strong>: counted by their members, they pull the mean down.</li>
-<li><code>units()</code> goes with <code>svy: mean</code>, <code>total</code>, <code>ratio</code>, <code>proportion</code>, <code>tabstat</code>, <code>regress</code> and
-  <code>nlexp</code>. It can be any count: adult equivalents, hectares.</li>
+<li><code>units()</code> goes with every estimator of <code>svy:</code>, and with <code>svy: nlexp</code>. It can be any count: adult equivalents, hectares.</li>
 <li><strong>Keep in <code>svyset</code> the weight of the unit drawn</strong>, the household. With the size in the weight of
   the design, a statistic per person comes out the same, but every later estimate counts persons:
   <code>svy: total totexp</code> would count the spending of each household as many times as it has members.</li>
@@ -345,6 +347,25 @@ Number of PSUs   = 425                             Population size = 1,398,888
 <li><strong>After <code>svy: regress</code></strong>, <code>test</code>, <code>testparm</code>, <code>lincom</code>, <code>contrast</code>, <code>predict</code> and <code>margins</code> read
   its estimates (chapter 14).</li>
 </ul>
+<h3 id="binary-and-count-outcomes-svy-logit-probit-poisson">Binary and count outcomes — svy: logit, probit, poisson</h3>
+<p>These three models take the design in the same way as the regression.</p>
+<pre><code>generate poor = exppc &lt; pline
+svy: logit poor size i.zone, units(size)
+svy: logit poor size i.zone, units(size) or
+margins, dydx(size)
+margins zone
+svy: poisson size exppc i.zone, irr
+</code></pre>
+<ul>
+<li><strong><code>logit</code> and <code>probit</code></strong> model the probability of an outcome equal to 0 or 1, here to live in a poor
+  household; <strong><code>poisson</code></strong> models a count.</li>
+<li><strong><code>or</code></strong> gives the odds ratios: one more member multiplies the odds of being poor by 1.086, and
+  living in a town divides them by 4.3 (0.233). <strong><code>irr</code></strong> does the same for the count of <code>poisson</code>.</li>
+<li><strong><code>margins</code></strong> gives probabilities, easier to read: 0.570 in rural areas and 0.252 in towns for
+  households of the same size, and 1.8 points more for each additional member.</li>
+<li><strong>The tests</strong> use the degrees of freedom of the design, and the overall test is adjusted for it.
+  There is no likelihood ratio: the households of a cluster are not independent.</li>
+</ul>
 <h3 id="what-the-design-costs-estat-effects">What the design costs — estat effects</h3>
 <p>After any <code>svy:</code> estimate, <code>estat effects</code> compares its variance with that of a simple random sample
 of the same size.</p>
@@ -381,7 +402,6 @@ estat effects
 command.</p>
 <pre><code>svy: mean exppc totexp
 nlcom (share: exppc/totexp)
-generate poor = exppc &lt; pline
 svy: nlexp mean(size*poor)/mean(size), expname(headcount)
 </code></pre>
 <ul>
@@ -393,6 +413,7 @@ svy: nlexp mean(size*poor)/mean(size), expname(headcount)
 </ul>
 <p>The bootstrap of a survey — <code>bootstrap, svy</code> — draws whole clusters in each stratum: chapter 11.</p>
 <h3 id="the-dialog-boxes">The dialog boxes</h3>
+<p>The design and the estimates have their dialog boxes, in two menus.</p>
 <ul>
 <li><strong>Statistics &gt; Survey Data Analysis</strong>: Mean, Total, Ratio, Proportion; Summary Statistics
   (svy: tabstat); Linear Regression; Nonlinear Combination; Nonlinear Expression.</li>
@@ -409,7 +430,7 @@ svy: nlexp mean(size*poor)/mean(size), expname(headcount)
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -418,7 +439,7 @@ svy: nlexp mean(size*poor)/mean(size), expname(headcount)
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -426,10 +447,10 @@ svy: nlexp mean(size*poor)/mean(size), expname(headcount)
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

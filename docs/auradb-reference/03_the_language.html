@@ -1,0 +1,2122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. The Language — AURADB Reference — AURA</title>
+<meta name="description" content="The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../../features.html">Features</a>
+          <div class="drop">
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../../download.html">Download</a></li>
+        <li><a class="top-link" href="../../about.html">About</a>
+          <div class="drop">
+            <a href="../../about.html">The project</a>
+            <a href="../../about.html#cite">How to cite</a>
+            <a href="../../about.html#licence">Licence</a>
+            <a href="../../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l2" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l2 on" href="03_the_language.html">3. The Language</a>
+<a class="l3" href="#the-file">The file</a>
+<a class="l3" href="#components-and-their-place">Components and their place</a>
+<a class="l3" href="#labels">Labels</a>
+<a class="l3" href="#attributes">Attributes</a>
+<a class="l3" href="#choices">Choices</a>
+<a class="l3" href="#what-a-dialog-writes">What a dialog writes</a>
+<a class="l3" href="#writing-more-parts-of-your-own-write-before-after">Writing more: parts of your own, WRITE, BEFORE, AFTER</a>
+<a class="l3" href="#lists-of-variables">Lists of variables</a>
+<a class="l3" href="#lists-from-aura-from">Lists from AURA: FROM</a>
+<a class="l3" href="#checks-before-ok">Checks before OK</a>
+<a class="l3" href="#rules">Rules</a>
+<a class="l3" href="#the-look-follows-the-values-label-items-place-size">The look follows the values: LABEL, ITEMS, PLACE, SIZE</a>
+<a class="l3" href="#events">Events</a>
+<a class="l3" href="#buttons">Buttons</a>
+<a class="l3" href="#loops-forvalues-foreach">Loops: forvalues, foreach</a>
+<a class="l3" href="#pages-and-groups">Pages and groups</a>
+<a class="l3" href="#references-pages-kept-in-a-file-taudb">References: pages kept in a file (.taudb)</a>
+<a class="l3" href="#child-dialogs">Child dialogs</a>
+<a class="l3" href="#tables">Tables</a>
+<a class="l3" href="#layout-cells-and-colours">Layout: cells and colours</a>
+<a class="l3" href="#reading-a-command-back">Reading a command back</a>
+<a class="l3" href="#debugging-a-dialog">Debugging a dialog</a>
+<a class="l3" href="#from-python">From Python</a>
+<a class="l2" href="04_versions.html">4. Versions</a>
+<a class="l2" href="05_more_examples.html">5. More Examples</a>
+<a class="l2" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="3-the-language">3. The Language</h2>
+<p>AURADB is declarative: each line says one thing — a component and its place, what it
+writes, a rule, an event. AURA builds the command from the components, and can read a
+command back into the dialog. There are no ready-made blocks to learn: a selector of
+variables, the <em>if</em> field, the weights are built with the same few components. Each topic of
+this part has its example, a complete dialog shipped with AURA: <code>3_02_components.auradb</code> is
+Example 2 of Part 3 (<strong>File → Open Example → The AURADB Reference</strong>).</p>
+<h3 id="the-file">The file</h3>
+<p>A file of AURADB starts with a few lines that say what the dialog is: its version, its
+title, the command it writes, its size. Example 1 has them, and one component.</p>
+<pre><code>AURADB 2.0
+TITLE Describe the variables
+COMMAND summarize
+HELP summarize
+SIZE: 300|45
+# a line of variables, written after the command
+VARLIST vars 10 10 275 25
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_01_file</em></p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURADB 2.0</code></td>
+<td>the version of the language; the first line, required</td>
+</tr>
+<tr>
+<td><code>TITLE …</code></td>
+<td>the title of the window</td>
+</tr>
+<tr>
+<td><code>COMMAND …</code></td>
+<td>the command the dialog writes: one word or more (<code>ivregress 2sls</code>); <code>{name}</code> puts the value of a component in it (<code>COMMAND {model}</code>); required, except in a child dialog</td>
+</tr>
+<tr>
+<td><code>CHILD</code></td>
+<td>instead of <code>COMMAND</code>: a child dialog, opened by a button of another dialog (<em>Child Dialogs</em>)</td>
+</tr>
+<tr>
+<td><code>HELP name</code></td>
+<td>the help page the <strong>?</strong> button opens; by default, the command's</td>
+</tr>
+<tr>
+<td><code>SIZE: …</code></td>
+<td>the size of the dialog, in points: its width, then its height; required</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>One statement per line; <code>#</code> starts a comment, outside quotes; blank lines are ignored.</li>
+<li><code>SIZE: 420|205</code> is 420 points wide and 205 high; it is also written <code>420x205</code> or
+  <code>420,205</code>.</li>
+<li><code>SIZE</code> is the dialog as Design shows it: the window adds the tab headers, the command and
+  the buttons. The window has that size and does not change it.</li>
+<li>After these lines come the components, the pages, the rules and the events. The rules
+  and the events may be written anywhere; a <code>TAB</code> takes the components written after it
+  (<em>Pages and Groups</em>).</li>
+</ul>
+<h3 id="components-and-their-place">Components and their place</h3>
+<p>A component is one line: its kind, its name, its place, then what it shows and writes.
+Example 2 has five kinds of components, two of them side by side.</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND tabstat
+SIZE: 420|205
+# a label is a TEXT, its field under it
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+# two fields side by side: each has its own place
+TEXT t_by 10 70 190 20 LABEL &quot;Groups&quot;
+VARNAME by 10 94 190 25 OPTION by
+TEXT t_stats 215 70 190 20 LABEL &quot;Statistics&quot;
+EDIT stats 215 94 190 25 DEFAULT &quot;mean sd&quot; OPTION stats
+# a height of . : the usual height of the component
+TEXT t_fmt 10 130 190 . LABEL &quot;Format&quot;
+EDIT fmt 10 154 190 . OPTION format
+CHECK nototal 215 154 190 . LABEL &quot;No total&quot; OPTION nototal
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_02_components</em></p>
+<p><img alt="Example 2: the fields at their places, and the command" src="../images/auradb/p3_ex2.png" /></p>
+<p><strong>The place</strong> is four numbers after the name: <code>x y width height</code>.</p>
+<ul>
+<li><code>x y</code> is the top left corner of the component, counted from the top left corner of the
+  page — or of its cell, when the page is divided (<em>Layout</em>).</li>
+<li>The numbers are points: a point is a pixel at a screen scale of 100 %. AURA scales the
+  dialog with the screen.</li>
+<li>A height of <code>.</code> is the usual height of the component: 25 for a field of one line, 95 for
+  a list or a text of several lines.</li>
+<li>Each component is exactly where its numbers say: nothing moves another. A component
+  written beyond <code>SIZE</code> makes the dialog larger, with a warning in Problems.</li>
+</ul>
+<p><strong>The name</strong> is one word, the same nowhere else in the dialog: other lines use it (<code>{by}</code>,
+<code>SHOW by WHEN …</code>).</p>
+<p>The kinds of components:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Shows</th>
+<th>Its value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TEXT</code></td>
+<td>a text: a label, a note</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>EDIT</code></td>
+<td>a field of one line</td>
+<td>the text</td>
+</tr>
+<tr>
+<td><code>TEXTBOX</code></td>
+<td>a text of several lines</td>
+<td>the text</td>
+</tr>
+<tr>
+<td><code>SPIN</code></td>
+<td>a number with arrows</td>
+<td>the number</td>
+</tr>
+<tr>
+<td><code>CHECK</code></td>
+<td>a check box</td>
+<td>checked or not</td>
+</tr>
+<tr>
+<td><code>CHOICE</code></td>
+<td>a drop-down list, radio buttons, or a list (<em>Choices</em>)</td>
+<td>the choice made</td>
+</tr>
+<tr>
+<td><code>VARNAME</code></td>
+<td>the variables of the data, in a drop-down list; a name can be typed</td>
+<td>the variable</td>
+</tr>
+<tr>
+<td><code>VARLIST</code></td>
+<td>a line of variables with its arrow, as in Stata's dialogs (<em>Lists of Variables</em>)</td>
+<td>the variables</td>
+</tr>
+<tr>
+<td><code>LISTBOX</code></td>
+<td>a list of <code>ITEMS</code></td>
+<td>the items chosen</td>
+</tr>
+<tr>
+<td><code>FILE</code></td>
+<td>a field and a <strong>Browse…</strong> button</td>
+<td>the file</td>
+</tr>
+<tr>
+<td><code>COLOR</code></td>
+<td>a colour, its field and a <strong>…</strong> button</td>
+<td>the colour</td>
+</tr>
+<tr>
+<td><code>EXPR</code></td>
+<td>a field and a <strong>Create…</strong> button, which builds an expression</td>
+<td>the expression</td>
+</tr>
+<tr>
+<td><code>MATRIX</code></td>
+<td>a grid of cells, <code>DIM(rows,cols)</code></td>
+<td>the matrix: <code>(1,2\3,4)</code></td>
+</tr>
+<tr>
+<td><code>TABLE</code></td>
+<td>rows of components, a column of one kind each (<em>Tables</em>)</td>
+<td>its cells, each its own</td>
+</tr>
+<tr>
+<td><code>BUTTON</code></td>
+<td>a button</td>
+<td>none: it acts (<em>Events</em>, <em>Child Dialogs</em>)</td>
+</tr>
+<tr>
+<td><code>HYPERLINK</code></td>
+<td>a link that opens <code>URL</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><code>RADIO</code> is <code>CHOICE</code> with <code>STYLE radio</code>; <code>COMBOBOX</code> is another name for <code>CHOICE</code>, <code>SPINNER</code>
+for <code>SPIN</code>.</p>
+<h3 id="labels">Labels</h3>
+<p>A field has no label of its own: its label is a <code>TEXT</code>, a component of its own with its own
+place — above the field, at its left, wherever the dialog needs it.</p>
+<ul>
+<li><strong>Name it <code>t_</code> and the name of its field</strong>: <code>TEXT t_by</code> for <code>VARNAME by</code>. Design and
+  Problems use that name to tie them: a label moved in Design is written back as <code>TEXT t_by</code>.</li>
+<li><strong><code>CHECK</code>, <code>BUTTON</code> and <code>HYPERLINK</code></strong> show their own <code>LABEL</code>: the text next to the box, on
+  the button, of the link.</li>
+<li><strong>A <code>TEXT</code> alone</strong> is a note: a line of advice under a field, a title in a page.</li>
+<li><strong>A <code>LABEL</code> on the line of a field</strong> is an error in AURADB 2.0: Problems gives the line
+  that replaces it, <code>TEXT t_by x y width height LABEL "…"</code>.</li>
+</ul>
+<h3 id="attributes">Attributes</h3>
+<p>After its place, a component takes attributes: a word and its value, <code>LABEL "Variables"</code>,
+or a word alone, <code>NUMERIC</code>. The table gives them all; the sections that follow show what
+they do.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LABEL</code></td>
+<td><code>"text"</code></td>
+<td>the text of a <code>TEXT</code>, <code>CHECK</code>, <code>BUTTON</code>, <code>HYPERLINK</code>; the title of a table's column</td>
+</tr>
+<tr>
+<td><code>DEFAULT</code></td>
+<td><code>"text"</code></td>
+<td>the value at the opening (<code>"1"</code> checks a <code>CHECK</code>)</td>
+</tr>
+<tr>
+<td><code>OPTION</code></td>
+<td>a word</td>
+<td>what it writes, the short way: <code>OPTION level</code> writes <code>level(90)</code>; on a <code>CHECK</code>, the word alone</td>
+</tr>
+<tr>
+<td><code>EMIT</code></td>
+<td><code>"text"</code></td>
+<td>what it writes: <code>{}</code> is its value, <code>{name}</code> the value of another component</td>
+</tr>
+<tr>
+<td><code>PART</code></td>
+<td><code>prefix</code>, <code>main</code>, <code>if</code>, <code>in</code>, <code>weight</code>, <code>options</code>, or a word of yours</td>
+<td>the part of the command it writes in</td>
+</tr>
+<tr>
+<td><code>EACH</code></td>
+<td><code>"text"</code></td>
+<td>a list: the template of each item (<code>EACH "i.{}"</code> writes <code>i.zone i.sex</code>)</td>
+</tr>
+<tr>
+<td><code>ELSE</code></td>
+<td><code>"text"</code></td>
+<td>what it writes when it would write nothing: an empty field, a box not checked</td>
+</tr>
+<tr>
+<td><code>HIDEDEFAULT</code></td>
+<td>—</td>
+<td>nothing written while the value is the <code>DEFAULT</code></td>
+</tr>
+<tr>
+<td><code>REQUIRED</code></td>
+<td><code>"message"</code>, or nothing</td>
+<td>the field must be filled in before OK</td>
+</tr>
+<tr>
+<td><code>NUMBER</code></td>
+<td>—</td>
+<td>an <code>EDIT</code> that takes a number; with <code>MIN</code>, <code>MAX</code>, its bounds</td>
+</tr>
+<tr>
+<td><code>MIN</code>, <code>MAX</code>, <code>STEP</code></td>
+<td>numbers</td>
+<td>a <code>SPIN</code> (from 0 to 1000000 by default); <code>MAX _N</code> with <code>DEFAULT "_N"</code>: the number of observations</td>
+</tr>
+<tr>
+<td><code>NUMERIC</code>, <code>STRING</code>, <code>DATE</code></td>
+<td>—</td>
+<td>a <code>VARNAME</code> or <code>VARLIST</code> that shows only these variables</td>
+</tr>
+<tr>
+<td><code>FV</code></td>
+<td>—</td>
+<td>a <code>VARLIST</code> that takes factor variables (<code>i.zone</code>, <code>c.age#c.age</code>)</td>
+</tr>
+<tr>
+<td><code>FROM</code></td>
+<td>a word</td>
+<td>a list filled by AURA: the datasets of the Workspace, the variables of another field… (<em>Lists from AURA</em>)</td>
+</tr>
+<tr>
+<td><code>STYLE</code></td>
+<td><code>combo</code>, <code>radio</code>, <code>listbox</code>; <code>left</code>, <code>right</code>, <code>center</code></td>
+<td>how a <code>CHOICE</code> shows; <code>listbox</code> for a <code>VARLIST</code> shown as a list box; for a <code>TEXT</code>, where its text sits in its place</td>
+</tr>
+<tr>
+<td><code>VERTICAL</code></td>
+<td>—</td>
+<td>radio buttons one under the other</td>
+</tr>
+<tr>
+<td><code>EDITABLE</code></td>
+<td>—</td>
+<td>a drop-down list where a value can also be typed</td>
+</tr>
+<tr>
+<td><code>EMPTY</code></td>
+<td>—</td>
+<td>a <code>VARLIST</code> list box that starts empty: buttons fill it</td>
+</tr>
+<tr>
+<td><code>FILTER</code></td>
+<td>a list's name</td>
+<td>an <code>EDIT</code> whose text filters that list</td>
+</tr>
+<tr>
+<td><code>ONDOUBLE</code></td>
+<td><code>"actions"</code></td>
+<td>a list: what a double click on an item does</td>
+</tr>
+<tr>
+<td><code>ITEMS</code></td>
+<td><code>"a b c"</code></td>
+<td>the items of a <code>LISTBOX</code></td>
+</tr>
+<tr>
+<td><code>SAVE</code>, <code>TYPES</code></td>
+<td>—, <code>"*.xlsx *.rtf"</code></td>
+<td>a <code>FILE</code> opened with <em>Save As</em>, and the types it offers</td>
+</tr>
+<tr>
+<td><code>URL</code></td>
+<td><code>"https://…"</code></td>
+<td>a <code>HYPERLINK</code></td>
+</tr>
+<tr>
+<td><code>ACTION</code>, <code>INTO</code></td>
+<td>see <em>Buttons That Act</em></td>
+<td>a <code>BUTTON</code></td>
+</tr>
+<tr>
+<td><code>CHILD</code></td>
+<td>a dialog's name</td>
+<td>a <code>BUTTON</code> that opens that child dialog (<em>Child Dialogs</em>)</td>
+</tr>
+<tr>
+<td><code>DIM(r,c)</code>, <code>CELL(w,h)</code></td>
+<td>numbers</td>
+<td>a <code>MATRIX</code>: its rows and columns, the size of a cell</td>
+</tr>
+<tr>
+<td><code>ROWLABELS</code>, <code>COLLABELS</code></td>
+<td><code>"a,b"</code></td>
+<td>a <code>MATRIX</code>: the names of its rows and columns</td>
+</tr>
+<tr>
+<td><code>FILL</code>, <code>LINE</code></td>
+<td><code>"#rrggbb"</code></td>
+<td>the background and the border of a component</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A value with spaces goes between double quotes; a value without spaces may be written bare.</li>
+<li>A word that is not an attribute, an attribute without its value and a quote not closed
+  are errors in Problems. The file still opens: the word is left out.</li>
+</ul>
+<h3 id="choices">Choices</h3>
+<p>A <code>CHOICE</code> offers a few fixed choices: a drop-down list (<code>STYLE combo</code>, the default), radio
+buttons (<code>STYLE radio</code>) or a list (<code>STYLE listbox</code>). Its choices follow it between braces, one
+a line, each with what it writes. In Example 3, the standard errors of <code>regress</code>:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|225
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC
+# the choices of a CHOICE follow it, one a line
+CHOICE vce 10 130 395 25 STYLE radio
+{
+   &quot;OLS&quot;
+   &quot;Robust&quot;   EMIT &quot;vce(robust)&quot;
+   &quot;Cluster&quot;  EMIT &quot;vce(cluster {cv})&quot;
+}
+TEXT t_cv 10 166 200 20 LABEL &quot;Cluster variable&quot;
+VARNAME cv 10 190 200 25 EMIT &quot;&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_03_choices</em></p>
+<ul>
+<li><strong>A choice without <code>EMIT</code></strong> writes nothing: <strong>OLS</strong> is the command without option.</li>
+<li><strong><code>{cv}</code></strong> is the value of the field <code>cv</code>: with <strong>Cluster</strong> and <code>psu</code>, the dialog writes
+  <code>regress exppc size, vce(cluster psu)</code>.</li>
+<li><strong><code>EMIT ""</code> on <code>cv</code></strong>: the field writes nothing itself; it only feeds <code>{cv}</code>.</li>
+<li>The first choice is chosen at the opening, unless <code>DEFAULT</code> says another.</li>
+</ul>
+<p><img alt="Example 3: Cluster chosen, the cluster variable written in vce()" src="../images/auradb/p3_ex3.png" /></p>
+<p>The field <code>cv</code> is shown even when <strong>Cluster</strong> is not chosen; a rule hides it then (<em>Rules</em>).</p>
+<h3 id="what-a-dialog-writes">What a dialog writes</h3>
+<p>The command a dialog writes always has the same shape. Each component writes in one part of
+it, and the dialog puts the parts in their places, in this order:</p>
+<pre><code>[prefix:] command main [if …] [in …] [weight] [, options]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What the dialog adds</th>
+<th>By default for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prefix</code></td>
+<td><code>:</code> after it, before the command (<code>bysort zone:</code>, <code>svy:</code>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>the words after the command</td>
+<td><code>VARNAME</code> and <code>VARLIST</code> without <code>EMIT</code> or <code>OPTION</code></td>
+</tr>
+<tr>
+<td><code>if</code></td>
+<td><code>if</code> before it</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td><code>in</code> before it</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>weight</code></td>
+<td>the brackets: <code>[aw=weight]</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>options</code></td>
+<td>the comma before the first option</td>
+<td>every other component</td>
+</tr>
+</tbody>
+</table>
+<p>What a component writes:</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing (<code>VARNAME</code>, <code>VARLIST</code>)</td>
+<td>the names chosen</td>
+</tr>
+<tr>
+<td><code>OPTION level</code></td>
+<td><code>level(90)</code>: the word and the value in parentheses</td>
+</tr>
+<tr>
+<td><code>OPTION detail</code> on a <code>CHECK</code></td>
+<td><code>detail</code> when checked</td>
+</tr>
+<tr>
+<td><code>EMIT "level({})"</code></td>
+<td><code>{}</code> is the component's own value: <code>level(90)</code></td>
+</tr>
+<tr>
+<td><code>EMIT "vce(cluster {cv})"</code></td>
+<td><code>{name}</code> is the value of another component</td>
+</tr>
+<tr>
+<td><code>EMIT ""</code></td>
+<td>nothing: a field that only feeds another one's <code>{name}</code></td>
+</tr>
+<tr>
+<td><code>EACH "i.{}"</code> on a list</td>
+<td>each item through the template, joined by spaces: <code>i.zone i.sex</code></td>
+</tr>
+<tr>
+<td><code>ELSE "nolabel"</code> on a <code>CHECK</code></td>
+<td><code>nolabel</code> when not checked</td>
+</tr>
+<tr>
+<td><code>ELSE "svy"</code> on a field</td>
+<td><code>svy</code> when the field is empty</td>
+</tr>
+<tr>
+<td><code>HIDEDEFAULT</code></td>
+<td>nothing while the value is the <code>DEFAULT</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Nothing is written</strong> for an empty field or a box not checked (without <code>ELSE</code>), and for a
+  component hidden or disabled by a rule.</li>
+<li><strong>Inside a part, the order is the order of the code.</strong></li>
+<li><strong>A template whose <code>{name}</code> is empty</strong> leaves no stray space: <code>vce(cluster {cv})</code> with no
+  cluster variable writes <code>vce(cluster)</code>.</li>
+<li><code>{}</code> and <code>{name}</code> of a list are its items joined by spaces; <code>{name}</code> of a <code>CHECK</code> is <code>1</code>
+  or empty.</li>
+<li>With a <code>PART</code> and without <code>EMIT</code> or <code>OPTION</code>, a component writes its value as it is: <code>EDIT
+  newvar PART main</code> writes the name typed.</li>
+</ul>
+<p><strong>Example 4 — two fields in the main part.</strong> The command <code>generate</code> takes a name, then <code>=</code>
+and an expression:</p>
+<pre><code>AURADB 2.0
+TITLE Create a new variable
+COMMAND generate
+SIZE: 420|130
+TEXT t_new 10 10 395 20 LABEL &quot;New variable&quot;
+EDIT newvar 10 34 395 25 PART main
+TEXT t_exp 10 70 395 20 LABEL &quot;Expression&quot;
+# = before the expression, in the same part
+EXPR exp 10 94 395 25 PART main EMIT &quot;= {}&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_04_generate</em></p>
+<p>It writes <code>generate lexp = ln(exppc)</code>.</p>
+<p><strong>Example 5 — a field written inside another's template.</strong> In <code>ivregress</code>, the endogenous
+variables are written with the instruments, between parentheses:</p>
+<pre><code>AURADB 2.0
+TITLE Instrumental variables
+COMMAND ivregress 2sls
+SIZE: 420|250
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_exog 10 70 395 20 LABEL &quot;Exogenous variables&quot;
+VARLIST exog 10 94 395 25 NUMERIC
+# endog writes nothing itself: the instruments write it
+TEXT t_endog 10 130 395 20 LABEL &quot;Endogenous variables&quot;
+VARLIST endog 10 154 395 25 NUMERIC EMIT &quot;&quot;
+TEXT t_inst 10 190 395 20 LABEL &quot;Instruments&quot;
+VARLIST inst 10 214 395 25 NUMERIC PART main EMIT &quot;({endog} = {})&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_05_ivregress</em></p>
+<p>It writes <code>ivregress 2sls wage exper (educ = fatheduc)</code>.</p>
+<p><strong>Example 6 — a prefix, <code>ELSE</code> and <code>HIDEDEFAULT</code>.</strong> A survey mean: the prefix <code>svy</code> is
+always written, with <code>subpop()</code> when a subpopulation is given; the level only when it is
+not 95:</p>
+<pre><code>AURADB 2.0
+TITLE Survey mean
+COMMAND mean
+SIZE: 420|175
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+# before the command: svy, subpop(…) or, when empty, svy
+TEXT t_sp 10 70 395 20 LABEL &quot;Subpopulation (expression)&quot;
+EXPR sp 10 94 395 25 PART prefix EMIT &quot;svy, subpop({})&quot; ELSE &quot;svy&quot;
+# level(#), written only when it is not 95
+TEXT t_level 10 130 120 20 LABEL &quot;Confidence level&quot;
+SPIN level 140 130 70 25 DEFAULT &quot;95&quot; OPTION level HIDEDEFAULT
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_06_svymean</em></p>
+<p>It writes <code>svy, subpop(zone == 1): mean exppc, level(90)</code> with a subpopulation and the level
+90, <code>svy: mean exppc</code> without either.</p>
+<h3 id="writing-more-parts-of-your-own-write-before-after">Writing more: parts of your own, WRITE, BEFORE, AFTER</h3>
+<p>Some commands gather several fields into one option, or need a line before them. Four tools
+write what the parts alone cannot: a part of your own, a <code>WRITE</code> line, a template that tests
+whether a field is empty, and <code>BEFORE</code> and <code>AFTER</code>. In Example 7, three check boxes give the
+statistics of <code>tabstat</code>, written once in <code>stats()</code>, and a file is written in <code>export()</code>:</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND tabstat
+SIZE: 420|165
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+# each box writes in the part stats, a part of this dialog
+TEXT t_st 10 70 395 20 LABEL &quot;Statistics&quot;
+CHECK mean 10 94 90 25 LABEL &quot;Mean&quot; PART stats EMIT &quot;mean&quot;
+CHECK sd 110 94 90 25 LABEL &quot;Sd&quot; PART stats EMIT &quot;sd&quot;
+CHECK p50 210 94 90 25 LABEL &quot;Median&quot; PART stats EMIT &quot;p50&quot;
+# the part written once, in the options, when it holds something
+WRITE st PART options EMIT &quot;{stats?stats({stats})}&quot;
+# a file: its name between quotes when it is written
+FILE out 10 130 395 25 SAVE TYPES &quot;*.xlsx *.rtf&quot; EMIT &quot;&quot;
+WRITE ex PART options EMIT &quot;{out?export({out:Q})}&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_07_write</em></p>
+<p>With <strong>Mean</strong> and <strong>Sd</strong> checked and a file chosen, it writes
+<code>tabstat exppc size, stats(mean sd) export("C:/My results/t.xlsx")</code>; with no box checked and
+no file, <code>tabstat exppc</code>.</p>
+<ul>
+<li><strong>A part of your own</strong>: <code>PART stats</code> — a word that is not one of the six parts. What the
+  components write there is kept, joined by spaces, and read as <code>{stats}</code>; it is not written
+  in the command by itself.</li>
+<li><strong><code>WRITE name PART part EMIT "…"</code></strong>: a line that writes, like a component without a place.
+  <code>WRITE … WHEN &lt;condition&gt;</code> writes only when the condition holds (<em>Rules</em>). Its name is not
+  a component's.</li>
+<li><strong><code>BEFORE "…"</code> and <code>AFTER "…"</code></strong>: a command on its own line, before or after the command
+  of the dialog — <code>BEFORE "distset {d1:q} {d2:q}"</code> declares the two datasets a difference
+  needs (<em>Lists from AURA</em>).</li>
+</ul>
+<p>What a template may hold:</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{x}</code></td>
+<td>the value of <code>x</code></td>
+</tr>
+<tr>
+<td><code>{x?text}</code></td>
+<td><code>text</code> when <code>x</code> writes something, else nothing; <code>text</code> may hold <code>{x}</code></td>
+</tr>
+<tr>
+<td><code>{x!text}</code></td>
+<td><code>text</code> when <code>x</code> writes nothing</td>
+</tr>
+<tr>
+<td><code>{x:q}</code></td>
+<td>the value of <code>x</code>, between quotes when it has a space, a comma or a parenthesis</td>
+</tr>
+<tr>
+<td><code>{x:Q}</code></td>
+<td>the value of <code>x</code>, always between quotes</td>
+</tr>
+<tr>
+<td><code>{}</code></td>
+<td>the value of the component itself</td>
+</tr>
+</tbody>
+</table>
+<p>They hold inside one another: <code>EMIT "over({}{missing?, missing})"</code> writes <code>over(zone)</code>, or
+<code>over(zone, missing)</code> when the box <code>missing</code> is checked.</p>
+<h3 id="lists-of-variables">Lists of variables</h3>
+<p>Most dialogs ask for variables. AURADB has two forms: the line of variables of Stata's
+dialogs, which covers most needs, and list boxes filled by buttons, for a dialog that sorts
+variables into groups. Both show the variables of the data in memory; <code>NUMERIC</code>, <code>STRING</code> and
+<code>DATE</code> keep only those.</p>
+<p><strong>The line of variables — Example 8.</strong> A <code>VARLIST</code> is one field with its arrow:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|130
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+# FV: i.zone, c.size#c.size are taken, and checked before OK
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC FV
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_08_varlist</em></p>
+<ul>
+<li><strong>The arrow</strong> (or the Down key) drops the variables down; a click in the text only places
+  the cursor.</li>
+<li><strong>Each click on a variable</strong> writes it at the cursor, after a space — or right after
+  <code>i.</code>, <code>c.</code>, <code>ib2.</code> or <code>#</code>: <code>i.zone</code> is made by typing <code>i.</code>, then picking <code>zone</code>.</li>
+<li><strong>The list stays open</strong> from one click to the next; Enter, Escape or a click elsewhere
+  closes it. A variable can be picked twice.</li>
+<li><strong>The line can also be typed.</strong></li>
+<li><strong><code>FV</code></strong> takes factor variables: <code>i.zone</code>, <code>c.size#c.size</code>, <code>ib2.sex</code>, <code>c.age##c.age</code>.</li>
+<li><strong>Before OK</strong>, each term must be a variable of the data (or <code>x*</code>, <code>x1-x3</code>); with <code>FV</code>, also
+  <code>i.name</code>, <code>c.name</code>, <code>ib#.name</code>, <code>#.name</code> and terms joined by <code>#</code> or <code>##</code>. A term badly
+  written (<code>i.</code> alone) stops OK, with the field named.</li>
+</ul>
+<p>With <code>exppc</code> and <code>size i.zone c.size#c.size</code>, Example 8 writes
+<code>regress exppc size i.zone c.size#c.size</code>.</p>
+<p><strong>List boxes filled by buttons — Example 9.</strong> The variables of the data in one list, buttons
+that move them into two lists, <em>Continuous</em> and <em>Factor</em>:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|320
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+# the variables of the data, filtered by what is typed above them
+TEXT t_pool 10 70 145 20 LABEL &quot;Variables&quot;
+EDIT find 10 94 145 25 FILTER pool
+VARLIST pool 10 124 145 185 EMIT &quot;&quot; ONDOUBLE &quot;move pool &gt; con&quot;
+# the buttons move the variables chosen; Remove empties both lists
+BUTTON ac 165 124 80 25 LABEL &quot;→ Cont.&quot; ACTION &quot;move pool &gt; con&quot;
+BUTTON af 165 154 80 25 LABEL &quot;→ Factor&quot; ACTION &quot;move pool &gt; fac&quot;
+BUTTON rm 165 184 80 25 LABEL &quot;Remove&quot; ACTION &quot;clear con; clear fac&quot;
+# two lists that start empty; the factors are written i.name
+TEXT t_con 255 70 150 20 LABEL &quot;Continuous&quot;
+VARLIST con 255 94 150 95 EMPTY
+TEXT t_fac 255 195 150 20 LABEL &quot;Factor (i.)&quot;
+VARLIST fac 255 219 150 90 EMPTY EACH &quot;i.{}&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_09_pool</em></p>
+<p><img alt="Example 9: size and educ moved to Continuous, zone to Factor" src="../images/auradb/p3_ex9.png" /></p>
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>Shows</th>
+<th>Its value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VARLIST pool … ONDOUBLE "…"</code> (or <code>STYLE listbox</code>)</td>
+<td>the variables of the data</td>
+<td>the variables chosen in it</td>
+</tr>
+<tr>
+<td><code>VARLIST con … EMPTY</code></td>
+<td>nothing at first: buttons fill it</td>
+<td>every variable it holds</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A variable moved</strong> from the list of the data into an <code>EMPTY</code> list leaves the list of the
+  data; taken out of the <code>EMPTY</code> list, it comes back.</li>
+<li><strong><code>EDIT find FILTER pool</code></strong>: what is typed keeps, in <code>pool</code>, the variables whose name
+  contains it. The field writes nothing.</li>
+<li><strong><code>ONDOUBLE "move pool &gt; con"</code></strong>: a double click on a variable does what the button does.</li>
+<li><strong>The lists are read again</strong> when the dialog comes back to the front: a variable made while
+  it was open appears, a variable dropped leaves the lists.</li>
+<li>With no data in memory, the Studio shows <code>var1</code> to <code>var20</code>.</li>
+</ul>
+<p>With <code>size</code> and <code>educ</code> in <em>Continuous</em> and <code>zone</code> in <em>Factor</em>, Example 9 writes
+<code>regress exppc size educ i.zone</code>.</p>
+<h3 id="lists-from-aura-from">Lists from AURA: FROM</h3>
+<p>Some lists hold what AURA has, not the variables of the data: the datasets of the Workspace,
+the groupings made by <code>xtile</code>, the price schedules of SUBSIM. <code>FROM</code> fills a list with them,
+and keeps it up to date. In Example 10, two datasets are compared:</p>
+<pre><code>AURADB 2.0
+TITLE Difference of means
+COMMAND dimean
+SIZE: 420|130
+# the datasets of the Workspace
+TEXT t_d1 10 10 190 20 LABEL &quot;Dataset 1&quot;
+CHOICE d1 10 34 190 25 FROM datasets EMIT &quot;&quot;
+TEXT t_d2 215 10 190 20 LABEL &quot;Dataset 2&quot;
+CHOICE d2 215 34 190 25 FROM datasets EMIT &quot;&quot;
+# the variables of the dataset chosen above
+TEXT t_w1 10 70 190 20 LABEL &quot;Welfare 1&quot;
+VARNAME w1 10 94 190 25 FROM d1 NUMERIC
+TEXT t_w2 215 70 190 20 LABEL &quot;Welfare 2&quot;
+VARNAME w2 215 94 190 25 FROM d2 NUMERIC
+# a command on its own line, before: the two datasets compared
+BEFORE &quot;distset {d1:q} {d2:q}&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_10_from</em></p>
+<p>With <code>bkf94I</code> and <code>bkf98I</code>, and <code>exppc</code> in each, it writes two lines:</p>
+<pre><code>distset bkf94I bkf98I
+dimean exppc exppc
+</code></pre>
+<table>
+<thead>
+<tr>
+<th><code>FROM</code></th>
+<th>The list holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datasets</code></td>
+<td>the datasets of the Workspace</td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td>the variables of the data in memory</td>
+</tr>
+<tr>
+<td><code>groupings</code></td>
+<td>the groupings made by <code>xtile …, proportions</code></td>
+</tr>
+<tr>
+<td><code>schedules</code></td>
+<td>the price schedules declared by <code>pschset</code></td>
+</tr>
+<tr>
+<td><code>estimates</code></td>
+<td>the estimates stored (<code>estimates store</code>)</td>
+</tr>
+<tr>
+<td><code>graphs</code></td>
+<td>the graphs of the session</td>
+</tr>
+<tr>
+<td>the name of a field</td>
+<td>the variables of the dataset chosen in that field (<code>FROM d1</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A value no longer offered</strong> leaves: a dataset dropped from the Workspace, a variable not
+  in the dataset newly chosen.</li>
+<li><strong>In Preview</strong>, the Studio does not read AURA: these lists are empty. <strong>Launch</strong> shows them
+  with the session's Workspace, groupings and schedules.</li>
+<li><code>BEFORE</code> is a statement of <em>Writing More</em>: a command on its line, before the command of the
+  dialog; <code>{d1:q}</code> puts the name between quotes if it has a space.</li>
+</ul>
+<h3 id="checks-before-ok">Checks before OK</h3>
+<p>A dialog can refuse to run a command that would fail: a field that must be filled, a number
+out of its bounds, a choice that makes no sense with another. OK and Submit run the checks
+first, in Preview as in AURA; the first problem is shown, and its field gets the focus.
+Example 11:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|165
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 REQUIRED &quot;Choose the dependent variable.&quot;
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC FV
+TEXT t_level 10 130 120 20 LABEL &quot;Confidence level&quot;
+EDIT level 140 130 70 25 NUMBER MIN 10 MAX 99.99 OPTION level
+# a check over the dialog, not a field
+REQUIRE NOT empty(x) &quot;Choose at least one independent variable.&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_11_checks</em></p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Before OK and Submit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REQUIRED "Choose the dependent variable."</code></td>
+<td>an empty field stops them, with the message</td>
+</tr>
+<tr>
+<td><code>REQUIRED</code> alone</td>
+<td>the same, with the message <em>Fill in</em> and the field's label</td>
+</tr>
+<tr>
+<td><code>NUMBER</code> on an <code>EDIT</code></td>
+<td>a text that is not a number stops them; with <code>MIN</code> and <code>MAX</code>, a number out of bounds too: <em>Confidence level: 120 is above 99.99.</em></td>
+</tr>
+<tr>
+<td>a <code>VARLIST</code> line</td>
+<td>a term badly written, a variable not in the data, a factor variable without <code>FV</code></td>
+</tr>
+<tr>
+<td><code>REQUIRE &lt;condition&gt; "message"</code></td>
+<td>a check over several fields: when the condition is false, the message</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A field hidden or disabled by a rule is not checked.</li>
+<li>The conditions are those of <em>Rules</em>.</li>
+</ul>
+<h3 id="rules">Rules</h3>
+<p>A rule says how the dialog looks for the values it holds: a field shown or hidden, on or off.
+It is true at every moment — whatever happened before, the dialog follows its rules after each
+change. Example 12 takes the regression of Example 3: the cluster variable is shown only with
+<strong>Cluster</strong>, and <em>Standardized</em> can be checked only when the dependent and the independent
+variables are chosen.</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|260
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC
+CHOICE vce 10 130 395 25 STYLE radio
+{
+   &quot;OLS&quot;
+   &quot;Robust&quot;   EMIT &quot;vce(robust)&quot;
+   &quot;Cluster&quot;  EMIT &quot;vce(cluster {cv})&quot;
+}
+TEXT t_cv 10 166 200 20 LABEL &quot;Cluster variable&quot;
+VARNAME cv 10 190 200 25 EMIT &quot;&quot;
+CHECK beta 10 226 395 25 LABEL &quot;Standardized&quot; OPTION beta
+# one name for the label and its field
+GRCOMP clus t_cv cv
+# a condition with a name, used below
+CONDITION ready = NOT empty(y) AND NOT empty(x)
+SHOW clus WHEN vce == &quot;Cluster&quot;
+ENABLE beta WHEN ready
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_12_rules</em></p>
+<ul>
+<li><strong><code>SHOW name WHEN &lt;condition&gt;</code></strong>: the component is shown only when the condition is true.</li>
+<li><strong><code>ENABLE name WHEN &lt;condition&gt;</code></strong>: the component can be used only when it is true; else it
+  is grey.</li>
+<li><strong>A component hidden or grey writes nothing</strong> and is not checked.</li>
+<li><strong><code>GRCOMP name a b …</code></strong> gives one name to several components, without a frame: a rule on
+  <code>clus</code> acts on the label and its field. A component is shown when its own rules and those
+  of each of its <code>GRCOMP</code> allow it.</li>
+<li><strong><code>CONDITION name = &lt;condition&gt;</code></strong> names a condition; <code>ready</code> is then used as a condition
+  anywhere.</li>
+<li>A rule may name a <code>GROUP</code> box by its title, between quotes: <code>SHOW "More" WHEN more</code> shows
+  or hides the box and what it holds.</li>
+</ul>
+<p>The conditions:</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>True when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>detail</code></td>
+<td>the box is checked, the field is not empty, the list is not empty</td>
+</tr>
+<tr>
+<td><code>NOT detail</code></td>
+<td>the opposite</td>
+</tr>
+<tr>
+<td><code>vce == "Cluster"</code>, <code>vce != "OLS"</code></td>
+<td>the value is, or is not, <em>Cluster</em></td>
+</tr>
+<tr>
+<td><code>vce in ("Robust", "Cluster")</code></td>
+<td>the value is one of them</td>
+</tr>
+<tr>
+<td><code>level &gt; 90</code></td>
+<td>a number compared: <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td>
+</tr>
+<tr>
+<td><code>max &gt; {min}</code>, <code>dec1 == {dec2}</code></td>
+<td>two fields compared</td>
+</tr>
+<tr>
+<td><code>empty(x)</code></td>
+<td><code>x</code> holds nothing</td>
+</tr>
+<tr>
+<td><code>isdefault(x)</code></td>
+<td><code>x</code> holds its <code>DEFAULT</code></td>
+</tr>
+<tr>
+<td><code>isnumber(x)</code>, <code>isname(x)</code></td>
+<td><code>x</code> holds a number; a name of variable</td>
+</tr>
+<tr>
+<td><code>isnumeric(x)</code>, <code>isstring(x)</code></td>
+<td>the variable chosen in <code>x</code> is a number; a text</td>
+</tr>
+<tr>
+<td><code>count(x) &gt; 5</code></td>
+<td>the list <code>x</code> holds more than 5 items</td>
+</tr>
+<tr>
+<td><code>allfilled(g)</code>, <code>nonefilled(g)</code></td>
+<td>every component of the <code>GRCOMP g</code> is filled; none is</td>
+</tr>
+<tr>
+<td><code>alleq(g, "VDT")</code></td>
+<td>every component of <code>g</code> holds <em>VDT</em></td>
+</tr>
+<tr>
+<td><code>selected(lst[2])</code>, <code>selected(lst["rice"])</code></td>
+<td>the 2nd item of <code>lst</code>, or the item <em>rice</em>, is chosen</td>
+</tr>
+<tr>
+<td><code>data</code>, <code>svyset</code>, <code>xtset</code></td>
+<td>data in memory; a survey design; a panel</td>
+</tr>
+<tr>
+<td><code>_N &gt; 100</code></td>
+<td>the data have more than 100 observations</td>
+</tr>
+<tr>
+<td><code>a AND b</code>, <code>a OR b</code>, <code>NOT a</code>, <code>( … )</code></td>
+<td>combined: <code>NOT</code> first, then <code>AND</code>, then <code>OR</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>&amp;</code> and <code>!</code> are also written for <code>AND</code> and <code>NOT</code>, and a bar for <code>OR</code>.</p>
+<h3 id="the-look-follows-the-values-label-items-place-size">The look follows the values: LABEL, ITEMS, PLACE, SIZE</h3>
+<p>Rules may change more than whether a component is shown: its text, the items of its list,
+its place, and the size of the dialog. In Example 13, the box <em>Survey design</em> changes the
+statistics offered and the label above them:</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND tabstat
+SIZE: 420|165
+CHECK svy 10 10 395 25 LABEL &quot;Survey design&quot; PART prefix EMIT &quot;svy&quot;
+TEXT t_vars 10 46 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 70 395 25 NUMERIC
+TEXT t_st 10 106 190 20 LABEL &quot;Statistic&quot;
+CHOICE st 10 130 190 25 OPTION stats
+{
+   &quot;mean&quot;
+   &quot;sd&quot;
+   &quot;p50&quot;
+   &quot;sum&quot;
+   &quot;semean&quot;
+   &quot;sesum&quot;
+}
+# the statistics the list offers: with svy, their standard errors
+ITEMS st (&quot;mean&quot;, &quot;sd&quot;, &quot;p50&quot;, &quot;sum&quot;) WHEN NOT svy
+ITEMS st (&quot;mean&quot;, &quot;sum&quot;, &quot;semean&quot;, &quot;sesum&quot;) WHEN svy
+LABEL t_st &quot;Statistic (survey)&quot; WHEN svy
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_13_look</em></p>
+<p><img alt="Example 13: the survey design checked, its statistics offered" src="../images/auradb/p3_ex13.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LABEL t_st "Statistic (survey)" WHEN svy</code></td>
+<td>the text of a <code>TEXT</code>, <code>CHECK</code>, <code>BUTTON</code></td>
+</tr>
+<tr>
+<td><code>ITEMS st ("mean", "sum") WHEN svy</code></td>
+<td>the items a list offers, among its choices</td>
+</tr>
+<tr>
+<td><code>PLACE fac 10 219 150 90 WHEN …</code></td>
+<td>the place of a component</td>
+</tr>
+<tr>
+<td><code>SIZE: … WHEN …</code></td>
+<td>the size of the dialog</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The first rule whose condition is true decides</strong>; when none is, the line of the
+  component (or <code>SIZE</code>) does.</li>
+<li><strong>A value a list no longer offers</strong> becomes its first item: <em>sd</em> chosen, then <em>Survey
+  design</em> checked, and the choice is <em>mean</em>.</li>
+<li><code>SIZE … WHEN</code> fits the dialog to what it shows: the shipped dialog <code>pschset_box</code> is
+  smaller when the brackets are read from variables (<code>SIZE: 620|310 WHEN ini ==
+  "Variables"</code>), the table hidden.</li>
+</ul>
+<h3 id="events">Events</h3>
+<p>An event says what a gesture does: a box checked, a button clicked, the dialog opened. A rule
+is true at every moment; an event happens once, when its gesture does. What follows a value
+is a rule; an event is for what a gesture does — a message, a value set, a list cleared.
+Example 14 has three simple events; Examples 15 and 16, after the tables below, combine
+conditions and change the dialog. Example 14:</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND summarize
+SIZE: 420|130
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+CHECK detail 10 70 260 25 LABEL &quot;Show details&quot; OPTION detail
+BUTTON clr 285 70 120 25 LABEL &quot;Clear&quot;
+# at the opening, with no data in memory
+ON OPEN IF NOT data: message &quot;Open a dataset first.&quot;
+# the box checked: a message, with many variables or not
+ON CHECK detail IF count(vars) &gt; 5: message &quot;A long table.&quot;
+# the button: empty the line, and put the cursor in it
+ON CLICK clr: clear vars ; focus vars
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_14_events</em></p>
+<p>An event is one line:</p>
+<pre><code>ON &lt;trigger&gt; [component] [IF &lt;condition&gt;]: &lt;effect&gt; ; &lt;effect&gt; … [ELSE: &lt;effect&gt; ; …]
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>Happens when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OPEN</code></td>
+<td>the dialog opens</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>⟳ is pressed, after the defaults and the <code>OPEN</code> events</td>
+</tr>
+<tr>
+<td><code>DATA</code></td>
+<td>the data change while the dialog is open</td>
+</tr>
+<tr>
+<td><code>CLICK b</code></td>
+<td>the button <code>b</code> is clicked</td>
+</tr>
+<tr>
+<td><code>CHANGE x</code></td>
+<td>the value of <code>x</code> changes — also when the OK of a child dialog writes in it</td>
+</tr>
+<tr>
+<td><code>CHECK c</code>, <code>UNCHECK c</code></td>
+<td>the box <code>c</code> is checked, unchecked</td>
+</tr>
+<tr>
+<td><code>SELECT x</code></td>
+<td>an item of the list <code>x</code> is chosen</td>
+</tr>
+<tr>
+<td><code>DOUBLE x</code></td>
+<td>an item of the list <code>x</code> is double-clicked</td>
+</tr>
+<tr>
+<td><code>PAGE "Options"</code></td>
+<td>the page <em>Options</em> is shown</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set x = "text"</code>, <code>set x = 95</code>, <code>set x = {y}</code>, <code>set c = true</code></td>
+<td>gives <code>x</code> a value</td>
+</tr>
+<tr>
+<td><code>toggle c</code></td>
+<td>checks or unchecks <code>c</code></td>
+</tr>
+<tr>
+<td><code>select x "item"</code>, <code>select x first</code>, <code>select x last</code></td>
+<td>chooses an item of a list</td>
+</tr>
+<tr>
+<td><code>clear x</code>, <code>default x</code></td>
+<td>empties <code>x</code>; gives it its <code>DEFAULT</code></td>
+</tr>
+<tr>
+<td><code>move a &gt; b</code>, <code>copy a &gt; b</code>, <code>remove a</code>, <code>up a</code>, <code>down a</code>, <code>all a</code></td>
+<td>the actions of the lists (<em>Buttons</em>)</td>
+</tr>
+<tr>
+<td><code>show x</code>, <code>hide x</code>, <code>enable x</code>, <code>disable x</code></td>
+<td>the look of <code>x</code> — over its rules, until ⟳</td>
+</tr>
+<tr>
+<td><code>focus x</code>, <code>page "Options"</code></td>
+<td>puts the cursor in <code>x</code>; shows a page</td>
+</tr>
+<tr>
+<td><code>message "text"</code></td>
+<td>shows a message</td>
+</tr>
+<tr>
+<td><code>help name</code>, <code>url "https://…"</code></td>
+<td>opens a help page; a link</td>
+</tr>
+<tr>
+<td><code>open b</code></td>
+<td>opens the child dialog of the button <code>b</code></td>
+</tr>
+<tr>
+<td><code>load {f}</code>, <code>load "file"</code></td>
+<td>fills the dialog from the command kept in a file</td>
+</tr>
+<tr>
+<td><code>run "command"</code></td>
+<td>runs a command of AURA: <code>run "db pschset"</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A gesture runs every event it triggers, in the order of the file</strong>: checking a box runs
+  its <code>CHECK</code> events and its <code>CHANGE</code> events.</li>
+<li><strong>No cascade</strong>: what an event writes does not run the events of what it writes.</li>
+<li><strong><code>IF</code></strong> runs the effects only when the condition is true; <strong><code>ELSE:</code></strong> runs others when it
+  is false.</li>
+<li><strong>The opening</strong>: the <code>DEFAULT</code> values, then the <code>OPEN</code> events, then the command read back
+  (<em>Reading a Command Back</em>). ⟳ does the same, then the <code>RESET</code> events.</li>
+<li><strong>The values are kept</strong> while AURA is open: <code>db summarize</code> opened again finds the dialog as
+  it was left. ⟳ and <code>clear all</code> forget them.</li>
+<li><strong><code>show</code>, <code>hide</code>, <code>enable</code>, <code>disable</code></strong> in an event give a component a look its rules do not
+  give, until ⟳; Problems warns when a rule and an event decide the same component.</li>
+</ul>
+<p><strong>Example 15 — a choice that changes the dialog.</strong> A survey estimate: the statistic is chosen
+in a list — <em>mean</em>, <em>total</em> or <em>ratio</em>. With <em>ratio</em>, the dialog changes: a field for the
+denominator appears, the variables become the numerator, and the command writes
+<code>numerator/denominator</code>. Rules do what follows the choice; events do what a gesture should
+trigger — a warning, a field cleared.</p>
+<pre><code>AURADB 2.0
+TITLE Survey estimates
+COMMAND svy: {stat}
+SIZE: 420|190
+TEXT t_stat 10 10 190 20 LABEL &quot;Statistic&quot;
+CHOICE stat 10 34 190 25 EMIT &quot;&quot;
+{
+   &quot;mean&quot;
+   &quot;total&quot;
+   &quot;ratio&quot;
+}
+TEXT t_vars 10 70 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 94 395 25 NUMERIC EMIT &quot;&quot;
+TEXT t_den 10 130 190 20 LABEL &quot;Denominator&quot;
+VARNAME den 10 154 190 25 NUMERIC EMIT &quot;&quot;
+# the look follows the statistic (rules)
+GRCOMP denom t_den den
+SHOW denom WHEN stat == &quot;ratio&quot;
+LABEL t_vars &quot;Numerator&quot; WHEN stat == &quot;ratio&quot;
+# what it writes: the variables, or numerator/denominator
+WRITE v PART main EMIT &quot;{vars}&quot; WHEN stat != &quot;ratio&quot;
+WRITE r PART main EMIT &quot;{vars}{den?/{den&#125;&#125;&quot; WHEN stat == &quot;ratio&quot;
+# conditions with a name, for the events
+CONDITION many = stat == &quot;ratio&quot; AND count(vars) &gt; 1
+CONDITION same = NOT empty(den) AND den == {vars}
+# the events: a gesture, and what it does when its condition holds
+ON OPEN IF data AND NOT svyset: message &quot;svyset the data first.&quot;
+ON CHANGE stat IF many: clear vars ; message &quot;One numerator only.&quot;
+ON CHANGE den IF same: message &quot;Another denominator.&quot; ; focus den
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_15_events</em></p>
+<p><img alt="Example 15: ratio chosen — the numerator and the denominator" src="../images/auradb/p3_ex15.png" /></p>
+<ul>
+<li><strong><code>COMMAND svy: {stat}</code></strong>: the command takes the statistic chosen: <code>svy: mean exppc size</code>,
+  <code>svy: total exppc</code>, <code>svy: ratio exppc/size</code>.</li>
+<li><strong>The rules</strong> show the denominator and rename the variables while <em>ratio</em> is chosen; back
+  to <em>mean</em>, the dialog is as before.</li>
+<li><strong><code>{den?/{den&#125;&#125;</code></strong> writes the bar only when a denominator is chosen.</li>
+<li><strong>The conditions are combined</strong>, and named once by <code>CONDITION</code>: <code>many</code> is <em>ratio</em> chosen
+  with more than one variable; <code>same</code> is a denominator equal to the numerator (<code>den ==
+  {vars}</code> compares two fields).</li>
+<li><strong><code>ON OPEN IF data AND NOT svyset</code></strong> combines two words of AURA's environment: data in
+  memory, but no survey design.</li>
+<li><strong><code>ON CHANGE stat IF many</code></strong>: with <code>exppc size</code> chosen, <em>ratio</em> clears the line and says
+  why. Choosing <em>ratio</em> with one variable does nothing: the condition is false.</li>
+</ul>
+<p><strong>Example 16 — events that set another field.</strong> A weight is a type and a variable. Many
+users choose the variable first: an event then chooses the type, <em>pweight</em>; the variable
+emptied, the type goes back to <em>(none)</em>.</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|190
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC
+TEXT t_wtype 10 130 190 20 LABEL &quot;Weight type&quot;
+CHOICE wtype 10 154 190 25 EMIT &quot;&quot;
+{
+   &quot;(none)&quot;
+   &quot;aweight&quot;
+   &quot;fweight&quot;
+   &quot;pweight&quot;
+}
+TEXT t_wvar 215 130 190 20 LABEL &quot;Weight variable&quot;
+VARNAME wvar 215 154 190 25 NUMERIC EMIT &quot;&quot;
+# the weight, written when both are chosen
+CONDITION weighted = wtype != &quot;(none)&quot; AND NOT empty(wvar)
+WRITE w PART weight EMIT &quot;{wtype}={wvar}&quot; WHEN weighted
+# a variable chosen before its type: pweight; emptied: no weight
+CONDITION notype = NOT empty(wvar) AND wtype == &quot;(none)&quot;
+ON CHANGE wvar IF notype: select wtype &quot;pweight&quot;
+ON CHANGE wvar IF empty(wvar): select wtype &quot;(none)&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_16_weights</em></p>
+<p><img alt="Example 16: weight chosen first — the type became pweight" src="../images/auradb/p3_ex16.png" /></p>
+<ul>
+<li><strong><code>select wtype "pweight"</code></strong> chooses an item of the list, as a click would; the command
+  becomes <code>regress exppc size [pweight=weight]</code>.</li>
+<li><strong>A type chosen first stays</strong>: with <em>aweight</em> chosen, then <code>weight</code>, the condition <code>notype</code>
+  is false, and the dialog writes <code>[aweight=weight]</code>.</li>
+<li><strong>Two events of one gesture</strong>, <code>ON CHANGE wvar</code>, with conditions that cannot both be true:
+  each acts in its case. An <code>ELSE</code> would not do here — it would also run when a type is
+  already chosen, and undo it.</li>
+<li><strong><code>WRITE … WHEN weighted</code></strong> writes the weight only when both are chosen: a type without a
+  variable writes nothing.</li>
+</ul>
+<p>The Events window writes these lines without typing them (Part 2, <em>The Events Window</em>).</p>
+<h3 id="buttons">Buttons</h3>
+<p>A button acts. <code>ACTION</code> gives what it does, the short way; an <code>ON CLICK</code> event does the same,
+and more — with a condition, an <code>ELSE</code>, values set. In Example 9, <code>ACTION</code> moves variables;
+in Example 14, <code>ON CLICK</code> clears a list.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>move a &gt; b</code></td>
+<td>the items chosen in list <code>a</code> go to list <code>b</code></td>
+</tr>
+<tr>
+<td><code>copy a &gt; b</code></td>
+<td>the same, the items staying in <code>a</code></td>
+</tr>
+<tr>
+<td><code>remove a</code></td>
+<td>removes the items chosen in <code>a</code>; back in the list of the data</td>
+</tr>
+<tr>
+<td><code>clear a</code></td>
+<td>empties <code>a</code></td>
+</tr>
+<tr>
+<td><code>up a</code>, <code>down a</code></td>
+<td>moves the items chosen in <code>a</code> up or down</td>
+</tr>
+<tr>
+<td><code>all a</code></td>
+<td>chooses every item of <code>a</code></td>
+</tr>
+<tr>
+<td><code>set name = value</code></td>
+<td>gives a field a value</td>
+</tr>
+<tr>
+<td><code>help name</code></td>
+<td>opens the help page <code>name</code></td>
+</tr>
+<tr>
+<td><code>url:https://…</code></td>
+<td>opens the link</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Several actions are separated by <code>;</code>, done in order: <code>ACTION "clear con; clear fac"</code>.</li>
+<li>A button with <code>CHILD name INTO field</code> opens a child dialog instead (<em>Child Dialogs</em>).</li>
+</ul>
+<h3 id="loops-forvalues-foreach">Loops: forvalues, foreach</h3>
+<p>Dialogs repeat: the same fields for two distributions, for each bracket of a schedule, for
+each of six items. A loop writes them once. In Example 17, a group box with two fields for
+each of two distributions, side by side:</p>
+<pre><code>AURADB 2.0
+TITLE Difference of means
+COMMAND dimean
+SIZE: 420|170
+# the same fields for each distribution, side by side
+forvalues i = 1/2 {
+   GROUP &quot;Distribution `i'&quot; `=10 + 205*(`i' - 1)' 10 195 150
+   TEXT t_w`i' `=20 + 205*(`i' - 1)' 40 175 20 LABEL &quot;Welfare&quot;
+   VARNAME w`i' `=20 + 205*(`i' - 1)' 64 175 25 NUMERIC
+   TEXT t_h`i' `=20 + 205*(`i' - 1)' 100 175 20 LABEL &quot;Size&quot;
+   VARNAME h`i' `=20 + 205*(`i' - 1)' 124 175 25 OPTION hsize`i'
+}
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_17_loops</em></p>
+<p>The loop is read as if these lines were written twice: the first time with <code>`i'</code> = 1, the
+second with 2. With <code>exppc</code> and <code>size</code> in each, the dialog writes
+<code>dimean exppc exppc, hsize1(size) hsize2(size)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forvalues i = 1/6 { … }</code></td>
+<td><code>i</code> from 1 to 6</td>
+</tr>
+<tr>
+<td><code>forvalues i = 0(5)20 { … }</code></td>
+<td>0, 5, 10, 15, 20; a step may go down: <code>6(-1)1</code></td>
+</tr>
+<tr>
+<td><code>foreach x in rice maize millet { … }</code></td>
+<td><code>x</code> each word in turn</td>
+</tr>
+<tr>
+<td><code>`i'</code></td>
+<td>the value of the loop, anywhere in a line: a name, a number, a text</td>
+</tr>
+<tr>
+<td><code>`=10 + 205*(`i' - 1)'</code></td>
+<td>a number computed: <code>+ - * /</code> and parentheses</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>A loop may hold anything</strong>: components, groups, rules, events, <code>WRITE</code> lines; and other
+  loops.</li>
+<li><strong>The loops are read first</strong>, before everything else.</li>
+<li><strong><code>{x}</code> in an <code>EMIT</code> is the value of the field <code>x</code></strong>, not a loop's: <code>`i'</code> and <code>{x}</code> do
+  not mix.</li>
+<li><strong>In Design</strong>, a component made by a loop does not move: it is changed in the loop (the
+  Components list marks it ↻). Problems gives the line of the file.</li>
+</ul>
+<h3 id="pages-and-groups">Pages and groups</h3>
+<p>A dialog with many fields puts them on pages, as tabs, and gathers those that go together in
+group boxes, a frame with a title. Example 18 has two pages; the second holds two group boxes,
+the first one titled by a check box.</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND summarize
+SIZE: 420|165
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+# a second page: its numbers start again from its corner
+TAB &quot;Options&quot;
+# a group box whose title is a check box
+GROUP &quot;Over groups&quot; 10 10 395 75 CHECK overon
+TEXT t_g 20 35 200 20 LABEL &quot;Group variable&quot;
+VARNAME g 20 55 200 25 OPTION over
+ENABLE t_g WHEN overon
+ENABLE g WHEN overon
+# a group box with a title only
+GROUP &quot;Display&quot; 10 95 395 60
+CHECK detail 20 120 375 25 LABEL &quot;Show details&quot; OPTION detail
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_18_pages</em></p>
+<p><img alt="Example 18: the page Options, its two group boxes" src="../images/auradb/p3_ex18.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TAB "Options"</code></td>
+<td>a new page: the components written after it are on it, until the next <code>TAB</code></td>
+</tr>
+<tr>
+<td><code>GROUP "Display" x y width height</code></td>
+<td>a group box with its title, at its place; the components written after it are in it, until the next <code>GROUP</code> or <code>TAB</code></td>
+</tr>
+<tr>
+<td><code>GROUP "Over groups" x y width height CHECK overon</code></td>
+<td>a group box whose title is a check box, <code>overon</code>: a condition of the rules; it writes nothing itself</td>
+</tr>
+<tr>
+<td><code>GROUP ""</code></td>
+<td>ends a group box: the components after it are outside</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The components before the first <code>TAB</code></strong> are on the page <em>Main</em>. The pages come in the
+  order written.</li>
+<li><strong>A group box does not move its components</strong>: their numbers are counted from the corner of
+  the page, as the others; the box is drawn at its own place.</li>
+<li><strong>A name is one per dialog</strong>, whatever its page.</li>
+<li><strong>What a page writes does not depend on the page</strong>: a component writes in its part from any
+  page, shown or not; a component hidden or disabled by a rule does not.</li>
+<li>A <code>GROUP</code> line takes <code>FILL</code> and <code>LINE</code> (<em>Layout</em>).</li>
+</ul>
+<p>With <code>exppc</code>, <em>Over groups</em> checked and <code>zone</code>, and <em>Show details</em>, Example 18 writes
+<code>summarize exppc, over(zone) detail</code>. <em>Over groups</em> not checked, the group variable is grey
+and writes nothing.</p>
+<h3 id="references-pages-kept-in-a-file-taudb">References: pages kept in a file (.taudb)</h3>
+<p>Some pages are the same in many dialogs: the <em>if/in</em> page, the weights, the survey design. A
+<strong>reference</strong> keeps such a page in a file of its own, <code>name.taudb</code> (tab for auradb), and a
+dialog takes it in one line. Example 19 takes two of AURA's references:</p>
+<pre><code>AURADB 2.0
+TITLE Summary statistics
+COMMAND summarize
+SIZE: 420|120
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+CHECK detail 10 70 395 25 LABEL &quot;Show details&quot; OPTION detail
+# two pages of AURA: if/in, and the weights
+INCLUDE ifin
+INCLUDE weights
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_19_include</em></p>
+<p>With <code>exppc</code>, <code>zone == 1</code> in <em>If</em>, <em>aweight</em> of <code>weight</code> and <em>Show details</em>, it writes
+<code>summarize exppc if zone == 1 [aweight=weight], detail</code>.</p>
+<p>AURA's references:</p>
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>What it writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ifin</code></td>
+<td>the page <em>if/in</em>: a box <em>Restrict observations</em> — <em>If: (expression)</em> with <strong>Create…</strong>, <em>Obs in range</em> from … to … (<code>in 5/500</code>)</td>
+</tr>
+<tr>
+<td><code>byifin</code></td>
+<td>the page <em>by/if/in</em>: a box titled by the check box <em>Repeat command by groups</em> and its variables (<code>bysort zone:</code>), then <em>Restrict observations</em></td>
+</tr>
+<tr>
+<td><code>weights</code></td>
+<td><code>[type=variable]</code>, the type chosen in a list</td>
+</tr>
+<tr>
+<td><code>bysort</code></td>
+<td>a row: <code>bysort var:</code> before the command</td>
+</tr>
+<tr>
+<td><code>svy</code></td>
+<td><code>svy:</code> or <code>svy, subpop(…):</code> before the command</td>
+</tr>
+<tr>
+<td><code>vce</code></td>
+<td><code>vce(robust)</code>, <code>vce(cluster var)</code>, <code>vce(bootstrap)</code></td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><code>level(#)</code>, nothing at 95</td>
+</tr>
+</tbody>
+</table>
+<p>A dialog takes a reference in one of two ways; the <strong>Inject</strong> menu writes either:</p>
+<ul>
+<li><strong><code>INCLUDE name</code></strong>: one line, read as if the reference were written there. The page stays
+  as the reference is: Design shows it but does not move it, and <strong>Update code</strong> keeps the
+  line <code>INCLUDE name</code>.</li>
+<li><strong>A copy</strong>, to change: its lines are written into the dialog, with their places. A name
+  already taken gets a number (<code>cond</code> → <code>cond2</code>), in the names of the components, their rules,
+  their <code>{name}</code>, their <code>INTO</code>, <code>FILTER</code> and actions.</li>
+</ul>
+<p><strong>A reference is written as a page of a dialog</strong>, without the lines <code>AURADB</code>, <code>TITLE</code>,
+<code>COMMAND</code> and <code>SIZE</code>, and without places: AURA places its components at the width of the
+dialog that takes it, a label above its field, and <code>NEXT</code> puts one at the right of the one
+before. Its first comment line names it in the Inject menu — the words before the dash:</p>
+<pre><code># Survey Design — svy, or svy with a subpopulation, before the command
+TAB &quot;Survey&quot;
+CHECK svy LABEL &quot;Use the survey design (svyset)&quot; EMIT &quot;&quot;
+TEXT t_subpop LABEL &quot;Subpopulation (expression):&quot;
+EXPR subpop PART prefix EMIT &quot;svy, subpop({})&quot; ELSE &quot;svy&quot;
+ENABLE subpop WHEN svy
+</code></pre>
+<p>Where <code>INCLUDE name</code> looks for <code>name.taudb</code>, in this order:</p>
+<ol>
+<li>the folder of the dialog;</li>
+<li>your folders: the session's commands, the personal folder, the packages, the mounted
+   folders;</li>
+<li>AURA's references.</li>
+</ol>
+<ul>
+<li><strong>A reference of yours wins</strong> over AURA's of the same name.</li>
+<li><strong>Launch</strong> copies the references beside a dialog with it; a package ships its references in
+  its folder.</li>
+<li><strong>Making one</strong>: Inject → <em>Save This Page as a Reference</em> writes the page of the selection,
+  with its rules; File → <em>New Reference</em> starts an empty one. Problems reads a reference as a
+  page; Preview shows it.</li>
+<li><strong>Two components of the same name</strong> — one from an <code>INCLUDE</code> — are an error: <em>duplicate
+  widget name 'cond' (INCLUDE ifin writes it)</em>.</li>
+<li>A reference does not include another.</li>
+</ul>
+<h3 id="child-dialogs">Child dialogs</h3>
+<p>A <strong>child dialog</strong> is a dialog opened by a button of another one. Its OK writes what it
+writes — options — into a field of its parent, and the parent writes that field in its
+command. It is a file of its own, <code>name.caudb</code>, so several dialogs can share it. Part 1
+(Example 3) showed one; Example 20 has a child that writes two options:</p>
+<pre><code>AURADB 2.0
+TITLE Linear regression
+COMMAND regress
+SIZE: 420|165
+TEXT t_y 10 10 200 20 LABEL &quot;Dependent variable&quot;
+VARNAME y 10 34 200 25 NUMERIC
+TEXT t_x 10 70 395 20 LABEL &quot;Independent variables&quot;
+VARLIST x 10 94 395 25 NUMERIC
+# the button opens reg_opts.caudb; its OK writes into opts
+BUTTON more 10 130 120 25 LABEL &quot;Options…&quot; CHILD reg_opts INTO opts
+EDIT opts 140 130 265 25 PART options
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_20_child</em></p>
+<p>The child, <code>reg_opts.caudb</code>, beside it:</p>
+<pre><code>AURADB 2.0
+TITLE Options of regress
+CHILD
+SIZE: 320|120
+TEXT t_vce 10 10 300 20 LABEL &quot;Standard errors&quot;
+CHOICE vce 10 34 300 50 STYLE radio VERTICAL
+{
+   &quot;Default&quot;
+   &quot;Robust&quot;   EMIT &quot;vce(robust)&quot;
+}
+CHECK beta 10 90 300 25 LABEL &quot;Standardized&quot; OPTION beta
+</code></pre>
+<p>With <em>Robust</em> and <em>Standardized</em>, the child writes <code>vce(robust) beta</code> into <code>opts</code>, and the
+dialog writes <code>regress exppc size, vce(robust) beta</code>.</p>
+<ul>
+<li><strong>The button</strong>: <code>CHILD name</code> opens <code>name.caudb</code>; <code>INTO field</code> names the field that receives
+  what it writes (required).</li>
+<li><strong>The child</strong>: <code>CHILD</code> instead of <code>COMMAND</code>; its components write options only. It has its
+  own checks, rules, events, pages, and its own child dialogs.</li>
+<li><strong>Where it is</strong> — one of two places, else Problems gives an error and Launch waits:<ul>
+<li>beside the dialog that opens it (the same folder);</li>
+<li>adopted by AURA: in the personal folder, a mounted folder, a package; <code>db</code> finds it
+  from any dialog, and several dialogs share it.</li>
+</ul>
+</li>
+<li><strong>OK</strong> writes the options into the field and closes the child; <strong>Submit</strong> writes them and
+  keeps it open; <strong>Cancel</strong> changes nothing. While the child is open, its parent is frozen;
+  a second click on the button brings the child back.</li>
+<li><strong>Opened again</strong>, the child is filled from the field: what it wrote last, or what was
+  typed there.</li>
+<li><strong>Read back</strong> (<em>Reading a Command Back</em>): a field written in the options without a
+  template, as <code>opts</code>, takes the options no other component took. <code>regress exppc size,
+  vce(robust) beta</code> fills the dialog, and <code>opts</code> gets <code>vce(robust) beta</code>, which the child
+  reads back.</li>
+</ul>
+<p>In the Studio, the child is a tab next to its parent, and Insert → <em>Link a Button to a Child
+Dialog</em> writes <code>CHILD … INTO …</code> (Part 2, <em>A Dialog and Its Child Dialogs</em>).</p>
+<h3 id="tables">Tables</h3>
+<p>A <strong>table</strong> is rows of the same fields, a column of one kind each: the brackets of a price
+schedule, the sectors of a benefit incidence. Example 21 asks for the brackets of a schedule,
+as many as <em>Number of brackets</em> says:</p>
+<pre><code>AURADB 2.0
+TITLE Price schedule
+COMMAND pschset {name}
+SIZE: 420|250
+TEXT t_name 10 10 190 20 LABEL &quot;Name of the schedule&quot;
+EDIT name 10 34 190 25 DEFAULT &quot;psch1&quot; EMIT &quot;&quot;
+TEXT t_nb 215 10 190 20 LABEL &quot;Number of brackets&quot;
+SPIN nb 215 34 70 25 MIN 1 MAX 6 DEFAULT &quot;3&quot; EMIT &quot;&quot;
+# as many rows as nb says; each column joined into a part
+TABLE br 10 70 395 170 ROWS nb MAX 6 ROWLABEL &quot;Bracket {i}:&quot;
+{
+   COLUMN max EDIT LABEL &quot;Up to&quot; NUMBER PART bounds LAST &quot;and more&quot;
+   COLUMN tariff EDIT LABEL &quot;Tariff&quot; NUMBER PART prices
+}
+WRITE b PART options EMIT &quot;{bounds?bounds({bounds})}&quot;
+WRITE p PART options EMIT &quot;{prices?prices({prices})}&quot;
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_21_table</em></p>
+<p><img alt="Example 21: three brackets, the last one &quot;and more&quot;" src="../images/auradb/p3_ex21.png" /></p>
+<p>With 100 and 200 as the bounds, 0.1, 0.2 and 0.3 as the tariffs, it writes
+<code>pschset psch1, bounds(100 200) prices(0.1 0.2 0.3)</code>.</p>
+<p><strong>The table line</strong> is <code>TABLE name x y width height</code>, then:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ROWS 6</code></td>
+<td>six rows</td>
+</tr>
+<tr>
+<td><code>ROWS nb MAX 6</code></td>
+<td>as many rows as the field <code>nb</code> says, six at most</td>
+</tr>
+<tr>
+<td><code>ROWLABEL "Bracket {i}:"</code></td>
+<td>the text left of each row; <code>{i}</code> is its number (without it: no row labels)</td>
+</tr>
+<tr>
+<td><code>ROWHEIGHT 25</code></td>
+<td>the height of a row, in points (25)</td>
+</tr>
+<tr>
+<td><code>GAP 5</code></td>
+<td>the space between two rows (5)</td>
+</tr>
+<tr>
+<td><code>HEADER 20</code></td>
+<td>the height of the titles of the columns (20; <code>HEADER 0</code>: no titles)</td>
+</tr>
+<tr>
+<td><code>LABELWIDTH 85</code></td>
+<td>the width of the row labels (else that of the longest)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>A column</strong> is <code>COLUMN name KIND LABEL "title"</code> and the attributes of a component of that
+kind — <code>EDIT</code>, <code>VARNAME</code>, <code>VARLIST</code>, <code>CHOICE</code> (its choices between braces under it), <code>CHECK</code>,
+<code>SPIN</code>, <code>EXPR</code>, <code>FILE</code>, <code>COLOR</code>, <code>TEXT</code>, <code>BUTTON</code>, <code>HYPERLINK</code>. <code>LABEL</code> is the title of the
+column.</p>
+<ul>
+<li><strong><code>{i}</code></strong> — or <code>`i'</code> — is the number of the row in the attributes: <code>OPTION frq{i}</code> writes
+  <code>frq1(…) frq2(…)</code>; <code>DEFAULT "`=100*`i''"</code> gives 100, 200, 300.</li>
+<li><strong><code>WIDTH 2</code></strong>: the share of a column in the width (1 by default); a column hidden leaves its
+  width to the others.</li>
+<li><strong><code>LAST "and more"</code></strong>: in the last row, its cell shows that text and writes nothing — the
+  bound of the last bracket.</li>
+<li><strong>Its place</strong> holds the titles and the rows. More rows than it shows: the rows scroll in it.
+  Fewer: the place stays, and what is below does not move.</li>
+</ul>
+<p><strong>What it writes.</strong> Each cell is a component of its own: it writes, is checked and is read
+back as any other. Cell by cell, <code>OPTION frq{i}</code> writes <code>frq1(x) frq2(y)</code>. A column joined,
+<code>PART prices</code>, puts the values of the column in <code>{prices}</code>, in the order of the rows; read
+back, <code>prices(1 2 3)</code> fills three rows, and the field of <code>ROWS nb</code> takes 3.</p>
+<p>In conditions, rules and templates:</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>br[2, tariff]</code></td>
+<td>a cell</td>
+</tr>
+<tr>
+<td><code>br[., tariff]</code></td>
+<td>a column — as a <code>GRCOMP</code>: <code>allfilled(br[., tariff])</code>, <code>SHOW br[., max] WHEN …</code></td>
+</tr>
+<tr>
+<td><code>br[2, .]</code></td>
+<td>a row</td>
+</tr>
+<tr>
+<td><code>rows(br)</code></td>
+<td>the number of rows</td>
+</tr>
+<tr>
+<td><code>SHOW br[i, tariff] WHEN rows(br) &gt; i</code></td>
+<td>a rule for each row, <code>i</code> its number</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A table hidden hides its cells: they write nothing.</li>
+<li>In Design, the table is moved and sized as a whole; a click on a cell chooses the table.
+  What a cell writes is changed in its <code>COLUMN</code> line. Problems names a cell as the code
+  writes it: <code>br[i, tariff]</code>.</li>
+</ul>
+<h3 id="layout-cells-and-colours">Layout: cells and colours</h3>
+<p>Each component is at its numbers, counted from the corner of the page. A page can also be
+divided into <strong>cells</strong>: then the numbers of a component count from the corner of its cell,
+and a block of components moves with its cell. Example 22 has two columns, a distribution in
+each, the second coloured:</p>
+<pre><code>AURADB 2.0
+TITLE Difference of means
+COMMAND dimean
+SIZE: 420|120
+# two columns; each line in a column starts with C1: or C2:
+COLS(50,50)
+C1: GROUP &quot;Distribution 1&quot; 0 0 195 95
+C1: TEXT t_w1 10 30 175 20 LABEL &quot;Welfare&quot;
+C1: VARNAME w1 10 54 175 25 NUMERIC
+# FILL colours the box inside its frame, LINE its frame
+C2: GROUP &quot;Distribution 2&quot; 0 0 195 95 FILL &quot;#fdf3e1&quot; LINE &quot;#d39b2a&quot;
+C2: TEXT t_w2 10 30 175 20 LABEL &quot;Welfare&quot;
+C2: VARNAME w2 10 54 175 25 NUMERIC
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_22_cells</em></p>
+<p><img alt="Example 22: two cells, the second box coloured" src="../images/auradb/p3_ex22.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COLS(2)</code></td>
+<td>2 columns of the same width: <code>C1</code>, <code>C2</code></td>
+</tr>
+<tr>
+<td><code>COLS(50,25,25)</code></td>
+<td>3 columns of 50, 25 and 25 %</td>
+</tr>
+<tr>
+<td><code>ROWS(20,60,20)</code></td>
+<td>3 rows: <code>R1</code>, <code>R2</code>, <code>R3</code></td>
+</tr>
+<tr>
+<td><code>C2: ROWS(50,50)</code></td>
+<td>the cell <code>C2</code> divided in two rows: <code>C2.R1</code>, <code>C2.R2</code></td>
+</tr>
+<tr>
+<td><code>C2: VARNAME w2 …</code></td>
+<td>a component (or a <code>GROUP</code>) in the cell <code>C2</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A line of <code>ROWS</code> or <code>COLS</code> divides the page it is on; after a <code>TAB</code>, that page.</li>
+<li><strong><code>FILL "#rrggbb"</code></strong> colours the background of a component, or of a group box inside its
+  frame; the labels and boxes in it take that colour, and their text is dark or light so that it
+  can be read on it. <strong><code>LINE "#rrggbb"</code></strong> colours its frame.</li>
+<li><strong>Without them</strong>, a dialog has the look of AURA's own boxes, light or dark as the main window:
+  nothing is written for it. A colour written stays the same in both.</li>
+<li>In Design, the cells are drawn in dotted lines, with their names.</li>
+</ul>
+<h3 id="reading-a-command-back">Reading a command back</h3>
+<p>A dialog can be filled from a command: the link <em>run in dialog box</em> under the examples of a
+help page opens the dialog with the example in it. Nothing is written in the code for this:
+what each component writes is enough to read it back.</p>
+<ol>
+<li>The command is cut into its parts: prefix, command, main, <code>if</code>, <code>in</code>, weight, options.</li>
+<li>Each component takes its value by finding what it writes in its part, in the order of
+   the code: a list with <code>EACH "i.{}"</code> takes the <code>i.</code> names, a <code>CHECK</code> its word, a <code>CHOICE</code>
+   the choice whose <code>EMIT</code> is there, an option its value between the parentheses.</li>
+<li>The dialog writes the command again. When it gets back the command it read (spaces and
+   the order of the options apart) <strong>and its checks pass</strong>, the reading succeeded, and the
+   help page offers the link. Otherwise it offers none: a dialog half filled, or one OK would
+   refuse, would mislead.</li>
+<li>A component that writes nothing in this command — the range of <code>in</code> when its box is not
+   checked — shows its <code>DEFAULT</code>, ready for the user who checks the box.</li>
+</ol>
+<p>Example 12 reads <code>regress exppc size, vce(cluster psu) beta</code>: <code>y</code> takes <code>exppc</code>, <code>x</code> takes
+<code>size</code>, <code>vce</code> <em>Cluster</em>, <code>cv</code> <code>psu</code>, <code>beta</code> is checked. It does not read
+<code>regress exppc size, level(90)</code>: no component writes <code>level()</code>, so the command written again
+would not be the one read.</p>
+<ul>
+<li>A term the lists cannot hold (<code>ib4.dept</code>, <code>c.tenure##i.dept</code>) is read by a field placed
+  after them in the main part (<code>EDIT other PART main</code>); else the command gets no link.</li>
+<li>A weight is <code>[type=variable]</code> after a space: the subscript of <code>wage[_n-1]</code> is part of the
+  expression.</li>
+</ul>
+<h3 id="debugging-a-dialog">Debugging a dialog</h3>
+<p>A dialog can go wrong in two ways: its code does not say what you meant — a name misspelt, a
+rule on a component that does not exist, two events that contradict each other — or it says
+it, but the dialog does not write the command you expect. The Studio has a tool for each:
+<strong>Problems</strong> reads the code as you type it; <strong>Preview</strong> and its panel <strong>State</strong> show what the
+dialog holds and writes; <strong>Launch</strong> runs it in AURA.</p>
+<p><strong>Problems — Example 23.</strong> A dialog written with four faults, on purpose:</p>
+<pre><code># Example 23: a dialog with faults, on purpose
+AURADB 2.0
+TITLE Faults
+COMMAND summarize
+SIZE: 420|130
+TEXT t_vars 10 10 395 20 LABEL &quot;Variables&quot;
+VARLIST vars 10 34 395 25 NUMERIC
+CHECK detail 10 70 190 25 LABEL &quot;Show details&quot; OPTION detail
+BUTTON go 285 100 120 25 LABEL &quot;Go&quot;
+# the same name twice
+CHECK detail 215 70 190 25 LABEL &quot;Again&quot;
+# a rule on a component that does not exist
+SHOW detials WHEN NOT empty(vars)
+# one gesture, one condition, two answers
+ON CHECK detail: set vars = &quot;exppc&quot;
+ON CHECK detail: set vars = &quot;size&quot;
+# a condition that is never true
+ON CLICK go IF count(vars) &gt; 5 AND count(vars) &lt; 2: clear vars
+</code></pre>
+<p><em>In AURA: Dialog Studio, File → Open Example, 3_23_faults</em></p>
+<p><img alt="Problems under the code: two errors, two warnings, each with its line" src="../images/auradb/p3_faults.png" /></p>
+<ul>
+<li><strong>Errors</strong> (⛔) are lines that do not say anything that can run: Launch waits until they are
+  corrected.</li>
+<li><strong>Warnings</strong> (⚠) are lines that run, but probably not as meant: Launch does not wait.</li>
+<li>A double click on a problem puts the cursor on its line; the status bar gives the count, a
+  click goes to the first.</li>
+<li><strong>When the code does not read</strong>, the dialog stays as it was until the line is corrected.</li>
+<li><strong>A component without its place</strong>, in a file opened in the Studio, gets the place AURA
+  gives it, written in its line: the Studio repairs it at the opening.</li>
+</ul>
+<p>What Problems checks:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>error</td>
+<td>a line that is not a statement; no <code>AURADB</code> line; no <code>COMMAND</code> (or <code>CHILD</code>); no <code>SIZE</code>; a choice block not closed</td>
+</tr>
+<tr>
+<td>error</td>
+<td>a component without its place, or with <code>POS</code> and <code>SIZE</code> instead of its four numbers; a <code>LABEL</code> on the line of a field</td>
+</tr>
+<tr>
+<td>error</td>
+<td>a word that is not an attribute, an attribute without its value, a quote not closed; a word of <code>COMMAND</code> that is neither a name, a number nor a <code>{name}</code></td>
+</tr>
+<tr>
+<td>error</td>
+<td>two components with the same name; a <code>WRITE</code> named as a component</td>
+</tr>
+<tr>
+<td>error</td>
+<td><code>OPTION</code> and <code>EMIT</code> on the same component; a <code>{name}</code> in a <code>WRITE</code> that names nothing</td>
+</tr>
+<tr>
+<td>error</td>
+<td>an action or an effect that is not known; an event that names a component that does not exist; a trigger or an effect that does not go with its component (<code>ON CLICK</code> of a check box)</td>
+</tr>
+<tr>
+<td>error</td>
+<td>two events with the same trigger and the same condition and two answers; two rules <code>LABEL</code>, <code>ITEMS</code>, <code>PLACE</code> or <code>SIZE</code> with the same condition and two answers</td>
+</tr>
+<tr>
+<td>error</td>
+<td>an <code>ITEMS</code> that names an item not among the choices; a <code>select</code> of an item not offered</td>
+</tr>
+<tr>
+<td>error</td>
+<td>an <code>INCLUDE</code> of a reference not found; a reference that includes another</td>
+</tr>
+<tr>
+<td>error</td>
+<td>a <code>CHILD</code> button without <code>INTO</code>, or an <code>INTO</code> that names nothing; a child dialog neither beside the dialog nor adopted by AURA; a child dialog with the name of one of AURA's; a component of a child dialog that writes elsewhere than in the options</td>
+</tr>
+<tr>
+<td>error</td>
+<td>a <code>FROM</code> that is not a source; <code>SAVE</code> on something else than a <code>FILE</code></td>
+</tr>
+<tr>
+<td>warning</td>
+<td>a rule or a <code>REQUIRE</code> that names a component that does not exist; an <code>EMIT</code> or a <code>COMMAND</code> whose <code>{name}</code> names nothing</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>a <code>PART</code> of your own that no template reads: the component writes nowhere; a <code>FROM</code> field that does not choose a dataset</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>an event that never happens (its condition is never true); an event written twice; two events of one gesture that can happen together and contradict each other</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>what an event writes, expected to run another event: an event never runs another</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>a rule and an event that decide the same component (<code>SHOW</code> and <code>hide</code>)</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>an attribute written twice on a line (the last is used); an attribute that does nothing on its component (<code>EACH</code> on a field, <code>EMPTY</code> on a <code>VARNAME</code>…)</td>
+</tr>
+<tr>
+<td>warning</td>
+<td>a component written beyond <code>SIZE</code> (the dialog grows to show it); a component outside the cells of a page divided by <code>ROWS</code>/<code>COLS</code></td>
+</tr>
+<tr>
+<td>warning</td>
+<td>a <code>CHOICE</code> or <code>LISTBOX</code> without choices; a statement of an earlier version (Part 4)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The panel State</strong>, under the command in Preview (a click on its title opens it), lists each
+component: its value, whether it is shown, whether it can be used, and the items its list
+offers. It answers most questions about a dialog that does not write what you expect.</p>
+<p><img alt="Example 12 in Preview, OLS chosen: the cluster variable not shown, Standardized not enabled" src="../images/auradb/p3_state.png" /></p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A field filled, but not in the command</td>
+<td>State: is it shown and enabled? A component hidden or grey writes nothing. Its line: <code>EMIT ""</code>, <code>HIDEDEFAULT</code> with its default, a <code>WRITE</code> that does not name it</td>
+</tr>
+<tr>
+<td>A value written in the wrong place</td>
+<td>Its <code>PART</code>; the order of the lines in that part</td>
+</tr>
+<tr>
+<td>A rule that does not act</td>
+<td>State: the values its condition reads; a name misspelt is a warning in Problems</td>
+</tr>
+<tr>
+<td>An event that does nothing</td>
+<td>Its trigger: <code>CHECK</code> happens when the box is checked, not when it is unchecked; its <code>IF</code>; an event never runs another</td>
+</tr>
+<tr>
+<td>A list with nothing in it</td>
+<td><code>FROM</code>: in Preview, the lists from AURA are empty; Launch fills them</td>
+</tr>
+<tr>
+<td>OK refuses</td>
+<td>The message names the field: its <code>REQUIRED</code>, <code>NUMBER</code>, <code>MIN</code>, <code>MAX</code>, a <code>REQUIRE</code></td>
+</tr>
+<tr>
+<td>The command fails in AURA</td>
+<td>Launch shows the error in Results: the dialog wrote what it was told; the command did not accept it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Launch</strong> runs the dialog in AURA with the data of the session: its OK runs the command, and
+what AURA says goes to Results. It is the last test: the command itself, on real data.</p>
+<h3 id="from-python">From Python</h3>
+<p>AURA's code and a module can read and use a dialog without opening it:</p>
+<pre><code>from auradb import parse, generate_command, fill_state, build_dialog, emit
+spec = parse(text)                        # the code → a spec
+cmd = generate_command(spec, state)       # a spec and {name: value} → the command
+state = fill_state(spec, cmd)             # a command → the values, or None
+dlg = build_dialog(text, parent, variables=[&quot;income&quot;, &quot;size&quot;])   # the dialog (Tk)
+dlg.preset_from_command(cmd)              # fills the dialog from a command
+text = emit(spec)                         # a spec → the code
+</code></pre>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../../commands.html">Command reference</a><a href="../../learn.html#guides">Guides</a><a href="../../learn.html#manuals">Manuals</a><a href="../../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../../about.html">About</a><a href="../../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!-- title: Data management — AURA | description: Several datasets open at once: merge, reshape, collapse, by groups, labels, formats, from and to Stata, SPSS, SAS and Excel. | nav: features | tabs: features | tab: data | out: features/data.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Data management</p>
+      <h1>Several datasets open at once, in one workspace</h1>
+      <p>Open Stata, SPSS, SAS, Excel and CSV files; keep several datasets in the Workspace and switch between them. <span class="k">merge</span>, <span class="k">reshape</span> and <span class="k">collapse</span> put their result in place of the active dataset, or in a new one with <span class="k">wsn(name)</span>, the original kept. Labels, value labels, formats, notes and the survey design travel with the data, to a Stata file and back.</p>
+      <pre class="code">use "bkf98I.dta"
+bysort zone: summarize exppc size
+egen mean_exp = mean(exppc), by(zone)
+label variable mean_exp "Mean spending in the zone"
+tabstat exppc size, by(zone) stats(mean sd p50)</pre>
+    </div>
+    <img src="{{root}}images/data-editor.png" alt="The data editor on a household survey: variables with their value labels." loading="lazy">
+  </div>
+</section>

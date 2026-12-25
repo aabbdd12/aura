@@ -1,0 +1,94 @@
+<!-- title: 4. Versions — AURADB Reference — AURA | description: The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them. | nav: learn | out: docs/auradb-reference/04_versions.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l2" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l2" href="03_the_language.html">3. The Language</a>
+<a class="l2 on" href="04_versions.html">4. Versions</a>
+<a class="l3" href="#files-without-places">Files without places</a>
+<a class="l3" href="#statements-of-10">Statements of 1.0</a>
+<a class="l2" href="05_more_examples.html">5. More Examples</a>
+<a class="l2" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="4-versions">4. Versions</h2>
+<p>The number after <code>AURADB</code>, on the first line of a file, is the version of AURA the dialog is
+written for. The Studio writes the one of the AURA it belongs to. This reference describes
+<code>AURADB 2.0</code>. A dialog written for an earlier AURA still opens:</p>
+<table>
+<thead>
+<tr>
+<th>First line</th>
+<th>Written with</th>
+<th>In AURA 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AURADB 1.2</code></td>
+<td>AURA 1.8</td>
+<td>the same language as 2.0: nothing to change</td>
+</tr>
+<tr>
+<td><code>AURADB 1.0</code></td>
+<td>AURA 1.3 to 1.7</td>
+<td>opens as before; the Studio writes the places of its components</td>
+</tr>
+<tr>
+<td><code>AURADB 0.3</code></td>
+<td>AURA 1.0 to 1.2</td>
+<td>the same as 1.0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="files-without-places">Files without places</h3>
+<p>A file of <code>AURADB 1.0</code> (or <code>0.3</code>, before AURA 1.3) has no places: AURA placed its components
+itself, a label left of or above its field. AURA still opens it and places it as before. When
+the Studio opens it, it writes the version 2.0 in its lines, and the dialog looks exactly the
+same:</p>
+<ul>
+<li>the line <code>AURADB 2.0</code>, and the size the dialog had (<code>SIZE: W|H</code>);</li>
+<li>the place of each component after its name, and of each group box after its title;</li>
+<li><code>POS</code> and <code>SIZE</code> of a component turned into its four numbers; <code>NEXT</code> and <code>LABELS</code> dropped;</li>
+<li>the <code>LABEL</code> of a field written as a line of its own, <code>TEXT t_&lt;name&gt; … LABEL "…"</code>;</li>
+<li>a <code>VARLIST</code> of 1.0 kept a list box (<code>STYLE listbox</code>).</li>
+</ul>
+<p>The conversion is one step of Undo, and is not a change until <strong>Save</strong>: closing without
+saving leaves the file as it was. Comments and the order of the lines are kept. AURA's own
+files (read-only) are not converted.</p>
+<h3 id="statements-of-10">Statements of 1.0</h3>
+<p>A few statements of 1.0 are ready-made blocks or older forms. They still work; a new dialog is
+written with the statements of this reference (the Studio's Insert and Inject write them so):</p>
+<table>
+<thead>
+<tr>
+<th>1.0 statement</th>
+<th>Written today with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VARSELECT</code></td>
+<td>a list of the data, two <code>EMPTY</code> lists and their buttons (Part 3, <em>Lists of Variables</em>)</td>
+</tr>
+<tr>
+<td><code>INJECT ifin</code>, <code>by</code>, <code>weights</code></td>
+<td>the references <code>ifin</code>, <code>bysort</code>, <code>weights</code>, included or copied (Part 3, <em>References</em>)</td>
+</tr>
+<tr>
+<td><code>WHEN &lt;condition&gt;: show a ; hide b ; set f = true</code> and <code>BOOLEANS:</code></td>
+<td>rules (<code>SHOW</code>, <code>ENABLE</code>) and events (<code>ON … : set …</code>)</td>
+</tr>
+<tr>
+<td><code>ACTION "commit:&lt;region&gt;"</code>, <code>"release:&lt;region&gt;"</code></td>
+<td>a child dialog (Part 3, <em>Child Dialogs</em>)</td>
+</tr>
+</tbody>
+</table>
+<p><code>INJECT weights</code> offers the weights the command takes: those of the module's <code>args()</code>, or of
+AURA's own command.</p>
+</article>
+</div>

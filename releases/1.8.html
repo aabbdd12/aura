@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA 1.8 — release notes</title>
+<meta name="description" content="What each AURA release added and corrected.">
+<link rel="icon" type="image/svg+xml" href="../images/aura-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=ba39e1b735">
+
+</head>
+<body>
+
+<div class="announce" id="announce">
+  <div class="wrap">
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../release-notes.html#v2.0">See what's new &rarr;</a>
+    <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+    <nav class="main" id="menu" aria-label="Main">
+      <ul>
+        <li><a class="top-link" href="../features.html">Features</a>
+          <div class="drop">
+            <a href="../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+          </div></li>
+        <li><a class="top-link" href="../packages.html">Packages</a>
+          <div class="drop">
+            <a href="../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../packages/more.html">More packages<small>Install, update, publish your own</small></a>
+          </div></li>
+        <li><a class="top-link on" href="../learn.html">Learn</a>
+          <div class="drop">
+            <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
+            <a href="../commands.html">Command reference<small>Every command, searchable</small></a>
+            <a href="../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
+            <a href="../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
+            <a href="../release-notes.html">Release notes</a>
+          </div></li>
+        <li><a class="top-link" href="../download.html">Download</a></li>
+        <li><a class="top-link" href="../about.html">About</a>
+          <div class="drop">
+            <a href="../about.html">The project</a>
+            <a href="../about.html#cite">How to cite</a>
+            <a href="../about.html#licence">Licence</a>
+            <a href="../about.html#contact">Report a problem</a>
+          </div></li>
+      </ul>
+    </nav>
+    <button class="burger" type="button" aria-label="Menu" aria-controls="menu"
+            onclick="document.getElementById('menu').classList.toggle('open')">&#9776;</button>
+    <a class="btn btn-gold btn-small" href="../download.html">Download</a>
+  </div>
+</header>
+
+<main>
+<nav class="tabs" aria-label="Pages"><div class="wrap"><a href="../release-notes.html">2.0</a><a href="../releases/1.8.html" class=on aria-current=page>1.8</a><a href="../releases/1.7.html">1.7</a><a href="../releases/1.6.html">1.6</a><a href="../releases/1.5.html">1.5</a><a href="../releases/1.41.html">1.41</a><a href="../releases/1.4.html">1.4</a><a href="../releases/1.3.html">1.3</a><a href="../releases/1.2.html">1.2</a><a href="../releases/1.1.html">1.1</a><a href="../releases/1.02.html">1.02</a><a href="../releases/1.01.html">1.01</a><a href="../releases/1.0.html">1.0</a></div></nav>
+<section class="block">
+  <div class="wrap" style="max-width:960px">
+<article class="release" id="v1.8">
+    <div class="rel-head">
+      <h2>AURA 1.8</h2>
+      <span class="rel-date">Released 14/12/2026</span>
+      <a class="rel-dl" href="https://github.com/aabbdd12/aura/releases/tag/v1.8">Download 1.8 &rarr;</a>
+    </div>
+
+    <h3>Learn AURA</h3>
+    <ul>
+      <li><b>AURA Learning</b>, a course on AURA's website: 62 short sessions, in English and in French — narrated pages with pictures of AURA, questions, and an exercise to do in AURA.</li>
+      <li><b>The User Guide is rewritten</b>, in 18 chapters, and <b>the Developer Guide</b>, in 19. They open in a window of their own, the <b>AURA Guide</b>: one page per chapter, the contents of the whole guide on the left, <b>Display All</b> for the whole guide in one page, <b>Print</b> and <b>File &rarr; Export as PDF</b> laid out as a book.</li>
+      <li><b>The examples of both guides come with AURA:</b> <b>Help &rarr; Examples of the User Guide</b> (or of the Developer Guide) copies them into your AURA folder and opens them; every script runs to its end.</li>
+      <li><b>The help pages:</b> their examples are numbered; more of them open in their command's dialog box (<b>run in dialog box</b>); <code>help errors</code> lists the error codes and what they mean; the help window has a zoom.</li>
+      <li><code>sysuse</code> opens the datasets that come with AURA, by name; <code>sysuse list</code> lists them, with their labels.</li>
+    </ul>
+
+    <h3>Working in AURA</h3>
+    <ul>
+      <li><b>The Command window colours what you type</b> — the command, its options, <code>if</code> and <code>by</code>, texts, macros — and <b>suggests</b> in grey the command, the variable, the option or the function that fits (Tab accepts, Ctrl+Space lists them). <b>Tab</b> completes a name.</li>
+      <li><b>Loops and blocks typed or pasted</b> line by line in the Command window wait for their closing brace, then run; <code>input &hellip; end</code> typed line by line is checked line by line.</li>
+      <li><b>The Edit menu:</b> Copy, Copy As Rich Text, Paste and Select All on the window that has the focus; <b>Find in Results</b> (Ctrl+F, F3); <b>Edit &rarr; Preferences</b>.</li>
+      <li><b>General Preferences:</b> the look of each window — theme, fonts, panels —, the folder AURA opens in, the folder of new module projects; kept for the next sessions. <b>Session Settings</b> (<code>db set</code>): the settings of <code>set</code> in one box; a switch on each row keeps it for the next sessions. <code>set &hellip;, permanently</code> for more settings.</li>
+      <li><b>Tables for an article:</b> a right click on the Results window copies a table — or the selection, or everything — as rich text for Word, or saves it as <code>.rtf</code>, <code>.xlsx</code>, <code>.tex</code>, <code>.html</code>, <code>.csv</code> or <code>.md</code>. <code>tabstat &hellip;, export()</code> does the same from a command; <code>esttab</code> and <code>estimates table</code> also write <code>.xlsx</code>.</li>
+      <li><b>The Script Editor:</b> a <b>Folder</b> panel showing the working folder; a <b>RESULTS</b> panel with what the script showed; the matching bracket; <b>Wrap Long Lines</b>. <code>do script arguments</code> runs a script from the Command window. A script that stops gives its line as it ran, its macros replaced.</li>
+      <li><b>The Data Editor:</b> type in a cell to change it; numbers, texts, labelled values and dates in their own colours.</li>
+      <li><b>The Workspace:</b> a file already open is opened again in its place; AURA asks before closing on data not saved anywhere; <b>File &rarr; Open Recent</b>.</li>
+      <li><b>The dialog boxes are redrawn</b>, AURA's and DAAP's: one look, fields that line up, a fixed size that shows all of their content.</li>
+    </ul>
+
+    <h3>Data</h3>
+    <ul>
+      <li><b>Importing a text file:</b> a window shows what AURA found — separator, decimal comma, accents, the first line —, the file as it is, the data as they will be read, and the lines to look at; <code>import</code> gets <code>decimal()</code>, <code>numeric()</code>, <code>missing()</code>, <code>skip()</code>, <code>names()</code>, <code>keep()</code>; a column written year-month-day is read as dates.</li>
+      <li><b>Labels:</b> <code>label define</code> with <code>add</code>, <code>modify</code> or <code>replace</code>; <code>label values</code> on several variables; <code>labelbook</code> and <code>numlabel</code>; <code>list</code> shows the labels, <code>describe</code> the value labels and the formats.</li>
+      <li><b>Dates:</b> <code>date()</code> and <code>daily()</code> with their masks; a date plus a number is a later date, and two dates subtract to a number of days.</li>
+      <li><b>Recoding:</b> <code>recode &hellip;, generate()</code> names the new variables and labels them; <code>copyrest</code>; <code>test</code>; <code>mvdecode</code> and <code>mvencode</code>; <code>destring</code> and <code>tostring</code> with <code>generate()</code> and <code>prefix()</code>.</li>
+      <li><b>Combining:</b> <code>append</code> with <code>keep()</code>, <code>force</code>, <code>generate()</code>, <code>update()</code>, and from files or the Workspace; <code>merge</code> with <code>keep()</code> and <code>assert()</code> on the codes, by row number (<code>_n</code>), all the pairs of a many-to-many key, and the codes 4 and 5 of <code>update</code>.</li>
+      <li><b>Reshaping and collapsing:</b> <code>reshape</code> checks that nothing is lost and shows what became what, and <code>reshape long</code> alone goes back; <code>collapse</code> gets <code>iqr</code>, <code>rawsum</code>, <code>percent</code>, <code>semean</code>, <code>firstnm</code> and <code>lastnm</code>.</li>
+      <li><b>Copies and samples:</b> <code>preserve, wsn(name)</code> keeps a named copy that <code>restore name</code> brings back; <code>sample</code> draws a percentage or a count, by group, whole clusters, and gives the weights of the draw.</li>
+      <li><b><code>simulate</code></b> repeats a command — or a block of commands — and keeps its results, one row per repetition, each repetition starting from the same data.</li>
+    </ul>
+
+    <h3>Statistics</h3>
+    <ul>
+      <li><b>Tests and intervals:</b> <code>ttest</code> paired, with equal variances, and at any level; <code>ci proportions</code>; <code>spearman</code>; <code>pwcorr</code> with stars, <code>bonferroni</code> and <code>sidak</code>; <code>correlate, means</code>; <code>tabulate</code> with <code>missing</code> and <code>sort</code>.</li>
+      <li><b><code>tabstat</code></b> with two variables in <code>by()</code>, the share of each group (<code>prop</code>), one table per variable; <b><code>svy: tabstat</code></b> with the standard errors of the survey design.</li>
+      <li><b>Regression:</b> <code>regress, beta</code>; <code>regress</code> alone shows the last regression again; interactions of categorical variables coded cell by cell; <code>test</code> of equations, <code>testparm</code>, <code>accumulate</code>; <code>predict</code> with <code>stdp</code>, <code>stdf</code>, <code>pr</code> and <code>n</code>.</li>
+      <li><b><code>margins</code></b> rebuilt — over categories, at chosen values (<code>at()</code>), at the means, marginal effects (<code>dydx()</code>) —, and <b><code>marginsplot</code><b>; </b><code>contrast</code></b>, each level against the base, the mean of the levels or their weighted mean.</li>
+      <li><b>Checking a regression:</b> the plots <code>rvfplot</code>, <code>avplot</code>, <code>avplots</code>, <code>cprplot</code>, <code>acprplot</code>, <code>rvpplot</code> and <code>lvr2plot</code>; the tests <code>estat hettest</code>, <code>imtest</code>, <code>ovtest</code> and <code>vif</code>.</li>
+      <li><b>Survey data:</b> <code>svy: regress &hellip;, units(size)</code> counts persons without changing the design; <code>predict</code>, <code>margins</code> and <code>contrast</code> after <code>svy: regress</code>; <code>estat effects</code> gives the design effects; <code>coeflegend</code>.</li>
+      <li><b><code>bootstrap</code>:</b> <code>percentile</code> intervals, statistics written <code>name=expression</code>, the replications kept in a dataset (<code>wsn()</code>), <code>test</code> and <code>lincom</code> on the bootstrap variance.</li>
+      <li><b>Matrices:</b> the <b>Matrix Editor</b> (Data &rarr; Matrix Editor), each change a command in Review; <code>matrix A[i,j] =</code>; names of several words; <code>invsym</code>, <code>solve</code>, <code>kron</code>, <code>corr</code>, <code>vec</code> and more; <code>matrix accum</code>, <code>symeigen</code>, <code>svd</code>, <code>score</code>; a <code>matrix:</code> &hellip; <code>end matrix</code> block whose lines need no <code>matrix</code>; <code>matrix list</code> of a part, and of a large matrix by its corner.</li>
+    </ul>
+
+    <h3>Graphs</h3>
+    <ul>
+      <li><b><code>histogram</code> and <code>scatter</code> with <code>by()</code>:<b> one panel per group; </b><code>graph box</code><b> and </b><code>graph hbox</code></b>.</li>
+      <li><b>Layers</b> written with <code>||</code>; <b><code>lfitci</code><b> and </b><code>lowess</code></b>; markers sized by a weight.</li>
+      <li><b><code>data()</code></b>: a graph from datasets of the Workspace, without making them active — one curve, bar or panel per dataset.</li>
+      <li><b>The axis titles and the legend</b> name the variables by their labels; graphs have no default title.</li>
+      <li><b>The Graph Editor</b> shows the command as it is written, with Undo and Redo.</li>
+      <li><b><code>graph export</code></b> writes PNG or JPEG at 300 dots per inch, or at a size given in pixels, and never over an existing file without <code>replace</code>.</li>
+    </ul>
+
+    <h3>For developers</h3>
+    <ul>
+      <li><b>A module declares its command:</b> <code>@command("name", "rclass")</code>; one file may declare several commands.</li>
+      <li><b>Execute</b> (Module Editor, F5) makes the module the command of the session and runs its <b>test block</b> (<code>test:</code> &hellip; <code>end test</code>); <b>OUTPUT PY</b> shows what the module prints, <b>OUTPUT AURA</b> what AURA showed; <b>Run Tests</b> runs a file of tests.</li>
+      <li><b><code>args()</code></b> gets new option types — <code>newvarname()</code>, <code>expression()</code>, <code>required=True</code> — and factor variables; <code>a.evaluate()</code> and <code>a.condition()</code> compute an expression as AURA does; <code>a.design</code> and <code>psu_cov()</code> give the survey design and its variance; <code>draw()</code> and <code>show()</code> make a graph of the session.</li>
+      <li><b><code>aura:</code> blocks</b> take loops and conditions; a help page is written from the module, checked, and shown as you type; demos are written from the test block and run from the editor.</li>
+      <li><b>AURADB 1.2:</b> every component has its place in the code; events (<code>ON &hellip;</code>), tables (<code>TABLE</code>), child dialog boxes (<code>.caudb</code>) and reference pages (<code>.taudb</code>); the <b>Dialog Studio</b> rebuilt — Preview, Design, Events, the code beside —, and the <b>AURADB Reference</b>.</li>
+      <li><b>Packages:</b> <code>pkg new</code> writes a module, its help page and its demo; <code>pkg index</code> writes the catalogue of a repository.</li>
+      <li><b>Writing a module with AI</b> follows the same rules as the guide, and the checks compare the module, its help page and its dialog box.</li>
+    </ul>
+
+    <h3>Fixed &mdash; results that change</h3>
+    <ul>
+      <li><b>A condition stopped at its first bracket:</b> <code>if income &gt; income[_n-1]</code> was read <code>if income &gt; income</code> and kept no row, without a word.</li>
+      <li><b><code>sum()</code> gave a missing value</b> at a row where its variable was missing, instead of the running sum; with <code>if</code>, it added up all the rows. <code>max()</code> and <code>min()</code> gave a missing value as soon as one argument was missing.</li>
+      <li><b><code>replace x = x[_n-1] if &hellip;</code></b> filled one row of a run of missing values; it now goes down the rows in order.</li>
+      <li><b>Division by zero, the logarithm of zero and the like</b> are missing values, never infinite.</li>
+      <li><b><code>test a = b</code></b> tested a = 0 and b = 0.</li>
+      <li><b><code>regress, beta</code><b> did nothing; </b><code>predict, stdp</code><b> gave the prediction itself; </b><code>margins</code></b> showed the coefficients.</li>
+      <li><b><code>tabulate, chi2</code></b> of a 2 × 2 table applied a continuity correction.</li>
+      <li><b><code>ci</code> with analytic weights<b> counted the sum of the weights as the number of observations; </b><code>pwcorr</code> ignored the weights</b>.</li>
+      <li><b><code>contract</code> dropped the combinations with a missing value<b>; </b><code>expand 2.5</code></b> made 2 copies.</li>
+      <li><b><code>merge &hellip;, keep(3)</code><b> was ignored; </b><code>reshape</code><b> kept the first of two values without a word; </b><code>recast int</code></b> rounded without a word.</li>
+      <li><b><code>display r(rho)^2</code><b> gave a negative number; </b><code>e(name)</code></b> could read an older command.</li>
+      <li><b><code>svydes</code></b> counted the rows without a design in its total.</li>
+      <li><b><code>compress</code></b> could lose digits.</li>
+    </ul>
+
+    <h3>Changes to know</h3>
+    <ul>
+      <li><b>Every command checks its options:</b> an option it does not know is refused, with the nearest one, instead of being ignored.</li>
+      <li><b>A command that reads no weight refuses one</b>, and DAAP and SUBSIM take the weight of the survey design only (<code>svyset</code>).</li>
+      <li><b><code>&amp;</code>, <code>|</code> and <code>!</code> with a missing value:</b> the known part decides when it is enough (<code>1 | .</code> is 1), otherwise the result is missing. <code>x &lt; .</code> with a variable is refused: write <code>!missing(x)</code>.</li>
+      <li><b>A number written with a comma is refused:</b> in a command, no thousands separator, and a decimal point.</li>
+      <li><b><code>x &gt; 2</code> is stored as 0 and 1.</b></li>
+      <li><b>The names of AURA's commands are reserved:</b> a module cannot take the name of a built-in command.</li>
+      <li><b>A command that makes a dataset</b> — <code>collapse</code>, <code>reshape</code>, <code>merge</code>, <code>append</code>, <code>contract</code>, <code>sample</code> — puts its result in place of the active dataset; <code>wsn(name)</code> puts it in a new dataset of the Workspace instead, the active one unchanged. (<code>collapse</code> and <code>merge</code> made a new dataset by default.)</li>
+      <li><b><code>append &hellip;, generate(v)</code>:</b> the first dataset of the stack is 1, the next 2, and so on (the active dataset was 0).</li>
+      <li><b><code>destring</code> and <code>tostring</code>:</b> <code>generate()</code> gives the names of the new variables, one per variable; <code>prefix()</code> gives a prefix (<code>generate()</code> was a prefix).</li>
+      <li><b><code>recode &hellip;, generate()</code> with <code>if</code>:</b> the rows outside the condition are missing in the new variable; <code>copyrest</code> copies them.</li>
+      <li><b><code>collapse (first)</code> and <code>(last)</code></b> take the value as it is, even missing; <code>firstnm</code> and <code>lastnm</code> take the first and last non-missing.</li>
+      <li><b><code>label define</code></b> of a set that exists needs <code>add</code>, <code>modify</code> or <code>replace</code>.</li>
+      <li><b><code>replace</code></b> counts the real changes, <code>(3 real changes made)</code>; <b><code>generate</code></b> the missing values it made, and says nothing when there are none. Free software under the GNU General Public License v3.0-or-later.</li>
+    </ul>
+  </article>
+  </div>
+</section>
+<script>(function (t) { var a = t.querySelector(".on"); t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; })(document.querySelector(".tabs .wrap"));</script>
+<nav class="around" aria-label="Before and after"><div class="wrap"><a href="../release-notes.html">&larr; 2.0</a><span></span><a href="../releases/1.7.html">1.7 &rarr;</a></div></nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:22em">
+        <a class="brand" href="../index.html"><img class="mark" src="../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
+        <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
+      </div>
+      <div><h5>Product</h5><a href="../features.html">Features</a><a href="../packages.html">Packages</a><a href="../download.html">Download</a></div>
+      <div><h5>Learn</h5><a href="../commands.html">Command reference</a><a href="../learn.html#guides">Guides</a><a href="../learn.html#manuals">Manuals</a><a href="../release-notes.html">Release notes</a></div>
+      <div><h5>Project</h5><a href="../about.html">About</a><a href="../about.html#cite">How to cite</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">Licence — GPLv3</a><a href="https://github.com/aabbdd12/aura/issues">Report a problem</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
+      <span>AURA 2.0 · <a href="../release-notes.html">release notes</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function hideAnnounce() {
+    document.getElementById("announce").classList.add("gone");
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
+  }
+  try {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
+      document.getElementById("announce").classList.add("gone");
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>

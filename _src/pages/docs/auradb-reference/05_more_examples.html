@@ -1,0 +1,88 @@
+<!-- title: 5. More Examples — AURADB Reference — AURA | description: The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them. | nav: learn | out: docs/auradb-reference/05_more_examples.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l2" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l2" href="03_the_language.html">3. The Language</a>
+<a class="l2" href="04_versions.html">4. Versions</a>
+<a class="l2 on" href="05_more_examples.html">5. More Examples</a>
+<a class="l2" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="5-more-examples">5. More Examples</h2>
+<p>The examples of this reference each show one thing. The dialogs below put many together:
+most are the dialog boxes of AURA's own commands, written again in AURADB, and they write the
+same commands as the boxes of AURA. They are shipped with AURA (<code>auradb/examples</code>), and <strong>File
+→ Open Example</strong> lists them too. A click on a name opens the dialog in the Dialog Studio, as a
+copy: try it in Preview, read its code, launch it.</p>
+<table>
+<thead>
+<tr>
+<th>Dialog</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>regress_box</td>
+<td>the box of <code>regress</code>, with components only: lists filled by buttons (continuous and factor variables), the pages <em>by/if/in</em>, <em>Weights</em> and the standard errors</td>
+</tr>
+<tr>
+<td>regress_line</td>
+<td><code>regress</code> as in Stata's box: one line of independent variables with factor variables (<code>FV</code>), AURA's pages included as they are</td>
+</tr>
+<tr>
+<td>ivregress_box</td>
+<td>the method in the main part; the endogenous variables and their instruments written <code>(endog = instruments)</code></td>
+</tr>
+<tr>
+<td>generate_box</td>
+<td>a type, a name and an expression, all in the main part</td>
+</tr>
+<tr>
+<td>svymean_box</td>
+<td>the prefix <code>svy</code> with its option <code>subpop()</code>, written only when a subpopulation is given</td>
+</tr>
+<tr>
+<td>svy_box</td>
+<td><code>svy:</code> mean, total, ratio, proportion: all its changes are rules (<code>SHOW</code>, <code>ENABLE</code>, <code>LABEL</code>, <code>ITEMS</code>); the prefix <code>svy, subpop() level():</code> built in a part of its own</td>
+</tr>
+<tr>
+<td>tabstat_box</td>
+<td>check boxes made by loops and joined into <code>statistics()</code>; the groups <code>FROM groupings</code> and the variables; an export file chosen by <em>Save As</em>, written between quotes</td>
+</tr>
+<tr>
+<td>dipov_box</td>
+<td>two distributions: datasets of the Workspace (<code>FROM datasets</code>), their variables (<code>FROM d1</code>), <code>distset</code> written <code>BEFORE</code> the command; a condition that compares two fields</td>
+</tr>
+<tr>
+<td>bian_box</td>
+<td>the sectors in a <code>TABLE</code>, as many rows as a field says; the columns of a method shown by a rule on a column, the others taking their width</td>
+</tr>
+<tr>
+<td>pschset_box</td>
+<td>the brackets in a <code>TABLE</code> (the last one <em>and more</em>), its columns joined into <code>bounds()</code>, <code>prices()</code>, <code>subsidies()</code>; the structure by <code>WRITE</code>; the checks by <code>REQUIRE</code>; a <code>SIZE</code> that follows a choice</td>
+</tr>
+<tr>
+<td>events_demo</td>
+<td>an event for each kind of gesture — the opening, a box checked, a field changed, a button, a page — and a child dialog, <code>se_options.caudb</code>, whose OK is a change of its field</td>
+</tr>
+<tr>
+<td>events_conflicts</td>
+<td>events that do not agree, on purpose: Problems lists them, errors and warnings</td>
+</tr>
+<tr>
+<td>widgets</td>
+<td>every kind of component, on one page</td>
+</tr>
+<tr>
+<td>matrix_demo</td>
+<td>a <code>MATRIX</code>: a grid of numbers, written as a matrix</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>

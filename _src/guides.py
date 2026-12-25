@@ -9,6 +9,7 @@ guide in one page.
 Sources: <AURA>/docs/user_guide/*.md and docs/developer_guide/*.md, written by
 tools/build_user_guide.py and tools/build_dev_guide.py; the images of docs/images.
 The pages go to _src/pages/docs/..., which build.py turns into the site's pages.
+The AURADB reference, docs/AURADB_Reference.md, is one file: a page for each of its parts.
 """
 import html
 import os
@@ -30,6 +31,9 @@ GUIDES = (
      "The AURA Developer Guide: write your own commands as Python modules, with their "
      "results, tables, graphs, help pages, demos, dialog boxes and packages."),
 )
+REFERENCE = ("AURADB_Reference.md", "auradb-reference", "AURADB Reference",
+             "The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio "
+             "that writes and tries them.")
 OTHER = {"user_guide": "user-guide", "developer_guide": "developer-guide"}
 LINK = re.compile(r"\[([^\]]+)\]\(([\w.-]+)\.md\)")
 
@@ -80,17 +84,48 @@ def copy_images():
     return n
 
 
+def guide(folder):
+    """The text of a guide: its index, {chapter: its text}, the whole."""
+    src = os.path.join(AURA, "docs", folder)
+    read = lambda name: open(os.path.join(src, name + ".md"), encoding="utf-8").read()    # noqa: E731
+    index = read("index")
+    return index, {name: read(name) for _label, name in LINK.findall(index)}, read("all")
+
+
+def reference(name):
+    """The same, of the AURADB reference: a chapter is a "## 1. A First Dialog" and what follows
+    it.  Its links that open an example in the Dialog Studio say where the example is."""
+    text = open(os.path.join(AURA, "docs", name), encoding="utf-8").read()
+    text = re.sub(r"\[▶ Open (Example [\d.]+) in the Dialog Studio\]\(auradb:([\w.]+)\)",
+                  r"*In AURA: Dialog Studio, File → Open Example, \2*", text)
+    text = re.sub(r"\[([^\]]+)\]\(auradb:[\w.]+\)", r"\1", text)
+    text = text.replace("Under each example, a link opens it in the Dialog Studio.",
+                        "In AURA, a link under each example opens it in the Dialog Studio.")
+    text = text.replace("The link under each example (", "In AURA, the link under each example (")
+    text = text.replace("](images/", "](../images/")
+    parts, front, fenced = {}, [], False
+    now = front
+    for line in text.splitlines():
+        fenced ^= line.lstrip().startswith("```")
+        m = None if fenced else re.match(r"## (\d+)\. (.+)", line)
+        if m:
+            now = parts.setdefault(f"{int(m.group(1)):02d}_" + re.sub(r"\W+", "_", m.group(2).lower()).strip("_"), [])
+        now.append(line)
+    parts = {k: "\n".join(v).rstrip("-\n ") + "\n" for k, v in parts.items()}
+    index = "\n".join(front).rstrip("-\n ") + "\n\n" + "".join(
+        f"- [{v.splitlines()[0][3:]}]({k}.md)\n" for k, v in parts.items())
+    return index, parts, text
+
+
 def main():
     print("images:", copy_images())
-    for folder, slug, title, desc in GUIDES:
-        src = os.path.join(AURA, "docs", folder)
-        index = open(os.path.join(src, "index.md"), encoding="utf-8").read()
+    for folder, slug, title, desc in GUIDES + (REFERENCE,):
+        index, texts, whole = reference(folder) if folder.endswith(".md") else guide(folder)
         chapters = [(name, label) for label, name in LINK.findall(index)]
         heads = {}                               # chapter → (its title, its sections)
         bodies = {}
         for name, label in chapters:
-            text = open(os.path.join(src, name + ".md"), encoding="utf-8").read()
-            body, tokens = convert(text)
+            body, tokens = convert(texts[name])
             bodies[name] = links(body, "chapter")
             top = tokens[0] if tokens else {"name": label, "children": []}
             heads[name] = (html.unescape(top["name"]), [(c["id"], html.unescape(c["name"]))
@@ -117,7 +152,6 @@ def main():
             head = heads[name][0]
             write(os.path.join(OUT, slug, name + ".html"),
                   page(f"{head} — {title}", desc, f"docs/{slug}/{name}.html", nav(name, ""), bodies[name]))
-        whole = open(os.path.join(src, "all.md"), encoding="utf-8").read()
         body, _t = convert(whole)
         write(os.path.join(OUT, slug, "all.html"),
               page(title, desc, f"docs/{slug}/all.html", nav("all", ""), links(body, "chapter")))

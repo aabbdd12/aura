@@ -10,6 +10,128 @@
 
 <section class="block">
   <div class="wrap" style="max-width:960px">
+<article class="release" id="v2.0">
+    <div class="rel-head">
+      <h2>AURA 2.0</h2>
+      <span class="rel-date">Released 25/12/2026</span>
+      <a class="rel-dl" href="https://github.com/aabbdd12/aura/releases/tag/v2.0">Download 2.0 &rarr;</a>
+    </div>
+
+    <p>Scripts, modules, help pages, dialogs and data written for AURA 1.x work in 2.0 as they are.</p>
+
+    <div class="short">
+    <h3 id="in-short">In short</h3>
+    <ul>
+      <li><b>A main window that you arrange:</b> its panels move, fold, and leave for a second screen; light or dark.</li>
+      <li><b>One look for all the dialog boxes</b>, which show their command while you fill them.</li>
+      <li><b>DAAP revised from end to end:</b> the same rules for every command, a figure for every table, and the dynamics of poverty.</li>
+      <li><b>Logit, probit and poisson under the survey design.</b></li>
+      <li><b>Graphs:</b> palettes for every graph, and 3-D surfaces that you cut, turn and save.</li>
+      <li><b>You come from 1.x?</b> Your files work as they are. Read the last two parts, <i>Results that change</i> and <i>Changes to know</i>.</li>
+    </ul>
+    <nav class="subnav" aria-label="Parts"><a href="#a-new-window">A new window</a><a href="#a-new-look">A new look</a><a href="#daap">DAAP</a><a href="#statistics">Statistics</a><a href="#graphs">Graphs</a><a href="#data">Data</a><a href="#scripts">Scripts</a><a href="#for-developers">For developers</a><a href="#the-guides">The guides</a><a href="#results-that-change">Results that change</a><a href="#changes-to-know">Changes to know</a></nav>
+    </div>
+
+    <h3 id="a-new-window">A new window</h3>
+    <ul>
+      <li><b>The panels move.</b> Drag the title of Review, Workspace, Variables, Properties or Command: guides show where it will land — another side, the place of another panel with tabs, or a window of its own on a second screen.</li>
+      <li><b>The pin</b> folds a panel to a tab on the edge, to leave more room to Results; it slides out when the mouse is on its tab.</li>
+      <li><b>A menu Window</b> shows and hides the panels, puts them back at their first places, and keeps an arrangement under a name. The command <code>window</code> does the same in a script or in <code>start.aur</code>.</li>
+      <li>AURA opens as you left it, the detached panels included.</li>
+    </ul>
+    <figure><img src="images/window-panels.png" alt="" loading="lazy"><figcaption>The main window arranged: Variables and Properties as tabs at the right, Review and Workspace folded at the left.</figcaption></figure>
+
+    <h3 id="a-new-look">A new look</h3>
+    <ul>
+      <li><b>The main window is redrawn:</b> every panel has its title and its icons, gray strips between the panels change their sizes, and the panel you work in is marked. The window, its menus and its title bar follow the theme, light or dark.</li>
+      <li><b>Variables</b> has a field that filters by name or label (<code>exp*</code> for the names only) and a sign for each kind of variable: a number, a text, a date. <b>Review</b> finds a command. The line at the foot shows the survey design.</li>
+      <li><b>The Command window</b> takes a quarter of the height. Lines pasted wait there: read them, correct them, then Enter runs them all. Shift+Enter begins a new line.</li>
+      <li><b>The dialog boxes</b> — AURA's, DAAP's, SUBSIM's, DESYCO's and those made with AURADB — have the same look, light or dark, and show the command while you fill them. So do the Graph Editor, the import window, the Variables Manager and Manage Packages.</li>
+      <li><b>General Preferences</b> gives each part of the window its background, its font and its size, and has a page for the Graph Editor. The background of the dialog boxes is yours too: light, dark, a pale color or any other.</li>
+      <li>Red is only for errors: in a command, texts are purple, <code>if</code>, <code>in</code>, <code>by</code> and the weights blue.</li>
+    </ul>
+    <figure><img src="images/dialog-regress.png" alt="" loading="lazy"><figcaption>The dialog box of regress: its command is written while it is filled.</figcaption></figure>
+
+    <h3 id="daap">DAAP, the package of distributive analysis</h3>
+    <ul>
+      <li><b>One set of rules for all its commands</b>, checked against DASP 3.10: missing values (the observations left out are counted in a note), the poverty line, zero incomes, standard errors of a group (a sub-population of the survey), bandwidths, equal incomes (<code>ethic(balanced)</code>), the options accepted.</li>
+      <li><b>A figure for every table</b>, <code>dgra(#)</code>: points and their intervals, bars, squares, pies, rings, waterfalls. The figures are graphs of the session: open them in the Graph Editor, save them, merge them. <code>decgraph</code> and <code>indgraph</code> draw numbers you give, or the results of several runs.</li>
+      <li><b>The difference between two distributions</b> follows one rule in the five commands (<code>dimean</code>, <code>diprop</code>, <code>dipov</code>, <code>dineq</code>, <code>dipola</code>): two surveys, or the same units seen twice (<code>distset &hellip;, id()</code>). The table shows the three tests, the one you asked for (<code>h1()</code>) in bold with its conclusion in words.</li>
+      <li><b>The 14 commands of curves</b> give the values at the points you choose, <code>xval()</code>, with standard errors and intervals that <code>lincom</code> and <code>test</code> can read.</li>
+      <li><b>Poverty dynamics</b>, a new chapter of the manual: <code>povsp</code>, spells of poverty in a panel — how often, chronic poverty, the chance of leaving poverty or coming back; <code>povul</code>, vulnerability to poverty from one survey, with three models of the shock; <code>dtcpov</code>, chronic and transient poverty.</li>
+      <li><b><code>dompov</code> and <code>domineq</code></b> say, for each range of poverty lines or percentiles, which distribution does better, up to the end of the range.</li>
+      <li><b>More options:</b>
+        <ul>
+          <li>results by group, <code>hgroup()</code>, in more commands;</li>
+          <li>as many dimensions as you need in <code>imdpov</code>, <code>dmdafg</code> and <code>dmdafs</code>, their settings kept in variables;</li>
+          <li>for the curves: an adaptive bandwidth, <code>adapt()</code>, the points behind a curve, <code>scatter()</code>, the conditional standard deviation, the quantiles by their definition;</li>
+          <li>the three commands of targeting can compare programs with the same budget per person, <code>constam()</code> with <code>cnor(yes)</code>;</li>
+          <li><code>ungroup</code> takes the shares and the mean, and gives a table.</li>
+        </ul></li>
+      <li><b><code>quinsh</code>, <code>bian</code>, <code>imbi</code>:</b> standard errors of the shares, with the estimated quintiles counted; the benefits of all the services together.</li>
+    </ul>
+    <figure><img src="images/daap-two-years.png" alt="" loading="lazy"><figcaption>A figure of a table: the poverty headcount of each group in 1994 and in 1998, with its 95% interval.</figcaption></figure>
+
+    <h3 id="statistics">Statistics</h3>
+    <ul>
+      <li><b><code>svy: logit</code>, <code>svy: probit</code>, <code>svy: poisson</code>:</b> binary and count outcomes under the survey design, with <code>subpop()</code>, <code>units()</code>, <code>or</code>, <code>irr</code>, design effects, <code>predict</code>, <code>margins</code>, <code>contrast</code>, <code>test</code>, and a dialog box.</li>
+      <li><b><code>logit</code>, <code>probit</code>, <code>poisson</code>:</b> <code>level()</code>, <code>or</code>, <code>irr</code>; a variable that predicts the outcome perfectly is left out with its observations, and a note says so.</li>
+      <li><b><code>margins</code>:</b> marginal effects with weights, interactions and <code>at()</code>.</li>
+      <li><b><code>ivregress, first</code></b> shows the first stage; its dialog box has a page Reporting.</li>
+      <li><b>Tests</b> (<code>ttest</code>, <code>datest</code>, the differences of DAAP): the three hypotheses side by side, <i>Reject H0</i> or <i>Do not reject H0</i> in words.</li>
+    </ul>
+
+    <h3 id="graphs">Graphs</h3>
+    <ul>
+      <li><b><code>palette()</code><b> for every graph, its colors shown in the boxes and in the Graph Editor; </b><code>xlabformat()</code><b> and </b><code>ylabformat()</code></b> for the decimals of an axis; labels on several lines, with their own colors; <code>rbar</code>, bars between two values; one legend for a merged figure (<code>graphmerge &hellip;, onelegend</code>).</li>
+      <li><b>Surfaces</b> have a bar above them: the surface, its mesh, the wire frame or a map seen from above; a cut at a level; the picture as you turned it, saved as PNG, SVG, PDF, EPS or EMF. <code>mesh</code>, <code>wire</code>, <code>cut()</code> and <code>tgr()</code> choose what is shown first.</li>
+      <li>The font of the Graph Preferences holds for every graph; the names under the bars no longer touch.</li>
+    </ul>
+    <figure><img src="images/graph-3d.png" alt="" loading="lazy"><figcaption>A surface, its mesh and a cut, with the bar that chooses what is shown and saves the picture.</figcaption></figure>
+
+    <h3 id="data">Data</h3>
+    <ul>
+      <li><b>A <code>.dta</code> file keeps the survey design and the notes</b>, in both directions with Stata; a <code>.sav</code> file keeps the notes.</li>
+      <li>The import window has the new look, with the same content.</li>
+    </ul>
+
+    <h3 id="scripts">Scripts</h3>
+    <ul>
+      <li><b>The Script Editor</b> shows only the scripts (<code>.aur</code>) of the folder when you want: the funnel of its Folder panel.</li>
+    </ul>
+
+    <h3 id="for-developers">For developers</h3>
+    <ul>
+      <li><b>A window takes the look of AURA's boxes</b> with two lines (Developer Guide, chapter 18); a dialog made with AURADB has it without a line.</li>
+      <li><b>The editors keep the line endings of a file.</b></li>
+      <li><b>A dialog carries the number of the AURA it is written for:</b> <code>AURADB 2.0</code>. The language is the one of AURA 1.8 (<code>AURADB 1.2</code>); the files of every earlier version open as before.</li>
+      <li>A dialog filled from a command shows the default of a field that writes nothing.</li>
+    </ul>
+
+    <h3 id="the-guides">The guides</h3>
+    <ul>
+      <li>The User Guide, the Developer Guide and the AURADB Reference are brought to 2.0, with new pictures. The manual of DAAP describes every change; it has a new chapter, poverty dynamics, and a new section on the figures of the tables.</li>
+      <li><b>AURA Learning</b>, the course, shows the windows of 2.0: 62 sessions, in English and in French.</li>
+    </ul>
+
+    <h3 id="results-that-change">Results that change</h3>
+    <ul>
+      <li><b>DAAP:</b> the standard error of a group now counts every cluster of the survey, also those where the group has nobody; the bandwidth of a group is computed on that group; observations with a missing value are left out in the same way everywhere. Most estimates do not change; some standard errors, intervals and densities do.</li>
+      <li><b><code>margins</code> after a weighted logit, probit or poisson</b> now averages the predictions with the weights; it left them out before.</li>
+      <li><b><code>poisson</code></b> now works with large values of the outcome; it stopped on an error before.</li>
+      <li><b><code>ivregress</code> with weights:</b> <code>[pw=]</code> now gives robust standard errors, <code>[fw=]</code> counts each row as many times as its weight, and the F of the weak instruments takes the weights.</li>
+      <li><b>Very small numbers</b> are written in scientific notation when too few digits would be left.</li>
+    </ul>
+
+    <h3 id="changes-to-know">Changes to know</h3>
+    <ul>
+      <li><b>Every error has its number:</b> <code>r(601)</code> for a file not found, <code>r(111)</code> for a name, <code>r(459)</code> for no dataset. Some commands answered a text without one.</li>
+      <li><b>Lines pasted in the Command window</b> wait for Enter; they ran at once before.</li>
+      <li><b>DAAP refuses an option it does not know</b>, with the nearest one; it used to ignore some of them.</li>
+      <li><b>The installer</b> asks you to close AURA before it changes anything, if AURA is open.</li>
+    </ul>
+  </article>
+
 <article class="release" id="v1.8">
     <div class="rel-head">
       <h2>AURA 1.8</h2>

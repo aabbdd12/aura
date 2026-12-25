@@ -1,0 +1,19 @@
+<!-- title: Estimation — AURA | description: Regression, logit, probit, poisson, panels and instrumental variables, with their tests and predictions. | nav: features | tabs: features | tab: estimation | out: features/estimation.html -->
+
+<section class="block">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Estimation</p>
+      <h1>Regression, panel and instrumental variables — with their tests</h1>
+      <p>Linear regression, logit, probit and poisson; fixed, random and between effects, random effects by maximum likelihood and the population-averaged model, with the Hausman test; two-stage least squares, LIML and GMM. Robust and clustered standard errors — in two dimensions, or Driscoll-Kraay, for panels —, weights (also as expressions), factor variables and interactions (<span class="k">i.zone</span>, <span class="k">c.size#c.size</span>), collinear variables left out with a note. After the estimation: <span class="k">predict</span>, <span class="k">margins</span>, <span class="k">test</span>, <span class="k">lincom</span>, <span class="k">nlcom</span>, <span class="k">contrast</span>, and the tests and plots that check a regression.</p>
+      <pre class="code">regress lexp size i.zone c.size#c.size, vce(cluster psu)
+logit poor size i.zone [pw=weight]
+predict p_poor
+quietly xtreg lexp size, fe
+estimates store fe
+quietly xtreg lexp size, re
+hausman fe .</pre>
+    </div>
+    <img src="{{root}}images/dialog-regress.png" alt="The dialog box of regress: variables, factors and options; it writes the command." loading="lazy">
+  </div>
+</section>

@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>14. Estimation — User Guide — AURA</title>
 <meta name="description" content="The AURA User Guide: the interface, the command language, data, statistics and estimation, survey data, graphics, scripts and packages.">
+<link rel="icon" type="image/svg+xml" href="../../images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="../../assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="../../release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="../../release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="../../features.html">Features</a>
           <div class="drop">
-            <a href="../../features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="../../features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="../../features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="../../features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="../../features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="../../features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="../../features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="../../features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="../../features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="../../features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="../../features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="../../features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="../../features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="../../features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="../../features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="../../packages.html">Packages</a>
           <div class="drop">
-            <a href="../../packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="../../packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="../../packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="../../packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="../../packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="../../packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="../../packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="../../packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link on" href="../../learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="../../commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="../../learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="../../learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="../../learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="../../release-notes.html">Release notes</a>
           </div></li>
@@ -441,12 +443,18 @@ Log likelihood = -4718.7548                            Pseudo R2     =  0.1601
 <li><strong><code>margins</code></strong> turns them into probabilities: <code>margins, dydx(size)</code> gives 0.0266, each additional
   member raising the probability of being poor by 2.7 points on average; <code>margins zone</code> gives 0.458 in
   rural areas and 0.174 in towns.</li>
+<li><strong><code>or</code></strong> after <code>logit</code> shows the odds ratios in place of the coefficients, and <strong><code>irr</code></strong> after
+  <code>poisson</code> the incidence rate ratios; <code>level(90)</code> changes the confidence level.</li>
+<li><strong>A variable that predicts the outcome perfectly</strong> is left out, with a note: for one of its two
+  values, all the households are poor, or none is, and its coefficient would be infinite. The
+  observations of this value leave the estimation too.</li>
 <li><strong><code>probit</code></strong> gives other coefficients but nearly the same margins: 0.0256 for the size, 0.457
   and 0.172 for the zones.</li>
 <li><strong><code>poisson</code></strong> models a count — here the household size — whose logarithm is linear in the
   regressors.</li>
 <li><strong><code>predict</code></strong> gives the probability (<code>pr</code>) after <code>logit</code> and <code>probit</code>, the count (<code>n</code>) after
-  <code>poisson</code>; <code>vce(robust)</code>, <code>vce(cluster psu)</code> and the weights <code>fw</code>, <code>iw</code>, <code>pw</code> are taken.</li>
+  <code>poisson</code>; <code>vce(robust)</code>, <code>vce(cluster psu)</code> and the weights <code>fw</code>, <code>iw</code>, <code>pw</code> are taken.
+  For the design of a survey, write <code>svy: logit</code> (chapter 13).</li>
 </ul>
 <h3 id="panel-data-xtset-and-xtreg">Panel data — xtset and xtreg</h3>
 <p>A panel follows the same units over several periods: here 11 firms each year from 1935 to 1954.</p>
@@ -509,6 +517,8 @@ ivregress 2sls lwage exper black south (educ = nearc4)
 </code></pre>
 <ul>
 <li><strong>Weak identification</strong>: an F far above 10 says the instrument moves schooling strongly.</li>
+<li><strong>The first stage</strong> itself is shown by the option <code>first</code>: the regression of schooling on the
+  instrument and the other regressors, before the results, with the test of the instruments alone.</li>
 <li><strong>Endogeneity</strong>: the test of Durbin rejects that schooling is exogenous, so the instrument was
   needed.</li>
 <li><strong>With more instruments than endogenous regressors</strong>, the test of Sargan (Hansen's J after <code>gmm</code>)
@@ -562,13 +572,18 @@ esttab using table1.rtf, replace
 <h3 id="the-dialog-boxes">The dialog boxes</h3>
 <p>The menu <strong>Statistics</strong> opens the dialog boxes of the estimations:</p>
 <ul>
-<li><strong>Linear Models &gt; Linear Regression</strong> — <code>regress</code>, with a list of continuous variables and a list
-  of factors;</li>
+<li><strong>Linear Models &gt; Linear Regression</strong> — <code>regress</code>: the dependent variable, then the others in one
+  field, where a factor is written <code>i.zone</code>;</li>
 <li><strong>Panel Data &gt; Linear Regression (FE / RE)...</strong> — <code>xtreg</code>;</li>
 <li><strong>Endogenous Covariates &gt; Instrumental Variables (2SLS / GMM)...</strong> — <code>ivregress</code>;</li>
 <li><strong>Limited Dependent Variable Models &gt; Binary Choice (Logit / Probit)</strong>, <strong>Count Model
-  (Poisson)</strong>.</li>
+  (Poisson)</strong>;</li>
+<li><strong>Survey Data Analysis</strong> — the same models under the survey design (chapter 13).</li>
 </ul>
+<p>In these boxes the arrow of a field lists the variables: each click writes one at the cursor. The
+page <strong>Reporting</strong> holds the confidence level and what the table shows: <code>first</code> for <code>ivregress</code>,
+odds ratios for <code>logit</code>, the base levels. The command is written at the foot of the box while you
+fill it.</p>
 <p>The commands after an estimation (<code>predict</code>, <code>test</code>, <code>margins</code>…) have no menu entry: they belong to
 the flow of an analysis, written after the estimation.</p>
 </article>
@@ -579,7 +594,7 @@ the flow of an analysis, written after the estimation.</p>
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="../../index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="../../index.html"><img class="mark" src="../../images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="../../features.html">Features</a><a href="../../packages.html">Packages</a><a href="../../download.html">Download</a></div>
@@ -588,7 +603,7 @@ the flow of an analysis, written after the estimation.</p>
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="../../release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="../../release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -596,10 +611,10 @@ the flow of an analysis, written after the estimation.</p>
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}

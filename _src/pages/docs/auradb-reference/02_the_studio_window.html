@@ -1,0 +1,532 @@
+<!-- title: 2. The Studio Window — AURADB Reference — AURA | description: The AURADB reference: the language of AURA's dialog boxes and the Dialog Studio that writes and tries them. | nav: learn | out: docs/auradb-reference/02_the_studio_window.html -->
+
+<div class="wrap docs">
+<nav class="toc" aria-label="Contents">
+<a class="l2" href="../auradb-reference.html">Guide Contents</a>
+<a class="l2" href="01_a_first_dialog.html">1. A First Dialog</a>
+<a class="l2 on" href="02_the_studio_window.html">2. The Studio Window</a>
+<a class="l3" href="#where-the-code-goes">Where the code goes</a>
+<a class="l3" href="#preview">Preview</a>
+<a class="l3" href="#design">Design</a>
+<a class="l3" href="#the-code">The code</a>
+<a class="l3" href="#problems">Problems</a>
+<a class="l3" href="#the-events-window">The Events window</a>
+<a class="l3" href="#a-dialog-and-its-child-dialogs">A dialog and its child dialogs</a>
+<a class="l3" href="#files-of-aura-read-only">Files of AURA: read-only</a>
+<a class="l3" href="#launch">Launch</a>
+<a class="l3" href="#the-insert-menu">The Insert menu</a>
+<a class="l3" href="#the-inject-menu">The Inject menu</a>
+<a class="l3" href="#the-menus">The menus</a>
+<a class="l3" href="#what-the-studio-remembers">What the Studio remembers</a>
+<a class="l3" href="#keyboard-shortcuts">Keyboard shortcuts</a>
+<a class="l2" href="03_the_language.html">3. The Language</a>
+<a class="l2" href="04_versions.html">4. Versions</a>
+<a class="l2" href="05_more_examples.html">5. More Examples</a>
+<a class="l2" href="06_auradb_and_the_dialog_files_of_stata.html">6. AURADB and the Dialog Files of Stata</a>
+<a class="l2" href="all.html">The whole guide in one page</a>
+</nav>
+<article class="doc">
+<h2 id="2-the-studio-window">2. The Studio Window</h2>
+<p>This part goes through the Studio window, part by part, from the top bar to the status bar:
+what each part shows and what it does. The picture shows Example 3 of Part 1 with its child
+dialog: the two in the tabs, the dialog in Preview with the command it writes, the code beside
+it.</p>
+<p><img alt="The Studio: a dialog and its child dialog in the tabs, Preview with the command, the code beside" src="../images/auradb/part2_window.png" /></p>
+<p>From top to bottom:</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The top bar</strong></td>
+<td>the tabs of the dialog and of its child dialogs; <strong>Preview</strong> and <strong>Design</strong>; <strong>Events</strong>; the three places of the code; <strong>▶ Launch</strong></td>
+</tr>
+<tr>
+<td><strong>The tool bar</strong></td>
+<td>New, Open, Save · Undo, Redo · <strong>Insert ▾</strong>, <strong>Inject ▾</strong> · Find, <strong>Aa</strong> (the font of the code); in Design, at its right: the title of the dialog, its size, the grid, the zoom</td>
+</tr>
+<tr>
+<td><strong>The dialog</strong></td>
+<td>in Preview or in Design</td>
+</tr>
+<tr>
+<td><strong>The code</strong></td>
+<td>its file, <strong>Update code</strong> and <strong>Update dialog</strong>, its lines; under them, Problems</td>
+</tr>
+<tr>
+<td><strong>The status bar</strong></td>
+<td>the file, what the last action did, the line and column of the cursor, the problems</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-the-code-goes">Where the code goes</h3>
+<p>The code can sit below the dialog, beside it, or out of the way, as the work needs:</p>
+<ul>
+<li>Three icons of the top bar, and <strong>View</strong>, put the code <strong>below the dialog</strong>, <strong>beside it</strong>,
+  or <strong>hide it</strong> (Ctrl+J shows and hides it).</li>
+<li>The line between the dialog and the code moves with the mouse; the Studio keeps where it was
+  left, below and beside.</li>
+</ul>
+<h3 id="preview">Preview</h3>
+<p>Preview shows the dialog working, as its users will see it, and what it writes:</p>
+<ul>
+<li>The dialog as AURA opens it, on a grey background, and it works: choose, check, type.</li>
+<li><strong>The command it writes</strong> is under it, in the colours of AURA's commands, written again at
+  each change; <strong>Copy</strong> copies it. For a child dialog: what it writes into the field of its
+  button.</li>
+<li>The title bar and the tabs are those of the window AURA opens, light or dark as the main window.</li>
+<li><strong>OK</strong> and <strong>Submit</strong> run nothing: they check the dialog — a field that must be filled says
+  so. <strong>Launch</strong> runs it in AURA.</li>
+<li><strong>State of the components</strong> (a click on its title opens it) lists each component, in the
+  columns below.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Component</td>
+<td>its name and kind; a cell of a table as the code writes it, <code>br[2, tariff]</code></td>
+</tr>
+<tr>
+<td>Value</td>
+<td>what it holds now</td>
+</tr>
+<tr>
+<td>Shown, Enabled</td>
+<td>yes or no, after the rules and the events</td>
+</tr>
+<tr>
+<td>Items offered</td>
+<td>what a list offers now (a list <code>FROM</code> the data, <code>ITEMS … WHEN</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="design">Design</h3>
+<p>Design is where the dialog is arranged: each component moved, sized and coloured, and what it
+writes changed. The picture shows the starting dialog with a field added and chosen.</p>
+<p><img alt="Design: the components on the left, the dialog in the middle, the code below" src="../images/auradb/part1_design.png" /></p>
+<p><strong>With the mouse</strong></p>
+<ul>
+<li>Drag the <strong>middle</strong> of a component to move it, an <strong>edge</strong> or a <strong>corner</strong> to size it.</li>
+<li>A double-click reaches a component under another.</li>
+<li>A group box is chosen by its title, moved by its title bar, sized by its corners.</li>
+<li>The grid keeps the components aligned; red lines show the edges of the one chosen.</li>
+</ul>
+<p><strong>The bar at the top</strong> (right of the tool bar)</p>
+<ul>
+<li><strong>Title</strong> and <strong>Size</strong> of the dialog.</li>
+<li><strong>Grid</strong>: 5, 10, 15, 20, 25 or 50 points — its lines, the step of a move, a size or a value
+  typed, the smallest size of a component.</li>
+<li>The <strong>zoom</strong>: − and +, 50 % to 200 %.</li>
+</ul>
+<p><strong>On the left</strong></p>
+<ul>
+<li><strong>Components</strong>: each page, its group boxes, its components, with the word of their kind in
+  the code (<code>vars</code> — <code>VARLIST</code>). ↻ marks a component made by a loop, ◐ one shown by a rule.
+  <strong>Find a component</strong> filters the list. A click chooses one; the line of the component
+  chosen is shown in the code.</li>
+<li><strong>The component chosen</strong>: its name, its line, its kind; its place — X, Y, Width, Height —
+  and its colours — Fill, Line (<code>none</code>: no colour of its own).</li>
+<li><strong>What It Writes</strong>: only the rows of its kind — Label, Default, Option, Part, Template,
+  Else, Hide default, Required and its Message, Number, Min, Max, Step, Variables (numeric,
+  string, date), Starts empty, Each, Vertical, Editable; for a button, Action, Child and Into,
+  and <strong>Edit Child Dialog…</strong>. A change is written at once in the component's line (comments
+  kept); a Template of <code>""</code> writes <code>EMIT ""</code>.</li>
+</ul>
+<p><strong>Typing a value</strong> (place, title, size, What It Writes)</p>
+<ul>
+<li>Nothing changes while you type: <strong>Enter</strong>, <strong>Tab</strong> or a click elsewhere applies the value,
+  <strong>Escape</strong> puts back what the field showed.</li>
+<li>The arrows of a number apply at once, a step of the grid.</li>
+<li>A value typed goes to the component it was typed for, even when a click on another one
+  ends the typing.</li>
+</ul>
+<p><strong>A right-click on a component</strong></p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delete</strong> (<strong>Delete the Label</strong>, for a label)</td>
+<td>its line, its label <code>TEXT t_&lt;name&gt;</code>, the <code>SHOW</code> and <code>ENABLE</code> rules on it; Undo takes it back</td>
+</tr>
+<tr>
+<td><strong>Link to a Child Dialog…</strong></td>
+<td>for a button: the child dialog it opens, the field that receives what it writes</td>
+</tr>
+<tr>
+<td><strong>Edit Child Dialog…</strong></td>
+<td>for a button with <code>CHILD</code>: its child dialog, in its tab</td>
+</tr>
+<tr>
+<td><strong>Show Its Line in the Code</strong></td>
+<td>the line, in the code</td>
+</tr>
+<tr>
+<td><strong>Insert Here</strong></td>
+<td>a component, at the point clicked (also on the dialog)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What Design does not move</strong></p>
+<ul>
+<li>A component that comes from an <code>INCLUDE</code>: changed in its reference (What It Writes says
+  which).</li>
+<li>A component made by a loop (↻): changed in the loop.</li>
+<li>The cells of a table: the table moves and sizes as a whole (a click on a cell chooses the
+  table); what a cell writes is in its <code>COLUMN</code> line.</li>
+<li>Everything, in a file of AURA (<em>Files of AURA</em>, below).</li>
+</ul>
+<p>Design arranges the dialog and changes what each component writes; which components exist is
+in the code — type them, or use <strong>Insert</strong> and <strong>Inject</strong>.</p>
+<h3 id="the-code">The code</h3>
+<p>The code is the dialog: what Preview and Design show comes from it, and what Design changes
+goes back to it.</p>
+<ul>
+<li><strong>Colours</strong>: the word of a line in blue (<code>TEXT</code>, <code>CHOICE</code>, <code>SHOW</code>, <code>ON</code>…), the words after it
+  in violet (<code>LABEL</code>, <code>EMIT</code>, <code>WHEN</code>…), texts in red, comments in grey; the line of the cursor
+  on a light band.</li>
+<li><strong>The dialog follows the code</strong> half a second after you stop typing, when the code reads
+  without error; until then, the last good dialog stays. <strong>Update dialog</strong> does it at once.</li>
+<li><strong>Update code</strong> writes into the code what you moved in Design; it is done by itself before
+  Preview, Save and Launch. Only the lines Design changed are written: the comments, the
+  order of the lines and the way the code is written stay as they are. Until then, the head
+  of the code says how many changes are not in the code. One Undo of the code takes it back.</li>
+<li><strong>A right-click on the code</strong>: Undo, Redo, Cut, Copy, Paste, Select All, Find…; <strong>Insert
+  Here</strong> (at the line clicked); <strong>Link This Button to a Child Dialog…</strong>; <strong>Edit the Child
+  Dialog of This Line</strong>.</li>
+<li><strong>A double-click on an <code>ON</code> line</strong> opens that event in the Events window.</li>
+<li><strong>Find</strong> (Ctrl+F) and <strong>Replace</strong> (Ctrl+H) open a bar above the code: Enter finds the next
+  one, Shift+Enter the one before.</li>
+</ul>
+<h3 id="problems">Problems</h3>
+<p>The Studio reads the code as you type it and says what is wrong:</p>
+<ul>
+<li>Under the code: <strong>No problems</strong>, or what is wrong — <code>line N: message</code>, errors first.</li>
+<li>A double-click on a problem puts the cursor on its line; a click on the problems of the
+  status bar goes to the first one.</li>
+<li><strong>Launch</strong> waits while there is an error; a warning does not stop it.</li>
+<li>What Problems checks, and how to find why a dialog does not write what you expect: Part 3,
+  <em>Debugging a Dialog</em>.</li>
+</ul>
+<h3 id="the-events-window">The Events window</h3>
+<p>An event says what a gesture does: when a box is checked, a field changes, a button is
+clicked, the dialog opens… (Part 3, <em>Events</em>). The Events window writes the events of a dialog
+without typing their lines: it reads the <code>ON</code> lines of the code and writes them back.
+<strong>Events</strong> (the top bar), <strong>View → Events…</strong>, <strong>Insert → Event (ON)…</strong>, or a double-click on an
+<code>ON</code> line opens it.</p>
+<p><img alt="The Events window: the events in the order of the code on the left, the one chosen on the right" src="../images/auradb/part2_events.png" /></p>
+<ul>
+<li><strong>One window for the Studio.</strong> It follows the file shown and the code: another tab, or a
+  line typed in the code, and it reads them again (unless a change is under way in it).</li>
+<li><strong>On the left</strong>, the events in the order of the code, numbered: when, if, what it does;
+  <strong>+ New</strong>, <strong>Duplicate</strong>, <strong>Delete</strong>, ↑ and ↓ to move one; ⚠ and ⛔ mark an event Problems
+  speaks of.</li>
+<li><strong>On the right</strong>, the event chosen, in four rows (the table below).</li>
+<li><strong>At the bottom</strong>, the line it writes (here the one event of Example 1, <code>ON CHECK detail:
+  message "…"</code>), and whether it has a problem.</li>
+<li><strong>OK</strong> writes each event changed at its line in the code (comments kept), a new one after
+  the last <code>ON</code> line; <strong>Cancel</strong> changes nothing.</li>
+<li><strong>Opening an event changes nothing</strong>: the window shows it as it is written. An event it
+  cannot write the same way (written by hand with forms it does not offer, or made by a loop)
+  is read only: change it in the code.</li>
+<li><strong>A new event starts empty</strong>, and is not written while something is missing (what starts
+  it, what it does): OK says what.</li>
+</ul>
+<p>The four rows of an event:</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>When</strong></td>
+<td>the component (or the dialog, a page) and what happens to it</td>
+</tr>
+<tr>
+<td><strong>If</strong></td>
+<td><strong>Always</strong>, or <strong>Only when</strong>: conditions numbered 1, 2, 3 (<strong>+ Condition</strong>), and <strong>Combine them</strong>: their numbers with <code>&amp;</code> (and), the bar (or), <code>!</code> (not) and parentheses — empty: all of them</td>
+</tr>
+<tr>
+<td><strong>Do</strong></td>
+<td>the actions, in their order (<strong>+ Action</strong>)</td>
+</tr>
+<tr>
+<td><strong>Else</strong></td>
+<td>the actions when the condition is false</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-dialog-and-its-child-dialogs">A dialog and its child dialogs</h3>
+<p>A button of a dialog may open a <strong>child dialog</strong> (<code>name.caudb</code>), whose OK writes options into
+a field of its parent (Part 3, <em>Child Dialogs</em>).</p>
+<ul>
+<li><strong>The tabs at the top</strong> give the dialog, then its child dialogs: <code>sum_opts  child</code>, and
+  <code>child, shared</code> for one kept in AURA's folders, <code>child, not made</code> for one named but not
+  written yet. A click shows one: Preview, Design and the code show it.</li>
+<li><strong>Each file keeps its changes</strong>, saved or not, when another tab is shown. <strong>Save</strong> writes
+  the one shown; <strong>Launch</strong> and <em>Save the changes?</em> write them all.</li>
+<li><strong>A child dialog opened alone</strong> (File → Open, <code>fedit name.caudb</code>): its tab says <code>child</code>;
+  Launch opens it alone in AURA, with the data of the session — its OK runs nothing, and what
+  it would write is shown in Results.</li>
+<li><strong>A reference</strong> (<code>.taudb</code>) opened alone: its tab says <code>page (.taudb)</code>.</li>
+<li><strong>File → New Child Dialog (.caudb)</strong> makes one; <strong>Insert → Link a Button to a Child
+  Dialog</strong> links a button to it.</li>
+</ul>
+<h3 id="files-of-aura-read-only">Files of AURA: read-only</h3>
+<p>A dialog, a child dialog or a reference kept in AURA's own folders or in an installed package
+opens <strong>read-only</strong>: its tab and the head of the code say so.</p>
+<ul>
+<li>The code is read, selected and copied, not changed; Design moves nothing; Save writes
+  nothing.</li>
+<li><strong>Preview</strong> and <strong>Launch</strong> try it as it is.</li>
+<li>
+<p><strong>File → Copy to Edit…</strong> makes a copy of your own, which can be changed:</p>
+<ul>
+<li>AURA's child dialog opened from a dialog of yours: the copy goes beside your dialog under
+  a new name, and its buttons open the copy (save your dialog to keep that);</li>
+<li>otherwise Save As asks where, the personal folder first.</li>
+<li>AURA's folders are not written: Save As and Copy to Edit refuse them. The names of AURA's
+  child dialogs are kept for them: a child dialog of yours takes another name.</li>
+</ul>
+</li>
+</ul>
+<h3 id="launch">Launch</h3>
+<p><strong>▶ Launch</strong> (F5) opens the dialog in AURA as its users will see it, as <code>db</code> does: OK runs the
+command.</p>
+<ul>
+<li>It saves the dialog and its child dialogs first; a file of AURA is tried as it is.</li>
+<li>The module beside the dialog (<code>mystat.auru</code>), read without error, becomes the command for
+  the session first; the references (<code>.taudb</code>) and child dialogs beside it go with it.</li>
+<li>A child dialog is opened alone (<em>A dialog and its child dialogs</em>, above).</li>
+<li>Launch is on when Problems shows no error and the Studio was opened from AURA.</li>
+</ul>
+<h3 id="the-insert-menu">The Insert menu</h3>
+<p><strong>Insert</strong> writes a component into the code; the dialog follows and Design chooses it. Each
+entry gives the word it writes: <em>Text Field (EDIT)</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td><code>TEXT</code></td>
+</tr>
+<tr>
+<td>Label for the Selected Component</td>
+<td><code>TEXT t_vars LABEL "…"</code>, just before the field chosen</td>
+</tr>
+<tr>
+<td>Variable List, One Variable</td>
+<td>a label, and <code>VARLIST</code> or <code>VARNAME</code></td>
+</tr>
+<tr>
+<td>Variable List with Factor Variables</td>
+<td>a label and <code>VARLIST … NUMERIC FV</code> (<code>age i.zone c.x#i.g</code>)</td>
+</tr>
+<tr>
+<td>Variable List Box</td>
+<td>a label and <code>VARLIST … STYLE listbox</code></td>
+</tr>
+<tr>
+<td>Variable Selector</td>
+<td>a list of the data, two <code>EMPTY</code> lists and their buttons (Part 3, <em>Lists of Variables</em>)</td>
+</tr>
+<tr>
+<td>Text Field, Number Box, Check Box</td>
+<td><code>EDIT</code>, <code>SPIN</code>, <code>CHECK</code></td>
+</tr>
+<tr>
+<td>Drop-Down List, Radio Buttons, List Box</td>
+<td><code>CHOICE</code>, <code>RADIO</code>, <code>LISTBOX</code>, with two choices</td>
+</tr>
+<tr>
+<td>Text Box, File, Color, Expression, Matrix</td>
+<td><code>TEXTBOX</code>, <code>FILE</code>, <code>COLOR</code>, <code>EXPR</code>, <code>MATRIX</code></td>
+</tr>
+<tr>
+<td>Table</td>
+<td><code>TABLE tab … ROWS 3 ROWLABEL "Row {i}:"</code> with two <code>EDIT</code> columns (Part 3, <em>Tables</em>)</td>
+</tr>
+<tr>
+<td>Button, Link</td>
+<td><code>BUTTON</code>, <code>HYPERLINK</code></td>
+</tr>
+<tr>
+<td>Group Box</td>
+<td><code>GROUP "Options"</code> with a check box in it</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td><code>TAB "Options"</code> with a check box in it</td>
+</tr>
+<tr>
+<td>Link a Button to a Child Dialog</td>
+<td>on the button chosen (or the line of the cursor): <code>CHILD name INTO field</code> — the child dialogs beside this one, then the shared ones in AURA's folders; the field that receives what it writes: one of the dialog, or a new one under the button; <em>(none)</em> takes the link away</td>
+</tr>
+<tr>
+<td>Event (ON)…</td>
+<td>the Events window, on a new event</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Where it goes</strong>: in Design, where you click next — a red line shows the place: after the
+  component just above the point, in the cell of the point (Escape: nothing inserted); its
+  numbers are written at the point, as wide as the room to the edge of the cell. In Preview,
+  at the cursor of the code, under the component before it. A right-click, <strong>Insert Here</strong>,
+  writes it at the point (Design) or the line (code) clicked.</li>
+<li><strong>A name not taken</strong>: <code>vars</code>, then <code>vars2</code>, <code>vars3</code>…</li>
+<li><strong>Kept together</strong>: a label and its field are never separated; a component placed after one
+  in a cell (<code>C2:</code>) goes in that cell too; a group placed inside another does not take the
+  components written after it; a tab always goes at the end (it takes every line after it).</li>
+<li><strong>Label for the Selected Component</strong> moves the <code>LABEL "…"</code> of the field's line into the new
+  <code>TEXT</code> line. A field that has a label already, or a component that shows its own (<code>CHECK</code>,
+  <code>BUTTON</code>…), is not changed: the status bar says why.</li>
+<li>The lines written are shown in green for two seconds; <strong>Undo</strong> takes them back in one step.</li>
+</ul>
+<h3 id="the-inject-menu">The Inject menu</h3>
+<p><strong>Inject</strong> writes a reference page into the dialog: the <em>if/in</em> page, the <em>Weights</em> page, the
+<em>bysort</em> row, the <em>Survey</em> page (<code>svy</code> or <code>svy, subpop()</code>), the <em>SE/Robust</em> page, the
+<em>Reporting</em> page (<code>level()</code>), and the pages of your own (Part 3, <em>Pages and References</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it writes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a page (<em>copy, to adapt</em>)</td>
+<td>the code of the page, to change at will; a name already taken gets a number (<code>cond</code> → <code>cond2</code>)</td>
+</tr>
+<tr>
+<td>Include as It Is → a page</td>
+<td>one line, <code>INCLUDE ifin</code>: the page as it is, read each time the dialog is read; Design shows it but does not move its components</td>
+</tr>
+<tr>
+<td>Save This Page as a Reference (.taudb)…</td>
+<td>the page of the component chosen (or of the cursor), with its rules, as a file <code>name.taudb</code> of your own</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A page goes at the end of the code (a <code>TAB</code> takes every line after it); a row (<em>bysort</em>)
+  goes after the selection or the cursor, like Insert.</li>
+<li>Your own references come after AURA's in the menu.</li>
+</ul>
+<h3 id="the-menus">The menus</h3>
+<p>The menu bar holds every action of the Studio; the tool bar, the ones used most:</p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>File</strong></td>
+<td>New · New Child Dialog (.caudb) · New Reference (.taudb) · Open… · Open Recent · Open Example · Save · Save As… · Copy to Edit… · Launch · Close</td>
+</tr>
+<tr>
+<td><strong>Edit</strong></td>
+<td>Undo, Redo, Cut, Copy, Paste, Select All, Find…, Replace…</td>
+</tr>
+<tr>
+<td><strong>Insert</strong>, <strong>Inject</strong></td>
+<td>as above</td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td>Preview, Design · Code Below the Dialog, Code Beside the Dialog, Hide the Code · Larger and Smaller Code Text, Font and Size of the Code… · Events…</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Dialog Studio and AURADB Reference (this text)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Open Recent</strong>: the dialogs and references opened or saved lately, ten, the last first
+  (a file no longer there is not shown); Clear Recent empties the list.</li>
+<li><strong>An example opens as a copy</strong>: its tab says so, and Save asks where to keep it; the file
+  shipped with AURA is never written over.</li>
+<li><strong>Changes not saved</strong>: New, Open, Open Example and Close first ask <em>Save the changes?</em> — Yes
+  saves, No drops them, Cancel changes nothing. Moves made in Design count as changes.</li>
+</ul>
+<h3 id="what-the-studio-remembers">What the Studio remembers</h3>
+<p>The Studio opens as it was left: its size and place, Preview or Design, where the code is and
+the line between it and the dialog, the font and size of the code, the grid of Design
+(<code>~/AURA/config/appearance.json</code>).</p>
+<h3 id="keyboard-shortcuts">Keyboard shortcuts</h3>
+<p>The keys of the Studio:</p>
+<table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl+N, Ctrl+O, Ctrl+S</td>
+<td>New, Open, Save</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Launch</td>
+</tr>
+<tr>
+<td>Ctrl+J</td>
+<td>show or hide the code</td>
+</tr>
+<tr>
+<td>Ctrl+Z, Ctrl+Y</td>
+<td>Undo, Redo (in Design: the moves; in the code: the code)</td>
+</tr>
+<tr>
+<td>Ctrl+X, Ctrl+C, Ctrl+V, Ctrl+A</td>
+<td>Cut, Copy, Paste, Select All</td>
+</tr>
+<tr>
+<td>Ctrl+F, Ctrl+H</td>
+<td>Find, Replace</td>
+</tr>
+<tr>
+<td>Ctrl++, Ctrl+−, Ctrl+0</td>
+<td>larger code, smaller code, default size</td>
+</tr>
+<tr>
+<td>Ctrl + wheel</td>
+<td>larger or smaller code</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>in Design, waiting for a click to insert: nothing is inserted</td>
+</tr>
+</tbody>
+</table>
+</article>
+</div>

@@ -5,50 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AURA — Applied Unified Research Analytics</title>
 <meta name="description" content="AURA is a free, open, command-driven environment for statistics and econometrics: Python-native, reproducible, with poverty, inequality and price-reform analysis built in.">
+<link rel="icon" type="image/svg+xml" href="images/aura-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=5635fbb5e0">
+<link rel="stylesheet" href="assets/site.css?v=ba39e1b735">
 
 </head>
 <body>
 
 <div class="announce" id="announce">
   <div class="wrap">
-    <span class="long"><b>AURA 1.8</b> — a free course to learn AURA, the guides rewritten, the checks of a regression, the Matrix Editor, tables for an article.</span>
-    <span class="short"><b>AURA 1.8</b> is out.</span>
-    <a href="release-notes.html#v1.8">See what's new &rarr;</a>
+    <span class="long"><b>AURA 2.0</b> — panels that move, a new look, DAAP revised, poverty dynamics, survey logit and probit.</span>
+    <span class="short"><b>AURA 2.0</b> is out.</span>
+    <a href="release-notes.html#v2.0">See what's new &rarr;</a>
     <button type="button" aria-label="Close the announcement" onclick="hideAnnounce()">&times;</button>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="mark">A</span><b>AURA</b></a>
+    <a class="brand" href="index.html"><img class="mark" src="images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
     <nav class="main" id="menu" aria-label="Main">
       <ul>
         <li><a class="top-link" href="features.html">Features</a>
           <div class="drop">
-            <a href="features.html#data">Data management<small>Workspace, merge, reshape, by groups</small></a>
-            <a href="features.html#estimation">Estimation<small>Regression, panel, IV, post-estimation</small></a>
-            <a href="features.html#tables">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
-            <a href="features.html#survey">Survey data<small>Designs and their standard errors</small></a>
-            <a href="features.html#graphics">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
-            <a href="features.html#scripts">Scripts and reproducibility<small>Loops, macros, logs with graphs</small></a>
-            <a href="features.html#extend">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
+            <a href="features/window.html">The main window<small>Panels that move, light or dark</small></a>
+            <a href="features/data.html">Data management<small>Workspace, merge, reshape, by groups</small></a>
+            <a href="features/estimation.html">Estimation<small>Regression, panel, IV, post-estimation</small></a>
+            <a href="features/tables.html">Tables of results<small>esttab: screen, LaTeX, Word, HTML</small></a>
+            <a href="features/survey.html">Survey data<small>Designs and their standard errors</small></a>
+            <a href="features/graphics.html">Graphics<small>The Graph Editor, merged figures, 3-D</small></a>
+            <a href="features/scripts.html">Scripts<small>Loops, macros, logs with graphs</small></a>
+            <a href="features/extend.html">Extend AURA<small>Modules, dialog boxes, AI assistant</small></a>
           </div></li>
         <li><a class="top-link" href="packages.html">Packages</a>
           <div class="drop">
-            <a href="packages.html#daap">DAAP<small>Poverty and inequality analysis</small></a>
-            <a href="packages.html#subsim">SUBSIM<small>Price and subsidy reforms</small></a>
-            <a href="packages.html#desyco">DESYCO<small>Demand systems and elasticities</small></a>
-            <a href="packages.html#more">More packages<small>Install, update, publish your own</small></a>
+            <a href="packages/daap.html">DAAP<small>Poverty and inequality analysis</small></a>
+            <a href="packages/subsim.html">SUBSIM<small>Price and subsidy reforms</small></a>
+            <a href="packages/desyco.html">DESYCO<small>Demand systems and elasticities</small></a>
+            <a href="packages/more.html">More packages<small>Install, update, publish your own</small></a>
           </div></li>
         <li><a class="top-link" href="learn.html">Learn</a>
           <div class="drop">
             <a href="https://aabbdd12.github.io/aura-learning/">AURA Learning<small>A free course, step by step</small></a>
             <a href="commands.html">Command reference<small>Every command, searchable</small></a>
-            <a href="learn.html#guides">User and Developer guides<small>Read them online</small></a>
+            <a href="learn.html#guides">Guides<small>User, Developer, AURADB reference</small></a>
             <a href="learn.html#manuals">Manuals<small>DAAP, SUBSIM and DESYCO</small></a>
             <a href="release-notes.html">Release notes</a>
           </div></li>
@@ -80,7 +82,7 @@
       </div>
       <p class="meta">Free and open (GPLv3) · Windows 10/11, 64-bit · nothing else to install</p>
     </div>
-    <img class="hero-shot" src="images/hero-collage.webp?v=dceaef611b" alt="AURA at work: the main window, with the Data Editor, the Script Editor, the dialog box of regress, the Graph Editor, graphs and the Module Editor around it.">
+    <img class="hero-shot" src="images/hero-collage.webp?v=381b0876f3" alt="AURA at work: the main window, with the Data Editor, the Script Editor, the dialog box of regress, the Graph Editor, graphs and the Module Editor around it.">
   </div>
 </section>
 
@@ -95,11 +97,11 @@
 <div class="wrap feature">
   <div class="panel">
     <div>
-      <h2>Introducing AURA 1.8</h2>
-      <p>The User and Developer guides rewritten, in a window of their own; check a regression with its plots and tests, <span class="k">margins</span> and <span class="k">contrast</span>; matrices in an editor; copy any table to Word or Excel; a command window that colours and suggests; and dialog boxes redrawn.</p>
-      <a class="btn btn-line" href="release-notes.html#v1.8">See what's new</a>
+      <h2>Introducing AURA 2.0</h2>
+      <p>A main window whose panels move, fold and detach, redrawn with the dialog boxes, light or dark; DAAP revised from end to end, with a figure for every table and the dynamics of poverty; logit, probit and poisson under the survey design; palettes for every graph, and surfaces you cut, turn and save.</p>
+      <a class="btn btn-line" href="release-notes.html#v2.0">See what's new</a>
     </div>
-    <img src="images/guide-window.png" alt="The AURA Guide window: the User Guide, its contents on the left, a chapter on the right.">
+    <img src="images/main-window.png" alt="The main window of AURA 2.0: Review, Workspace, Variables and Properties at the left, the results, and the command window below.">
   </div>
 </div>
 
@@ -126,7 +128,7 @@
       <p>Commands, dialog boxes, editors and viewers share one session: what one does, the others see.</p>
     </div>
     <div class="tour">
-      <figure><img src="images/module-editor-ai.png" alt="The module editor: a project tree, the code of a module, its test output and the AI assistant." loading="lazy">
+      <figure><img src="images/module-editor-ai.png" alt="The module editor: the code of a module, the output of its test block and the AI assistant." loading="lazy">
         <figcaption><b>Module editor</b> — write a command in Python, test it, and let the AI assistant draft it.</figcaption></figure>
       <figure><img src="images/dialog-studio.png" alt="Dialog Studio: the code of a dialog box and its live preview." loading="lazy">
         <figcaption><b>Dialog Studio</b> — design the dialog box of a command and see it live.</figcaption></figure>
@@ -144,15 +146,15 @@
       <p>Every command has a dialog box that writes it for you, and help with examples you can run. <a class="more" href="commands.html">See all the commands &rarr;</a></p>
     </div>
     <div class="tiles">
-      <a class="tile" href="features.html#estimation"><h3>Estimation</h3><p><span class="k">regress</span>, logit, probit, poisson, panel (<span class="k">xtreg</span>, <span class="k">hausman</span>) and instrumental variables — robust and clustered errors, factor variables.</p></a>
-      <a class="tile" href="features.html#tables"><h3>Tables of results</h3><p><span class="k">eststo</span> and <span class="k">esttab</span> put models side by side, to the screen or to LaTeX, HTML, Word and CSV.</p></a>
-      <a class="tile" href="features.html#survey"><h3>Survey data</h3><p><span class="k">svyset</span> designs and design-based standard errors for means, totals, ratios, proportions and regression.</p></a>
-      <a class="tile" href="packages.html#daap"><h3>Poverty and inequality</h3><p>The DAAP package: FGT, Gini and Lorenz, polarization, pro-poor growth, dominance and decompositions.</p></a>
-      <a class="tile" href="packages.html#subsim"><h3>Price reforms</h3><p>The SUBSIM package: direct and indirect effects of price and subsidy reforms on well-being, poverty and revenue.</p></a>
-      <a class="tile" href="packages.html#desyco"><h3>Demand and elasticities</h3><p>The DESYCO package: single-equation demand, LES, translog, AIDS, QUAIDS, EASI and unit values, with the standard errors of the elasticities.</p></a>
-      <a class="tile" href="features.html#graphics"><h3>Graphics</h3><p>Publication graphs edited with the mouse, merged into figures, copied to Word as vector drawings; interactive 3-D surfaces.</p></a>
-      <a class="tile" href="features.html#data"><h3>Data management</h3><p>A workspace of several datasets: <span class="k">merge</span>, <span class="k">reshape</span>, <span class="k">collapse</span>, <span class="k">by</span> groups, labels and formats.</p></a>
-      <a class="tile" href="features.html#scripts"><h3>Scripts that re-run</h3><p><span class="k">.aur</span> scripts with loops, macros and matrices, logs with their graphs, and every menu action written as a command.</p></a>
+      <a class="tile" href="features/estimation.html"><h3>Estimation</h3><p><span class="k">regress</span>, logit, probit, poisson, panel (<span class="k">xtreg</span>, <span class="k">hausman</span>) and instrumental variables — robust and clustered errors, factor variables.</p></a>
+      <a class="tile" href="features/tables.html"><h3>Tables of results</h3><p><span class="k">eststo</span> and <span class="k">esttab</span> put models side by side, to the screen or to LaTeX, HTML, Word and CSV.</p></a>
+      <a class="tile" href="features/survey.html"><h3>Survey data</h3><p><span class="k">svyset</span> designs and design-based standard errors for means, totals, ratios, proportions, regression, logit, probit and poisson.</p></a>
+      <a class="tile" href="packages/daap.html"><h3>Poverty and inequality</h3><p>The DAAP package: FGT, Gini and Lorenz, polarization, pro-poor growth, poverty dynamics, dominance and decompositions.</p></a>
+      <a class="tile" href="packages/subsim.html"><h3>Price reforms</h3><p>The SUBSIM package: direct and indirect effects of price and subsidy reforms on well-being, poverty and revenue.</p></a>
+      <a class="tile" href="packages/desyco.html"><h3>Demand and elasticities</h3><p>The DESYCO package: single-equation demand, LES, translog, AIDS, QUAIDS, EASI and unit values, with the standard errors of the elasticities.</p></a>
+      <a class="tile" href="features/graphics.html"><h3>Graphics</h3><p>Publication graphs edited with the mouse, merged into figures, copied to Word as vector drawings; interactive 3-D surfaces.</p></a>
+      <a class="tile" href="features/data.html"><h3>Data management</h3><p>A workspace of several datasets: <span class="k">merge</span>, <span class="k">reshape</span>, <span class="k">collapse</span>, <span class="k">by</span> groups, labels and formats.</p></a>
+      <a class="tile" href="features/scripts.html"><h3>Scripts that re-run</h3><p><span class="k">.aur</span> scripts with loops, macros and matrices, logs with their graphs, and every menu action written as a command.</p></a>
     </div>
   </div>
 </section>
@@ -168,19 +170,19 @@
         <img src="images/lorenz.jpg" alt="Lorenz curves for rural and urban households with 95% confidence bands." loading="lazy">
         <h3>DAAP — distributive analysis</h3>
         <p>Measure poverty and inequality, compare distributions, draw curves and decompose changes, with design-based standard errors throughout.</p>
-        <a class="more" href="packages.html#daap">Discover DAAP &rarr;</a>
+        <a class="more" href="packages/daap.html">Discover DAAP &rarr;</a>
       </div>
       <div class="card">
         <img src="images/subsim-fig9.png" alt="SUBSIM: the poverty headcount and the transfer that compensates the reform." loading="lazy">
         <h3>SUBSIM — price and subsidy reforms</h3>
         <p>What a reform of prices and subsidies does to households: well-being, poverty, inequality, quantities and public revenue, directly and through the economy.</p>
-        <a class="more" href="packages.html#subsim">Discover SUBSIM &rarr;</a>
+        <a class="more" href="packages/subsim.html">Discover SUBSIM &rarr;</a>
       </div>
       <div class="card">
         <img src="images/desyco-elasticities.png" alt="DESYCO: price and expenditure elasticities of the demand for corn by area and income quintile." loading="lazy">
         <h3>DESYCO — demand systems</h3>
         <p>How the demand of households responds to prices and income, from a single equation to complete systems, with the standard errors of the elasticities.</p>
-        <a class="more" href="packages.html#desyco">Discover DESYCO &rarr;</a>
+        <a class="more" href="packages/desyco.html">Discover DESYCO &rarr;</a>
       </div>
     </div>
   </div>
@@ -203,10 +205,10 @@
 <div class="wrap feature" style="margin-top:64px">
   <div class="panel">
     <div>
-      <h2>Get AURA 1.8</h2>
-      <p>Windows 10 / 11, 64-bit · one installer of 260 MB · free and open.</p>
+      <h2>Get AURA 2.0</h2>
+      <p>Windows 10 / 11, 64-bit · one installer of 250 MB · free and open.</p>
       <div class="cta">
-        <a class="btn btn-gold" href="https://github.com/aabbdd12/aura/releases/latest/download/AURA-1.8-Setup.exe">Download the installer</a>
+        <a class="btn btn-gold" href="https://github.com/aabbdd12/aura/releases/latest/download/AURA-2.0-Setup.exe">Download the installer</a>
         <a class="btn btn-line" href="download.html">Installation notes</a>
       </div>
     </div>
@@ -216,7 +218,7 @@
   title  = {AURA: Applied Unified Research Analytics},
   author = {Araar, Abdelkrim},
   year   = {2026},
-  note   = {Version 1.8, GPL-3.0-or-later}
+  note   = {Version 2.0, GPL-3.0-or-later}
 }</pre>
     </div>
   </div>
@@ -227,7 +229,7 @@
   <div class="wrap">
     <div class="foot">
       <div style="max-width:22em">
-        <a class="brand" href="index.html"><span class="mark">A</span><b>AURA</b></a>
+        <a class="brand" href="index.html"><img class="mark" src="images/aura-logo.svg" alt="" width="36" height="36"><b>AURA</b></a>
         <p>An open, Python-native environment for statistics, econometrics, distributive analysis and price-reform simulation. By Dr. Abdelkrim Araar.</p>
       </div>
       <div><h5>Product</h5><a href="features.html">Features</a><a href="packages.html">Packages</a><a href="download.html">Download</a></div>
@@ -236,7 +238,7 @@
     </div>
     <div class="legal">
       <span>© 2026 Dr. Abdelkrim Araar · Free software under the GNU General Public License v3.0 or later.</span>
-      <span>AURA 1.8 · <a href="release-notes.html">release notes</a></span>
+      <span>AURA 2.0 · <a href="release-notes.html">release notes</a></span>
     </div>
   </div>
 </footer>
@@ -244,10 +246,10 @@
 <script>
   function hideAnnounce() {
     document.getElementById("announce").classList.add("gone");
-    try { localStorage.setItem("aura-announce-hidden", "1.8"); } catch (e) {}
+    try { localStorage.setItem("aura-announce-hidden", "2.0"); } catch (e) {}
   }
   try {
-    if (localStorage.getItem("aura-announce-hidden") === "1.8") {
+    if (localStorage.getItem("aura-announce-hidden") === "2.0") {
       document.getElementById("announce").classList.add("gone");
     }
   } catch (e) {}
